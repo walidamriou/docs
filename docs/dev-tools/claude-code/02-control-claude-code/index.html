@@ -1,0 +1,1186 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>02 - Control Claude Code - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#02-control-claude-code" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              02 - Control Claude Code
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#layer-1-the-claude-command-and-its-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 1: the claude command and its flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layer-2-slash-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 2: slash commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layer-3-shortcuts-and-prefixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 3: shortcuts and prefixes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-layer-should-i-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which layer should I use?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#three-layers-one-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three layers, one session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-a-problem-with-all-three-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding a problem with all three layers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="02-control-claude-code">02 - Control Claude Code</h1>
+<p>You control Claude Code in three layers. Each layer works at a different time. The <code>claude</code> command and its flags decide how a session <em>starts</em>. Slash commands and keyboard shortcuts let you give orders <em>while it runs</em>.</p>
+<p>Learn them in this order. The first layer sets the starting point, and the other two change it.</p>
+<h3 id="layer-1-the-claude-command-and-its-flags">Layer 1: the <code>claude</code> command and its flags</h3>
+<p><code>claude</code> is a program in your shell, like <code>ls</code> or <code>git</code>. What you type after it decides <em>how</em> it starts.</p>
+<table>
+<thead>
+<tr>
+<th>You type</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>claude</code></td>
+<td>starts a normal session where you chat with Claude</td>
+</tr>
+<tr>
+<td><code>claude "explain this project"</code></td>
+<td>starts a session with that first message</td>
+</tr>
+<tr>
+<td><code>claude -p "query"</code></td>
+<td><strong>print mode</strong>: gives one answer, prints it, and exits (no chat screen)</td>
+</tr>
+<tr>
+<td><code>claude -c</code></td>
+<td>continues the last conversation in the current folder</td>
+</tr>
+<tr>
+<td><code>claude -r "&lt;session&gt;" "query"</code></td>
+<td>opens an old session by its ID or name</td>
+</tr>
+<tr>
+<td><code>claude update</code></td>
+<td>updates to the newest version</td>
+</tr>
+<tr>
+<td><code>claude doctor</code></td>
+<td>checks your setup (read-only), no session</td>
+</tr>
+<tr>
+<td><code>claude auth login</code> / <code>logout</code> / <code>status</code></td>
+<td>manage sign-in</td>
+</tr>
+<tr>
+<td><code>claude mcp</code>, <code>claude plugin</code></td>
+<td>manage MCP servers and plugins (later pages)</td>
+</tr>
+</tbody>
+</table>
+<p>Flags that change a session (a short list; the full table is in the CLI reference):</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--model &lt;alias or name&gt;</code></td>
+<td>the model for this session, for example <code>sonnet</code>, <code>opus</code>, <code>haiku</code></td>
+</tr>
+<tr>
+<td><code>--permission-mode &lt;mode&gt;</code></td>
+<td>start in <code>default</code>, <code>acceptEdits</code>, <code>plan</code>, <code>auto</code>, <code>dontAsk</code> or <code>bypassPermissions</code></td>
+</tr>
+<tr>
+<td><code>--add-dir &lt;path&gt;</code></td>
+<td>let Claude read and edit one more folder</td>
+</tr>
+<tr>
+<td><code>-n, --name &lt;name&gt;</code></td>
+<td>give the session a name, so you can find it in <code>/resume</code></td>
+</tr>
+<tr>
+<td><code>-w, --worktree</code></td>
+<td>start in a separate copy of your git project (a git worktree)</td>
+</tr>
+<tr>
+<td><code>--allowedTools</code>, <code>--disallowedTools</code></td>
+<td>tools that run without asking / tools that are blocked</td>
+</tr>
+<tr>
+<td><code>--output-format text\|json\|stream-json</code></td>
+<td>the format of the answer, for print mode</td>
+</tr>
+<tr>
+<td><code>--max-turns</code>, <code>--max-budget-usd</code></td>
+<td>limits (print mode only)</td>
+</tr>
+<tr>
+<td><code>-v, --version</code></td>
+<td>show the version</td>
+</tr>
+</tbody>
+</table>
+<p>Rule of thumb: <strong>a flag sets how the session starts.</strong> You use flags most when you run Claude from a script.</p>
+<h3 id="layer-2-slash-commands">Layer 2: slash commands</h3>
+<p>Inside a session, type <code>/</code>. A menu shows every command and skill. Here are the first ones to know:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>list the commands</td>
+</tr>
+<tr>
+<td><code>/status</code></td>
+<td>show the version, model, account and connection</td>
+</tr>
+<tr>
+<td><code>/config</code></td>
+<td>change the theme, model, output style and other settings</td>
+</tr>
+<tr>
+<td><code>/usage</code></td>
+<td>show the cost of the session, plan limits and activity (<code>/cost</code> does the same)</td>
+</tr>
+<tr>
+<td><code>/context</code></td>
+<td>see what fills the context window</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>start a new, empty conversation</td>
+</tr>
+<tr>
+<td><code>/compact [instructions]</code></td>
+<td>shorten the conversation to free space in the context</td>
+</tr>
+<tr>
+<td><code>/model [model]</code></td>
+<td>switch the model</td>
+</tr>
+<tr>
+<td><code>/plan [description]</code></td>
+<td>enter plan mode</td>
+</tr>
+<tr>
+<td><code>/diff</code></td>
+<td>review the changes in your working folder</td>
+</tr>
+<tr>
+<td><code>/rewind</code></td>
+<td>go back to an earlier point (also <code>/checkpoint</code> and <code>/undo</code>)</td>
+</tr>
+<tr>
+<td><code>/resume [session]</code></td>
+<td>reopen a past conversation</td>
+</tr>
+<tr>
+<td><code>/init</code></td>
+<td>create a <code>CLAUDE.md</code> file for the project</td>
+</tr>
+<tr>
+<td><code>/memory</code></td>
+<td>edit <code>CLAUDE.md</code> files and auto memory</td>
+</tr>
+<tr>
+<td><code>/permissions</code></td>
+<td>view and edit the allow, ask and deny rules</td>
+</tr>
+<tr>
+<td><code>/mcp</code>, <code>/hooks</code>, <code>/skills</code></td>
+<td>manage extensions</td>
+</tr>
+<tr>
+<td><code>/doctor</code></td>
+<td>check your setup, and suggest fixes that you can accept</td>
+</tr>
+<tr>
+<td><code>/btw &lt;question&gt;</code></td>
+<td>ask a side question that does not go into the conversation</td>
+</tr>
+<tr>
+<td><code>/exit</code></td>
+<td>leave (also <code>/quit</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to learn these by heart. The important ones are explained when they are needed.</p>
+<h3 id="layer-3-shortcuts-and-prefixes">Layer 3: shortcuts and prefixes</h3>
+<table>
+<thead>
+<tr>
+<th>Key or prefix</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Esc</code></td>
+<td>stop Claude in the middle of an answer; the work done so far is kept</td>
+</tr>
+<tr>
+<td><code>Esc</code> <code>Esc</code></td>
+<td>on an empty prompt, opens the <strong>rewind</strong> menu; if you typed text, it clears the text</td>
+</tr>
+<tr>
+<td><code>Ctrl+C</code></td>
+<td>stop; if Claude is idle, the first press clears the input and the second exits</td>
+</tr>
+<tr>
+<td><code>Ctrl+D</code></td>
+<td>exit (press twice)</td>
+</tr>
+<tr>
+<td><code>Shift+Tab</code></td>
+<td>switch between permission modes (Manual, accept edits, plan, ...)</td>
+</tr>
+<tr>
+<td><code>Option+P</code> / <code>Alt+P</code></td>
+<td>switch the model without clearing your prompt</td>
+</tr>
+<tr>
+<td><code>Ctrl+O</code></td>
+<td>show or hide the transcript (the details of each tool use)</td>
+</tr>
+<tr>
+<td><code>Ctrl+R</code></td>
+<td>search your past prompts</td>
+</tr>
+<tr>
+<td><code>Ctrl+G</code></td>
+<td>edit the prompt in your text editor</td>
+</tr>
+<tr>
+<td><code>Ctrl+B</code></td>
+<td>move running tasks to the background</td>
+</tr>
+<tr>
+<td><code>Shift+Enter</code></td>
+<td>new line (works in many terminals; others need <code>/terminal-setup</code>)</td>
+</tr>
+<tr>
+<td><code>/</code> at the start</td>
+<td>a command or skill</td>
+</tr>
+<tr>
+<td><code>!</code> at the start</td>
+<td><strong>shell mode</strong>: runs your command directly and adds the output to the session</td>
+</tr>
+<tr>
+<td><code>@</code></td>
+<td>name a file, with auto-complete</td>
+</tr>
+<tr>
+<td><code>?</code> on empty input</td>
+<td>show the help for shortcuts</td>
+</tr>
+</tbody>
+</table>
+<p>Two prefixes that you will use every day. <code>! git status</code> runs the command <strong>without</strong> asking Claude to run it (so there is no permission question), and puts its output in the conversation. <code>@src/cart.py</code> adds exactly that file to the context.</p>
+<h3 id="which-layer-should-i-use">Which layer should I use?</h3>
+<pre class="mermaid"><code>flowchart TD
+  Q["I want to ..."] --&gt; A{"Before the session starts?"}
+  A --&gt;|yes: model, mode, name, scripting| F["CLI flag&lt;br/&gt;claude --model opus"]
+  A --&gt;|no, during| B{"Change the session itself?"}
+  B --&gt;|yes: context, model, memory, rewind| S["Slash command&lt;br/&gt;/compact"]
+  B --&gt;|no, a quick action| K["Shortcut or prefix&lt;br/&gt;Esc, !, @"]</code></pre>
+<h2 id="worked-example">Worked example</h2>
+<p>Here is how to think about it, step by step.</p>
+<p><strong>1. Start with a flag, in read-only mode.</strong> You only want to look into a problem, not change the code:</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--permission-mode<span class="w"> </span>plan
+</code></pre></div>
+<p>In plan mode, Claude reads and makes a plan, but it does not edit files.</p>
+<p><strong>2. Count with a shell prefix. No AI is needed.</strong></p>
+<div class="highlight"><pre><span></span><code>! grep -c ERROR app.log
+</code></pre></div>
+<p>The result goes into the conversation, so Claude can use it.</p>
+<p><strong>3. Bring the file in with <code>@</code>.</strong></p>
+<div class="highlight"><pre><span></span><code>&gt; Using @app.log: when did the first ERROR happen, what release was deployed just before, and what do the error messages say?
+</code></pre></div>
+<p><strong>4. Check what it cost.</strong></p>
+<div class="highlight"><pre><span></span><code>/usage
+/context
+</code></pre></div>
+<p>A log of 61 lines is very small. A log of 200 MB is not. For a big log, filter it first and send only the part you need (next step).</p>
+<p><strong>5. Run the same question again from a script, with print mode.</strong></p>
+<div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|deploy|config"</span><span class="w"> </span>app.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>claude<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Summarize: which deploy came before the first error and why"</span>
+</code></pre></div>
+<p><code>claude -p</code> reads the text that you pipe into it, gives one answer, and exits. So it works well with <code>grep</code>, <code>jq</code> and CI. Filter the data <em>before</em> Claude sees it. This lowers the cost and removes noise.</p>
+<p><strong>6. Ask for a conclusion that you can check.</strong> A good answer points to log lines (time and message). Then you check it yourself with <code>grep -n "10:43:12" app.log</code>. Never act on a diagnosis that you cannot find in the evidence.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Typing a slash command in your shell</strong> (<code>/compact</code> in bash), or typing a flag inside a session. Flags go before the session starts. Slash commands go inside it.</li>
+<li><strong>Pasting a huge log into the prompt.</strong> Use <code>@file</code>, or filter first and pipe the result into <code>claude -p</code>.</li>
+<li><strong>Using <code>!</code> for something Claude should explain.</strong> <code>!</code> only runs the command and shows the result. It does not explain the result unless you ask.</li>
+<li><strong>Pressing <code>Esc</code> and expecting an undo.</strong> <code>Esc</code> stops Claude. It does not restore files. Use <code>Esc Esc</code> or <code>/rewind</code>.</li>
+<li><strong>Believing the first diagnosis.</strong> A log can contain things that look important but are not. Ask for line numbers and check them.</li>
+<li><strong>Using a command that may not exist in your version.</strong> Run <code>/help</code>. If something is unclear, note it as "to verify" in your team notes.</li>
+</ul>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="three-layers-one-session">Three layers, one session</h3>
+<pre class="mermaid"><code>flowchart LR
+    subgraph g_sess["The running session"]
+        n_cc["Claude Code&lt;br/&gt;the session"]
+        n_sl["Slash commands&lt;br/&gt;/compact, /diff"]
+        n_key["Shortcuts&lt;br/&gt;Esc, Shift+Tab"]
+        n_pre["Prefixes&lt;br/&gt;! and @"]
+        n_ctx["Context&lt;br/&gt;what Claude sees"]
+    end
+    n_sh["Your shell&lt;br/&gt;before it starts"]
+    n_flag["CLI flags&lt;br/&gt;--model, -p, -c"]
+    n_sh --&gt; n_cc
+    n_flag --&gt; n_sh
+    n_sl --&gt; n_cc
+    n_key --&gt; n_cc
+    n_pre --&gt; n_ctx
+    n_cc --&gt; n_ctx</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Flags set the start.</strong> You type flags in your shell, before the session exists. They choose the model, the permission mode, the name, or print mode.</li>
+<li><strong>The session starts.</strong> The shell launches claude. From now on you type inside the session.</li>
+<li><strong>Slash commands act on the session.</strong> A slash command changes or shows something about the session itself: its model, its memory, its context.</li>
+<li><strong>Prefixes add to the context.</strong> @file brings in a file. ! runs a shell command and adds the output. Both change what Claude can see.</li>
+<li><strong>Shortcuts steer.</strong> Esc stops Claude. Shift+Tab changes the permission mode. They are single keys, so you type no command.</li>
+<li><strong>Claude answers.</strong> Claude thinks about the context that you built with all three layers.</li>
+</ol>
+</details>
+<h3 id="finding-a-problem-with-all-three-layers">Finding a problem with all three layers</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_you as You&lt;br/&gt;on call
+    participant p_sh as Shell&lt;br/&gt;grep, claude
+    participant p_cc as Claude Code&lt;br/&gt;plan mode
+    participant p_log as app.log&lt;br/&gt;61 lines
+    p_you-&gt;&gt;p_sh: claude --permission-mode plan
+    p_you-&gt;&gt;p_cc: ! grep -c ERROR app.log
+    p_cc-&gt;&gt;p_log: Read the lines of @app.log
+    p_log--&gt;&gt;p_cc: deploy v2.8.1, then 500s
+    Note over p_log: Misleading clue: disk warning
+    p_cc--&gt;&gt;p_you: Cause: DB_POOL_SIZE 20 to 2
+    p_you-&gt;&gt;p_cc: /usage
+    p_you-&gt;&gt;p_sh: grep ... | claude -p "summarize"</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>claude --permission-mode plan</strong>: Layer 1, a flag. Start in read-only mode, because you only want to look into the problem.</li>
+<li><strong>! grep -c ERROR app.log</strong>: Layer 3, a prefix. The shell runs the command, and the count goes into the conversation. There is no permission question.</li>
+<li><strong>Read the lines of @app.log</strong>: You wrote @app.log, so Claude reads exactly that file. It does not have to guess the path.</li>
+<li><strong>deploy v2.8.1, then 500s</strong>: Claude sees a deploy at 10:42:07, a config line, and the first ERROR at 10:43:12.</li>
+<li><strong>Misleading clue: disk warning</strong>: A WARN about slow disk came earlier and went away by itself. A good answer rules it out and shows why.</li>
+<li><strong>Cause: DB_POOL_SIZE 20 to 2</strong>: The answer points to log lines. You check one of them yourself with grep -n.</li>
+<li><strong>/usage</strong>: Layer 2, a slash command. See what the session cost.</li>
+<li><strong>grep ... | claude -p "summarize"</strong>: Next time, use a script. Filter first, then ask once in print mode. It costs less and gives the same result every time.</li>
+</ol>
+</details>
+<h2 id="so">So ...</h2>
+<ul>
+<li>Three layers: <strong>flags</strong> (before the session), <strong>slash commands</strong> (inside the session, they change it), <strong>shortcuts and prefixes</strong> (quick actions, add to the context).</li>
+<li><code>claude</code>, <code>claude "q"</code>, <code>claude -p "q"</code>, <code>claude -c</code> and <code>claude -r</code> cover the common ways to start.</li>
+<li><code>!</code> runs a shell command directly. <code>@</code> brings in a file. <code>Esc</code> stops. <code>Esc Esc</code> opens rewind. <code>Shift+Tab</code> switches permission modes.</li>
+<li><code>claude -p</code> is print mode: one answer, then exit. Filter the data first, then pipe it in.</li>
+<li>Ask for evidence (log lines) and check one yourself.</li>
+<li>Run <code>/help</code> in your own session. The list of commands changes between versions.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/commands">https://code.claude.com/docs/en/commands</a></li>
+<li><a href="https://code.claude.com/docs/en/interactive-mode">https://code.claude.com/docs/en/interactive-mode</a></li>
+<li><a href="https://code.claude.com/docs/en/cli-reference">https://code.claude.com/docs/en/cli-reference</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-23">2026-11-23</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

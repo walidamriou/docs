@@ -97,6 +97,14 @@
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
     </url>
     <url>
+        <loc>dev-tools/claude-code/02-control-claude-code/index.html</loc>
+        <lastmod>2026-11-22</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/02-control-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/02-control-claude-code/index.html"/>
+    </url>
+    <url>
         <loc>embedded-systems/index.html</loc>
         <lastmod>2026-11-22</lastmod>
         <changefreq>daily</changefreq>
@@ -201,6 +209,14 @@
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
     </url>
     <url>
+        <loc>ar/dev-tools/claude-code/02-control-claude-code/index.html</loc>
+        <lastmod>2026-11-22</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/02-control-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/02-control-claude-code/index.html"/>
+    </url>
+    <url>
         <loc>ar/embedded-systems/index.html</loc>
         <lastmod>2026-11-22</lastmod>
         <changefreq>daily</changefreq>
@@ -303,6 +319,14 @@
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/01-what-is-claude-code/index.html"/>
+    </url>
+    <url>
+        <loc>fr/dev-tools/claude-code/02-control-claude-code/index.html</loc>
+        <lastmod>2026-11-22</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/02-control-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/02-control-claude-code/index.html"/>
     </url>
     <url>
         <loc>fr/embedded-systems/index.html</loc>
