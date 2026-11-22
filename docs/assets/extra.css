@@ -40,3 +40,6 @@ html { font-size: 137.5%; }            /* 1rem = 22px base on this theme's scale
 .md-copyright small a + a { margin-inline-start: .8em; }
 .md-copyright small a { margin-inline-start: .8em; text-decoration: underline; }
 .md-header__button.md-logo img { border-radius: 20%; height: 1.6rem; width: 1.6rem; }
+
+/* Last updated line at the end of articles */
+.last-updated { margin-top: 3rem; padding-top: .8rem; border-top: 1px solid var(--md-default-fg-color--lightest); font-size: .65rem; color: var(--md-default-fg-color--light); }

@@ -1,0 +1,1451 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>صيغة ملف Intel HEX - وثائقي</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#intel-hex" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../../index.html" title="وثائقي" class="md-header__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            وثائقي
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              صيغة ملف Intel HEX
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="وثائقي" class="md-nav__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    وثائقي
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    أدوات المطورين
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    أدوات المطورين
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    صيغ البيانات والملفات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    صيغ البيانات والملفات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عمليات التطوير
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    عمليات التطوير
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الذكاء الاصطناعي
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الذكاء الاصطناعي
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../artificial-intelligence/index.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../embedded-systems/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الأنظمة المدمجة
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الأنظمة المدمجة
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الفهرس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#intel-hex_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ما هي Intel HEX، ولماذا استُخدمت؟
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ما هي Intel HEX، ولماذا استُخدمت؟">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        لماذا تُستخدم في الأنظمة المدمجة؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        بنية السجل
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        حقل العنوان والعناوين الموسّعة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أنواع السجلات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="أنواع السجلات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#00-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        00: البيانات (Data)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#01-end-of-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        01: نهاية الملف (End Of File)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#02-extended-segment-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        02: عنوان القطعة الموسّع (Extended Segment Address)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#03-start-segment-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        03: عنوان بداية القطعة (Start Segment Address)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#04-extended-linear-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        04: العنوان الخطي الموسّع (Extended Linear Address)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#05-start-linear-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        05: عنوان البداية الخطي (Start Linear Address)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المجموع الاختباري
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        قراءة سجل
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ملف مثال صغير
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intel-hex_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أنواع Intel HEX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أدوات عرض ملفات HEX
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="أدوات عرض ملفات HEX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#visual-studio-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Visual Studio Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="intel-hex">صيغة ملف Intel HEX</h1>
+<p>Intel HEX من أقدم صيغ الملفات التي ما تزال مستخدمة. تكاد كل أنظمة التطوير وأدوات البرمجة تدعمها. وهي طريقة موثوقة لتخزين البيانات الثنائية ونقلها على شكل نص مقروء.</p>
+<p>صُممت الصيغة أول الأمر لنطاق عناوين بطول 16 بتاً (64 كيلوبايت). ثم وُسّعت لاحقاً إلى نطاق 20 بتاً (1 ميغابايت) ثم إلى نطاق 32 بتاً (4 غيغابايت).</p>
+<h2 id="intel-hex_1">ما هي Intel HEX، ولماذا استُخدمت؟</h2>
+<p>صيغة Intel Hexadecimal Object File Format، وتُسمى أيضاً Intel HEX أو Intellec HEX، هي صيغة ملف تنقل المعلومات الثنائية كنص ASCII. وهي تُستخدم عادةً لبرمجة المتحكمات الدقيقة.</p>
+<p>صُممت عام 1973 لأنظمة Intel Intellec Microcomputer Development Systems (MDS)، لتحميل البرامج وتشغيلها من الشريط الورقي.</p>
+<h3 id="_1">لماذا تُستخدم في الأنظمة المدمجة؟</h3>
+<ul>
+<li><strong>مقروءة.</strong> يستخدم النظام السداسي عشري (hexadecimal) الأرقام 0-9 والحروف A-F للقيم من 0 إلى 15، فيستطيع الإنسان قراءة محتوى الملف والتحقق منه. أما الصيغة الثنائية فتيار من البايتات غير المقروءة.</li>
+<li><strong>مضغوطة مقارنةً بكتابة البتات.</strong> يحتاج البايت الواحد (8 بتات) إلى رقمين سداسيين عشريين فقط (00-FF)، بدلاً من ثمانية أرقام ثنائية. لاحظ أن ملف HEX يبقى أكبر من الملف الثنائي الخام الذي يصفه، لأن كل بايت يصبح حرفين، ولأن كل سجل يضيف حقولاً إضافية.</li>
+<li><strong>سهلة التحويل.</strong> يتوافق النظام السداسي عشري مباشرة مع البايتات، فالتحويل منه وإليه بسيط.</li>
+<li><strong>مدعومة على نطاق واسع.</strong> تستطيع المترجمات والمبرمجات وأدوات المتحكمات الدقيقة قراءتها وكتابتها، فتنتقل الشيفرة والبيانات بسهولة بين الأنظمة.</li>
+<li><strong>اكتشاف الأخطاء.</strong> لكل سجل مجموع اختباري (checksum)، فيمكن اكتشاف الأخطاء أثناء النقل أو البرمجة.</li>
+</ul>
+<h2 id="_2">بنية السجل</h2>
+<p>يُسمى كل سطر في ملف Intel HEX <strong>سجلاً</strong> (record). ولكل سجل هذا التخطيط:</p>
+<div class="highlight"><pre><span></span><code>:BBAAAATTDDDD...DDDDCC
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>الحقل</th>
+<th>الاسم</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:</code></td>
+<td>رمز البداية</td>
+<td>حرف واحد، النقطتان ASCII (<code>0x3A</code>). يمثل بداية السطر.</td>
+</tr>
+<tr>
+<td><code>BB</code></td>
+<td>عدد البايتات</td>
+<td>رقمان سداسيان عشريان (بايت واحد): عدد بايتات البيانات في السجل. الحد الأقصى 255 (<code>0xFF</code>). والقيم الشائعة 8 (<code>0x08</code>) و16 (<code>0x10</code>) و32 (<code>0x20</code>).</td>
+</tr>
+<tr>
+<td><code>AAAA</code></td>
+<td>العنوان</td>
+<td>4 أرقام سداسية عشرية (بايتان، أكبر بايت أولاً): الإزاحة بطول 16 بتاً لأول بايت بيانات.</td>
+</tr>
+<tr>
+<td><code>TT</code></td>
+<td>نوع السجل</td>
+<td>رقمان سداسيان عشريان، من <code>00</code> إلى <code>05</code>. يحدد معنى حقل البيانات.</td>
+</tr>
+<tr>
+<td><code>DD...DD</code></td>
+<td>البيانات</td>
+<td>سلسلة من <code>BB</code> بايت. يعتمد معناها على نوع السجل.</td>
+</tr>
+<tr>
+<td><code>CC</code></td>
+<td>المجموع الاختباري</td>
+<td>رقمان سداسيان عشريان، يُستخدمان للتحقق من خلو السجل من الأخطاء.</td>
+</tr>
+</tbody>
+</table>
+<p>القواعد:</p>
+<ul>
+<li>لا يجوز أن يحتوي السجل على مسافات أو علامات جدولة. وباستثناء النقطتين الأولى ومحارف نهاية السطر، لا يُسمح إلا بالمحارف <code>0</code>-<code>9</code> و<code>A</code>-<code>F</code>.</li>
+<li>القراءة غير حساسة لحالة الأحرف، فـ <code>a</code>-<code>f</code> و<code>A</code>-<code>F</code> بالمعنى نفسه.</li>
+<li>يحمل حقل البيانات بايتات كاملة. وأي عنصر بطول 4 بتات يجب تخزينه في النصف الأدنى أو الأعلى من بايت، فيحمل البايت الواحد عنصر بيانات واحداً قابلاً للعنونة.</li>
+<li>ترتيب العناوين في السجلات غير مهم. ويمكن أن يحتوي الملف على فجوات، لتخطي ذاكرة غير مستخدمة.</li>
+</ul>
+<h2 id="_3">حقل العنوان والعناوين الموسّعة</h2>
+<p>يتكون حقل العنوان من 4 أرقام سداسية عشرية فقط (بايتان)، لذلك لا يستطيع عنونة أكثر من 64 كيلوبايت. ولدعم ملفات أكبر، أضافت Intel نوعين من السجلات يحددان عنواناً أساسياً: <strong>عنوان القطعة الموسّع</strong> (Extended Segment Address، ESA، النوع <code>02</code>) و<strong>العنوان الخطي الموسّع</strong> (Extended Linear Address، ELA، النوع <code>04</code>). يُجمع العنوان الأساسي مع العنوان بطول 16 بتاً في كل سجل بيانات.</p>
+<table>
+<thead>
+<tr>
+<th>الجانب</th>
+<th>عنوان القطعة الموسّع (ESA)</th>
+<th>العنوان الخطي الموسّع (ELA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الغرض</td>
+<td>يوسّع الذاكرة القابلة للعنونة إلى ما بعد 64 كيلوبايت، حتى 1 ميغابايت</td>
+<td>يوسّع الذاكرة القابلة للعنونة حتى 4 غيغابايت</td>
+</tr>
+<tr>
+<td>الحساب</td>
+<td>العنوان الهدف = الأساس × 16 + <code>AAAA</code></td>
+<td>العنوان الهدف = الأساس × 65536 + <code>AAAA</code></td>
+</tr>
+<tr>
+<td>فضاء العناوين</td>
+<td>قطع بحجم 64 كيلوبايت</td>
+<td>عنونة كاملة بطول 32 بتاً</td>
+</tr>
+<tr>
+<td>نموذج الذاكرة</td>
+<td>نماذج الذاكرة المقطّعة (مثل Intel 8086)</td>
+<td>نماذج الذاكرة المسطّحة والمعماريات الحديثة بطول 32 بتاً</td>
+</tr>
+<tr>
+<td>العنوان الأساسي</td>
+<td>عنوان القطعة. يُستخدم أساساً في المعماريات الأقدم المقطّعة.</td>
+<td>الـ 16 بتاً العليا من العنوان الخطي بطول 32 بتاً. وعندما يتجاوز العنوان مدى الأساس الحالي، يُدرج في الملف سجل ELA جديد بقيمة الأساس التالية.</td>
+</tr>
+</tbody>
+</table>
+<p>للمقارنة، نموذجا الذاكرة:</p>
+<table>
+<thead>
+<tr>
+<th>الميزة</th>
+<th>نموذج الذاكرة الخطي</th>
+<th>نموذج الذاكرة المقطّع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>العنونة</td>
+<td>فضاء عناوين مسطّح واحد</td>
+<td>عنوان قطعة مدمج مع إزاحة</td>
+</tr>
+<tr>
+<td>البساطة</td>
+<td>سهل التنفيذ والإدارة</td>
+<td>أكثر تعقيداً بسبب التعامل مع القطعة والإزاحة</td>
+</tr>
+<tr>
+<td>فضاء العناوين</td>
+<td>محدود بأقصى حجم للعنوان</td>
+<td>يتوسع بدمج القطعة والإزاحة</td>
+</tr>
+<tr>
+<td>حماية الذاكرة</td>
+<td>لا حماية مدمجة</td>
+<td>يمكن أن يوفر حماية عبر القطع</td>
+</tr>
+<tr>
+<td>الأداء</td>
+<td>وصول مباشر، وهو أسرع عموماً</td>
+<td>قد يكلّف أداءً إضافياً بسبب التبديل بين القطع</td>
+</tr>
+<tr>
+<td>التجزؤ</td>
+<td>أقل عرضة للتجزؤ</td>
+<td>أكثر عرضة للتجزؤ</td>
+</tr>
+<tr>
+<td>البرمجة</td>
+<td>أسهل في البرمجة وتصحيح الأخطاء</td>
+<td>أكثر تعقيداً في البرمجة وتصحيح الأخطاء</td>
+</tr>
+<tr>
+<td>الاستخدام الشائع</td>
+<td>أنظمة 32 بتاً و64 بتاً الحديثة</td>
+<td>معالجات x86 المبكرة (8086/8088)</td>
+</tr>
+<tr>
+<td>أمثلة</td>
+<td>الوصول المباشر للعناوين في الأنظمة الحديثة</td>
+<td>عنونة Intel x86 المقطّعة (CS:IP، DS:SI)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">أنواع السجلات</h2>
+<p>يوجد ستة أنواع من السجلات، من <code>00</code> إلى <code>05</code>.</p>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الاسم</th>
+<th>ملاحظات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code></td>
+<td>البيانات (Data)</td>
+<td>نوع السجل الرئيسي. يحمل البيانات الفعلية.</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>نهاية الملف (End Of File)</td>
+<td>آخر سجل في الملف.</td>
+</tr>
+<tr>
+<td><code>02</code></td>
+<td>عنوان القطعة الموسّع (Extended Segment Address)</td>
+<td>يحدد عنوان القطعة الأساسي.</td>
+</tr>
+<tr>
+<td><code>03</code></td>
+<td>عنوان بداية القطعة (Start Segment Address)</td>
+<td>عنوان البداية للمعالجات المقطّعة (CS:IP).</td>
+</tr>
+<tr>
+<td><code>04</code></td>
+<td>العنوان الخطي الموسّع (Extended Linear Address)</td>
+<td>يحدد الـ 16 بتاً العليا من العنوان بطول 32 بتاً.</td>
+</tr>
+<tr>
+<td><code>05</code></td>
+<td>عنوان البداية الخطي (Start Linear Address)</td>
+<td>عنوان البداية للمعالجات بطول 32 بتاً (EIP).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="00-data">00: البيانات (Data)</h3>
+<ul>
+<li>هذا هو نوع السجل الرئيسي. يُخزَّن أول بايت بيانات في العنوان الموجود في حقل العنوان، مضافاً إليه العنوان الأساسي للقطعة أو العنوان الأساسي الخطي الذي حُدد سابقاً. ثم يزداد العنوان لكل بايت لاحق.</li>
+<li>حقل العنوان بطول 16 بتاً، لذلك يمكن أن ينتقل من <code>FFFF</code> إلى <code>0000</code>. ولا ينتقل هذا الالتفاف إلى العنوان الأساسي (لا يوجد حمل)، فيعود العنوان إلى البداية.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>:0B0010006164647265737320676170A7
+</code></pre></div>
+<h3 id="01-end-of-file">01: نهاية الملف (End Of File)</h3>
+<ul>
+<li>يتوقف القارئ عن انتظار سجلات بعد أن يستقبل هذا السجل.</li>
+<li>عدد البايتات والعنوان دائماً <code>00</code>، والمحتوى ثابت، لذلك يكون المجموع الاختباري دائماً <code>FF</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>:00000001FF
+</code></pre></div>
+<h3 id="02-extended-segment-address">02: عنوان القطعة الموسّع (Extended Segment Address)</h3>
+<ul>
+<li>يحدد عنوان القطعة الأساسي، وهو ما يجعل الملفات حتى 1 ميغابايت (1,048,576 بايت) ممكنة.</li>
+<li>يُتجاهل حقل العنوان (وهو عادةً <code>0000</code>). ويحتوي حقل البيانات على بايتين فيهما عنوان القطعة الأساسي، أكبر بايت أولاً.</li>
+<li>يُضرب عنوان القطعة في 16 ويُضاف إلى حقل العنوان في كل سجلات النوع <code>00</code> التالية للحصول على العنوان الفعلي. وبسبب الضرب، تكون البتات الأربع الدنيا من العنوان الأساسي الناتج دائماً 0.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>:020000021200EA
+</code></pre></div>
+<p>هنا عنوان القطعة هو <code>0x1200</code>، فيكون العنوان الأساسي <code>0x12000</code>.</p>
+<h3 id="03-start-segment-address">03: عنوان بداية القطعة (Start Segment Address)</h3>
+<ul>
+<li>لا يحمل بيانات للبرمجة. إنه يعطي عنوان البداية لمعالجات Intel مثل 8086، ويمكن تجاهله في نقل الملفات العادي.</li>
+<li>عدد البايتات <code>04</code> وحقل العنوان <code>0000</code>. والبايتات الأربعة في البيانات هي قيمة المسجّل CS (أول بايتين) وقيمة المسجّل IP (آخر بايتين)، أكبر بايت أولاً.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>:0400000300003800C1
+</code></pre></div>
+<h3 id="04-extended-linear-address">04: العنوان الخطي الموسّع (Extended Linear Address)</h3>
+<ul>
+<li>يحدد العنوان الأساسي الخطي، وهو ما يجعل الملفات حتى 4 غيغابايت ممكنة.</li>
+<li>العنوان الأساسي بطول 16 بتاً هو الـ 16 بتاً العليا من العنوان الخطي بطول 32 بتاً. أما الـ 16 بتاً الدنيا فتأتي من حقل العنوان في سجلات النوع <code>00</code>.</li>
+<li>يكون العنوان الأساسي <code>0000</code> إلى أن يحدده سجل من النوع <code>04</code>. وعدد البايتات <code>02</code>، والبيانات هي العنوان الأساسي، أكبر بايت أولاً.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>:020000040800F2
+</code></pre></div>
+<p>هنا العنوان الأساسي هو <code>0x0800</code>، فتقع سجلات البيانات التالية في <code>0x0800xxxx</code>.</p>
+<h3 id="05-start-linear-address">05: عنوان البداية الخطي (Start Linear Address)</h3>
+<ul>
+<li>لا يحمل بيانات للبرمجة. إنه يعطي عنوان البداية لمعالجات مثل 80386، وتُحمَّل القيمة في المسجّل EIP. ويمكن تجاهله في نقل الملفات العادي.</li>
+<li>عدد البايتات <code>04</code> وحقل العنوان <code>0000</code>. والبايتات الأربعة في البيانات هي عنوان البداية بطول 32 بتاً، أكبر بايت أولاً.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>:04000005000000CD2A
+</code></pre></div>
+<h2 id="_5">المجموع الاختباري</h2>
+<p>يتيح المجموع الاختباري للقارئ اكتشاف الأخطاء في السجل.</p>
+<p><strong>كيف يُحسب:</strong></p>
+<ol>
+<li>اجمع كل بايتات السجل باستثناء رمز البداية والمجموع الاختباري: عدد البايتات، والعنوان (بايتان)، ونوع السجل، والبيانات.</li>
+<li>احتفظ بأدنى بايت فقط من المجموع.</li>
+<li>خذ المتمم الثنائي (two's complement) لذلك البايت (اقلب البتات وأضف 1).</li>
+</ol>
+<p><strong>كيف يُتحقق منه:</strong> اجمع كل بايتات السجل بما فيها المجموع الاختباري. يجب أن يكون أدنى بايت في المجموع <code>00</code>.</p>
+<p>مثال، للسجل <code>:0B0010006164647265737320676170A7</code>:</p>
+<div class="highlight"><pre><span></span><code>0B + 00 + 10 + 00 + 61 + 64 + 64 + 72 + 65 + 73 + 73 + 20 + 67 + 61 + 70 = 0x459
+Lowest byte:          0x59
+Two's complement:     0x100 - 0x59 = 0xA7   → checksum A7
+</code></pre></div>
+<h2 id="_6">قراءة سجل</h2>
+<p>السجل <code>:0B0010006164647265737320676170A7</code>:</p>
+<table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>القيمة</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>رمز البداية</td>
+<td><code>:</code></td>
+<td>بداية سجل</td>
+</tr>
+<tr>
+<td>عدد البايتات</td>
+<td><code>0B</code></td>
+<td>11 بايت من البيانات</td>
+</tr>
+<tr>
+<td>العنوان</td>
+<td><code>0010</code></td>
+<td>تبدأ البيانات عند الإزاحة <code>0x0010</code></td>
+</tr>
+<tr>
+<td>نوع السجل</td>
+<td><code>00</code></td>
+<td>بيانات</td>
+</tr>
+<tr>
+<td>البيانات</td>
+<td><code>61 64 64 72 65 73 73 20 67 61 70</code></td>
+<td>النص ASCII "address gap"</td>
+</tr>
+<tr>
+<td>المجموع الاختباري</td>
+<td><code>A7</code></td>
+<td>يتحقق من السجل</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">ملف مثال صغير</h2>
+<div class="highlight"><pre><span></span><code>:020000040800F2
+:0B0010006164647265737320676170A7
+:0400000508000000EF
+:00000001FF
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>السطر</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:020000040800F2</code></td>
+<td>النوع <code>04</code>: العنوان الأساسي الخطي هو <code>0x0800</code>.</td>
+</tr>
+<tr>
+<td><code>:0B0010006164647265737320676170A7</code></td>
+<td>النوع <code>00</code>: 11 بايت من البيانات عند العنوان <code>0x08000010</code>.</td>
+</tr>
+<tr>
+<td><code>:0400000508000000EF</code></td>
+<td>النوع <code>05</code>: عنوان البداية هو <code>0x08000000</code>.</td>
+</tr>
+<tr>
+<td><code>:00000001FF</code></td>
+<td>النوع <code>01</code>: نهاية الملف.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="intel-hex_2">أنواع Intel HEX</h2>
+<p>تحمل ملفات Intel HEX أسماء مختلفة بحسب أنواع السجلات التي تستخدمها:</p>
+<table>
+<thead>
+<tr>
+<th>الصيغة</th>
+<th>الاسم البديل</th>
+<th>أنواع السجلات</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I8HEX</td>
+<td>HEX-80</td>
+<td>00, 01</td>
+<td>سجلات البيانات ونهاية الملف فقط. شائعة في أنظمة المتحكمات الدقيقة البسيطة ذات نطاق العناوين 16 بتاً.</td>
+</tr>
+<tr>
+<td>I16HEX</td>
+<td>HEX-86</td>
+<td>00, 01, 02, 03</td>
+<td>تضيف سجلات عنوان القطعة الموسّع وعنوان بداية القطعة. لعنونة الذاكرة المقطّعة، وهي نموذجية في أنظمة x86 الأقدم.</td>
+</tr>
+<tr>
+<td>I32HEX</td>
+<td>HEX-386</td>
+<td>00, 01, 04, 05</td>
+<td>تضيف سجلات العنوان الخطي الموسّع وعنوان البداية الخطي. للأنظمة ذات العنونة بطول 32 بتاً.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hex">أدوات عرض ملفات HEX</h2>
+<h3 id="visual-studio-code">Visual Studio Code</h3>
+<p>هناك إضافتان تساعدان في Visual Studio Code:</p>
+<ul>
+<li><strong>Hex Editor</strong> (من Microsoft): تعرض الملفات وتعدّلها بالنظام السداسي عشري الخام. <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode.hexeditor">https://marketplace.visualstudio.com/items?itemName=ms-vscode.hexeditor</a></li>
+<li><strong>Intel HEX format</strong> (من keroc): تلوين للصياغة وأوامر أساسية لملفات Intel HEX.</li>
+</ul>
+<h2 id="_8">المراجع</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Intel_HEX">https://en.wikipedia.org/wiki/Intel_HEX</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Punched_tape">https://en.wikipedia.org/wiki/Punched_tape</a></li>
+</ul>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-22">2026-11-22</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>عد إلى الأعلى</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    هذه وثائق شخصية.
+  </span>
+  <small>
+    <a href="../../about.html">حول الموقع</a>
+    <a href="../../privacy.html">الخصوصية</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

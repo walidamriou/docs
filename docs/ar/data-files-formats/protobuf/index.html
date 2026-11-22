@@ -1,0 +1,1811 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>Protocol Buffers (Protobuf) - وثائقي</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#protocol-buffers-protobuf" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../../index.html" title="وثائقي" class="md-header__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            وثائقي
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Protocol Buffers (Protobuf)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="وثائقي" class="md-nav__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    وثائقي
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    أدوات المطورين
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    أدوات المطورين
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    صيغ البيانات والملفات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    صيغ البيانات والملفات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عمليات التطوير
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    عمليات التطوير
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الذكاء الاصطناعي
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الذكاء الاصطناعي
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../artificial-intelligence/index.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../embedded-systems/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الأنظمة المدمجة
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الأنظمة المدمجة
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الفهرس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#protobuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        لماذا Protobuf؟
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المتطلبات الأساسية
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المتطلبات الأساسية">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leb128-little-endian-base-128" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LEB128 (Little Endian Base 128)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#varints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Varints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zigzag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ترميز ZigZag
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المرمِّز وفاكّ الترميز
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المرمِّز وفاكّ الترميز">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مفتاح الحقل (الوسم والنوع)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الطول
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        القيمة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wire-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أنواع السلك (Wire types)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مثال: قيمة ثابتة الحجم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أنواع الحقول
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ieee-754" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الأعداد ذات الفاصلة العائمة (IEEE 754)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أمثلة محلولة
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="أمثلة محلولة">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        رسالة بسيطة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        القيم المنطقية والتعدادات
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الأعداد الصحيحة المُشارة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        النصوص والبايتات
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الرسائل المضمَّنة
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        حالات خاصة
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="حالات خاصة">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الحقول المفقودة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#packed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الحقول المتكررة والترميز المعبَّأ (packed)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الأخير يفوز
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oneofs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Oneofs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الخرائط (Maps)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المجموعات (Groups) (مهجورة)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ترتيب الحقول والحقول المجهولة والحدود
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protobuf_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protobuf في الأنظمة المدمجة والمتحكمات الدقيقة
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protobuf في الأنظمة المدمجة والمتحكمات الدقيقة">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#malloc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مشكلة الذاكرة الديناميكية (malloc)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المشاكل وكيفية التعامل معها
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصائح تصميم للأجهزة الصغيرة
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        بطاقة مرجعية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="protocol-buffers-protobuf">Protocol Buffers (Protobuf)</h1>
+<p>Protocol Buffers (Protobuf) طريقة لتحويل البيانات المنظَّمة إلى صيغة ثنائية مضغوطة والعودة منها. تشرح هذه الملاحظة كيف تعمل هذه الصيغة الثنائية: كيف تتحول الرسالة إلى سلسلة من البايتات، وكيف تُقرأ تلك البايتات من جديد.</p>
+<h2 id="protobuf">لماذا Protobuf؟</h2>
+<p>خذ قطعة صغيرة من البيانات: مستخدم له اسم ومعرّف وعلم نشاط. في JSON تبدو هكذا (مكتوبة دون مسافات):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"Willy"</span><span class="p">,</span><span class="nt">"id"</span><span class="p">:</span><span class="mi">150</span><span class="p">,</span><span class="nt">"active"</span><span class="p">:</span><span class="kc">true</span><span class="p">}</span>
+</code></pre></div>
+<p>هذا <strong>39 بايت</strong>. تكرر كل رسالة أسماء الحقول (<code>name</code> و<code>id</code> و<code>active</code>) وتكتب الأرقام كنص.</p>
+<p>مع Protobuf، تُعرَّف البنية مرة واحدة في ملف <code>.proto</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">User</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int32</span><span class="w"> </span><span class="na">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">active</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>ثم تُرسَل البيانات نفسها في <strong>12 بايت</strong>:</p>
+<div class="highlight"><pre><span></span><code>0a 05 57 69 6c 6c 79 10 96 01 18 01
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>البايتات</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0a 05</code></td>
+<td>المفتاح: الحقل 1، نوع السلك LEN. الطول: 5.</td>
+</tr>
+<tr>
+<td><code>57 69 6c 6c 79</code></td>
+<td>النص "Willy" بترميز UTF-8.</td>
+</tr>
+<tr>
+<td><code>10 96 01</code></td>
+<td>المفتاح: الحقل 2، نوع السلك VARINT. القيمة: 150.</td>
+</tr>
+<tr>
+<td><code>18 01</code></td>
+<td>المفتاح: الحقل 3، نوع السلك VARINT. القيمة: 1 (true).</td>
+</tr>
+</tbody>
+</table>
+<p>لا تُرسَل أسماء الحقول. يُعرَّف كل حقل برقمه، وهو رقم يعرفه الطرفان من ملف <code>.proto</code>. والأرقام الصغيرة تأخذ بايتاً واحداً أو اثنين فقط.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>JSON</th>
+<th>Protobuf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الحجم في هذا المثال</td>
+<td>39 بايت</td>
+<td>12 بايت</td>
+</tr>
+<tr>
+<td>الصيغة</td>
+<td>نص، يقرؤه الناس</td>
+<td>ثنائية، تحتاج إلى ملف <code>.proto</code> لقراءتها</td>
+</tr>
+<tr>
+<td>أسماء الحقول في البيانات</td>
+<td>تتكرر في كل رسالة</td>
+<td>لا تُرسَل، وتحل محلها أرقام الحقول</td>
+</tr>
+<tr>
+<td>الأنواع</td>
+<td>مرنة (نص، رقم، منطقي)</td>
+<td>صارمة (<code>int32</code> و<code>sint64</code> و<code>float</code> وغيرها)</td>
+</tr>
+</tbody>
+</table>
+<p>الأسباب الرئيسية لاستخدام Protobuf:</p>
+<ul>
+<li><strong>رسائل صغيرة.</strong> بيانات أقل للإرسال والتخزين.</li>
+<li><strong>ترميز وفك ترميز سريعان.</strong> الصيغة بسيطة وثنائية.</li>
+<li><strong>عقد واضح.</strong> يصف ملف <code>.proto</code> كل رسالة وكل نوع حقل، ويمكن توليد شيفرة للعديد من اللغات منه.</li>
+<li><strong>تغييرات آمنة مع الزمن.</strong> تُعرَّف الحقول بالرقم، فيمكن إضافة حقول جديدة دون كسر الشيفرة القديمة، التي تتخطى الحقول التي لا تعرفها.</li>
+</ul>
+<p>المقابل: البيانات غير مقروءة دون أدوات والمخطط (schema)، فهي غير مناسبة عندما يحتاج الناس إلى قراءة البيانات أو تعديلها مباشرة. فرق الحجم في هذا المثال حقيقي، لكن مقداره في الواقع يعتمد على البيانات.</p>
+<h2 id="_1">المتطلبات الأساسية</h2>
+<p>يعتمد Protobuf على بضع أفكار في الترميز. وفهمها أولاً يجعل صيغة النقل (wire format) سهلة المتابعة.</p>
+<h3 id="leb128-little-endian-base-128">LEB128 (Little Endian Base 128)</h3>
+<p>LEB128 ترميز متغير الطول يخزّن أعداداً صحيحة كبيرة بأي حجم في عدد قليل من البايتات. يحمل كل بايت 7 بتات من العدد. ويُضبط البت الأعلى في كل بايت عدا الأخير على 1، ومعناه "يتبعه بايتات أخرى".</p>
+<p><strong>LEB128 غير المُشار (Unsigned).</strong> كيف يُرمَّز العدد غير المُشار 624485 على أنه <code>0xE5 0x8E 0x26</code>:</p>
+<div class="highlight"><pre><span></span><code>MSB ------------------ LSB
+      10011000011101100101  In raw binary
+     010011000011101100101  Padded to a multiple of 7 bits
+ 0100110  0001110  1100101  Split into 7-bit groups
+00100110 10001110 11100101  Add high 1 bits on all but last (most significant) group to form bytes
+    0x26     0x8E     0xE5  In hexadecimal
+
+→ 0xE5 0x8E 0x26            Output stream (LSB to MSB)
+</code></pre></div>
+<p><strong>LEB128 المُشار (Signed).</strong> كيف يُرمَّز العدد المُشار -123456 على أنه <code>0xC0 0xBB 0x78</code>:</p>
+<div class="highlight"><pre><span></span><code>MSB ------------------ LSB
+         11110001001000000  Binary encoding of 123456
+     000011110001001000000  As a 21-bit number
+     111100001110110111111  Negating all bits (one's complement)
+     111100001110111000000  Adding one (two's complement)
+ 1111000  0111011  1000000  Split into 7-bit groups
+01111000 10111011 11000000  Add high 1 bits on all but last (most significant) group to form bytes
+    0x78     0xBB     0xC0  In hexadecimal
+
+→ 0xC0 0xBB 0x78            Output stream (LSB to MSB)
+</code></pre></div>
+<p>مزيد من المعلومات: <a href="https://en.wikipedia.org/wiki/LEB128">LEB128 في ويكيبيديا</a>.</p>
+<h3 id="varints">Varints</h3>
+<p>الـ <strong>varint</strong>، اختصار "variable-length integer" أي العدد الصحيح متغير الطول، ترميز يُستخدم في Protocol Buffers وصيغ تسلسل ثنائية أخرى. يكتب العدد الصحيح في بايت واحد أو أكثر، وهو مصمَّم لاستخدام أقل عدد ممكن من البايتات للقيم الصغيرة.</p>
+<p>في Protobuf، يخزّن الـ varint عدداً صحيحاً غير مُشار بطول 64 بتاً في <strong>1 إلى 10 بايتات</strong>. يحمل كل بايت 7 بتات من الحمولة، مخزّنة بترتيب little-endian، وبته الأعلى هو <strong>بت الاستمرار</strong> (continuation bit) (القيمة 1 تعني أن بايتاً آخر يتبعه).</p>
+<p>مثال: العدد 150.</p>
+<div class="highlight"><pre><span></span><code>150 in binary        10010110
+Split into 7 bits    0000001  0010110
+Reverse the groups   0010110  0000001   (least significant group first)
+Add continuation     10010110 00000001
+In hexadecimal       0x96     0x01
+</code></pre></div>
+<p>إذن يُكتب 150 على الشكل <code>96 01</code>. ويُكتب العدد 1 في البايت الواحد <code>01</code>.</p>
+<h3 id="zigzag">ترميز ZigZag</h3>
+<p>الأعداد السالبة مكلفة في varint عادي. ترميز ZigZag بديل يستخدم البت الأدنى بوصفه بت الإشارة. وتستخدمه Protocol Buffers للأعداد الصحيحة المُشارة (<code>sint32</code> و<code>sint64</code>).</p>
+<p>يُحوّل الترميز الأعداد بحيث يصبح 0 هو 0، و-1 يصبح 1، و1 يصبح 2، و-2 يصبح 3، و2 يصبح 4، وهكذا. العدّ التصاعدي يتناوب بين القيم غير السالبة والسالبة، ومن هنا جاء اسم "zigzag". والتحويل لعدد صحيح ثابت بطول k بتاً هو:</p>
+<div class="highlight"><pre><span></span><code>(n &lt;&lt; 1) ^ (n &gt;&gt; (k - 1))
+</code></pre></div>
+<p>في Protobuf يعني هذا، بالنسبة إلى <code>sint32</code> و<code>sint64</code>:</p>
+<ul>
+<li>العدد الموجب <code>p</code> يصبح <code>2p</code>. والعدد السالب <code>n</code> يصبح <code>2|n| - 1</code>.</li>
+<li><code>sint32</code>: <code>(n &lt;&lt; 1) ^ (n &gt;&gt; 31)</code>. و<code>sint64</code>: <code>(n &lt;&lt; 1) ^ (n &gt;&gt; 63)</code>.</li>
+<li>أمثلة: 0 → 0، -1 → 1، 1 → 2، -2 → 3، 2147483647 → 4294967294، -2147483648 → 4294967295.</li>
+<li>بعد خطوة ZigZag، تُكتب النتيجة على أنها varint عادي.</li>
+</ul>
+<p>المصادر: <a href="https://en.wikipedia.org/wiki/Variable-length_quantity#Zigzag_encoding">Variable-length quantity: Zigzag encoding</a> و<a href="https://gist.github.com/mfuerstenau/ba870a29e16536fdbaba">شرح خطوة بخطوة لترميز ZigZag وفك ترميزه</a>.</p>
+<h2 id="_2">المرمِّز وفاكّ الترميز</h2>
+<p>يحوّل المرمِّز (encoder) الرسالة إلى صيغة ثنائية. وعلى قناة الاتصال، تكون الرسالة سلسلة مسطحة من خصائص مفتاح-قيمة مرمَّزة (تمثيل النقل). وفي بعض أنواع البيانات يُضاف طول إلى زوج المفتاح والقيمة. يُرمَّز المفتاح والقيمة كلٌّ على حدة، ويتبع كل نوع سلك قواعد الترميز الخاصة به.</p>
+<div class="highlight"><pre><span></span><code>[key1][length1 (optional)][value1][key2][length2 (optional)][value2] ... [keyN][lengthN (optional)][valueN]
+</code></pre></div>
+<h3 id="_3">مفتاح الحقل (الوسم والنوع)</h3>
+<p>يُرمَّز المفتاح على أنه <strong>varint من نوع uint32</strong>. ويحمل شيئين: <strong>وسم الحقل</strong> (field tag) و<strong>نوع السلك</strong> (wire type).</p>
+<ul>
+<li><strong>وسم الحقل.</strong> ويسمى أيضاً رقم الحقل، وهو معرّف فريد يُعطى لكل حقل في تعريف الرسالة. تحدد الوسوم الحقول في عملية الترميز وفك الترميز. ويمكن أن يكون الوسم بين 1 و2²⁹ − 1 = 536,870,911. والقيمة 0 ليست وسماً صالحاً.</li>
+<li><strong>نوع السلك.</strong> يخبر فاكّ الترميز كيف رُمِّزت بيانات الحقل في الصيغة الثنائية. ويشغل آخر 3 بتات من المفتاح.</li>
+</ul>
+<p>يُبنى المفتاح على الشكل <code>(field_tag &lt;&lt; 3) | wire_type</code>.</p>
+<p><strong>الحالة 1: يتسع الوسم في 4 بتات (الوسم 15 أو أقل).</strong> المفتاح بطول 7 بتات، فيتسع في بايت واحد.</p>
+<table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>وسم الحقل</th>
+<th>نوع السلك</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>البتات</td>
+<td>4 بتات</td>
+<td>3 بتات</td>
+</tr>
+<tr>
+<td>بتات المفتاح</td>
+<td><code>0</code> + <code>[بتات وسم الحقل]</code> + <code>[بتات نوع السلك]</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>مثال: وسم الحقل 15، وهو <code>1111</code> بالثنائي. ونوع السلك نص (LEN، النوع 2) وهو <code>010</code>. فيكون المفتاح <code>0 1111 010</code> = <code>01111010</code> (0x7A).</p>
+<p><strong>الحالة 2: يحتاج الوسم إلى أكثر من 4 بتات.</strong> يكون المفتاح أطول من 7 بتات. اجمع البتات على الشكل <code>[بتات وسم الحقل][بتات نوع السلك]</code>، ثم رمِّز النتيجة بطريقة varint القياسية (LEB128 غير المُشار).</p>
+<h3 id="_4">الطول</h3>
+<p>الطول أيضاً varint. وإذا كان أكبر من 127 (أكثر من 7 بتات)، فرمِّزه بـ LEB128 غير المُشار.</p>
+<h3 id="_5">القيمة</h3>
+<p>تُكتب القيمة مباشرة، بحسب قواعد نوع السلك الخاص بها.</p>
+<h3 id="wire-types">أنواع السلك (Wire types)</h3>
+<table>
+<thead>
+<tr>
+<th>نوع السلك</th>
+<th>الاسم</th>
+<th>يُستخدم لـ</th>
+<th>كيف يُرمَّز</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>VARINT</td>
+<td>قيم شبيهة بالأعداد الصحيحة: <code>int32</code> و<code>int64</code> و<code>uint32</code> و<code>uint64</code> و<code>sint32</code> و<code>sint64</code> و<code>bool</code> و<code>enum</code></td>
+<td>ترميز varint القياسي (LEB128 غير المُشار). يُرمَّز <code>sint32</code> و<code>sint64</code> بـ ZigZag أولاً، ثم بـ varint.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>I64</td>
+<td>قيم ثابتة بطول 64 بتاً: <code>fixed64</code> و<code>sfixed64</code> و<code>double</code></td>
+<td>8 بايتات بترتيب little-endian (البايت الأدنى أولاً). يُحوَّل <code>double</code> أولاً إلى تمثيله IEEE 754 بطول 64 بتاً.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LEN</td>
+<td>بيانات متغيرة الطول: <code>string</code> و<code>bytes</code> والرسائل المضمَّنة والحقول المتكررة المعبَّأة (packed)</td>
+<td>varint يحمل الطول، يتبعه ذلك العدد من بايتات البيانات.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SGROUP</td>
+<td>بداية مجموعة (مهجورة)</td>
+<td>غير لازم.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>EGROUP</td>
+<td>نهاية مجموعة (مهجورة)</td>
+<td>غير لازم.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>I32</td>
+<td>قيم ثابتة بطول 32 بتاً: <code>fixed32</code> و<code>sfixed32</code> و<code>float</code></td>
+<td>4 بايتات بترتيب little-endian. يُحوَّل <code>float</code> أولاً إلى تمثيله IEEE 754 بطول 32 بتاً.</td>
+</tr>
+</tbody>
+</table>
+<p>ملاحظات:</p>
+<ul>
+<li>يخزّن <code>int32</code> و<code>int64</code> الأعداد السالبة على أنها متمم ثنائي بطول 64 بتاً، فتأخذ القيمة السالبة 10 بايتات دائماً. استخدم <code>sint32</code> أو <code>sint64</code> للحقول التي تكون سالبة غالباً.</li>
+<li>الأنواع ثابتة الحجم ليست varint. فهي تستخدم دائماً العدد نفسه من البايتات.</li>
+</ul>
+<p>مصدر قائمة أنواع السلك: <a href="https://protobuf.dev/programming-guides/encoding/">دليل ترميز Protocol Buffers</a>.</p>
+<h3 id="_6">مثال: قيمة ثابتة الحجم</h3>
+<p>لـ <code>sfixed32</code> بالقيمة 12345:</p>
+<div class="highlight"><pre><span></span><code>00000000 00000000 00110000 00111001   Value in big-endian bytes
+00111001 00110000 00000000 00000000   Bytes reversed to little-endian order
+</code></pre></div>
+<h3 id="_7">أنواع الحقول</h3>
+<table>
+<thead>
+<tr>
+<th>نوع الحقل</th>
+<th>الوصف</th>
+<th>مثال</th>
+<th>الفرق عن <code>sint32</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int32</code></td>
+<td>عدد صحيح مُشار بطول 32 بتاً</td>
+<td><code>int32 age = 1;</code><br><code>age: 30</code></td>
+<td>لا ينطبق</td>
+</tr>
+<tr>
+<td><code>int64</code></td>
+<td>عدد صحيح مُشار بطول 64 بتاً</td>
+<td><code>int64 account_balance = 2;</code><br><code>account_balance: 1000000</code></td>
+<td>لا ينطبق</td>
+</tr>
+<tr>
+<td><code>uint32</code></td>
+<td>عدد صحيح غير مُشار بطول 32 بتاً</td>
+<td><code>uint32 item_id = 3;</code><br><code>item_id: 42</code></td>
+<td>لا ينطبق</td>
+</tr>
+<tr>
+<td><code>uint64</code></td>
+<td>عدد صحيح غير مُشار بطول 64 بتاً</td>
+<td><code>uint64 transaction_id = 4;</code><br><code>transaction_id: 1234567890</code></td>
+<td>لا ينطبق</td>
+</tr>
+<tr>
+<td><code>sint32</code></td>
+<td>عدد صحيح مُشار بطول 32 بتاً بترميز ZigZag</td>
+<td><code>sint32 delta = 5;</code><br><code>delta: -10</code></td>
+<td>يستخدم ترميز ZigZag لتخزين القيم السالبة بكفاءة</td>
+</tr>
+<tr>
+<td><code>sint64</code></td>
+<td>عدد صحيح مُشار بطول 64 بتاً بترميز ZigZag</td>
+<td><code>sint64 temperature = 6;</code><br><code>temperature: -15</code></td>
+<td>يستخدم ترميز ZigZag لتخزين القيم السالبة بكفاءة</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>قيمة منطقية (true أو false)</td>
+<td><code>bool is_active = 7;</code><br><code>is_active: true</code></td>
+<td>لا ينطبق</td>
+</tr>
+<tr>
+<td><code>enum</code></td>
+<td>نوع تعدادي بقيم محددة مسبقاً</td>
+<td><code>Status status = 8;</code><br><code>status: ACTIVE</code></td>
+<td>لا ينطبق</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ieee-754">الأعداد ذات الفاصلة العائمة (IEEE 754)</h3>
+<p>تُخزَّن قيم <code>float</code> و<code>double</code> بمعيار IEEE 754. ينقسم العدد إلى ثلاثة أجزاء: بت الإشارة، والأُس (exponent)، والجزء العشري (mantissa).</p>
+<table>
+<thead>
+<tr>
+<th>الدقة</th>
+<th>تستخدمه</th>
+<th>مجموع البتات</th>
+<th>الإشارة</th>
+<th>الأُس</th>
+<th>الجزء العشري</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>دقة مفردة</td>
+<td><code>float</code> (نوع السلك I32)</td>
+<td>32</td>
+<td>1 بت</td>
+<td>8 بتات</td>
+<td>23 بتاً</td>
+</tr>
+<tr>
+<td>دقة مزدوجة</td>
+<td><code>double</code> (نوع السلك I64)</td>
+<td>64</td>
+<td>1 بت</td>
+<td>11 بتاً</td>
+<td>52 بتاً</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">أمثلة محلولة</h2>
+<h3 id="_9">رسالة بسيطة</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">Test1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int32</span><span class="w"> </span><span class="na">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>مع <code>a = 150</code>، تكون الرسالة المرمَّزة <code>08 96 01</code> (3 بايتات):</p>
+<table>
+<thead>
+<tr>
+<th>البايتات</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>08</code></td>
+<td>المفتاح. البتات الدنيا الثلاثة <code>000</code>، نوع السلك 0 (VARINT). والبتات المتبقية <code>1</code>، رقم الحقل 1.</td>
+</tr>
+<tr>
+<td><code>96 01</code></td>
+<td>القيمة. الـ varint للعدد 150.</td>
+</tr>
+</tbody>
+</table>
+<p>لا تحتوي البيانات الثنائية على أسماء حقول ولا على أنواع معلنة. فقط تعريف <code>.proto</code> يخبر فاكّ الترميز بمعنى الحقل 1.</p>
+<h3 id="_10">القيم المنطقية والتعدادات</h3>
+<p>كلاهما يُرمَّز على أنه varint من نوع <code>int32</code>. وقيمة <code>bool</code> هي <code>00</code> لـ false و<code>01</code> لـ true.</p>
+<h3 id="_11">الأعداد الصحيحة المُشارة</h3>
+<ul>
+<li><strong><code>int32</code> / <code>int64</code>:</strong> تُكتب القيمة السالبة على أنها عدد بمتمم ثنائي بطول 64 بتاً، فتأخذ دائماً 10 بايتات. مثلاً، -2 هو <code>FE FF FF FF FF FF FF FF FF 01</code>.</li>
+<li><strong><code>sint32</code> / <code>sint64</code>:</strong> تُرمَّز القيمة بـ ZigZag أولاً، فتبقى الأعداد السالبة الصغيرة صغيرة. مثلاً، -500 تصبح 999 وتُكتب على أنها varint.</li>
+</ul>
+<h3 id="_12">النصوص والبايتات</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">Test2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>مع <code>b = "testing"</code>، تكون الرسالة المرمَّزة <code>12 07 74 65 73 74 69 6e 67</code>:</p>
+<table>
+<thead>
+<tr>
+<th>البايتات</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>12</code></td>
+<td>المفتاح. الحقل 2، نوع السلك 2 (LEN).</td>
+</tr>
+<tr>
+<td><code>07</code></td>
+<td>الطول: 7 بايتات.</td>
+</tr>
+<tr>
+<td><code>74 65 73 74 69 6e 67</code></td>
+<td>بايتات UTF-8 للنص "testing".</td>
+</tr>
+</tbody>
+</table>
+<p>حقول <code>bytes</code> تستخدم الترميز نفسه.</p>
+<h3 id="_13">الرسائل المضمَّنة</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">Test3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Test1</span><span class="w"> </span><span class="na">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>مع <code>c.a = 150</code>، تكون الرسالة المرمَّزة <code>1a 03 08 96 01</code>. المفتاح <code>1a</code> هو الحقل 3 بنوع السلك LEN، و<code>03</code> هو الطول، و<code>08 96 01</code> هو الترميز الكامل للرسالة المضمَّنة <code>Test1</code>.</p>
+<h2 id="_14">حالات خاصة</h2>
+<h3 id="_15">الحقول المفقودة</h3>
+<p>الحقل الذي لم تُضبط قيمته لا يُكتب إطلاقاً. فالرسالة التي لها بضعة حقول فقط تكون صغيرة.</p>
+<h3 id="packed">الحقول المتكررة والترميز المعبَّأ (packed)</h3>
+<p>الحقل <code>repeated</code> من نوع عددي (أي نوع قياسي ما عدا <code>string</code> و<code>bytes</code>) يكون <strong>معبَّأً</strong> (packed) افتراضياً في Edition 2023 وما بعده. تُكتب كل القيم داخل سجل LEN واحد، الواحدة بعد الأخرى، ويقرأ فاكّ الترميز القيم إلى أن ينتهي السجل.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">Test4</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>مع <code>d = "hello"</code> و<code>e = [1, 2, 3]</code>، يكون الترميز المعبَّأ:</p>
+<div class="highlight"><pre><span></span><code>22 05 68 65 6c 6c 6f   d = "hello"  (field 4, LEN, length 5)
+2a 03 01 02 03         e = [1, 2, 3]  (field 5, LEN, length 3, then three varints)
+</code></pre></div>
+<p>ويمكن أيضاً كتابة البيانات نفسها <strong>غير معبَّأة</strong>: سجل لكل عنصر، مع تكرار المفتاح نفسه لكل عنصر. القواعد:</p>
+<ul>
+<li>يمكن تعبئة الأنواع العددية فقط (أنواع السلك VARINT وI32 وI64). أما النصوص والرسائل المضمَّنة فلا.</li>
+<li>تحتفظ سجلات الحقل نفسه بترتيبها النسبي، ويجوز أن تختلط بحقول أخرى.</li>
+<li>يجب أن يقبل فاكّ الترميز الشكلين. ويجب أن يقبل أيضاً عدة سجلات معبَّأة للحقل نفسه ويضمّها معاً، لذلك فإن <code>5: {1 2}</code> ثم <code>4: {"hello"}</code> ثم <code>5: {3}</code> صالح.</li>
+</ul>
+<h3 id="_16">الأخير يفوز</h3>
+<p>إذا ظهر حقل غير متكرر أكثر من مرة في البيانات، يطبق فاكّ الترميز هذه القواعد:</p>
+<ul>
+<li>الأعداد والنصوص: تُحفظ القيمة الأخيرة.</li>
+<li>الرسائل المضمَّنة: تُدمج المرات الظاهرة. تُستبدل الحقول القياسية وتُدمج الرسائل المضمَّنة تعاودياً.</li>
+<li>الحقول المتكررة: تُضَمّ القيم معاً.</li>
+</ul>
+<p>وهذا يعني أنه يمكن دمج رسالتين مسلسلتين من النوع نفسه بوصل بايتاتهما.</p>
+<h3 id="oneofs">Oneofs</h3>
+<p>الحقول داخل <code>oneof</code> تُرمَّز تماماً مثل الحقول العادية. فقاعدة "يمكن ضبط واحد فقط" ليست ظاهرة في صيغة النقل.</p>
+<h3 id="maps">الخرائط (Maps)</h3>
+<p>حقل مثل <code>map&lt;string, int32&gt; g = 7;</code> اختصار لرسالة مضمَّنة متكررة فيها حقلان: <code>key = 1</code> و<code>value = 2</code>. وترتيب مدخلات الخريطة في الناتج غير مضمون.</p>
+<h3 id="groups">المجموعات (Groups) (مهجورة)</h3>
+<p>ما تزال المجموعات جزءاً من صيغة النقل لكن لا يجوز استخدامها. تُكتب المجموعة بسجل SGROUP (نوع السلك 3) في البداية وسجل EGROUP (نوع السلك 4) في النهاية، وكلاهما يحمل رقم حقل المجموعة. وإذا لم تتطابق الأرقام تكون الرسالة مشوّهة.</p>
+<h2 id="_17">ترتيب الحقول والحقول المجهولة والحدود</h2>
+<ul>
+<li><strong>ترتيب الحقول:</strong> لا يؤثر ترتيب أرقام الحقول في ملف <code>.proto</code> في الترميز، ويجب أن يقبل فاكّ الترميز الحقول بأي ترتيب.</li>
+<li><strong>غير حتمي افتراضياً:</strong> يمكن أن تختلف بايتات الرسالة نفسها بعد التسلسل بين مرة وأخرى وبين لغة وأخرى وإصدار وآخر. لا تستخدم البايتات المسلسلة في دوال التجزئة أو المجاميع الاختبارية أو المقارنات، إلا إذا استخدمت التسلسل الحتمي، الذي لا يضمن البايتات نفسها إلا ضمن إصدار واحد من ملف تنفيذي واحد.</li>
+<li><strong>الحقول المجهولة:</strong> لأن كل سجل يحمل نوع سلك، يستطيع فاكّ الترميز تخطي الحقول التي لا يعرفها. وهذا ما يتيح للشيفرة القديمة قراءة بيانات من مخططات أحدث.</li>
+<li><strong>حد الحجم:</strong> يجب أن تكون الرسالة المسلسلة أصغر من 2 GiB. والأطوال هي varint من نوع <code>int32</code>، فيُحدّ حجم حقل نص واحد أو حقل bytes واحد بـ 2 GB أيضاً.</li>
+</ul>
+<h2 id="protobuf_1">Protobuf في الأنظمة المدمجة والمتحكمات الدقيقة</h2>
+<p>Protobuf جذاب في الأجهزة المدمجة: الرسائل صغيرة، وهذا يفيد في الوصلات البطيئة أو منخفضة الطاقة (UART وBluetooth LE وLoRa وما شابهها)، ويعطي ملف <code>.proto</code> البرنامجَ الثابت والمضيف التعريف نفسه للبيانات. لكن بعض خصائص الصيغة تسبب مشاكل في الأجهزة قليلة الذاكرة، أو التي ليس فيها نظام تشغيل، أو ذات المعالج الصغير. يصف هذا القسم المشاكل الناتجة عن الصيغة نفسها، لا عن أي تنفيذ بعينه.</p>
+<h3 id="malloc">مشكلة الذاكرة الديناميكية (malloc)</h3>
+<p>أكبر مشكلة عملية هي تخصيص الذاكرة. الرسالة لا تقول مسبقاً كم ذاكرة تحتاج. فحجم <code>string</code> أو حقل <code>bytes</code> أو حقل <code>repeated</code> أو رسالة مضمَّنة لا يُعرف إلا أثناء فك ترميز البيانات. لذلك يطلب فاكّ ترميز بسيط الذاكرة وقت التشغيل بـ <code>malloc</code> (أو <code>new</code>) لكل واحد من هذه الحقول. وفي المتحكم الدقيق يسبب هذا عدة مشاكل:</p>
+<ul>
+<li><strong>لا كومة (heap)، أو كومة صغيرة جداً.</strong> كثير من الأنظمة بلا نظام تشغيل (bare-metal) ليس فيها كومة إطلاقاً، وبعضها فيه بضعة كيلوبايتات فقط. والرسالة التي تتسع على السلك قد تبقى أكبر من أن يُفك ترميزها.</li>
+<li><strong>التجزؤ.</strong> كثير من التخصيصات والتحريرات الصغيرة يترك فجوات في الكومة. وبعد ساعات أو أيام من التشغيل قد يفشل التخصيص حتى لو كانت الذاكرة الحرة الكلية كافية.</li>
+<li><strong>الفشل وقت التشغيل.</strong> إذا لم يُرجع <code>malloc</code> شيئاً، فعلى الجهاز التعامل مع ذلك في منتصف فك الترميز. وهذا صعب الاختبار، وغالباً يحدث في الميدان وليس على مكتب التطوير.</li>
+<li><strong>توقيت غير متوقع.</strong> الزمن الذي يستغرقه <code>malloc</code> غير ثابت، وهذه مشكلة في الشيفرة الحقيقية الزمن (real-time).</li>
+<li><strong>التسريبات.</strong> كل رسالة مفكوكة تحتوي على نصوص أو قوائم يجب تحريرها مرة واحدة بالضبط. وتحرير واحد منسي في جهاز لا يُعاد تشغيله يستهلك الذاكرة كلها ببطء.</li>
+<li><strong>الهجمات والبيانات التالفة.</strong> يمكن أن يحتوي حقل الطول على أي عدد حتى 2 GiB. وفاكّ ترميز يخصص الحجم المعلن يمكن إجباره على محاولة تخصيص ذاكرة أكبر بكثير مما يملكه الجهاز.</li>
+<li><strong>قواعد السلامة.</strong> كثير من معايير البرمجة الحرجة للسلامة (مثل MISRA C) تمنع التخصيص الديناميكي بعد الإقلاع.</li>
+</ul>
+<p>طرق لتجنب <code>malloc</code>:</p>
+<ul>
+<li><strong>ضع حدوداً واستخدم مخازن ثابتة.</strong> حدد حجماً أقصى لكل نص وكل حقل bytes وكل قائمة، وحداً أقصى للرسالة كلها. فكّ الترميز في مخازن بذلك الحجم، وارفض الرسالة التي لا تتسع.</li>
+<li><strong>تحقق قبل النسخ.</strong> قارن كل طول معلن بالمساحة الحرة قبل قراءته. ولا تخصص ولا تنسخ أبداً بناءً على طول لم تتحقق منه.</li>
+<li><strong>استخدم حوض ذاكرة ثابتاً.</strong> إذا كان بعض التخصيص الديناميكي لا مفر منه، فخذه من حوض بحجم معروف يُحجز مرة واحدة عند الإقلاع، فلا يتجزأ ولا ينمو.</li>
+<li><strong>أشِر إلى المخزن الداخل.</strong> بالنسبة إلى النصوص والبايتات، احتفظ بمؤشر وطول داخل البيانات المستلمة بدل نسخها. وهذا ينفع فقط ما دام المخزن الداخل لم يتغير.</li>
+<li><strong>عالج البيانات فور وصولها.</strong> في القوائم الطويلة أو الحقول الكبيرة، عالج كل عنصر عند فك ترميزه ثم تخلَّ عنه، بدل تخزين كل شيء.</li>
+<li><strong>صمّم المخطط لذلك.</strong> فضّل الأنواع ثابتة الحجم والقوائم القصيرة. وتجنب الرسائل المتداخلة بعمق وحقول <code>map</code> في الأجهزة الصغيرة، لأن كل مستوى وكل مدخل يحتاج إلى مساحة.</li>
+</ul>
+<h3 id="_18">المشاكل وكيفية التعامل معها</h3>
+<table>
+<thead>
+<tr>
+<th>المشكلة</th>
+<th>لماذا تحدث</th>
+<th>ماذا تفعل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>استهلاك الذاكرة</strong></td>
+<td>حقول <code>string</code> و<code>bytes</code> و<code>repeated</code> ليس لها حجم ثابت، ويمكن أن تبلغ الرسالة 2 GiB.</td>
+<td>حدد حجماً أقصى لكل حقل متغير الطول وللرسالة كلها، وارفض ما يزيد عنه. تجنب <code>malloc</code> (انظر أعلاه).</td>
+</tr>
+<tr>
+<td><strong>حجم الناتج غير معروف مسبقاً</strong></td>
+<td>تغيّر الـ varints وبادئات الطول حجم الناتج. والرسالة المضمَّنة تحتاج إلى كتابة طولها قبل محتواها.</td>
+<td>احسب الحجم المرمَّز أولاً (تمريرة حساب الحجم)، ثم رمِّز في مخزن بذلك الحجم.</td>
+</tr>
+<tr>
+<td><strong>لا تأطير (framing)</strong></td>
+<td>لا يحدد Protobuf أين تنتهي رسالة في تيار من البايتات.</td>
+<td>في الوصلات التسلسلية، أضف تأطيراً خارج الرسالة، مثل بادئة الطول أو فاصل.</td>
+</tr>
+<tr>
+<td><strong>لا اكتشاف للأخطاء</strong></td>
+<td>ليس في الصيغة مجموع اختباري. وقد يُفك بايت تالف إلى رسالة صالحة لكنها خاطئة.</td>
+<td>أضف CRC أو فحص سلامة آخر على مستوى النقل أو التأطير.</td>
+</tr>
+<tr>
+<td><strong>مدخلات غير موثوقة أو تالفة</strong></td>
+<td>قد يصادف فاكّ الترميز varint أطول من 10 بايتات، أو طولاً أكبر من البيانات المتبقية.</td>
+<td>تحقق من كل طول مقابل البايتات المتبقية، وحدّ طول الـ varint، ولا تثق بطول قبل التحقق منه.</td>
+</tr>
+<tr>
+<td><strong>قيم 64 بتاً في المعالجات الصغيرة</strong></td>
+<td><code>int64</code> و<code>uint64</code> و<code>fixed64</code> و<code>double</code> بطول 64 بتاً. وفي المعالجات 8 و16 و32 بتاً تكون بطيئة وتستهلك ذاكرة أكثر.</td>
+<td>استخدم أنواع 32 بتاً عندما يسمح المدى بذلك.</td>
+</tr>
+<tr>
+<td><strong><code>double</code> بدون وحدة فاصلة عائمة</strong></td>
+<td>حسابات الفاصلة العائمة تتم برمجياً، وهذا يكلّف وقتاً وحجماً من الشيفرة.</td>
+<td>استخدم <code>float</code>، أو أرسل أعداداً صحيحة مقيَّسة (مثلاً ميلي فولت بدل فولت).</td>
+</tr>
+<tr>
+<td><strong>الأعداد السالبة</strong></td>
+<td><code>int32</code> أو <code>int64</code> السالب يأخذ 10 بايتات دائماً.</td>
+<td>استخدم <code>sint32</code>/<code>sint64</code> للقيم السالبة غالباً، أو <code>fixed32</code> للقيم الكبيرة دائماً.</td>
+</tr>
+<tr>
+<td><strong>ترتيب البايتات</strong></td>
+<td><code>fixed32</code> و<code>fixed64</code> و<code>float</code> و<code>double</code> بترتيب little-endian على السلك.</td>
+<td>في المعالجات big-endian، حوّل ترتيب البايتات عند القراءة والكتابة.</td>
+</tr>
+<tr>
+<td><strong>بيانات غير محاذاة</strong></td>
+<td>تبدأ القيم عند أي إزاحة بايت في المخزن، وكثير من المعالجات لا تستطيع قراءة قيم متعددة البايتات غير محاذاة مباشرة.</td>
+<td>اقرأ القيم بايتاً بايتاً، أو انسخها بـ <code>memcpy</code>.</td>
+</tr>
+<tr>
+<td><strong>توقيت متغير</strong></td>
+<td>يعتمد زمن الترميز وفك الترميز على القيم، لأن الـ varints لها أطوال مختلفة.</td>
+<td>ضع هذا في الحسبان في الشيفرة الحقيقية الزمن، وقِس أسوأ حالة.</td>
+</tr>
+<tr>
+<td><strong>النصوص في C</strong></td>
+<td><code>string</code> هو UTF-8 له طول وليس له بايت صفري ينهيه.</td>
+<td>استخدم الطول، وأضف البايت الصفري الذي ينهيه بنفسك إذا احتاجته الشيفرة.</td>
+</tr>
+<tr>
+<td><strong>بايتات غير مستقرة</strong></td>
+<td>يمكن أن تُسلسل الرسالة نفسها إلى بايتات مختلفة (انظر القسم السابق).</td>
+<td>لا تجزّئ ولا توقّع البايتات المسلسلة، إلا إذا كان التسلسل الحتمي مضموناً.</td>
+</tr>
+<tr>
+<td><strong>إصدارات البرنامج الثابت والمضيف</strong></td>
+<td>تُحدَّث الأجهزة في الميدان نادراً غالباً، فيتحدث برنامج ثابت قديم مع برمجيات جديدة.</td>
+<td>لا تعِد استخدام رقم حقل ولا تغيّره أبداً. أضف حقولاً جديدة بدلاً من ذلك، واترك الشيفرة القديمة تتخطى الحقول التي لا تعرفها.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_19">نصائح تصميم للأجهزة الصغيرة</h3>
+<ul>
+<li>استخدم أرقام الحقول من 1 إلى 15 للحقول التي تُرسَل أكثر. فمفتاحها يأخذ بايتاً واحداً فقط.</li>
+<li>استخدم الحقول العددية <code>repeated</code> (المعبَّأة) لمصفوفات عينات الحساسات، فيُكتب المفتاح مرة واحدة.</li>
+<li>اترك الحقل دون ضبط عندما لا يوجد ما يُرسَل. فالحقول غير المضبوطة لا تأخذ مساحة في الرسالة.</li>
+<li>اجعل الرسائل صغيرة بما يكفي لتتسع في حزمة واحدة من الوصلة عندما يكون ذلك ممكناً.</li>
+<li>إذا كانت الذاكرة وحجم الشيفرة محدودين جداً، فقارن Protobuf ببنية ثنائية ثابتة بسيطة. البنية الثابتة أبسط، لكنها تتخلى عن الصيغة المرنة المتوافقة التي يوفرها Protobuf.</li>
+</ul>
+<h2 id="_20">بطاقة مرجعية</h2>
+<div class="highlight"><pre><span></span><code>message    := (tag value)*
+tag        := (field_number &lt;&lt; 3) | wire_type          (uint32 varint)
+value      := varint | i32 | i64 | len-prefix | &lt;empty for SGROUP/EGROUP&gt;
+varint     := int32 | int64 | uint32 | uint64 | bool | enum | sint32 | sint64
+i32        := sfixed32 | fixed32 | float               (4 bytes, little-endian)
+i64        := sfixed64 | fixed64 | double              (8 bytes, little-endian)
+len-prefix := size (message | string | bytes | packed) (size is an int32 varint)
+string     := valid UTF-8, at most 2 GB
+bytes      := any bytes, at most 2 GB
+packed     := varint* | i32* | i64*
+</code></pre></div>
+<h2 id="_21">المراجع</h2>
+<ul>
+<li><a href="https://protobuf.dev/programming-guides/encoding/">https://protobuf.dev/programming-guides/encoding/</a></li>
+<li><a href="https://en.wikipedia.org/wiki/LEB128">https://en.wikipedia.org/wiki/LEB128</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Variable-length_quantity">https://en.wikipedia.org/wiki/Variable-length_quantity</a></li>
+<li><a href="https://gist.github.com/mfuerstenau/ba870a29e16536fdbaba">https://gist.github.com/mfuerstenau/ba870a29e16536fdbaba</a></li>
+</ul>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-22">2026-11-22</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>عد إلى الأعلى</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    هذه وثائق شخصية.
+  </span>
+  <small>
+    <a href="../../about.html">حول الموقع</a>
+    <a href="../../privacy.html">الخصوصية</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

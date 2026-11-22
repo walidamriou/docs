@@ -1,0 +1,1811 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>Protocol Buffers (Protobuf) - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#protocol-buffers-protobuf" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Protocol Buffers (Protobuf)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../artificial-intelligence/index.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    None
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../embedded-systems/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Systèmes embarqués
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Systèmes embarqués
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-protobuf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi Protobuf ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prérequis
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prérequis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#leb128-little-endian-base-128" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LEB128 (Little Endian Base 128)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#varints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Varints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#encodage-zigzag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encodage ZigZag
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#encodeur-et-decodeur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encodeur et décodeur
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Encodeur et décodeur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-cle-du-champ-etiquette-et-type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La clé du champ (étiquette et type)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-longueur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La longueur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-valeur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La valeur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wire-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wire types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-valeur-de-taille-fixe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : valeur de taille fixe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-de-champs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types de champs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nombres-a-virgule-flottante-ieee-754" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nombres à virgule flottante (IEEE 754)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemples-detailles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples détaillés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemples détaillés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-message-simple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un message simple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#booleens-et-enumerations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Booléens et énumérations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entiers-signes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entiers signés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chaines-et-octets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaînes et octets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#messages-imbriques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Messages imbriqués
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cas-particuliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas particuliers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cas particuliers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#champs-absents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Champs absents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#champs-repetes-et-encodage-packed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Champs répétés et encodage « packed »
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-dernier-gagne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le dernier gagne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oneofs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Oneofs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groupes-obsoletes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Groupes (obsolètes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ordre-des-champs-champs-inconnus-et-limites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordre des champs, champs inconnus et limites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protobuf-sur-les-systemes-embarques-et-les-microcontroleurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protobuf sur les systèmes embarqués et les microcontrôleurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protobuf sur les systèmes embarqués et les microcontrôleurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme-de-la-memoire-dynamique-malloc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème de la mémoire dynamique (malloc)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problemes-et-comment-les-gerer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problèmes et comment les gérer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#conseils-de-conception-pour-les-petits-appareils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conseils de conception pour les petits appareils
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fiche-de-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fiche de référence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="protocol-buffers-protobuf">Protocol Buffers (Protobuf)</h1>
+<p>Protocol Buffers (Protobuf) est un moyen de transformer des données structurées en un format binaire compact, et inversement. Cette note explique comment fonctionne ce format binaire : comment un message devient une suite d'octets, et comment ces octets sont relus.</p>
+<h2 id="pourquoi-protobuf">Pourquoi Protobuf ?</h2>
+<p>Prenons une petite donnée : un utilisateur avec un nom, un identifiant et un indicateur d'activité. En JSON, elle ressemble à ceci (écrite sans espaces) :</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"name"</span><span class="p">:</span><span class="s2">"Willy"</span><span class="p">,</span><span class="nt">"id"</span><span class="p">:</span><span class="mi">150</span><span class="p">,</span><span class="nt">"active"</span><span class="p">:</span><span class="kc">true</span><span class="p">}</span>
+</code></pre></div>
+<p>Cela fait <strong>39 octets</strong>. Chaque message répète les noms des champs (<code>name</code>, <code>id</code>, <code>active</code>) et écrit les nombres sous forme de texte.</p>
+<p>Avec Protobuf, la structure est définie une seule fois dans un fichier <code>.proto</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">User</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int32</span><span class="w"> </span><span class="na">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="na">active</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Les mêmes données sont ensuite envoyées en <strong>12 octets</strong> :</p>
+<div class="highlight"><pre><span></span><code>0a 05 57 69 6c 6c 79 10 96 01 18 01
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Octets</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0a 05</code></td>
+<td>Clé : champ 1, wire type LEN. Longueur : 5.</td>
+</tr>
+<tr>
+<td><code>57 69 6c 6c 79</code></td>
+<td>Le texte « Willy » en UTF-8.</td>
+</tr>
+<tr>
+<td><code>10 96 01</code></td>
+<td>Clé : champ 2, wire type VARINT. Valeur : 150.</td>
+</tr>
+<tr>
+<td><code>18 01</code></td>
+<td>Clé : champ 3, wire type VARINT. Valeur : 1 (true).</td>
+</tr>
+</tbody>
+</table>
+<p>Les noms des champs ne sont pas envoyés. Chaque champ est identifié par son numéro, que les deux côtés connaissent grâce au fichier <code>.proto</code>. Les petits nombres ne prennent qu'un ou deux octets.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>JSON</th>
+<th>Protobuf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taille pour cet exemple</td>
+<td>39 octets</td>
+<td>12 octets</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>Texte, lisible par les personnes</td>
+<td>Binaire, demande le fichier <code>.proto</code> pour être lu</td>
+</tr>
+<tr>
+<td>Noms des champs dans les données</td>
+<td>Répétés dans chaque message</td>
+<td>Non envoyés, remplacés par des numéros de champ</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Souples (chaîne, nombre, booléen)</td>
+<td>Stricts (<code>int32</code>, <code>sint64</code>, <code>float</code> et d'autres)</td>
+</tr>
+</tbody>
+</table>
+<p>Principales raisons d'utiliser Protobuf :</p>
+<ul>
+<li><strong>Messages petits.</strong> Moins de données à envoyer et à stocker.</li>
+<li><strong>Encodage et décodage rapides.</strong> Le format est simple et binaire.</li>
+<li><strong>Contrat clair.</strong> Le fichier <code>.proto</code> décrit chaque message et chaque type de champ, et du code pour de nombreux langages peut en être généré.</li>
+<li><strong>Évolutions sans risque.</strong> Les champs sont identifiés par leur numéro, on peut donc ajouter de nouveaux champs sans casser l'ancien code, qui saute les champs qu'il ne connaît pas.</li>
+</ul>
+<p>Contrepartie : les données ne sont pas lisibles sans outils ni schéma, Protobuf convient donc mal quand des personnes doivent lire ou modifier directement les données. La différence de taille dans cet exemple est réelle, mais son ampleur en pratique dépend des données.</p>
+<h2 id="prerequis">Prérequis</h2>
+<p>Protobuf repose sur quelques idées d'encodage. Les comprendre d'abord rend le format sur le fil (wire format) facile à suivre.</p>
+<h3 id="leb128-little-endian-base-128">LEB128 (Little Endian Base 128)</h3>
+<p>LEB128 est un code à longueur variable qui stocke des entiers de taille quelconque dans un petit nombre d'octets. Chaque octet contient 7 bits du nombre. Le bit de poids fort de chaque octet, sauf le dernier, est mis à 1, ce qui signifie « d'autres octets suivent ».</p>
+<p><strong>LEB128 non signé.</strong> Comment le nombre non signé 624485 est encodé en <code>0xE5 0x8E 0x26</code> :</p>
+<div class="highlight"><pre><span></span><code>MSB ------------------ LSB
+      10011000011101100101  In raw binary
+     010011000011101100101  Padded to a multiple of 7 bits
+ 0100110  0001110  1100101  Split into 7-bit groups
+00100110 10001110 11100101  Add high 1 bits on all but last (most significant) group to form bytes
+    0x26     0x8E     0xE5  In hexadecimal
+
+→ 0xE5 0x8E 0x26            Output stream (LSB to MSB)
+</code></pre></div>
+<p><strong>LEB128 signé.</strong> Comment le nombre signé -123456 est encodé en <code>0xC0 0xBB 0x78</code> :</p>
+<div class="highlight"><pre><span></span><code>MSB ------------------ LSB
+         11110001001000000  Binary encoding of 123456
+     000011110001001000000  As a 21-bit number
+     111100001110110111111  Negating all bits (one's complement)
+     111100001110111000000  Adding one (two's complement)
+ 1111000  0111011  1000000  Split into 7-bit groups
+01111000 10111011 11000000  Add high 1 bits on all but last (most significant) group to form bytes
+    0x78     0xBB     0xC0  In hexadecimal
+
+→ 0xC0 0xBB 0x78            Output stream (LSB to MSB)
+</code></pre></div>
+<p>Plus d'informations : <a href="https://en.wikipedia.org/wiki/LEB128">LEB128 sur Wikipédia</a>.</p>
+<h3 id="varints">Varints</h3>
+<p>Un <strong>varint</strong>, abréviation de « variable-length integer » (entier à longueur variable), est un encodage utilisé dans Protocol Buffers et dans d'autres formats de sérialisation binaire. Il écrit un entier sur un ou plusieurs octets, et il est conçu pour utiliser le moins d'octets possible pour les petites valeurs.</p>
+<p>Dans Protobuf, un varint stocke un entier non signé de 64 bits sur <strong>1 à 10 octets</strong>. Chaque octet porte 7 bits de charge utile, stockés en ordre little-endian, et son bit de poids fort est le <strong>bit de continuation</strong> (1 signifie qu'un autre octet suit).</p>
+<p>Exemple : le nombre 150.</p>
+<div class="highlight"><pre><span></span><code>150 in binary        10010110
+Split into 7 bits    0000001  0010110
+Reverse the groups   0010110  0000001   (least significant group first)
+Add continuation     10010110 00000001
+In hexadecimal       0x96     0x01
+</code></pre></div>
+<p>Donc 150 s'écrit <code>96 01</code>. Le nombre 1 s'écrit avec l'octet unique <code>01</code>.</p>
+<h3 id="encodage-zigzag">Encodage ZigZag</h3>
+<p>Les nombres négatifs coûtent cher dans un varint simple. L'encodage ZigZag est une alternative qui utilise le bit de poids faible comme bit de signe. Protocol Buffers l'utilise pour les entiers signés (<code>sint32</code> et <code>sint64</code>).</p>
+<p>L'encodage associe les nombres de sorte que 0 devient 0, -1 devient 1, 1 devient 2, -2 devient 3, 2 devient 4, et ainsi de suite. En comptant vers le haut, on alterne entre valeurs positives et négatives, d'où le nom « zigzag ». Pour un entier de k bits fixe, la transformation est :</p>
+<div class="highlight"><pre><span></span><code>(n &lt;&lt; 1) ^ (n &gt;&gt; (k - 1))
+</code></pre></div>
+<p>Dans Protobuf, cela signifie, pour <code>sint32</code> et <code>sint64</code> :</p>
+<ul>
+<li>Un nombre positif <code>p</code> devient <code>2p</code>. Un nombre négatif <code>n</code> devient <code>2|n| - 1</code>.</li>
+<li><code>sint32</code> : <code>(n &lt;&lt; 1) ^ (n &gt;&gt; 31)</code>. <code>sint64</code> : <code>(n &lt;&lt; 1) ^ (n &gt;&gt; 63)</code>.</li>
+<li>Exemples : 0 → 0, -1 → 1, 1 → 2, -2 → 3, 2147483647 → 4294967294, -2147483648 → 4294967295.</li>
+<li>Après l'étape ZigZag, le résultat est écrit comme un varint normal.</li>
+</ul>
+<p>Sources : <a href="https://en.wikipedia.org/wiki/Variable-length_quantity#Zigzag_encoding">Variable-length quantity: Zigzag encoding</a> et une <a href="https://gist.github.com/mfuerstenau/ba870a29e16536fdbaba">explication pas à pas de l'encodage et du décodage ZigZag</a>.</p>
+<h2 id="encodeur-et-decodeur">Encodeur et décodeur</h2>
+<p>L'encodeur convertit un message en format binaire. Sur le canal de communication, le message est une suite plate de propriétés clé-valeur encodées (la représentation sur le fil). Pour certains types de données, une longueur est ajoutée à la paire clé-valeur. La clé et la valeur sont encodées séparément, et chaque wire type suit ses propres règles d'encodage.</p>
+<div class="highlight"><pre><span></span><code>[key1][length1 (optional)][value1][key2][length2 (optional)][value2] ... [keyN][lengthN (optional)][valueN]
+</code></pre></div>
+<h3 id="la-cle-du-champ-etiquette-et-type">La clé du champ (étiquette et type)</h3>
+<p>La clé est encodée comme un <strong>varint uint32</strong>. Elle contient deux choses : l'<strong>étiquette du champ</strong> (field tag) et le <strong>wire type</strong>.</p>
+<ul>
+<li><strong>Étiquette du champ.</strong> Appelée aussi numéro de champ, c'est un identifiant unique donné à chaque champ dans la définition d'un message. Les étiquettes identifient les champs pendant l'encodage et le décodage. Une étiquette peut aller de 1 à 2²⁹ − 1 = 536 870 911. La valeur 0 n'est pas une étiquette valide.</li>
+<li><strong>Wire type.</strong> Il indique au décodeur comment les données du champ sont encodées dans le format binaire. Il occupe les 3 derniers bits de la clé.</li>
+</ul>
+<p>La clé se construit ainsi : <code>(field_tag &lt;&lt; 3) | wire_type</code>.</p>
+<p><strong>Cas 1 : l'étiquette tient sur 4 bits (étiquette 15 ou moins).</strong> La clé fait 7 bits, elle tient donc dans un octet.</p>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Étiquette du champ</th>
+<th>Wire type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bits</td>
+<td>4 bits</td>
+<td>3 bits</td>
+</tr>
+<tr>
+<td>Bits de la clé</td>
+<td><code>0</code> + <code>[bits de l'étiquette]</code> + <code>[bits du wire type]</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Exemple : l'étiquette du champ est 15, soit <code>1111</code> en binaire. Le wire type est chaîne (LEN, type 2), soit <code>010</code>. La clé est <code>0 1111 010</code> = <code>01111010</code> (0x7A).</p>
+<p><strong>Cas 2 : l'étiquette demande plus de 4 bits.</strong> La clé fait plus de 7 bits. Assemblez les bits sous la forme <code>[bits de l'étiquette][bits du wire type]</code>, puis encodez le résultat avec la méthode varint standard (LEB128 non signé).</p>
+<h3 id="la-longueur">La longueur</h3>
+<p>La longueur est aussi un varint. Si elle est supérieure à 127 (plus de 7 bits), encodez-la avec LEB128 non signé.</p>
+<h3 id="la-valeur">La valeur</h3>
+<p>La valeur est écrite directement, selon les règles de son wire type.</p>
+<h3 id="wire-types">Wire types</h3>
+<table>
+<thead>
+<tr>
+<th>Wire type</th>
+<th>Nom</th>
+<th>Utilisé pour</th>
+<th>Comment il est encodé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>VARINT</td>
+<td>Valeurs de type entier : <code>int32</code>, <code>int64</code>, <code>uint32</code>, <code>uint64</code>, <code>sint32</code>, <code>sint64</code>, <code>bool</code>, <code>enum</code></td>
+<td>Encodage varint standard (LEB128 non signé). <code>sint32</code> et <code>sint64</code> sont d'abord encodés en ZigZag, puis en varint.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>I64</td>
+<td>Valeurs fixes de 64 bits : <code>fixed64</code>, <code>sfixed64</code>, <code>double</code></td>
+<td>8 octets en ordre little-endian (octet de poids faible d'abord). Un <code>double</code> est d'abord converti en sa représentation IEEE 754 sur 64 bits.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LEN</td>
+<td>Données à longueur variable : <code>string</code>, <code>bytes</code>, messages imbriqués, champs répétés « packed »</td>
+<td>Un varint avec la longueur, suivi de ce nombre d'octets de données.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SGROUP</td>
+<td>Début d'un groupe (obsolète)</td>
+<td>Pas nécessaire.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>EGROUP</td>
+<td>Fin d'un groupe (obsolète)</td>
+<td>Pas nécessaire.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>I32</td>
+<td>Valeurs fixes de 32 bits : <code>fixed32</code>, <code>sfixed32</code>, <code>float</code></td>
+<td>4 octets en ordre little-endian. Un <code>float</code> est d'abord converti en sa représentation IEEE 754 sur 32 bits.</td>
+</tr>
+</tbody>
+</table>
+<p>Remarques :</p>
+<ul>
+<li><code>int32</code> et <code>int64</code> stockent les nombres négatifs en complément à deux sur 64 bits, une valeur négative prend donc toujours 10 octets. Utilisez <code>sint32</code> ou <code>sint64</code> pour les champs souvent négatifs.</li>
+<li>Les types de taille fixe ne sont pas des varints. Ils utilisent toujours le même nombre d'octets.</li>
+</ul>
+<p>Source de la liste des wire types : <a href="https://protobuf.dev/programming-guides/encoding/">guide d'encodage de Protocol Buffers</a>.</p>
+<h3 id="exemple-valeur-de-taille-fixe">Exemple : valeur de taille fixe</h3>
+<p>Pour <code>sfixed32</code> avec la valeur 12345 :</p>
+<div class="highlight"><pre><span></span><code>00000000 00000000 00110000 00111001   Value in big-endian bytes
+00111001 00110000 00000000 00000000   Bytes reversed to little-endian order
+</code></pre></div>
+<h3 id="types-de-champs">Types de champs</h3>
+<table>
+<thead>
+<tr>
+<th>Type de champ</th>
+<th>Description</th>
+<th>Exemple</th>
+<th>Différence avec <code>sint32</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int32</code></td>
+<td>Entier signé de 32 bits</td>
+<td><code>int32 age = 1;</code><br><code>age: 30</code></td>
+<td>S. O.</td>
+</tr>
+<tr>
+<td><code>int64</code></td>
+<td>Entier signé de 64 bits</td>
+<td><code>int64 account_balance = 2;</code><br><code>account_balance: 1000000</code></td>
+<td>S. O.</td>
+</tr>
+<tr>
+<td><code>uint32</code></td>
+<td>Entier non signé de 32 bits</td>
+<td><code>uint32 item_id = 3;</code><br><code>item_id: 42</code></td>
+<td>S. O.</td>
+</tr>
+<tr>
+<td><code>uint64</code></td>
+<td>Entier non signé de 64 bits</td>
+<td><code>uint64 transaction_id = 4;</code><br><code>transaction_id: 1234567890</code></td>
+<td>S. O.</td>
+</tr>
+<tr>
+<td><code>sint32</code></td>
+<td>Entier signé de 32 bits avec encodage ZigZag</td>
+<td><code>sint32 delta = 5;</code><br><code>delta: -10</code></td>
+<td>Utilise l'encodage ZigZag pour stocker efficacement les valeurs négatives</td>
+</tr>
+<tr>
+<td><code>sint64</code></td>
+<td>Entier signé de 64 bits avec encodage ZigZag</td>
+<td><code>sint64 temperature = 6;</code><br><code>temperature: -15</code></td>
+<td>Utilise l'encodage ZigZag pour stocker efficacement les valeurs négatives</td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>Valeur booléenne (true ou false)</td>
+<td><code>bool is_active = 7;</code><br><code>is_active: true</code></td>
+<td>S. O.</td>
+</tr>
+<tr>
+<td><code>enum</code></td>
+<td>Type énuméré avec des valeurs prédéfinies</td>
+<td><code>Status status = 8;</code><br><code>status: ACTIVE</code></td>
+<td>S. O.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nombres-a-virgule-flottante-ieee-754">Nombres à virgule flottante (IEEE 754)</h3>
+<p>Les valeurs <code>float</code> et <code>double</code> sont stockées selon la norme IEEE 754. Un nombre est découpé en trois parties : un bit de signe, un exposant et une mantisse.</p>
+<table>
+<thead>
+<tr>
+<th>Précision</th>
+<th>Utilisée par</th>
+<th>Bits au total</th>
+<th>Signe</th>
+<th>Exposant</th>
+<th>Mantisse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple précision</td>
+<td><code>float</code> (wire type I32)</td>
+<td>32</td>
+<td>1 bit</td>
+<td>8 bits</td>
+<td>23 bits</td>
+</tr>
+<tr>
+<td>Double précision</td>
+<td><code>double</code> (wire type I64)</td>
+<td>64</td>
+<td>1 bit</td>
+<td>11 bits</td>
+<td>52 bits</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exemples-detailles">Exemples détaillés</h2>
+<h3 id="un-message-simple">Un message simple</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">Test1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int32</span><span class="w"> </span><span class="na">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Avec <code>a = 150</code>, le message encodé est <code>08 96 01</code> (3 octets) :</p>
+<table>
+<thead>
+<tr>
+<th>Octets</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>08</code></td>
+<td>Clé. Les 3 bits de poids faible sont <code>000</code>, wire type 0 (VARINT). Les bits restants sont <code>1</code>, numéro de champ 1.</td>
+</tr>
+<tr>
+<td><code>96 01</code></td>
+<td>Valeur. Le varint de 150.</td>
+</tr>
+</tbody>
+</table>
+<p>Les données binaires ne contiennent ni noms de champs ni types déclarés. Seule la définition <code>.proto</code> dit au décodeur ce que signifie le champ 1.</p>
+<h3 id="booleens-et-enumerations">Booléens et énumérations</h3>
+<p>Les deux sont encodés comme des varints <code>int32</code>. Un <code>bool</code> vaut <code>00</code> pour false et <code>01</code> pour true.</p>
+<h3 id="entiers-signes">Entiers signés</h3>
+<ul>
+<li><strong><code>int32</code> / <code>int64</code> :</strong> une valeur négative est écrite comme un nombre en complément à deux sur 64 bits, elle prend donc toujours 10 octets. Par exemple, -2 s'écrit <code>FE FF FF FF FF FF FF FF FF 01</code>.</li>
+<li><strong><code>sint32</code> / <code>sint64</code> :</strong> la valeur est d'abord encodée en ZigZag, les petits nombres négatifs restent donc petits. Par exemple, -500 devient 999 et s'écrit comme un varint.</li>
+</ul>
+<h3 id="chaines-et-octets">Chaînes et octets</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">Test2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Avec <code>b = "testing"</code>, le message encodé est <code>12 07 74 65 73 74 69 6e 67</code> :</p>
+<table>
+<thead>
+<tr>
+<th>Octets</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>12</code></td>
+<td>Clé. Champ 2, wire type 2 (LEN).</td>
+</tr>
+<tr>
+<td><code>07</code></td>
+<td>Longueur : 7 octets.</td>
+</tr>
+<tr>
+<td><code>74 65 73 74 69 6e 67</code></td>
+<td>Les octets UTF-8 de « testing ».</td>
+</tr>
+</tbody>
+</table>
+<p>Les champs <code>bytes</code> utilisent le même encodage.</p>
+<h3 id="messages-imbriques">Messages imbriqués</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">Test3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Test1</span><span class="w"> </span><span class="na">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Avec <code>c.a = 150</code>, le message encodé est <code>1a 03 08 96 01</code>. La clé <code>1a</code> est le champ 3 avec le wire type LEN, <code>03</code> est la longueur, et <code>08 96 01</code> est l'encodage complet du message imbriqué <code>Test1</code>.</p>
+<h2 id="cas-particuliers">Cas particuliers</h2>
+<h3 id="champs-absents">Champs absents</h3>
+<p>Un champ qui n'est pas défini n'est pas écrit du tout. Un message dont seuls quelques champs sont définis est donc petit.</p>
+<h3 id="champs-repetes-et-encodage-packed">Champs répétés et encodage « packed »</h3>
+<p>Un champ <code>repeated</code> de type numérique (tout type scalaire sauf <code>string</code> et <code>bytes</code>) est <strong>packed</strong> par défaut dans Edition 2023 et les suivantes. Toutes les valeurs sont écrites dans un seul enregistrement LEN, l'une après l'autre, et le décodeur lit les valeurs jusqu'à la fin de l'enregistrement.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">message</span><span class="w"> </span><span class="nc">Test4</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">string</span><span class="w"> </span><span class="na">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="kt">int32</span><span class="w"> </span><span class="na">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Avec <code>d = "hello"</code> et <code>e = [1, 2, 3]</code>, l'encodage packed est :</p>
+<div class="highlight"><pre><span></span><code>22 05 68 65 6c 6c 6f   d = "hello"  (field 4, LEN, length 5)
+2a 03 01 02 03         e = [1, 2, 3]  (field 5, LEN, length 3, then three varints)
+</code></pre></div>
+<p>Les mêmes données peuvent aussi être écrites <strong>sans packed</strong> : un enregistrement par élément, avec la même clé répétée pour chaque élément. Règles :</p>
+<ul>
+<li>Seuls les types numériques (wire types VARINT, I32 et I64) peuvent être « packed ». Les chaînes et les messages imbriqués ne le peuvent pas.</li>
+<li>Les enregistrements d'un même champ gardent leur ordre relatif, et ils peuvent être mélangés à d'autres champs.</li>
+<li>Un décodeur doit accepter les deux formes. Il doit aussi accepter plusieurs enregistrements packed pour le même champ et les réunir, donc <code>5: {1 2}</code>, <code>4: {"hello"}</code>, <code>5: {3}</code> est valide.</li>
+</ul>
+<h3 id="le-dernier-gagne">Le dernier gagne</h3>
+<p>Si un champ non répété apparaît plusieurs fois dans les données, le décodeur applique ces règles :</p>
+<ul>
+<li>Nombres et chaînes : la dernière valeur est conservée.</li>
+<li>Messages imbriqués : les occurrences sont fusionnées. Les champs scalaires sont remplacés et les messages imbriqués sont fusionnés récursivement.</li>
+<li>Champs répétés : les valeurs sont mises bout à bout.</li>
+</ul>
+<p>Cela signifie que deux messages sérialisés du même type peuvent être fusionnés en concaténant leurs octets.</p>
+<h3 id="oneofs">Oneofs</h3>
+<p>Les champs d'un <code>oneof</code> sont encodés exactement comme des champs normaux. La règle « un seul peut être défini » n'est pas visible dans le format sur le fil.</p>
+<h3 id="maps">Maps</h3>
+<p>Un champ comme <code>map&lt;string, int32&gt; g = 7;</code> est un raccourci pour un message imbriqué répété à deux champs : <code>key = 1</code> et <code>value = 2</code>. L'ordre des entrées d'une map dans la sortie n'est pas garanti.</p>
+<h3 id="groupes-obsoletes">Groupes (obsolètes)</h3>
+<p>Les groupes font toujours partie du format sur le fil mais ne doivent pas être utilisés. Un groupe s'écrit avec un enregistrement SGROUP (wire type 3) au début et un enregistrement EGROUP (wire type 4) à la fin, tous deux portant le numéro de champ du groupe. Si les numéros ne correspondent pas, le message est malformé.</p>
+<h2 id="ordre-des-champs-champs-inconnus-et-limites">Ordre des champs, champs inconnus et limites</h2>
+<ul>
+<li><strong>Ordre des champs :</strong> l'ordre des numéros de champs dans le fichier <code>.proto</code> n'affecte pas l'encodage, et un décodeur doit accepter les champs dans n'importe quel ordre.</li>
+<li><strong>Pas déterministe par défaut :</strong> les octets sérialisés d'un même message peuvent différer d'une exécution, d'un langage ou d'une version à l'autre. N'utilisez pas les octets sérialisés pour des hachages, des sommes de contrôle ou des comparaisons, sauf si vous utilisez la sérialisation déterministe, qui ne garantit les mêmes octets que dans une seule version d'un seul binaire.</li>
+<li><strong>Champs inconnus :</strong> comme chaque enregistrement porte un wire type, un décodeur peut sauter les champs qu'il ne reconnaît pas. C'est ce qui permet à l'ancien code de lire des données issues de schémas plus récents.</li>
+<li><strong>Limite de taille :</strong> un message sérialisé doit faire moins de 2 Gio. Les longueurs sont des varints <code>int32</code>, donc un seul champ chaîne ou bytes est lui aussi limité à 2 Go.</li>
+</ul>
+<h2 id="protobuf-sur-les-systemes-embarques-et-les-microcontroleurs">Protobuf sur les systèmes embarqués et les microcontrôleurs</h2>
+<p>Protobuf est attrayant sur les appareils embarqués : les messages sont petits, ce qui aide sur les liaisons lentes ou à faible consommation (UART, Bluetooth LE, LoRa et similaires), et le fichier <code>.proto</code> donne au firmware et à l'hôte la même définition des données. Mais certaines propriétés du format posent problème sur les appareils avec peu de mémoire, sans système d'exploitation, ou avec un petit processeur. Cette section décrit les problèmes qui viennent du format lui-même, et non d'une implémentation particulière.</p>
+<h3 id="le-probleme-de-la-memoire-dynamique-malloc">Le problème de la mémoire dynamique (malloc)</h3>
+<p>Le plus gros problème pratique est l'allocation de mémoire. Un message ne dit pas à l'avance combien de mémoire il demande. La taille d'un <code>string</code>, d'un champ <code>bytes</code>, d'un champ <code>repeated</code> ou d'un message imbriqué n'est connue que pendant le décodage des données. Un décodeur simple demande donc de la mémoire à l'exécution avec <code>malloc</code> (ou <code>new</code>) pour chacun de ces champs. Sur un microcontrôleur, cela cause plusieurs problèmes :</p>
+<ul>
+<li><strong>Pas de tas (heap), ou un très petit.</strong> Beaucoup de systèmes sans système d'exploitation (bare-metal) n'ont aucun tas, et d'autres n'en ont que quelques kilooctets. Un message qui tient sur le fil peut quand même être trop grand pour être décodé.</li>
+<li><strong>Fragmentation.</strong> De nombreuses petites allocations et libérations laissent des trous dans le tas. Après des heures ou des jours de fonctionnement, une allocation peut échouer même s'il reste assez de mémoire libre au total.</li>
+<li><strong>Échec à l'exécution.</strong> Si <code>malloc</code> ne renvoie rien, l'appareil doit le gérer au milieu du décodage. C'est difficile à tester, et cela arrive en général sur le terrain, pas sur le banc d'essai.</li>
+<li><strong>Temps imprévisible.</strong> Le temps que prend <code>malloc</code> n'est pas fixe, ce qui pose problème dans du code temps réel.</li>
+<li><strong>Fuites.</strong> Chaque message décodé contenant des chaînes ou des listes doit être libéré exactement une fois. Une libération oubliée sur un appareil qui ne redémarre jamais consomme lentement toute la mémoire.</li>
+<li><strong>Attaques et données corrompues.</strong> Un champ de longueur peut contenir n'importe quel nombre jusqu'à 2 Gio. Un décodeur qui alloue la taille annoncée peut être forcé d'essayer d'allouer bien plus de mémoire que l'appareil n'en a.</li>
+<li><strong>Règles de sûreté.</strong> De nombreuses normes de codage critiques pour la sécurité (par exemple MISRA C) interdisent l'allocation dynamique après le démarrage.</li>
+</ul>
+<p>Façons d'éviter <code>malloc</code> :</p>
+<ul>
+<li><strong>Fixer des limites et utiliser des tampons fixes.</strong> Décidez une taille maximale pour chaque chaîne, champ bytes et liste, et un maximum pour le message entier. Décodez dans des tampons de cette taille, et rejetez un message qui ne tient pas.</li>
+<li><strong>Vérifier avant de copier.</strong> Comparez chaque longueur annoncée à l'espace libre avant de la lire. N'allouez ni ne copiez jamais en vous fiant à une longueur que vous n'avez pas vérifiée.</li>
+<li><strong>Utiliser un pool de mémoire fixe.</strong> Si une allocation dynamique est inévitable, prenez-la dans un pool de taille connue, réservé une seule fois au démarrage, pour qu'il ne puisse ni se fragmenter ni grandir.</li>
+<li><strong>Pointer dans le tampon d'entrée.</strong> Pour les chaînes et les octets, gardez un pointeur et une longueur dans les données reçues au lieu de les copier. Cela ne marche que tant que le tampon d'entrée reste inchangé.</li>
+<li><strong>Traiter les données au fur et à mesure.</strong> Pour les longues listes ou les gros champs, traitez chaque élément quand il est décodé puis jetez-le, au lieu de tout stocker.</li>
+<li><strong>Concevoir le schéma dans ce but.</strong> Préférez les types de taille fixe et les listes courtes. Évitez les messages très imbriqués et les champs <code>map</code> sur les petits appareils, car chaque niveau et chaque entrée demande de la place.</li>
+</ul>
+<h3 id="problemes-et-comment-les-gerer">Problèmes et comment les gérer</h3>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Pourquoi il se produit</th>
+<th>Que faire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Utilisation de la mémoire</strong></td>
+<td>Les champs <code>string</code>, <code>bytes</code> et <code>repeated</code> n'ont pas de taille fixe, et un message peut atteindre 2 Gio.</td>
+<td>Fixez une taille maximale pour chaque champ à longueur variable et pour le message entier, et rejetez ce qui dépasse. Évitez <code>malloc</code> (voir plus haut).</td>
+</tr>
+<tr>
+<td><strong>Taille de sortie inconnue à l'avance</strong></td>
+<td>Les varints et les préfixes de longueur changent la taille de la sortie. Un message imbriqué demande que sa longueur soit écrite avant son contenu.</td>
+<td>Calculez d'abord la taille encodée (une passe de calcul de taille), puis encodez dans un tampon de cette taille.</td>
+</tr>
+<tr>
+<td><strong>Pas de délimitation (framing)</strong></td>
+<td>Protobuf ne marque pas où un message se termine dans un flux d'octets.</td>
+<td>Sur les liaisons série, ajoutez une délimitation en dehors du message, par exemple un préfixe de longueur ou un délimiteur.</td>
+</tr>
+<tr>
+<td><strong>Pas de détection d'erreurs</strong></td>
+<td>Le format n'a pas de somme de contrôle. Un octet corrompu peut quand même se décoder en un message valide mais faux.</td>
+<td>Ajoutez un CRC ou un autre contrôle d'intégrité au niveau du transport ou de la délimitation.</td>
+</tr>
+<tr>
+<td><strong>Entrée non fiable ou endommagée</strong></td>
+<td>Un décodeur peut rencontrer un varint de plus de 10 octets, ou une longueur supérieure aux données restantes.</td>
+<td>Vérifiez chaque longueur par rapport aux octets restants, limitez la longueur des varints, et ne faites jamais confiance à une longueur avant de l'avoir vérifiée.</td>
+</tr>
+<tr>
+<td><strong>Valeurs 64 bits sur de petits processeurs</strong></td>
+<td><code>int64</code>, <code>uint64</code>, <code>fixed64</code> et <code>double</code> font 64 bits. Sur les processeurs 8, 16 et 32 bits, ils sont lents et utilisent plus de mémoire.</td>
+<td>Utilisez des types 32 bits quand la plage le permet.</td>
+</tr>
+<tr>
+<td><strong><code>double</code> sans unité de calcul en virgule flottante</strong></td>
+<td>Le calcul en virgule flottante se fait par logiciel, ce qui coûte du temps et de la taille de code.</td>
+<td>Utilisez <code>float</code>, ou envoyez des entiers mis à l'échelle (par exemple des millivolts au lieu de volts).</td>
+</tr>
+<tr>
+<td><strong>Nombres négatifs</strong></td>
+<td>Un <code>int32</code> ou <code>int64</code> négatif prend toujours 10 octets.</td>
+<td>Utilisez <code>sint32</code>/<code>sint64</code> pour les valeurs souvent négatives, ou <code>fixed32</code> pour les valeurs toujours grandes.</td>
+</tr>
+<tr>
+<td><strong>Ordre des octets</strong></td>
+<td><code>fixed32</code>, <code>fixed64</code>, <code>float</code> et <code>double</code> sont en little-endian sur le fil.</td>
+<td>Sur les processeurs big-endian, convertissez l'ordre des octets en lecture et en écriture.</td>
+</tr>
+<tr>
+<td><strong>Données non alignées</strong></td>
+<td>Les valeurs commencent à n'importe quel décalage d'octet dans le tampon, et beaucoup de processeurs ne peuvent pas lire directement des valeurs multi-octets non alignées.</td>
+<td>Lisez les valeurs octet par octet, ou copiez-les avec <code>memcpy</code>.</td>
+</tr>
+<tr>
+<td><strong>Temps variable</strong></td>
+<td>Le temps d'encodage et de décodage dépend des valeurs, car les varints ont des longueurs différentes.</td>
+<td>Tenez-en compte dans le code temps réel, et mesurez le pire cas.</td>
+</tr>
+<tr>
+<td><strong>Chaînes en C</strong></td>
+<td>Un <code>string</code> est de l'UTF-8 avec une longueur et sans octet nul final.</td>
+<td>Utilisez la longueur, et ajoutez vous-même l'octet nul final si le code en a besoin.</td>
+</tr>
+<tr>
+<td><strong>Octets instables</strong></td>
+<td>Un même message peut se sérialiser en octets différents (voir la section précédente).</td>
+<td>Ne hachez pas et ne signez pas les octets sérialisés, sauf si la sérialisation déterministe est garantie.</td>
+</tr>
+<tr>
+<td><strong>Versions du firmware et de l'hôte</strong></td>
+<td>Les appareils sur le terrain sont souvent rarement mis à jour, un ancien firmware parle donc à un nouveau logiciel.</td>
+<td>Ne réutilisez et ne changez jamais un numéro de champ. Ajoutez plutôt de nouveaux champs, et laissez l'ancien code sauter ceux qu'il ne connaît pas.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conseils-de-conception-pour-les-petits-appareils">Conseils de conception pour les petits appareils</h3>
+<ul>
+<li>Utilisez les numéros de champs 1 à 15 pour les champs envoyés le plus souvent. Leur clé ne prend qu'un octet.</li>
+<li>Utilisez des champs numériques <code>repeated</code> (packed) pour les tableaux d'échantillons de capteurs, afin que la clé ne soit écrite qu'une fois.</li>
+<li>Laissez un champ non défini quand il n'y a rien à envoyer. Les champs non définis ne prennent pas de place dans le message.</li>
+<li>Gardez les messages assez petits pour tenir dans un seul paquet de la liaison quand c'est possible.</li>
+<li>Si la mémoire et la taille du code sont extrêmement limitées, comparez Protobuf à une simple structure binaire fixe. Une structure fixe est plus simple, mais elle renonce au format souple et compatible que Protobuf offre.</li>
+</ul>
+<h2 id="fiche-de-reference">Fiche de référence</h2>
+<div class="highlight"><pre><span></span><code>message    := (tag value)*
+tag        := (field_number &lt;&lt; 3) | wire_type          (uint32 varint)
+value      := varint | i32 | i64 | len-prefix | &lt;empty for SGROUP/EGROUP&gt;
+varint     := int32 | int64 | uint32 | uint64 | bool | enum | sint32 | sint64
+i32        := sfixed32 | fixed32 | float               (4 bytes, little-endian)
+i64        := sfixed64 | fixed64 | double              (8 bytes, little-endian)
+len-prefix := size (message | string | bytes | packed) (size is an int32 varint)
+string     := valid UTF-8, at most 2 GB
+bytes      := any bytes, at most 2 GB
+packed     := varint* | i32* | i64*
+</code></pre></div>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://protobuf.dev/programming-guides/encoding/">https://protobuf.dev/programming-guides/encoding/</a></li>
+<li><a href="https://en.wikipedia.org/wiki/LEB128">https://en.wikipedia.org/wiki/LEB128</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Variable-length_quantity">https://en.wikipedia.org/wiki/Variable-length_quantity</a></li>
+<li><a href="https://gist.github.com/mfuerstenau/ba870a29e16536fdbaba">https://gist.github.com/mfuerstenau/ba870a29e16536fdbaba</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-22">2026-11-22</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../about.html">À propos</a>
+    <a href="../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>
