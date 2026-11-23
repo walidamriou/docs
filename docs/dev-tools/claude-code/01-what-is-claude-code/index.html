@@ -525,6 +525,148 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Artificial Intelligence
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../articles.html" class="md-nav__link">
         
@@ -956,12 +1098,26 @@
 <p>After installing, <strong>open a new terminal window</strong> and check:</p>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--version
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>claude</code> is the Claude Code program.</li>
+<li><code>--version</code> prints the installed version and exits. It does not start a session.</li>
+</ul>
+</div>
 <p>A version number means success. If the shell says <code>claude</code> is not found, the install directory is not on the <code>PATH</code>.<br />
 The official troubleshooting page has a "Fix your PATH" section.</p>
 <p>Start a first session in a project and sign in when asked:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>example-project
 claude
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>cd example-project</code> moves the terminal into your project folder. Replace <code>example-project</code> with the name of your folder.</li>
+<li><code>claude</code> starts a Claude Code session in that folder. Claude can read the files of the folder where you start it.</li>
+</ul>
+</div>
 <p>The first time Claude Code starts, it asks to sign in. Follow the prompts to log in with an account listed above.</p>
 <h3 id="check-your-setup">Check your setup</h3>
 <table>
@@ -995,6 +1151,15 @@ claude
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>hello<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>hello
 claude
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>mkdir hello</code> creates a new folder named <code>hello</code>.</li>
+<li><code>&amp;&amp;</code> runs the next command only if the first one worked.</li>
+<li><code>cd hello</code> moves into the new folder.</li>
+<li><code>claude</code> starts a Claude Code session in that empty folder.</li>
+</ul>
+</div>
 <p>After <code>claude</code> starts, the session looks like this:</p>
 <p><img alt="Claude Code after starting: version, model and plan, working folder, the permission mode notice, the input prompt, and the permission mode shown at the bottom" src="01-what-is-claude-code-01.png" /></p>
 <p>The top shows the version, the model and the working folder (<code>~/Desktop/hello</code>). The prompt in the middle waits for a message. The line at the bottom shows the current permission mode; here it is <strong>auto mode</strong>, where Claude checks each action for risk, runs the lower-risk ones and blocks the rest. Press <code>Shift+Tab</code> to cycle between modes.</p>
@@ -1036,6 +1201,17 @@ Run it with that example to verify.
 <div class="highlight"><pre><span></span><code>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">'s/print/prnt/'</span><span class="w"> </span>hello.py
 python3<span class="w"> </span>hello.py<span class="w"> </span>Sam
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>sed -i.bak 's/print/prnt/' hello.py</code> replaces the word <code>print</code> with <code>prnt</code> in <code>hello.py</code>. This creates the typo on purpose.<ul>
+<li><code>-i.bak</code> edits the file in place and keeps a copy of the original named <code>hello.py.bak</code>.</li>
+<li><code>'s/print/prnt/'</code> is the rule: <strong>s</strong>ubstitute <code>print</code> with <code>prnt</code>.</li>
+</ul>
+</li>
+<li><code>python3 hello.py Sam</code> runs the program with the name <code>Sam</code>. It now crashes because of the typo.</li>
+</ul>
+</div>
 <p>The program now crashes:</p>
 <div class="highlight"><span class="filename">Output</span><pre><span></span><code>Traceback (most recent call last):
   File "hello.py", line 4, in &lt;module&gt;
@@ -1062,9 +1238,23 @@ The fix is to change line 4 back to print(f"Hello, {name}!"). I haven't made it,
 </code></pre></div>
 <div class="highlight"><span class="filename">Output</span><pre><span></span><code>Hello, Willy!
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>python3 hello.py Willy</code> runs the program again, with the name <code>Willy</code>.</li>
+<li>Run it yourself and do not only trust Claude's report. Seeing the right output is the independent check.</li>
+</ul>
+</div>
 <p>Clean up the backup file the typo command created (optional):</p>
 <div class="highlight"><pre><span></span><code>rm<span class="w"> </span>hello.py.bak
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>rm hello.py.bak</code> deletes the backup file that <code>sed -i.bak</code> created.</li>
+<li><code>rm</code> deletes for good, with no recycle bin. Check the file name before you run it.</li>
+</ul>
+</div>
 <p>The same four habits apply to any task:<br />
 state a clear goal -&gt; provide a way to check the result -&gt; read every change before approving it -&gt; confirm the outcome independently.</p>
 <h2 id="common-mistakes">Common mistakes</h2>
@@ -1154,7 +1344,7 @@ sequenceDiagram
 <li><a href="https://code.claude.com/docs/en/how-claude-code-works">https://code.claude.com/docs/en/how-claude-code-works</a></li>
 <li><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></li>
 </ul>
-<p class="last-updated">Last updated: <time datetime="2026-11-22">2026-11-22</time></p>
+<p class="last-updated">Last updated: <time datetime="2026-11-23">2026-11-23</time></p>
 
 
 

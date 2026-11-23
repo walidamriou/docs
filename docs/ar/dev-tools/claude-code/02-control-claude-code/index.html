@@ -525,6 +525,148 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الشبكات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الشبكات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الذكاء الاصطناعي
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الذكاء الاصطناعي
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../articles.html" class="md-nav__link">
         
@@ -988,10 +1130,24 @@
 <p><strong>1. ابدأ بمعامل، في وضع القراءة فقط.</strong> أنت تريد فقط أن تبحث في مشكلة، لا أن تغيّر الشيفرة:</p>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--permission-mode<span class="w"> </span>plan
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>claude</code> يبدأ جلسة.</li>
+<li><code>--permission-mode plan</code> يبدأها في <strong>وضع التخطيط</strong>: يستطيع Claude القراءة والتخطيط، لكنه لا يعدّل الملفات.</li>
+</ul>
+</div>
 <p>في وضع التخطيط، يقرأ Claude ويضع خطة، لكنه لا يعدّل الملفات.</p>
 <p><strong>2. عُدّ ببادئة الطرفية. لا حاجة إلى ذكاء اصطناعي.</strong></p>
 <div class="highlight"><pre><span></span><code>! grep -c ERROR app.log
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li>علامة <code>!</code> في البداية تنفّذ الباقي كأمر shell عادي، بلا دور للذكاء الاصطناعي. يُضاف المخرج إلى المحادثة.</li>
+<li><code>grep -c ERROR app.log</code> يعدّ (<code>-c</code>) الأسطر في <code>app.log</code> التي تحتوي على <code>ERROR</code>.</li>
+</ul>
+</div>
 <p>تدخل النتيجة في المحادثة، فيستطيع Claude استخدامها.</p>
 <p><strong>3. أدخل الملف بـ <code>@</code>.</strong></p>
 <div class="highlight"><pre><span></span><code>&gt; Using @app.log: when did the first ERROR happen, what release was deployed just before, and what do the error messages say?
@@ -1000,10 +1156,25 @@
 <div class="highlight"><pre><span></span><code>/usage
 /context
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>/usage</code> يعرض استهلاك الرموز (tokens) وتكلفة الجلسة حتى الآن.</li>
+<li><code>/context</code> يعرض ما يملأ نافذة السياق: الملفات والرسائل والأدوات.</li>
+</ul>
+</div>
 <p>سجل من 61 سطراً صغير جداً. أما سجل بحجم 200 ميغابايت فليس كذلك. في السجل الكبير، صفِّه أولاً وأرسل الجزء الذي تحتاجه فقط (الخطوة التالية).</p>
 <p><strong>5. شغّل السؤال نفسه مرة أخرى من سكربت، بوضع الطباعة.</strong></p>
 <div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|deploy|config"</span><span class="w"> </span>app.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>claude<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Summarize: which deploy came before the first error and why"</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>grep -E "ERROR|deploy|config" app.log</code> يُبقي فقط الأسطر في <code>app.log</code> التي تحتوي على <code>ERROR</code> أو <code>deploy</code> أو <code>config</code>. الخيار <code>-E</code> يسمح باستخدام <code>|</code> («أو») في النمط.</li>
+<li><code>|</code> (أنبوب pipe) يرسل مخرج الأمر الأول إلى الأمر الثاني كمدخل له.</li>
+<li><code>claude -p "..."</code> يشغّل Claude في <strong>وضع الطباعة</strong>: يقرأ النص الوارد من الأنبوب، ويجيب مرة واحدة ثم ينتهي.</li>
+</ul>
+</div>
 <p>يقرأ <code>claude -p</code> النص الذي تمرّره إليه، ويعطي إجابة واحدة ثم يخرج. لذلك يعمل جيداً مع <code>grep</code> و<code>jq</code> وCI. صفِّ البيانات <em>قبل</em> أن يراها Claude. فهذا يخفض الكلفة ويزيل الضجيج.</p>
 <p><strong>6. اطلب استنتاجاً يمكنك التحقق منه.</strong> الإجابة الجيدة تشير إلى أسطر في السجل (الوقت والرسالة). ثم تتحقق بنفسك بـ <code>grep -n "10:43:12" app.log</code>. لا تتصرف أبداً بناءً على تشخيص لا تجده في الأدلة.</p>
 <h2 id="_3">أخطاء شائعة</h2>

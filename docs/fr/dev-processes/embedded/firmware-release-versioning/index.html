@@ -1,0 +1,1463 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>Versionnage des releases de firmware - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#versionnage-des-releases-de-firmware" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Versionnage des releases de firmware
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-un-simple-numero-de-version-ne-suffit-pas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi un simple numéro de version ne suffit pas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quune-version-doit-montrer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'une version doit montrer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lidentifiant-de-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'identifiant de version
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L&#39;identifiant de version">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verifier-le-format-automatiquement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier le format automatiquement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construire-une-fois-promouvoir-le-meme-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Construire une fois, promouvoir le même binaire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-version-dans-le-firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La version dans le firmware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-utiliser-chaque-partie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment utiliser chaque partie
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comment utiliser chaque partie">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#majorminorpatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MAJOR.MINOR.PATCH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DATETIME
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#generer-la-version-automatiquement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Générer la version automatiquement
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Générer la version automatiquement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comment-cela-fonctionne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment cela fonctionne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ce-que-le-script-doit-refuser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que le script doit refuser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-de-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple de script
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-manifest-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le fichier manifeste
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#version-de-securite-anti-retour-en-arriere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version de sécurité (anti-retour en arrière)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#que-faut-il-archiver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Que faut-il archiver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#liste-de-controle-de-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Liste de contrôle de release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-version-doit-elle-etre-montree-aux-utilisateurs-finaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La version doit-elle être montrée aux utilisateurs finaux ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="versionnage-des-releases-de-firmware">Versionnage des releases de firmware</h1>
+<p>Le versionnage est une partie importante de tout processus de développement de firmware, de logiciel ou de matériel. Il doit être défini avant la création du dépôt du projet : une stratégie claire pour suivre les releases, y compris les petites releases faites pour les tests.</p>
+<p>Pendant le développement, les releases se succèdent vite. Sans stratégie de versionnage claire, il devient difficile de savoir quel build du firmware a été remis aux parties prenantes ou aux testeurs. Un bon versionnage rend chaque release identifiable de façon unique, de sorte qu'on sait toujours quelles fonctions et quels changements contient un build.</p>
+<h2 id="pourquoi-un-simple-numero-de-version-ne-suffit-pas">Pourquoi un simple numéro de version ne suffit pas</h2>
+<p>Beaucoup de gens voient une version comme de simples nombres, par exemple <code>xx.yy.bb</code> ou <code>xx.yy.zz.bb</code>. C'est suffisant pour communiquer avec les utilisateurs finaux, si l'appareil leur est destiné.</p>
+<p>Le développement de firmware demande davantage. Un firmware a souvent des fonctions complexes (par exemple le démarrage sécurisé, ou secure boot), et une équipe peut avoir besoin d'une version précise pour un test précis, ou pour un moment précis du cycle de développement. Un simple nombre ne porte pas cette information.</p>
+<p>Un firmware est aussi en général un fichier, comme un fichier <code>.bin</code>, et un fichier se perd ou se range au mauvais endroit facilement. Une version de test ne doit jamais se retrouver là où doit se trouver une version de release. La version doit donc être lisible par un humain : même sans connaissance technique, le nom du fichier seul doit montrer où se situe le build dans le cycle de développement, pour quel projet ou quel appareil il est fait, et quand il a été construit.</p>
+<h2 id="ce-quune-version-doit-montrer">Ce qu'une version doit montrer</h2>
+<p>La version doit identifier :</p>
+<ul>
+<li>le <strong>projet</strong> auquel appartient le build</li>
+<li>l'<strong>étape de développement</strong> dans laquelle se trouve le build</li>
+<li>la <strong>version</strong> du firmware, qui est le numéro donné aux utilisateurs finaux</li>
+<li>les <strong>fonctions critiques</strong> qu'il inclut ou exclut (par exemple le démarrage sécurisé)</li>
+<li><strong>quand</strong> le build a été créé</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Où va le commit</p>
+<p>Il est aussi utile de savoir de quel commit un build a été fait. Le hash du commit ne va pas dans l'identifiant de version, parce que personne ne lit un hash de commit dans un nom de fichier. Il va dans le <a href="#the-manifest-file">fichier manifeste</a> et dans les notes de release, où on le cherche.</p>
+</div>
+<h2 id="lidentifiant-de-version">L'identifiant de version</h2>
+<p>L'identifiant sert de <strong>nom de fichier</strong> au firmware :</p>
+<div class="highlight"><pre><span></span><code>Project-Branch-MAJOR.MINOR.PATCH-build-Flags-DATETIME
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Project</code></td>
+<td>Le projet, produit ou appareil auquel appartient le firmware</td>
+</tr>
+<tr>
+<td><code>Branch</code></td>
+<td>L'étape du cycle de vie du firmware dans laquelle se trouve le build</td>
+</tr>
+<tr>
+<td><code>MAJOR.MINOR.PATCH</code></td>
+<td>La version du firmware</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>Un numéro qui rend chaque build unique</td>
+</tr>
+<tr>
+<td><code>Flags</code></td>
+<td>Les principales options de configuration activées dans ce firmware</td>
+</tr>
+<tr>
+<td><code>DATETIME</code></td>
+<td>La date, et éventuellement l'heure, de création du build</td>
+</tr>
+</tbody>
+</table>
+<p>Exemples :</p>
+<div class="highlight"><pre><span></span><code>iotgateway-dev-1.4.2-535-S1F1L0-202601042323.bin
+temperaturesensor-release-1.4.2-120-S1F1L0-202601041201.bin
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">N'utilisez pas de tiret dans une partie</p>
+<p>Le tiret sépare les parties, il ne doit donc pas apparaître à l'intérieur d'une partie. Utilisez un point, ou aucun séparateur (par exemple <code>feature.wireless</code>, et non <code>feature-wireless</code>). L'identifiant reste ainsi facile à lire et à analyser avec un script.</p>
+</div>
+<h3 id="verifier-le-format-automatiquement">Vérifier le format automatiquement</h3>
+<p>Seuls les lettres minuscules, les chiffres et les points sont autorisés dans <code>Project</code> et <code>Branch</code>. Cette expression régulière vérifie un nom de fichier (sans l'extension) :</p>
+<div class="highlight"><pre><span></span><code>^[a-z0-9.]+-[a-z0-9.]+-\d+\.\d+\.\d+-\d+-(?:[A-Z][01])+-\d{8}(?:\d{4})?$
+</code></pre></div>
+<p>Exécutez-la dans la chaîne de build (pipeline) et rejetez tout fichier qui ne correspond pas. Gardez les noms courts, car certains outils de flashage et serveurs de mise à jour limitent la longueur des noms de fichiers.</p>
+<h2 id="construire-une-fois-promouvoir-le-meme-binaire">Construire une fois, promouvoir le même binaire</h2>
+<p>Un build ne doit pas être reconstruit juste pour changer son étape. Sinon, le fichier livré ne serait pas le fichier qui a été testé.</p>
+<p>Pour cette raison, la version est séparée en deux :</p>
+<table>
+<thead>
+<tr>
+<th>Où</th>
+<th>Contenu</th>
+<th>Change à la promotion du build ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dans le firmware</td>
+<td>Projet, <code>MAJOR.MINOR.PATCH</code>, build, flags</td>
+<td>Non</td>
+</tr>
+<tr>
+<td>Nom du fichier et manifeste</td>
+<td>Pareil, plus la branche (étape) et la date</td>
+<td>Seule la branche change</td>
+</tr>
+</tbody>
+</table>
+<p>Promouvoir un build de <code>test</code> à <code>release</code> revient à renommer le fichier :</p>
+<div class="highlight"><pre><span></span><code>iotgateway-test-1.4.2-540-S1F1L0-202601041201.bin
+iotgateway-release-1.4.2-540-S1F1L0-202601041201.bin
+</code></pre></div>
+<p>Le firmware à l'intérieur est exactement le même fichier, octet pour octet. La date reste la date de création du build, et la date de promotion est écrite dans les notes de release et dans le manifeste.</p>
+<p>Les flags font partie du build : un build avec d'autres flags est donc un autre build. Par exemple, si les tests ont été faits avec le démarrage sécurisé désactivé (<code>S0</code>), la release demande un nouveau build avec le démarrage sécurisé activé (<code>S1</code>), et ce nouveau build doit lui aussi être testé.</p>
+<h2 id="la-version-dans-le-firmware">La version dans le firmware</h2>
+<p>Un nom de fichier se perd facilement, le firmware lui-même doit donc porter sa version. Stockez les informations de version à un endroit fixe et connu de l'image du firmware : projet, <code>MAJOR.MINOR.PATCH</code>, build, flags et hash court du commit.</p>
+<p>L'appareil doit la communiquer d'au moins une façon : dans le journal de démarrage sur le port série, avec une commande de version, ou dans un message d'état. Un appareil sur le terrain peut alors dire quel firmware il exécute, sans le fichier d'origine. Un bootloader ou un serveur de mise à jour peut aussi la lire, pour décider si une mise à jour est nécessaire.</p>
+<h2 id="comment-utiliser-chaque-partie">Comment utiliser chaque partie</h2>
+<h3 id="project">Project</h3>
+<p>Utilisez le nom du projet, du produit ou de l'appareil. Il peut aussi inclure le nom du processeur ou du microcontrôleur, ou la version du matériel. Cela aide à s'assurer que le firmware correspond au matériel pour lequel il a été construit.</p>
+<h3 id="branch">Branch</h3>
+<p>La branche indique l'étape de développement, elle doit donc suivre les étapes utilisées par l'équipe :</p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Valeur de Branch</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Développement</td>
+<td><code>dev</code></td>
+<td><code>iotgateway-dev-1.4.2-535-S1F1L0-202601041201</code></td>
+</tr>
+<tr>
+<td>Fonctionnalité</td>
+<td><code>feature.&lt;name&gt;</code></td>
+<td><code>iotgateway-feature.wireless-1.4.2-55-S1F1L0-202601041201</code></td>
+</tr>
+<tr>
+<td>Test</td>
+<td><code>test</code></td>
+<td><code>iotgateway-test-1.4.2-540-S1F1L0-202601041201</code></td>
+</tr>
+<tr>
+<td>Pré-release ou préproduction</td>
+<td><code>alpha.&lt;n&gt;</code>, <code>beta.&lt;n&gt;</code> ou <code>rc.&lt;n&gt;</code></td>
+<td><code>iotgateway-beta.2-1.4.3-55-S1F1L0-202601041201</code></td>
+</tr>
+<tr>
+<td>Release</td>
+<td><code>release</code></td>
+<td><code>iotgateway-release-1.4.2-540-S1F1L0-202601041201</code></td>
+</tr>
+<tr>
+<td>Correctif urgent (hotfix)</td>
+<td><code>hotfix.&lt;version&gt;</code></td>
+<td><code>iotgateway-hotfix.13-1.4.2-135-S1F1L0-202601041201</code></td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td><code>maintenance.&lt;version&gt;</code></td>
+<td><code>iotgateway-maintenance.54-1.4.2-35-S1F1L0-202601041201</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pour les pré-releases, ajoutez toujours un numéro (<code>beta.1</code>, <code>beta.2</code>), afin que l'ordre des builds soit clair.</p>
+<h3 id="majorminorpatch">MAJOR.MINOR.PATCH</h3>
+<p>Chaque partie du numéro signale un niveau de changement différent dans le code. Une suggestion pour savoir quand augmenter chaque partie :</p>
+<p><strong>MAJOR</strong> : changements cassants et mises à jour à haut risque.</p>
+<ul>
+<li>L'API d'un compilateur, d'un framework ou d'une bibliothèque change.</li>
+<li>L'architecture logicielle change d'une façon qui peut affecter la compatibilité avec d'autres composants ou appareils.</li>
+<li>La disposition de la mémoire flash ou le bootloader change.</li>
+<li>Le chemin de mise à jour à distance (OTA) devient incompatible avec les anciens firmwares.</li>
+<li>Le format de la configuration, des données stockées ou du protocole de communication change de façon incompatible.</li>
+<li>Une révision du matériel n'est plus prise en charge.</li>
+</ul>
+<p><strong>MINOR</strong> : fonctions non cassantes et mises à jour à risque moyen.</p>
+<ul>
+<li>De nouvelles fonctionnalités qui restent compatibles avec le système existant.</li>
+</ul>
+<p><strong>PATCH</strong> : changements non cassants et mises à jour à risque le plus faible.</p>
+<ul>
+<li>Corrections de bugs et petites améliorations qui règlent des problèmes existants sans ajouter de nouvelles fonctions.</li>
+</ul>
+<h3 id="build">build</h3>
+<p>Le numéro de build identifie de façon unique chaque build du firmware. C'est un nombre croissant qui montre la progression du firmware pendant le développement.</p>
+<p>Utilisez <strong>un seul compteur qui n'est jamais remis à zéro</strong>, pour chaque build, y compris les builds de test. Si le compteur était remis à zéro, le même nombre apparaîtrait deux fois (par exemple <code>1.4.2-5</code> en test puis de nouveau en release), et le build ne serait plus unique.</p>
+<h3 id="flags">Flags</h3>
+<p>Les flags indiquent quelles fonctions sont activées dans un build. Ils permettent aux développeurs de configurer les fonctions selon le cycle de vie du firmware et les systèmes cibles.</p>
+<p>Par exemple, un firmware peut d'abord être testé avec le démarrage sécurisé désactivé. Quand les tests sont terminés, le démarrage sécurisé est activé. On obtient deux firmwares différents, et les flags permettent de les distinguer.</p>
+<p>Chaque flag est une lettre suivie de <code>1</code> (activé) ou <code>0</code> (désactivé). Écrivez les flags dans un ordre fixe, pour que les mêmes flags apparaissent toujours au même endroit.</p>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Code</th>
+<th>Options</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Démarrage sécurisé (secure boot)</td>
+<td><code>S</code></td>
+<td>Activé = <code>1</code>, désactivé = <code>0</code></td>
+<td><code>S0</code> ou <code>S1</code></td>
+</tr>
+<tr>
+<td>Chiffrement de la flash</td>
+<td><code>F</code></td>
+<td>Activé = <code>1</code>, désactivé = <code>0</code></td>
+<td><code>F0</code> ou <code>F1</code></td>
+</tr>
+<tr>
+<td>Journaux ou trace sur port série (RX/TX)</td>
+<td><code>L</code></td>
+<td>Activé = <code>1</code>, désactivé = <code>0</code></td>
+<td><code>L0</code> ou <code>L1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Avec cet ordre, <code>S1F1L0</code> signifie : démarrage sécurisé activé, chiffrement de la flash activé, journaux désactivés.</p>
+<div class="admonition warning">
+<p class="admonition-title">Barrière de release</p>
+<p>Chaque projet définit les flags qu'une release doit avoir. Dans ces exemples, une release exige <code>S1F1L0</code>. La chaîne de build doit refuser de promouvoir un build en <code>release</code> si ses flags ne correspondent pas, afin qu'une configuration de test n'atteigne jamais les clients.</p>
+</div>
+<h3 id="datetime">DATETIME</h3>
+<p><code>DATETIME</code> est la date, et éventuellement l'heure, de création du build. Il est créé par la chaîne de build.</p>
+<p>Utilisez le format <code>YYYYMMDD</code> pour une date. Par exemple, le 4 janvier 2026 s'écrit <code>20260104</code>.</p>
+<p>Pour inclure l'heure, utilisez <code>YYYYMMDDHHMM</code>. Par exemple, le 4 janvier 2026 à 12:01 s'écrit <code>202601041201</code>.</p>
+<p>Écrire l'année en premier fait que les noms de fichiers se trient par date, le build le plus récent est donc facile à trouver dans un dossier.</p>
+<p>Si les builds doivent être exactement reproductibles, utilisez la date du commit à la place de l'heure du build, car l'heure du build change le résultat à chaque fois.</p>
+<h2 id="generer-la-version-automatiquement">Générer la version automatiquement</h2>
+<p>Une version saisie à la main finira par contenir une erreur. Un seul script crée donc la version, la chaîne de build l'exécute, et personne ne saisit l'identifiant.</p>
+<h3 id="comment-cela-fonctionne">Comment cela fonctionne</h3>
+<ol>
+<li><strong>Étiqueter le commit.</strong> Une personne décide de la version et pose une étiquette (tag) sur le commit, par exemple <code>git tag v1.4.2</code>. C'est la seule partie décidée à la main.</li>
+<li><strong>Lancer la chaîne de build.</strong> Elle appelle le script de version avec l'étape et les flags.</li>
+<li><strong>Le script construit les chaînes.</strong> Il lit le tag, prend le numéro de build dans la chaîne de build, ajoute la date, et crée deux chaînes : la version à mettre dans le firmware, et le nom du fichier.</li>
+<li><strong>Utiliser les mêmes valeurs partout.</strong> Le firmware est compilé avec la version, le fichier de sortie reçoit le nom de fichier, et le manifeste est écrit à partir des mêmes valeurs.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>D'où vient la valeur</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Project</code></td>
+<td>La configuration du projet</td>
+<td><code>iotgateway</code></td>
+</tr>
+<tr>
+<td><code>Branch</code> (étape)</td>
+<td>Une entrée du job de la chaîne : <code>dev</code>, <code>test</code>, <code>beta.2</code>, <code>release</code></td>
+<td><code>test</code></td>
+</tr>
+<tr>
+<td><code>MAJOR.MINOR.PATCH</code></td>
+<td>Le tag git du commit</td>
+<td><code>v1.4.2</code> donne <code>1.4.2</code></td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>Le compteur global de builds de la chaîne</td>
+<td><code>540</code></td>
+</tr>
+<tr>
+<td><code>Flags</code></td>
+<td>La configuration du build</td>
+<td><code>S1F1L0</code></td>
+</tr>
+<tr>
+<td><code>DATETIME</code></td>
+<td>L'heure du build, en UTC (ou la date du commit pour des builds reproductibles)</td>
+<td><code>202611221732</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ce-que-le-script-doit-refuser">Ce que le script doit refuser</h3>
+<p>Le script arrête le build, avec une erreur, quand :</p>
+<ul>
+<li>le commit n'a pas de tag de version</li>
+<li>il y a des modifications non commitées</li>
+<li>l'étape ou les flags sont manquants</li>
+<li>l'étape est <code>release</code> et les flags ne sont pas ceux exigés pour une release</li>
+<li>le résultat ne correspond pas au format de l'identifiant</li>
+</ul>
+<p>Un build arrêté ne produit jamais de fichier, un nom erroné ne peut donc atteindre personne.</p>
+<h3 id="exemple-de-script">Exemple de script</h3>
+<p>C'est une ébauche à adapter au projet. Elle est écrite pour bash et git, et le compteur de build vient de la chaîne dans la variable <code>BUILD_NUMBER</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="c1"># Usage: ./version.sh &lt;stage&gt; &lt;flags&gt;      example: ./version.sh test S1F1L0</span>
+<span class="c1"># Prints the embedded version and the file name. The build counter comes from the pipeline.</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+
+<span class="nv">PROJECT</span><span class="o">=</span><span class="s2">"iotgateway"</span><span class="w">                          </span><span class="c1"># from the project configuration</span>
+<span class="nv">STAGE</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="p">:?stage missing</span><span class="si">}</span><span class="s2">"</span><span class="w">                   </span><span class="c1"># dev, test, beta.2, release ...</span>
+<span class="nv">FLAGS</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">2</span><span class="p">:?flags missing</span><span class="si">}</span><span class="s2">"</span><span class="w">                   </span><span class="c1"># for example S1F1L0</span>
+<span class="nv">BUILD</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">BUILD_NUMBER</span><span class="p">:?BUILD_NUMBER missing</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="c1"># the pipeline's global counter</span>
+
+<span class="nv">TAG</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>describe<span class="w"> </span>--tags<span class="w"> </span>--exact-match<span class="k">)</span><span class="s2">"</span><span class="w">    </span><span class="c1"># fails if the commit has no tag</span>
+<span class="nv">VERSION</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">TAG</span><span class="p">#v</span><span class="si">}</span><span class="s2">"</span><span class="w">                            </span><span class="c1"># v1.4.2 -&gt; 1.4.2</span>
+<span class="nv">DATETIME</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>date<span class="w"> </span>-u<span class="w"> </span>+%Y%m%d%H%M<span class="k">)</span><span class="s2">"</span><span class="w">             </span><span class="c1"># build time, in UTC</span>
+<span class="nv">COMMIT</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="w"> </span>HEAD<span class="k">)</span><span class="s2">"</span>
+
+<span class="o">[</span><span class="w"> </span>-z<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>git<span class="w"> </span>status<span class="w"> </span>--porcelain<span class="w"> </span>--untracked-files<span class="o">=</span>no<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"uncommitted changes"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+<span class="nv">EMBEDDED</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">PROJECT</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">BUILD</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">FLAGS</span><span class="si">}</span><span class="s2">"</span>
+<span class="nv">FILE</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">PROJECT</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">STAGE</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">VERSION</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">BUILD</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">FLAGS</span><span class="si">}</span><span class="s2">-</span><span class="si">${</span><span class="nv">DATETIME</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="c1"># Release gate: a release must have the required flags</span>
+<span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$STAGE</span><span class="s2">"</span><span class="w"> </span>!<span class="o">=</span><span class="w"> </span><span class="s2">"release"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="nv">$FLAGS</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"S1F1L0"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"release needs S1F1L0"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+<span class="c1"># Reject anything that does not match the identifier format</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$FILE</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Eq<span class="w"> </span><span class="s1">'^[a-z0-9.]+-[a-z0-9.]+-[0-9]+\.[0-9]+\.[0-9]+-[0-9]+-([A-Z][01])+-[0-9]{8}([0-9]{4})?$'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">||</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"bad identifier: </span><span class="nv">$FILE</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="p">&amp;</span><span class="m">2</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"embedded=</span><span class="nv">$EMBEDDED</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"file=</span><span class="nv">$FILE</span><span class="s2">"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"commit=</span><span class="nv">$COMMIT</span><span class="s2">"</span>
+</code></pre></div>
+<p>Exemple d'exécution sur un commit portant le tag <code>v1.4.2</code> :</p>
+<div class="highlight"><pre><span></span><code>$ BUILD_NUMBER=540 ./version.sh test S1F1L0
+embedded=iotgateway-1.4.2-540-S1F1L0
+file=iotgateway-test-1.4.2-540-S1F1L0-202611221732
+commit=8b98356
+</code></pre></div>
+<p>La chaîne de build utilise ensuite ces valeurs :</p>
+<ul>
+<li><code>embedded</code> et <code>commit</code> sont transmis au compilateur, par exemple sous forme de définitions (defines), pour se retrouver dans le firmware.</li>
+<li><code>file</code> devient le nom du fichier du firmware.</li>
+<li>Toutes les valeurs sont écrites dans le <a href="#the-manifest-file">manifeste</a>.</li>
+</ul>
+<p>Comme tout cela vient de la même exécution du script, le firmware, le nom du fichier et le manifeste ne peuvent pas être en désaccord, sauf si quelqu'un construit en dehors de la chaîne. Pour cette raison, seuls les builds de la chaîne doivent être partagés.</p>
+<h2 id="the-manifest-file">Le fichier manifeste</h2>
+<p>Publiez un petit fichier manifeste à côté de chaque fichier de firmware. Il rend le build traçable, et la somme de contrôle (checksum) protège contre les fichiers corrompus ou erronés. Exemple :</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iotgateway-release-1.4.2-540-S1F1L0-202601041201"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iotgateway"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"stage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"release"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.4.2"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"build"</span><span class="p">:</span><span class="w"> </span><span class="mi">540</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"S1F1L0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"hardware"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rev-b"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"commit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a1b2c3d"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"built"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-04T12:01"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"promoted"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-10"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"sha256"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&lt;64 hexadecimal characters&gt;"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="version-de-securite-anti-retour-en-arriere">Version de sécurité (anti-retour en arrière)</h2>
+<p>Si l'appareil utilise le démarrage sécurisé avec une protection contre le retour à une version antérieure (anti-rollback), il a besoin d'un compteur de sécurité qui ne fait qu'augmenter. Gardez ce compteur séparé de <code>MAJOR.MINOR.PATCH</code>. La version du produit décrit les fonctions, alors que le compteur de sécurité décrit quels firmwares plus anciens ne doivent plus être acceptés. Ne l'augmentez que lorsqu'une mise à jour doit bloquer les anciennes versions, et stockez-le dans le manifeste.</p>
+<h2 id="que-faut-il-archiver">Que faut-il archiver</h2>
+<p>Pour chaque build partagé avec quelqu'un, conservez :</p>
+<ul>
+<li>le fichier de firmware</li>
+<li>le manifeste</li>
+<li>les notes de release</li>
+<li>les fichiers <code>.elf</code> et map qui correspondent exactement au build</li>
+</ul>
+<p>Sans le fichier <code>.elf</code> correspondant, un plantage sur le terrain est beaucoup plus difficile à analyser.</p>
+<h2 id="liste-de-controle-de-release">Liste de contrôle de release</h2>
+<p>Avant de promouvoir un build en <code>release</code> :</p>
+<ul>
+<li>Les flags correspondent aux exigences de release du projet.</li>
+<li>Les tests exigés par le projet ont réussi sur ce binaire exact.</li>
+<li>Les notes de release sont écrites et incluent le commit.</li>
+<li>Le manifeste est complet et la somme de contrôle est correcte.</li>
+<li>Les fichiers <code>.elf</code> et map sont archivés.</li>
+<li>La personne responsable des releases a approuvé la promotion.</li>
+</ul>
+<h2 id="la-version-doit-elle-etre-montree-aux-utilisateurs-finaux">La version doit-elle être montrée aux utilisateurs finaux ?</h2>
+<p>Quand un firmware est livré à des utilisateurs finaux (une personne ou une entreprise), cette version peut être utilisée. Pour la simplifier, le projet, la branche et les flags peuvent être retirés :</p>
+<ul>
+<li>Le matériel a un numéro de série ou un nom de modèle, qui remplace le projet.</li>
+<li>Les utilisateurs finaux ne doivent recevoir que des firmwares de la branche release, avec des flags précis.</li>
+</ul>
+<p>L'identifiant complet peut quand même être conservé, car il facilite le débogage. Par exemple, si un firmware est trouvé sur un appareil, et que les seules informations disponibles sont hors ligne, la version complète montre si le bon firmware a été installé, ou si une version de test a été flashée à la place de la version de release.</p>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-22">2026-11-22</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

@@ -525,6 +525,148 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Artificial Intelligence
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../articles.html" class="md-nav__link">
         
@@ -988,10 +1130,24 @@
 <p><strong>1. Start with a flag, in read-only mode.</strong> You only want to look into a problem, not change the code:</p>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--permission-mode<span class="w"> </span>plan
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>claude</code> starts a session.</li>
+<li><code>--permission-mode plan</code> starts it in <strong>plan mode</strong>: Claude can read and plan, but it cannot edit files.</li>
+</ul>
+</div>
 <p>In plan mode, Claude reads and makes a plan, but it does not edit files.</p>
 <p><strong>2. Count with a shell prefix. No AI is needed.</strong></p>
 <div class="highlight"><pre><span></span><code>! grep -c ERROR app.log
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li>The <code>!</code> at the start runs the rest as a normal shell command, with no AI turn. The output goes into the conversation.</li>
+<li><code>grep -c ERROR app.log</code> counts (<code>-c</code>) the lines in <code>app.log</code> that contain <code>ERROR</code>.</li>
+</ul>
+</div>
 <p>The result goes into the conversation, so Claude can use it.</p>
 <p><strong>3. Bring the file in with <code>@</code>.</strong></p>
 <div class="highlight"><pre><span></span><code>&gt; Using @app.log: when did the first ERROR happen, what release was deployed just before, and what do the error messages say?
@@ -1000,10 +1156,25 @@
 <div class="highlight"><pre><span></span><code>/usage
 /context
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>/usage</code> shows the token usage and the cost of the session so far.</li>
+<li><code>/context</code> shows what fills the context window: files, messages and tools.</li>
+</ul>
+</div>
 <p>A log of 61 lines is very small. A log of 200 MB is not. For a big log, filter it first and send only the part you need (next step).</p>
 <p><strong>5. Run the same question again from a script, with print mode.</strong></p>
 <div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|deploy|config"</span><span class="w"> </span>app.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>claude<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Summarize: which deploy came before the first error and why"</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>grep -E "ERROR|deploy|config" app.log</code> keeps only the lines of <code>app.log</code> that contain <code>ERROR</code>, <code>deploy</code> or <code>config</code>. <code>-E</code> allows the <code>|</code> ("or") in the pattern.</li>
+<li><code>|</code> (a pipe) sends the output of the first command to the second command as its input.</li>
+<li><code>claude -p "..."</code> runs Claude in <strong>print mode</strong>: it reads the piped text, answers once and exits.</li>
+</ul>
+</div>
 <p><code>claude -p</code> reads the text that you pipe into it, gives one answer, and exits. So it works well with <code>grep</code>, <code>jq</code> and CI. Filter the data <em>before</em> Claude sees it. This lowers the cost and removes noise.</p>
 <p><strong>6. Ask for a conclusion that you can check.</strong> A good answer points to log lines (time and message). Then you check it yourself with <code>grep -n "10:43:12" app.log</code>. Never act on a diagnosis that you cannot find in the evidence.</p>
 <h2 id="common-mistakes">Common mistakes</h2>

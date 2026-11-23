@@ -525,6 +525,148 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../articles.html" class="md-nav__link">
         
@@ -956,12 +1098,26 @@
 <p>Après l'installation, <strong>ouvrez une nouvelle fenêtre de terminal</strong> et vérifiez :</p>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--version
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>claude</code> est le programme Claude Code.</li>
+<li><code>--version</code> affiche la version installée puis se termine. Il ne démarre pas de session.</li>
+</ul>
+</div>
 <p>Un numéro de version signifie que c'est réussi. Si le shell dit que <code>claude</code> est introuvable, le dossier d'installation n'est pas dans le <code>PATH</code>.<br />
 La page officielle de dépannage a une section « Fix your PATH ».</p>
 <p>Lancez une première session dans un projet et connectez-vous quand on vous le demande :</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>example-project
 claude
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>cd example-project</code> place le terminal dans le dossier de votre projet. Remplacez <code>example-project</code> par le nom de votre dossier.</li>
+<li><code>claude</code> démarre une session Claude Code dans ce dossier. Claude peut lire les fichiers du dossier où vous le démarrez.</li>
+</ul>
+</div>
 <p>La première fois que Claude Code démarre, il demande de se connecter. Suivez les instructions pour vous connecter avec l'un des comptes listés plus haut.</p>
 <h3 id="verifier-votre-configuration">Vérifier votre configuration</h3>
 <table>
@@ -995,6 +1151,15 @@ claude
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>hello<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>hello
 claude
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>mkdir hello</code> crée un nouveau dossier nommé <code>hello</code>.</li>
+<li><code>&amp;&amp;</code> exécute la commande suivante seulement si la première a réussi.</li>
+<li><code>cd hello</code> entre dans le nouveau dossier.</li>
+<li><code>claude</code> démarre une session Claude Code dans ce dossier vide.</li>
+</ul>
+</div>
 <p>Une fois <code>claude</code> démarré, la session ressemble à ceci :</p>
 <p><img alt="Claude Code après le démarrage : version, modèle et forfait, dossier de travail, l'avis sur le mode d'autorisation, la zone de saisie, et le mode d'autorisation affiché en bas" src="../../../../dev-tools/claude-code/01-what-is-claude-code/01-what-is-claude-code-01.png" /></p>
 <p>Le haut montre la version, le modèle et le dossier de travail (<code>~/Desktop/hello</code>). La zone de saisie au milieu attend un message. La ligne du bas montre le mode d'autorisation actuel ; ici c'est le <strong>mode auto</strong>, où Claude évalue le risque de chaque action, exécute celles à faible risque et bloque les autres. Appuyez sur <code>Shift+Tab</code> pour passer d'un mode à l'autre.</p>
@@ -1036,6 +1201,17 @@ Run it with that example to verify.
 <div class="highlight"><pre><span></span><code>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">'s/print/prnt/'</span><span class="w"> </span>hello.py
 python3<span class="w"> </span>hello.py<span class="w"> </span>Sam
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>sed -i.bak 's/print/prnt/' hello.py</code> remplace le mot <code>print</code> par <code>prnt</code> dans <code>hello.py</code>. Cela crée la faute de frappe exprès.<ul>
+<li><code>-i.bak</code> modifie le fichier sur place et garde une copie de l'original sous le nom <code>hello.py.bak</code>.</li>
+<li><code>'s/print/prnt/'</code> est la règle : <strong>s</strong>ubstituer <code>print</code> par <code>prnt</code>.</li>
+</ul>
+</li>
+<li><code>python3 hello.py Sam</code> exécute le programme avec le nom <code>Sam</code>. Il plante maintenant à cause de la faute.</li>
+</ul>
+</div>
 <p>Le programme plante maintenant :</p>
 <div class="highlight"><span class="filename">Sortie</span><pre><span></span><code>Traceback (most recent call last):
   File "hello.py", line 4, in &lt;module&gt;
@@ -1060,11 +1236,25 @@ The fix is to change line 4 back to print(f"Hello, {name}!"). I haven't made it,
 <p>Claude montre le diff : un seul mot change, de <code>prnt</code> à <code>print</code>. Lisez-le avant d'approuver. Vérifiez ensuite de façon indépendante :</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>hello.py<span class="w"> </span>Willy
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>python3 hello.py Willy</code> exécute de nouveau le programme, avec le nom <code>Willy</code>.</li>
+<li>Lancez-le vous-même, sans vous fier seulement au rapport de Claude. Voir la bonne sortie est la vérification indépendante.</li>
+</ul>
+</div>
 <div class="highlight"><span class="filename">Sortie</span><pre><span></span><code>Hello, Willy!
 </code></pre></div>
 <p>Supprimez le fichier de sauvegarde créé par la commande de la faute de frappe (facultatif) :</p>
 <div class="highlight"><pre><span></span><code>rm<span class="w"> </span>hello.py.bak
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>rm hello.py.bak</code> supprime le fichier de sauvegarde créé par <code>sed -i.bak</code>.</li>
+<li><code>rm</code> supprime définitivement, sans corbeille. Vérifiez le nom du fichier avant de l'exécuter.</li>
+</ul>
+</div>
 <p>Les mêmes quatre habitudes s'appliquent à toute tâche :<br />
 fixer un objectif clair -&gt; fournir un moyen de vérifier le résultat -&gt; lire chaque changement avant de l'approuver -&gt; confirmer le résultat de façon indépendante.</p>
 <h2 id="erreurs-courantes">Erreurs courantes</h2>

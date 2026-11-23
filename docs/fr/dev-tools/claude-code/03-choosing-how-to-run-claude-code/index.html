@@ -1,0 +1,1261 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>03 - Choisir comment lancer Claude Code - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#03-choisir-comment-lancer-claude-code" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              03 - Choisir comment lancer Claude Code
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#ou-le-code-sexecute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Où le code s'exécute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-lutiliser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment l'utiliser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-terminal-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le terminal (CLI)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vs-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VS Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jetbrains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JetBrains
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desktop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desktop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-et-sessions-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web et sessions cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-choisir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment choisir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-detaille" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple détaillé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schémas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schémas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-meme-moteur-cinq-facons-de-lutiliser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le même moteur, cinq façons de l'utiliser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confier-une-tache-au-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confier une tâche au cloud
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="03-choisir-comment-lancer-claude-code">03 - Choisir comment lancer Claude Code</h1>
+<p>Claude Code fonctionne de la même façon dans le terminal, dans VS Code, dans JetBrains, dans l'application Desktop et sur le web. Ce qui change, c'est l'endroit où le code s'exécute et la façon dont vous travaillez avec lui. Apprenez les différences, et choisissez la meilleure pour chaque tâche.</p>
+<h3 id="ou-le-code-sexecute">Où le code s'exécute</h3>
+<table>
+<thead>
+<tr>
+<th>Lieu</th>
+<th>Où le code s'exécute</th>
+<th>Quand l'utiliser</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local</strong></td>
+<td>votre propre ordinateur</td>
+<td>le choix par défaut ; Claude peut utiliser tous vos fichiers et outils</td>
+</tr>
+<tr>
+<td><strong>Cloud</strong></td>
+<td>des machines virtuelles (VM) gérées par Anthropic, ou par votre entreprise elle-même</td>
+<td>pour confier une tâche ; pour des projets que vous n'avez pas sur votre ordinateur</td>
+</tr>
+<tr>
+<td><strong>Remote Control</strong></td>
+<td>votre propre ordinateur, contrôlé depuis un navigateur web</td>
+<td>pour utiliser la page web pendant que le travail et les fichiers restent sur votre ordinateur</td>
+</tr>
+</tbody>
+</table>
+<p>« Local » signifie que les commandes de Claude s'exécutent avec les droits de <em>votre</em> compte utilisateur. « Cloud » signifie qu'elles s'exécutent dans une VM séparée. Dans les VM gérées par Anthropic, l'accès à internet est limité par défaut, et vos mots de passe git (credentials) restent en dehors de la VM.</p>
+<h3 id="comment-lutiliser">Comment l'utiliser</h3>
+<table>
+<thead>
+<tr>
+<th>Façon de l'utiliser</th>
+<th>Idéal pour</th>
+<th>Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Terminal (CLI)</strong></td>
+<td>travailler dans le terminal, les scripts, les serveurs distants</td>
+<td>la façon la plus complète ; les scripts et l'Agent SDK ne fonctionnent qu'avec la CLI</td>
+</tr>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>travailler dans l'éditeur</td>
+<td>changements affichés dans l'éditeur, un terminal intégré, le fichier ouvert comme contexte</td>
+</tr>
+<tr>
+<td><strong>JetBrains</strong></td>
+<td>IntelliJ, PyCharm, WebStorm, GoLand et d'autres</td>
+<td>le visualiseur de changements de l'IDE, partage de votre sélection, une session de terminal</td>
+</tr>
+<tr>
+<td><strong>Application Desktop</strong> (l'onglet <strong>Code</strong>)</td>
+<td>vérifier les changements visuellement, lancer plusieurs sessions</td>
+<td>un visualiseur de changements, un aperçu de l'application, plusieurs sessions côte à côte</td>
+</tr>
+<tr>
+<td><strong>Web</strong> (claude.ai/code)</td>
+<td>les longues tâches qui demandent peu d'attention, ou un travail qui continue quand vous êtes hors ligne</td>
+<td>s'exécute dans le cloud, sur les VM d'Anthropic par défaut</td>
+</tr>
+<tr>
+<td><strong>Mobile</strong></td>
+<td>démarrer et suivre des tâches quand vous êtes loin de votre ordinateur</td>
+<td>sessions cloud, et Remote Control pour les sessions locales</td>
+</tr>
+</tbody>
+</table>
+<p>Les réglages, la mémoire du projet et les serveurs MCP sont partagés par toutes les façons <strong>locales</strong>, vous pouvez donc les mélanger sur un même projet.</p>
+<h3 id="le-terminal-cli">Le terminal (CLI)</h3>
+<p>Vous l'avez installé quand vous avez configuré Claude Code. Choisissez-le pour les sessions SSH, les scripts (<code>claude -p</code>), la CI, et quand vous voulez toutes les fonctions. Il n'a pas besoin d'IDE.</p>
+<h3 id="vs-code">VS Code</h3>
+<p>Prérequis : <strong>VS Code 1.94.0 ou plus récent</strong>, et un forfait Claude payant ou un compte Console. Pour installer, appuyez sur <code>Cmd+Shift+X</code> (macOS) ou <code>Ctrl+Shift+X</code> (Windows/Linux), cherchez « Claude Code », et cliquez sur <strong>Install</strong> (l'identifiant de l'extension est <code>anthropic.claude-code</code>). Elle s'installe aussi dans Cursor et d'autres éditeurs basés sur VS Code.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez la dernière version</p>
+<p>Les fonctions et les numéros de version changent vite. Consultez la <a href="https://code.claude.com/docs/en/vs-code">page VS Code</a> officielle pour la version que vous utilisez.</p>
+</div>
+<p>Un détail important : l'extension <strong>inclut sa propre copie de la CLI</strong> pour le panneau de discussion. Pour lancer <code>claude</code> dans le <em>terminal intégré</em>, vous devez quand même installer la CLI séparément.</p>
+<h3 id="jetbrains">JetBrains</h3>
+<p>Le plugin du JetBrains Marketplace fonctionne avec IntelliJ IDEA, PyCharm, Android Studio, WebStorm, PhpStorm, GoLand et d'autres. Contrairement à VS Code, il <strong>n'inclut pas la CLI</strong>. Il lance <code>claude</code> dans le terminal de l'IDE et s'y connecte, vous installez donc les deux. Fonctions : un lancement rapide avec <code>Cmd+Esc</code> / <code>Ctrl+Esc</code>, les changements affichés dans le visualiseur de changements de l'IDE, votre sélection partagée automatiquement, et <code>Cmd+Option+K</code> / <code>Alt+Ctrl+K</code> pour ajouter des références de fichiers comme <code>@src/auth.ts#L1-99</code>. Depuis un terminal en dehors de l'IDE, lancez <code>/ide</code> pour vous connecter à votre IDE.</p>
+<p>Une note de sécurité de la documentation officielle : en mode <code>acceptEdits</code>, Claude peut être capable de modifier des fichiers de configuration de l'IDE que l'IDE peut exécuter automatiquement. Les utilisateurs de JetBrains devraient donc préférer le mode manuel quand Claude modifie des fichiers.</p>
+<h3 id="desktop">Desktop</h3>
+<p>Dans l'application Claude Desktop, Claude Code est l'onglet <strong>Code</strong>. Chaque conversation est une session avec son propre historique et son propre dossier. La barre latérale permet de lancer plusieurs sessions en même temps, chacune dans sa propre copie du projet git. Vous obtenez une revue visuelle des changements et des aperçus de l'application. Choisissez-le si vous aimez une interface graphique, ou si vous voulez suivre plusieurs tâches à la fois.</p>
+<h3 id="web-et-sessions-cloud">Web et sessions cloud</h3>
+<p>Sur claude.ai/code, les sessions s'exécutent sur des VM gérées par Anthropic. Elles continuent de tourner après votre déconnexion. Pour qu'elles puissent copier votre code et pousser des branches, vous connectez GitHub (avec la Claude GitHub App, ou avec <code>/web-setup</code>, qui envoie votre jeton <code>gh</code> local à votre compte Claude).</p>
+<p>Depuis la CLI :</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--cloud<span class="w"> </span><span class="s2">"Fix the authentication bug in src/auth/login.ts"</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>claude --cloud</code> crée une <strong>session cloud</strong>, une session qui s'exécute sur une machine gérée par Anthropic.</li>
+<li><code>"Fix the authentication bug in src/auth/login.ts"</code> est la tâche donnée à Claude.</li>
+<li>La machine cloud copie votre dépôt distant GitHub, pas les fichiers de votre ordinateur. Poussez d'abord vos commits.</li>
+</ul>
+</div>
+<p>Cela crée une session cloud. <strong>La VM copie votre dépôt GitHub distant à votre branche actuelle, pas les fichiers de votre ordinateur</strong>, faites donc un push d'abord si vous avez des commits locaux. Vous pouvez ramener une session cloud dans le terminal avec <code>--teleport</code>. Le transfert ne marche que <strong>dans un seul sens</strong> : vous pouvez ramener une session cloud vers le terminal, mais vous ne pouvez pas envoyer une session de terminal existante vers le cloud. (<code>--remote</code> fonctionne encore, mais c'est un ancien nom de <code>--cloud</code>.)</p>
+<h3 id="remote-control">Remote Control</h3>
+<p><code>claude remote-control</code> (ou <code>/remote-control</code> dans une session) vous permet de contrôler une session <em>locale</em> depuis claude.ai ou l'application mobile Claude, pendant que les fichiers et le travail restent sur votre ordinateur. Ne le confondez pas avec <code>--cloud</code>, qui crée une nouvelle session cloud.</p>
+<h3 id="comment-choisir">Comment choisir</h3>
+<pre class="mermaid"><code>flowchart TD
+  S["Nouvelle tâche"] --&gt; L{"Doit continuer&lt;br/&gt;quand je suis hors ligne ?"}
+  L --&gt;|oui| W["Cloud / Web&lt;br/&gt;claude --cloud ou claude.ai/code"]
+  L --&gt;|non| R{"Code accessible seulement&lt;br/&gt;depuis un hôte distant ?"}
+  R --&gt;|oui| T["Terminal (CLI) sur cet hôte"]
+  R --&gt;|non| E{"Surtout dans un éditeur ?"}
+  E --&gt;|VS Code| V["Extension VS Code"]
+  E --&gt;|JetBrains| J["Plugin JetBrains + CLI"]
+  E --&gt;|non| D{"Je veux une revue visuelle / plusieurs sessions ?"}
+  D --&gt;|oui| DD["Onglet Code de Desktop"]
+  D --&gt;|non| T2["Terminal (CLI)"]</code></pre>
+<h2 id="exemple-detaille">Exemple détaillé</h2>
+<table>
+<thead>
+<tr>
+<th>Tâche</th>
+<th>Choix</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relire visuellement une pull request de 600 lignes</td>
+<td>l'onglet Code de Desktop, ou le visualiseur de changements de votre IDE</td>
+<td>des changements graphiques ; <code>/diff</code> fonctionne aussi partout</td>
+</tr>
+<tr>
+<td>Une migration de deux heures, et l'ordinateur portable va se fermer</td>
+<td>Planifier en local, puis <code>claude --cloud</code></td>
+<td>les sessions cloud continuent après la déconnexion</td>
+</tr>
+<tr>
+<td>Un bug sur un serveur qui n'autorise que SSH</td>
+<td>la CLI sur ce serveur</td>
+<td>pas besoin d'IDE, compatible avec les scripts ; vérifiez d'abord les règles du serveur</td>
+</tr>
+<tr>
+<td>Une petite correction en déplacement</td>
+<td>Mobile ou une session cloud web</td>
+<td>démarrer depuis le téléphone ; relire la pull request plus tard</td>
+</tr>
+</tbody>
+</table>
+<p>Pour la tâche 2, la documentation conseille : <strong>planifier en local, exécuter dans le cloud</strong> :</p>
+<div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--permission-mode<span class="w"> </span>plan<span class="w">          </span><span class="c1"># explore and agree on a plan</span>
+<span class="c1"># save the plan to the repo, commit, push so the cloud VM can copy it</span>
+claude<span class="w"> </span>--cloud<span class="w"> </span><span class="s2">"Execute the migration plan in docs/migration-plan.md"</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>claude --permission-mode plan</code> explore le code et définit un plan en local. Claude ne modifie pas les fichiers dans ce mode.</li>
+<li>La ligne qui commence par <code>#</code> est un commentaire : enregistrez le plan dans le dépôt, validez-le (commit) et poussez-le pour que la machine cloud puisse le copier.</li>
+<li><code>claude --cloud "..."</code> démarre une session cloud qui exécute le plan enregistré dans <code>docs/migration-plan.md</code>.</li>
+</ul>
+</div>
+<p>Deux vérifications avant d'envoyer quoi que ce soit dans le cloud : (1) lancez d'abord <code>git push</code> ; (2) assurez-vous d'avoir le droit de mettre ce dépôt sur ce service.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Oublier de pousser avant <code>--cloud</code>.</strong> La VM copie le dépôt distant, pas vos fichiers de travail. Elle ne voit pas les commits que vous n'avez pas poussés.</li>
+<li><strong>Croire que l'extension VS Code vous donne <code>claude</code> dans le terminal.</strong> Elle inclut une CLI pour son propre panneau seulement. Installez aussi la CLI séparément.</li>
+<li><strong>Installer seulement le plugin JetBrains.</strong> Il a besoin de la CLI en installation séparée. Le message « Cannot launch Claude Code » signifie que <code>claude</code> n'est pas dans le <code>PATH</code> de l'IDE.</li>
+<li><strong>Utiliser <code>acceptEdits</code> dans un IDE sans réfléchir.</strong> Les fichiers de configuration de l'IDE peuvent exécuter du code. Préférez le mode manuel.</li>
+<li><strong>Traiter le cloud et le local comme aussi sûrs l'un que l'autre.</strong> C'est une autre machine, avec d'autres règles réseau et d'autres identifiants.</li>
+<li><strong>Confondre <code>--cloud</code> et Remote Control.</strong> L'un crée une nouvelle session cloud. L'autre vous permet de contrôler une session locale.</li>
+</ul>
+<h2 id="schemas">Schémas</h2>
+<h3 id="le-meme-moteur-cinq-facons-de-lutiliser">Le même moteur, cinq façons de l'utiliser</h3>
+<pre class="mermaid"><code>flowchart LR
+    subgraph g_local["Local : votre ordinateur"]
+        n_eng["Moteur Claude Code&lt;br/&gt;la même boucle"]
+        n_files["Vos fichiers&lt;br/&gt;+ vos outils"]
+    end
+    subgraph g_cloud["Cloud : VM d'Anthropic"]
+        n_vm["VM cloud&lt;br/&gt;copie depuis GitHub"]
+        n_gh["Dépôt GitHub&lt;br/&gt;push d'abord"]
+    end
+    n_cli["Terminal&lt;br/&gt;claude"]
+    n_ide["VS Code / IDE&lt;br/&gt;dans votre éditeur"]
+    n_desk["Application Desktop&lt;br/&gt;onglet Code"]
+    n_web["Web / mobile&lt;br/&gt;claude.ai/code"]
+    n_cli --&gt; n_eng
+    n_ide --&gt; n_eng
+    n_desk --&gt; n_eng
+    n_web --&gt; n_vm
+    n_eng --&gt; n_files
+    n_gh --&gt; n_vm
+    n_vm --&gt; n_gh</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Le terminal l'utilise.</strong> La CLI est la façon la plus complète. Le moteur s'exécute sur votre ordinateur et atteint vos fichiers et vos outils.</li>
+<li><strong>Les éditeurs le partagent.</strong> VS Code et JetBrains ajoutent l'affichage des changements dans l'éditeur et le partage de la sélection. La boucle et les règles d'autorisation restent les mêmes.</li>
+<li><strong>Desktop ajoute la revue visuelle.</strong> L'onglet Code lance plusieurs sessions côte à côte, avec un visualiseur de changements. C'est toujours votre ordinateur.</li>
+<li><strong>Le web démarre une VM.</strong> Une session depuis claude.ai/code ou claude --cloud s'exécute sur une VM gérée par Anthropic, pas sur votre portable.</li>
+<li><strong>La VM copie le dépôt distant.</strong> La VM copie votre dépôt GitHub distant à votre branche actuelle, pas les fichiers de votre ordinateur. Elle ne voit pas les commits que vous n'avez pas poussés.</li>
+<li><strong>Le portable se ferme.</strong> Les sessions cloud continuent après la déconnexion. Les sessions locales s'arrêtent quand votre terminal s'arrête.</li>
+<li><strong>Une branche revient.</strong> La VM pousse une branche sur GitHub. À votre retour, vous relisez une pull request.</li>
+</ol>
+</details>
+<h3 id="confier-une-tache-au-cloud">Confier une tâche au cloud</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_you as Vous&lt;br/&gt;portable
+    participant p_cli as Terminal&lt;br/&gt;claude --cloud
+    participant p_vm as VM cloud&lt;br/&gt;séparée
+    participant p_gh as GitHub&lt;br/&gt;votre dépôt
+    p_you-&gt;&gt;p_cli: claude --permission-mode plan
+    p_you-&gt;&gt;p_gh: git push (plan + commits)
+    p_you-&gt;&gt;p_cli: claude --cloud "Execute the plan"
+    p_cli-&gt;&gt;p_vm: Créer la session
+    p_vm-&gt;&gt;p_gh: Copier la branche
+    Note over p_you: Vous fermez le portable
+    p_vm-&gt;&gt;p_gh: Pousser la branche + ouvrir une PR
+    p_you-&gt;&gt;p_cli: claude --teleport</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>claude --permission-mode plan</strong> : planifiez d'abord en local, en lecture seule. Mettez-vous d'accord sur l'approche et enregistrez-la sous docs/migration-plan.md.</li>
+<li><strong>git push (plan + commits)</strong> : poussez maintenant. La VM ne voit que ce qui est sur le dépôt distant.</li>
+<li><strong>claude --cloud "Execute the plan"</strong> : cela crée une nouvelle session cloud pour le dépôt actuel.</li>
+<li><strong>Créer la session</strong> : la CLI affiche une liste de contrôle en direct pendant que le conteneur démarre. Les messages que vous tapez entre-temps attendent dans une file.</li>
+<li><strong>Copier la branche</strong> : la VM copie le dépôt distant à votre branche actuelle.</li>
+<li><strong>Vous fermez le portable</strong> : la session continue de tourner dans le cloud. Vous pouvez la suivre depuis claude.ai ou l'application mobile.</li>
+<li><strong>Pousser la branche + ouvrir une PR</strong> : quand la tâche est finie, le résultat est une branche et une pull request. Relisez-la comme n'importe quelle autre.</li>
+<li><strong>claude --teleport</strong> : facultatif. Ramenez la session cloud dans votre terminal et continuez en local. Le transfert ne marche que dans un seul sens : vous ne pouvez pas envoyer une session de terminal existante vers le cloud.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Deux questions : <strong>comment je l'utilise</strong> (comment je travaille avec Claude) et <strong>où le code s'exécute</strong>.</li>
+<li>Lieux d'exécution : local, cloud (une VM d'Anthropic, ou celle de votre entreprise), et Remote Control. Le local s'exécute avec vos droits d'utilisateur.</li>
+<li>La CLI est la plus complète et fonctionne avec les scripts. VS Code inclut une CLI pour son propre panneau (1.94.0 ou plus récent). JetBrains demande la CLI en installation séparée. L'onglet Code de Desktop donne la revue visuelle et plusieurs sessions. Le web et le mobile donnent des sessions cloud qui continuent hors ligne.</li>
+<li><code>claude --cloud</code> copie le <strong>dépôt distant</strong> à votre branche actuelle : poussez d'abord. <code>--teleport</code> ramène une session cloud, dans un seul sens.</li>
+<li>Planifiez en local avec <code>--permission-mode plan</code>, puis exécutez dans le cloud.</li>
+<li>Mélanger les façons locales ne pose pas de problème : les réglages, la mémoire et les serveurs MCP sont partagés.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/platforms">https://code.claude.com/docs/en/platforms</a></li>
+<li><a href="https://code.claude.com/docs/en/vs-code">https://code.claude.com/docs/en/vs-code</a></li>
+<li><a href="https://code.claude.com/docs/en/jetbrains">https://code.claude.com/docs/en/jetbrains</a></li>
+<li><a href="https://code.claude.com/docs/en/desktop">https://code.claude.com/docs/en/desktop</a></li>
+<li><a href="https://code.claude.com/docs/en/claude-code-on-the-web">https://code.claude.com/docs/en/claude-code-on-the-web</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-23">2026-11-23</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1656 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>04 - Garder les données avec les volumes et les bind mounts - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#04-garder-les-donnees-avec-les-volumes-et-les-bind-mounts" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              04 - Garder les données avec les volumes et les bind mounts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-les-donnees-sont-perdues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi les données sont perdues
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pourquoi les données sont perdues">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schema-la-couche-accessible-en-ecriture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schéma : la couche accessible en écriture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trois-types-de-stockage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trois types de stockage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ou-ecrit-on-le-volume-ou-le-bind-mount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Où écrit-on le volume ou le bind mount ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Où écrit-on le volume ou le bind mount ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-dans-la-commande-docker-run-la-facon-normale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Dans la commande docker run (la façon normale)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-dans-un-fichier-compose-la-meme-chose-enregistree-dans-un-fichier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Dans un fichier Compose (la même chose, enregistrée dans un fichier)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-dans-le-dockerfile-seulement-une-note-sur-lemplacement-des-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Dans le Dockerfile (seulement une note sur l'emplacement des données)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#details-sur-le-dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Détails sur le Dockerfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#volumes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volumes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bind-mounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bind mounts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tmpfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tmpfs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-v-ou-mount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -v ou --mount ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-garder-des-donnees-avec-un-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : garder des données avec un volume
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : garder des données avec un volume">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-sans-volume-les-donnees-sont-perdues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Sans volume : les données sont perdues
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-avec-un-volume-les-donnees-restent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Avec un volume : les données restent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-regarder-dans-le-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Regarder dans le volume
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-nettoyer-quand-on-est-sur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Nettoyer quand on est sûr
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Nettoyer quand on est sûr">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schema-les-donnees-au-fil-des-conteneurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schéma : les données au fil des conteneurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deux-conteneurs-un-seul-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deux conteneurs, un seul volume
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deux conteneurs, un seul volume">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-demarrer-un-ecrivain-et-un-lecteur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Démarrer un écrivain et un lecteur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-mettre-le-lecteur-en-lecture-seule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Mettre le lecteur en lecture seule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-nettoyer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Nettoyer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-quoi-faire-attention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À quoi faire attention
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-meme-idee-pour-un-vrai-programme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La même idée pour un vrai programme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="La même idée pour un vrai programme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cas-particulier-une-base-de-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas particulier : une base de données
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cas-particulier-le-code-en-developpement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas particulier : le code en développement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schémas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schémas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ou-vivent-les-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Où vivent les données
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="04-garder-les-donnees-avec-les-volumes-et-les-bind-mounts">04 - Garder les données avec les volumes et les bind mounts</h1>
+<p>Le système de fichiers d'un conteneur disparaît quand le conteneur est supprimé. Pour garder des données, ou pour partager des fichiers avec la machine hôte, on attache un stockage venu de l'extérieur. Ces notes expliquent le problème et comparent les principaux types de stockage avec Docker : les volumes, les bind mounts et tmpfs.</p>
+<h3 id="pourquoi-les-donnees-sont-perdues">Pourquoi les données sont perdues</h3>
+<p>Une image est en lecture seule. Quand un conteneur démarre, Docker ajoute une fine <strong>couche accessible en écriture</strong> au-dessus de l'image. Chaque fichier créé par le programme va dans cette couche.</p>
+<p>Cette couche appartient au conteneur. Quand le conteneur est supprimé (<code>docker rm</code>), la couche est supprimée, et les fichiers avec elle. Arrêter un conteneur ne le supprime <strong>pas</strong> : les fichiers survivent à un arrêt et à un redémarrage, mais pas à une suppression ni à une recréation (par exemple après le téléchargement d'une nouvelle image).</p>
+<p>La solution est de ranger les données <strong>en dehors</strong> du conteneur, et d'attacher ce stockage à un dossier à l'intérieur du conteneur.</p>
+<h4 id="schema-la-couche-accessible-en-ecriture">Schéma : la couche accessible en écriture</h4>
+<pre class="mermaid"><code>flowchart TD
+    n_img["Image&lt;br/&gt;couches en lecture seule"] --&gt; n_w["Couche accessible en écriture&lt;br/&gt;appartient au conteneur"]
+    n_w --&gt;|"docker rm"| n_lost["Supprimée avec le conteneur"]
+    n_ext["Stockage externe&lt;br/&gt;volume ou bind mount"] -.-&gt;|"attaché à un dossier"| n_w
+    n_ext --&gt;|"docker rm"| n_keep["Toujours là"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Image.</strong> Ses couches ne changent jamais.</li>
+<li><strong>Couche accessible en écriture.</strong> Tout ce que le conteneur écrit va ici par défaut.</li>
+<li><strong>Suppression.</strong> La couche accessible en écriture est supprimée, donc ses données sont perdues.</li>
+<li><strong>Stockage externe.</strong> Il est attaché à un dossier du conteneur. Supprimer le conteneur ne le supprime pas.</li>
+</ol>
+</details>
+<h3 id="trois-types-de-stockage">Trois types de stockage</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Où vivent les données</th>
+<th>Idéal pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Un endroit géré par Docker, désigné par un nom</td>
+<td>Les données à garder (bases de données, fichiers envoyés, état de l'application)</td>
+</tr>
+<tr>
+<td><strong>Bind mount</strong></td>
+<td>Un dossier de votre choix sur la machine hôte</td>
+<td>Le code modifié pendant que le conteneur tourne, le partage de fichiers avec l'hôte</td>
+</tr>
+<tr>
+<td><strong>tmpfs</strong></td>
+<td>En mémoire seulement</td>
+<td>Les données temporaires ou secrètes qui ne doivent pas toucher le disque</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ou-ecrit-on-le-volume-ou-le-bind-mount">Où écrit-on le volume ou le bind mount ?</h3>
+<p>Vous avez vu qu'un volume ou un bind mount est la façon dont un conteneur garde des données. La question suivante est : <strong>dans quel fichier ou quelle commande l'écrit-on ?</strong> Il y a trois endroits. Chacun a un rôle différent.</p>
+<ul>
+<li><strong>1. Le terminal</strong>, dans la commande <code>docker run</code>. On l'utilise quand on démarre un conteneur à la main. On écrit <code>-v mydata:/data</code>.</li>
+<li><strong>2. Un fichier Compose</strong> (<code>compose.yaml</code>). On l'utilise pour démarrer le même conteneur encore et encore. On écrit une section <code>volumes:</code>.</li>
+<li><strong>3. Le Dockerfile</strong>. On l'utilise quand on construit une image. On écrit seulement la ligne <code>VOLUME /data</code>.</li>
+</ul>
+<h4 id="1-dans-la-commande-docker-run-la-facon-normale">1. Dans la commande <code>docker run</code> (la façon normale)</h4>
+<p>Ajoutez <code>-v</code> à la commande. À gauche du deux-points, c'est le stockage. À droite, c'est le dossier <strong>à l'intérieur</strong> du conteneur.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-v<span class="w"> </span>mydata:/data<span class="w"> </span>alpine
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande, étape par étape</p>
+<ul>
+<li><code>docker run</code> crée un conteneur à partir d'une image et le démarre.</li>
+<li><code>-v mydata:/data</code> attache un stockage, écrit sous la forme <code>SOURCE:DESTINATION</code>.<ul>
+<li><code>mydata</code> est un <strong>volume nommé</strong> géré par Docker. Docker le crée s'il n'existe pas.</li>
+<li><code>/data</code> est le dossier <strong>à l'intérieur du conteneur</strong> où le volume apparaît.</li>
+<li>Tout ce que le conteneur écrit dans <code>/data</code> est enregistré dans <code>mydata</code>. Cela reste après la suppression du conteneur.</li>
+</ul>
+</li>
+<li><code>alpine</code> est l'image à exécuter. C'est une image Linux très petite.</li>
+<li>Seule, cette commande démarre Alpine et se termine aussitôt, car elle n'a aucune commande à exécuter. Pour voir le volume fonctionner, donnez-lui un travail :</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="c1"># write a file into the volume</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>mydata:/data<span class="w"> </span>alpine<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo hello &gt; /data/a.txt"</span>
+
+<span class="c1"># a new container reads the same file back</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>mydata:/data<span class="w"> </span>alpine<span class="w"> </span>cat<span class="w"> </span>/data/a.txt
+</code></pre></div>
+<p>La seconde commande affiche <code>hello</code>, même si le premier conteneur n'existe plus. <code>--rm</code> supprime chaque conteneur à sa fin, mais le volume reste.</p>
+</div>
+<h4 id="2-dans-un-fichier-compose-la-meme-chose-enregistree-dans-un-fichier">2. Dans un fichier Compose (la même chose, enregistrée dans un fichier)</h4>
+<p>Cela fait exactement la même chose que la commande ci-dessus. On l'écrit une fois et on le démarre avec <code>docker compose up</code>.</p>
+<div class="highlight"><span class="filename">compose.yaml</span><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">app</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alpine</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mydata:/data</span>
+
+<span class="nt">volumes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">mydata</span><span class="p">:</span>
+</code></pre></div>
+<h4 id="3-dans-le-dockerfile-seulement-une-note-sur-lemplacement-des-donnees">3. Dans le Dockerfile (seulement une note sur l'emplacement des données)</h4>
+<p>Le Dockerfile construit l'<strong>image</strong>, pas le conteneur qui tourne. Il ne peut donc pas attacher un vrai stockage. Il peut seulement dire : « ce dossier contient des données ».</p>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">VOLUME</span><span class="w"> </span><span class="s">/data</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">En bref</p>
+<p><strong>Le stockage est attaché quand le conteneur s'exécute</strong> (<code>docker run</code> ou Compose). Le Dockerfile ne fait que <strong>marquer</strong> le dossier prévu pour les données.</p>
+</div>
+<h4 id="details-sur-le-dockerfile">Détails sur le Dockerfile</h4>
+<ul>
+<li>Un <strong>bind mount</strong> ne peut <strong>jamais</strong> s'écrire dans un Dockerfile. Il pointe vers un dossier d'une machine précise, alors qu'une image doit fonctionner sur toutes les machines. On le donne seulement quand le conteneur s'exécute.</li>
+<li>Un <strong>volume nommé</strong> ne peut pas non plus être choisi dans un Dockerfile. Le Dockerfile ne peut pas dire « utilise le volume appelé <code>mydata</code> ».</li>
+<li><code>VOLUME /data</code> dit seulement « ce dossier contient des données ». Si vous démarrez le conteneur sans rien attacher, Docker crée un <strong>volume anonyme</strong> (un volume avec un nom aléatoire) pour ce dossier. C'est un filet de sécurité, mais un nom aléatoire est difficile à retrouver plus tard. Même si l'image contient <code>VOLUME</code>, donnez donc un volume nommé avec <code>-v</code> quand vous l'exécutez.</li>
+<li>Les fichiers qu'une commande du Dockerfile écrit dans un dossier <code>VOLUME</code> <strong>après</strong> la ligne <code>VOLUME</code> sont jetés pendant le build. Mettez <code>VOLUME</code> tard, après les commandes qui placent des fichiers dans ce dossier.</li>
+</ul>
+<p>Voici un Dockerfile complet qui déclare le dossier de données :</p>
+<div class="highlight"><span class="filename">Dockerfile (declares the data folder only)</span><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">alpine:3.20</span>
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<span class="k">COPY</span><span class="w"> </span>writer.sh<span class="w"> </span>.
+<span class="k">VOLUME</span><span class="w"> </span><span class="s">/data</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"sh"</span><span class="p">,</span><span class="w"> </span><span class="s2">"writer.sh"</span><span class="p">]</span>
+</code></pre></div>
+<p>La règle courte est donc : <strong>écrivez <code>VOLUME</code> dans le Dockerfile pour indiquer où vont les données, et attachez le vrai stockage avec <code>-v</code> (ou Compose) quand vous exécutez le conteneur.</strong></p>
+<h3 id="volumes">Volumes</h3>
+<p>Docker crée et gère le volume. On le désigne par son nom, et on n'a jamais besoin de savoir où il est stocké sur le disque.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>volume<span class="w"> </span>create<span class="w"> </span>mydata
+docker<span class="w"> </span>volume<span class="w"> </span>ls
+docker<span class="w"> </span>volume<span class="w"> </span>inspect<span class="w"> </span>mydata
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-v<span class="w"> </span>mydata:/data<span class="w"> </span>alpine
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>docker volume create mydata</code> crée un volume vide nommé <code>mydata</code>. Cette étape est facultative, car <code>docker run -v mydata:...</code> le crée s'il n'existe pas.</li>
+<li><code>docker volume ls</code> liste tous les volumes.</li>
+<li><code>docker volume inspect mydata</code> affiche les détails, dont le vrai chemin sur l'hôte (<code>Mountpoint</code>).</li>
+<li><code>docker run -d -v mydata:/data alpine</code> démarre un conteneur en arrière-plan (<code>-d</code>) et attache le volume <code>mydata</code> au dossier <code>/data</code> à l'intérieur.</li>
+</ul>
+</div>
+<p>Dans <code>-v mydata:/data</code>, la partie avant le deux-points est la <strong>source</strong> (le nom du volume) et la partie après est la <strong>cible</strong> (le dossier dans le conteneur). La règle à retenir : <strong>à gauche, c'est l'extérieur ; à droite, c'est l'intérieur.</strong></p>
+<h3 id="bind-mounts">Bind mounts</h3>
+<p>On donne un vrai chemin de la machine hôte à la place d'un nom :</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span>:/app<span class="w"> </span>-w<span class="w"> </span>/app<span class="w"> </span>alpine<span class="w"> </span>ls<span class="w"> </span>/app
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>docker run</code> crée un conteneur à partir d'une image et le démarre.</li>
+<li><code>--rm</code> supprime le conteneur quand il s'arrête.</li>
+<li><code>-v "$(pwd)":/app</code> attache un dossier de l'hôte. <code>$(pwd)</code> est le dossier actuel sur l'hôte, et <code>/app</code> est l'endroit où il apparaît dans le conteneur. La source d'un bind mount doit être un <strong>chemin absolu</strong>, et <code>$(pwd)</code> en donne un.</li>
+<li><code>-w /app</code> définit le dossier de travail (<strong>w</strong>orking directory), donc la commande s'exécute dans <code>/app</code>.</li>
+<li><code>alpine ls /app</code> est l'image, puis la commande à exécuter. Elle liste le dossier partagé.</li>
+</ul>
+</div>
+<p>Les changements faits aux fichiers sur la machine hôte apparaissent aussitôt dans le conteneur, et inversement. C'est pratique pour le développement.</p>
+<div class="admonition warning">
+<p class="admonition-title">Un bind mount peut modifier de vrais fichiers</p>
+<p>Le conteneur peut lire et écrire dans le dossier partagé, et ce sont vos vrais fichiers. Ne montez que le nécessaire, et ajoutez <code>:ro</code> (lecture seule) quand le conteneur ne doit pas le modifier : <code>-v "$(pwd)":/app:ro</code>.</p>
+</div>
+<h3 id="tmpfs">tmpfs</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--tmpfs<span class="w"> </span>/scratch<span class="w"> </span>alpine<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo hi &gt; /scratch/a.txt &amp;&amp; cat /scratch/a.txt"</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>--rm</code> supprime le conteneur quand il s'arrête.</li>
+<li><code>--tmpfs /scratch</code> fait de <code>/scratch</code> un dossier qui vit en mémoire. Rien n'est écrit sur le disque, et tout ce qu'il contient est perdu quand le conteneur s'arrête.</li>
+<li><code>alpine sh -c "..."</code> exécute une courte commande shell dans l'image <code>alpine</code>. Elle écrit <code>hi</code> dans <code>/scratch/a.txt</code> (<code>echo hi &gt; ...</code>), puis <code>&amp;&amp;</code> lance <code>cat</code> pour afficher le fichier.</li>
+</ul>
+</div>
+<h3 id="-v-ou-mount"><code>-v</code> ou <code>--mount</code> ?</h3>
+<p>Docker a deux façons d'écrire la même chose :</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-v<span class="w"> </span>mydata:/data<span class="w"> </span>alpine
+docker<span class="w"> </span>run<span class="w"> </span>--mount<span class="w"> </span><span class="nv">type</span><span class="o">=</span>volume,source<span class="o">=</span>mydata,target<span class="o">=</span>/data<span class="w"> </span>alpine
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li>Les deux commandes attachent le même volume <code>mydata</code> à <code>/data</code>.</li>
+<li><code>-v</code> est court : <code>SOURCE:TARGET</code>.</li>
+<li><code>--mount</code> est plus long mais clair, car chaque partie a un nom : <code>type</code>, <code>source</code> et <code>target</code>.</li>
+</ul>
+</div>
+<p><code>-v</code> est court. <code>--mount</code> est plus long mais clair, car chaque partie a un nom. Une différence utile : avec un bind mount, <code>-v</code> <strong>crée</strong> le dossier de l'hôte s'il manque (avec root comme propriétaire), alors que <code>--mount type=bind</code> donne une <strong>erreur</strong>, ce qui évite les fautes de frappe. Ces notes utilisent <code>-v</code> car c'est le plus courant.</p>
+<h2 id="exemple-garder-des-donnees-avec-un-volume">Exemple : garder des données avec un volume</h2>
+<p>Cet exemple montre que les données écrites dans un conteneur sont perdues quand le conteneur est supprimé, et qu'un volume les garde. À chaque exécution, le conteneur ajoute dans un fichier une ligne avec la date et l'heure actuelles. Il utilise la petite image <code>alpine</code> et le shell, donc aucun logiciel supplémentaire n'est nécessaire.</p>
+<h3 id="1-sans-volume-les-donnees-sont-perdues">1. Sans volume : les données sont perdues</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>test1<span class="w"> </span>alpine<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"date &gt;&gt; /data.txt; cat /data.txt"</span>
+docker<span class="w"> </span>rm<span class="w"> </span>test1
+docker<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>test1<span class="w"> </span>alpine<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"date &gt;&gt; /data.txt; cat /data.txt"</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>Mon Nov 23 10:00:01 UTC 2026
+test1
+Mon Nov 23 10:00:09 UTC 2026
+</code></pre></div>
+<p>La sortie a trois lignes :</p>
+<ul>
+<li>La première ligne vient de la première exécution. Le fichier <code>/data.txt</code> ne contenait que cette ligne.</li>
+<li><code>test1</code> est affiché par <code>docker rm test1</code>. Docker affiche le nom du conteneur qu'il a supprimé.</li>
+<li>La troisième ligne vient de la seconde exécution. Elle montre <strong>seulement la nouvelle date</strong>. La ligne de la première exécution n'y est pas, car elle était stockée dans le conteneur qui a été supprimé.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>docker run --name test1 ...</code> démarre un conteneur nommé <code>test1</code>.</li>
+<li><code>sh -c "..."</code> exécute une courte commande shell : <code>date &gt;&gt; /data.txt</code> ajoute la date actuelle à la fin du fichier, et <code>cat /data.txt</code> affiche le fichier.</li>
+<li>La première exécution affiche <strong>une</strong> ligne.</li>
+<li><code>docker rm test1</code> supprime le conteneur, et sa couche accessible en écriture avec lui.</li>
+<li>La seconde exécution est un tout nouveau conteneur, donc elle affiche de nouveau <strong>une</strong> ligne. La première ligne a disparu.</li>
+</ul>
+</div>
+<p>Supprimez le second conteneur avant de continuer :</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>rm<span class="w"> </span>test1
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>docker rm test1</code> supprime le second conteneur. Sans cette étape, le nom <code>test1</code> serait encore pris.</li>
+</ul>
+</div>
+<h3 id="2-avec-un-volume-les-donnees-restent">2. Avec un volume : les données restent</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>mydata:/data<span class="w"> </span>alpine<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"date &gt;&gt; /data/log.txt; cat /data/log.txt"</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>mydata:/data<span class="w"> </span>alpine<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"date &gt;&gt; /data/log.txt; cat /data/log.txt"</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output of the second run</span><pre><span></span><code>Mon Nov 23 10:00:01 UTC 2026
+Mon Nov 23 10:00:09 UTC 2026
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>--rm</code> supprime chaque conteneur dès qu'il s'arrête, donc chaque exécution est un <strong>nouveau</strong> conteneur.</li>
+<li><code>-v mydata:/data</code> attache le volume <code>mydata</code> à <code>/data</code>. Il est créé à la première exécution et réutilisé à la seconde.</li>
+<li><code>sh -c "date &gt;&gt; /data/log.txt; cat /data/log.txt"</code> ajoute la date actuelle à un fichier <strong>dans le volume</strong>, puis affiche le fichier.</li>
+</ul>
+</div>
+<p>La seconde exécution affiche <strong>deux</strong> lignes. La première ligne a été écrite par un conteneur qui n'existe plus. Les données vivaient dans le volume, pas dans le conteneur.</p>
+<h3 id="3-regarder-dans-le-volume">3. Regarder dans le volume</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>mydata:/data<span class="w"> </span>alpine<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/data
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>--rm</code> supprime le conteneur auxiliaire quand il s'arrête.</li>
+<li><code>-v mydata:/data</code> attache le volume que vous voulez regarder.</li>
+<li><code>alpine ls -l /data</code> liste les fichiers du volume avec leurs détails (<code>-l</code>).</li>
+<li>C'est la façon normale de regarder un volume : démarrer un court conteneur auxiliaire juste pour lister les fichiers.</li>
+</ul>
+</div>
+<h3 id="4-nettoyer-quand-on-est-sur">4. Nettoyer quand on est sûr</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>volume<span class="w"> </span>rm<span class="w"> </span>mydata
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>docker volume rm mydata</code> supprime le volume <code>mydata</code>.</li>
+<li>Supprimer un volume supprime ses données définitivement.</li>
+<li>Docker refuse de supprimer un volume qu'un conteneur (même arrêté) utilise encore. Supprimez d'abord ce conteneur.</li>
+</ul>
+</div>
+<h4 id="schema-les-donnees-au-fil-des-conteneurs">Schéma : les données au fil des conteneurs</h4>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_c1 as Conteneur 1
+    participant p_vol as Volume mydata
+    participant p_c2 as Conteneur 2
+    p_c1-&gt;&gt;p_vol: Écrit la ligne 1
+    p_c1-&gt;&gt;p_c1: Supprimé
+    p_c2-&gt;&gt;p_vol: Attache le même volume
+    p_vol--&gt;&gt;p_c2: La ligne 1 est toujours là
+    p_c2-&gt;&gt;p_vol: Écrit la ligne 2</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Écriture.</strong> Le premier conteneur enregistre une ligne dans le volume.</li>
+<li><strong>Supprimé.</strong> Le conteneur est supprimé, mais le volume reste.</li>
+<li><strong>Attachement.</strong> Un nouveau conteneur utilise le même nom de volume.</li>
+<li><strong>Données retrouvées.</strong> Le nouveau conteneur voit l'ancienne ligne et en ajoute une seconde.</li>
+</ol>
+</details>
+<h2 id="deux-conteneurs-un-seul-volume">Deux conteneurs, un seul volume</h2>
+<p>Un volume n'est pas réservé à un seul conteneur. <strong>Un nombre quelconque de conteneurs peuvent attacher le même volume en même temps.</strong> Ils voient tous les mêmes fichiers. Un fichier écrit par un conteneur est visible aussitôt par les autres.</p>
+<p>C'est utile, par exemple, quand un conteneur produit des fichiers (journaux, fichiers envoyés, rapports) et qu'un autre les lit ou les traite.</p>
+<h3 id="1-demarrer-un-ecrivain-et-un-lecteur">1. Démarrer un écrivain et un lecteur</h3>
+<p>Le premier conteneur écrit la date dans un fichier toutes les 2 secondes. Il tourne en arrière-plan :</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>writer<span class="w"> </span>-v<span class="w"> </span>shared:/data<span class="w"> </span>alpine<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'while true; do date &gt;&gt; /data/log.txt; sleep 2; done'</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>-d</code> exécute le conteneur en arrière-plan (<strong>d</strong>etached).</li>
+<li><code>--name writer</code> le nomme <code>writer</code>.</li>
+<li><code>-v shared:/data</code> attache le volume <code>shared</code> à <code>/data</code>. Docker crée le volume s'il n'existe pas.</li>
+<li><code>sh -c '...'</code> exécute une boucle shell : <code>while true; do ...; done</code> répète sans fin, <code>date &gt;&gt; /data/log.txt</code> ajoute la date actuelle au fichier, et <code>sleep 2</code> attend 2 secondes.</li>
+</ul>
+</div>
+<p>Un second conteneur attache le <strong>même volume</strong> et lit le fichier :</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>shared:/data<span class="w"> </span>alpine<span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">3</span><span class="w"> </span>/data/log.txt
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>Mon Nov 23 10:00:04 UTC 2026
+Mon Nov 23 10:00:06 UTC 2026
+Mon Nov 23 10:00:08 UTC 2026
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>--rm</code> supprime ce court conteneur quand il s'arrête.</li>
+<li><code>-v shared:/data</code> attache le même volume <code>shared</code>. C'est un <strong>second conteneur</strong> sur les mêmes données.</li>
+<li><code>tail -n 3 /data/log.txt</code> affiche les 3 dernières lignes du fichier.</li>
+<li>Les trois dates ont été écrites par le conteneur <code>writer</code>. Le lecteur n'a rien écrit, et il voit quand même les lignes. Relancez la commande quelques secondes plus tard et de nouvelles lignes apparaissent.</li>
+</ul>
+</div>
+<h3 id="2-mettre-le-lecteur-en-lecture-seule">2. Mettre le lecteur en lecture seule</h3>
+<p>Par défaut, chaque conteneur qui attache un volume peut <strong>écrire</strong> dedans. Ajoutez <code>:ro</code> (lecture seule) aux conteneurs qui n'ont besoin que de lire :</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span>shared:/data:ro<span class="w"> </span>alpine<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo test &gt;&gt; /data/log.txt"</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>sh: can't create /data/log.txt: Read-only file system
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>-v shared:/data:ro</code> attache le volume en <strong>lecture seule</strong>. Le <code>:ro</code> à la fin est le seul changement.</li>
+<li><code>echo test &gt;&gt; /data/log.txt</code> essaie d'ajouter une ligne au fichier. Docker refuse.</li>
+<li>Utilisez <code>:ro</code> pour chaque conteneur qui n'a pas besoin d'écrire. Cela protège les données d'un bogue ou d'une erreur dans ce conteneur.</li>
+</ul>
+</div>
+<h3 id="3-nettoyer">3. Nettoyer</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>writer
+docker<span class="w"> </span>volume<span class="w"> </span>rm<span class="w"> </span>shared
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>docker rm -f writer</code> arrête et supprime le conteneur <code>writer</code>. <code>-f</code> (force) l'arrête d'abord, car il tourne encore.</li>
+<li><code>docker volume rm shared</code> supprime le volume et ses données. Docker refuse si un conteneur utilise encore le volume, supprimez donc d'abord les conteneurs.</li>
+</ul>
+</div>
+<h3 id="a-quoi-faire-attention">À quoi faire attention</h3>
+<ul>
+<li><strong>Docker ne verrouille pas les fichiers.</strong> Si deux conteneurs écrivent dans le <strong>même fichier</strong> en même temps, le contenu peut être mélangé ou abîmé. Laissez un seul conteneur écrire dans un fichier donné, ou utilisez un programme qui gère cela (par exemple, un serveur de base de données).</li>
+<li><strong>Ne lancez jamais deux conteneurs de base de données sur le même dossier de données.</strong> Deux serveurs Postgres ou MySQL qui ouvrent les mêmes fichiers corrompent les données. Si plusieurs conteneurs ont besoin de la base, lancez <strong>un seul</strong> conteneur de base de données et laissez les autres s'y connecter par un réseau (voir l'article sur les réseaux).</li>
+<li><strong>Utilisez <code>:ro</code> pour les lecteurs.</strong> Un écrivain et plusieurs lecteurs en lecture seule, c'est le schéma le plus sûr.</li>
+<li><strong>Un volume nommé vit sur une seule machine.</strong> Les conteneurs du même hôte peuvent le partager. Les conteneurs de machines différentes (par exemple dans Swarm ou Kubernetes) ne le peuvent pas, sauf si le volume utilise un pilote de stockage réseau.</li>
+</ul>
+<h2 id="la-meme-idee-pour-un-vrai-programme">La même idée pour un vrai programme</h2>
+<p>Chaque programme fonctionne de la même façon. Seules deux choses changent : <strong>quel dossier</strong> le programme écrit, et <strong>ce que vous attachez</strong> à cet endroit. Le dossier se trouve dans la documentation de l'image (sur Docker Hub), ou dans les réglages du programme.</p>
+<table>
+<thead>
+<tr>
+<th>Programme</th>
+<th>Dossier dans le conteneur</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td><code>/var/lib/postgresql/data</code></td>
+<td><code>-v pgdata:/var/lib/postgresql/data</code></td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td><code>/var/lib/mysql</code></td>
+<td><code>-v mysqldata:/var/lib/mysql</code></td>
+</tr>
+<tr>
+<td>MongoDB</td>
+<td><code>/data/db</code></td>
+<td><code>-v mongodata:/data/db</code></td>
+</tr>
+<tr>
+<td>Une application web qui garde des fichiers envoyés</td>
+<td>le dossier d'envoi défini dans le code, par exemple <code>/app/uploads</code></td>
+<td><code>-v uploads:/app/uploads</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cas-particulier-une-base-de-donnees">Cas particulier : une base de données</h3>
+<p>Une base de données est la raison habituelle d'utiliser un volume, car ses données doivent survivre au conteneur. Postgres est montré ici. Les seules nouveautés sont l'image et le dossier.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>db<span class="w"> </span>-e<span class="w"> </span><span class="nv">POSTGRES_PASSWORD</span><span class="o">=</span>secret<span class="w"> </span>-v<span class="w"> </span>pgdata:/var/lib/postgresql/data<span class="w"> </span>postgres:16
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>-d</code> exécute en arrière-plan (<strong>d</strong>etached).</li>
+<li><code>--name db</code> nomme le conteneur <code>db</code>.</li>
+<li><code>-e POSTGRES_PASSWORD=secret</code> définit une variable d'environnement dans le conteneur. Cette image a besoin d'un mot de passe pour démarrer.</li>
+<li><code>-v pgdata:/var/lib/postgresql/data</code> attache le volume <code>pgdata</code> au dossier où Postgres garde ses fichiers.</li>
+<li><code>postgres:16</code> est l'image et sa version.</li>
+</ul>
+</div>
+<p>Supprimez le conteneur avec <code>docker rm -f db</code>, redémarrez-le avec la même commande, et les tables et les lignes sont toujours là.</p>
+<h3 id="cas-particulier-le-code-en-developpement">Cas particulier : le code en développement</h3>
+<p>Pour un programme que vous écrivez, utilisez un bind mount afin que le conteneur voie chaque changement enregistré, sans reconstruire. Voici un exemple Node.js, qui fonctionne de la même façon pour Python, PHP et d'autres :</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span>:/app<span class="w"> </span>-w<span class="w"> </span>/app<span class="w"> </span>node:22-slim<span class="w"> </span>node<span class="w"> </span>server.js
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>--rm</code> supprime le conteneur quand il s'arrête.</li>
+<li><code>-v "$(pwd)":/app</code> partage votre dossier actuel avec le conteneur sous le nom <code>/app</code>.</li>
+<li><code>-w /app</code> définit le dossier de travail sur <code>/app</code>.</li>
+<li><code>node:22-slim node server.js</code> est l'image, puis la commande. Elle exécute <code>server.js</code> avec le Node.js de l'image.</li>
+<li>Vous modifiez le fichier dans votre éditeur, relancez la commande, et le conteneur utilise la nouvelle version. Node.js n'a pas besoin d'être installé sur l'hôte.</li>
+</ul>
+</div>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Enregistrer des fichiers importants dans le conteneur.</strong> Quand vous supprimez le conteneur, les fichiers sont supprimés aussi. Attachez un volume pour les garder.</li>
+<li><strong>Attacher le volume au mauvais dossier.</strong> La partie droite de <code>-v</code> (par exemple <code>/data</code> dans <code>-v mydata:/data</code>) doit être le dossier où le programme enregistre ses fichiers. Pour Postgres, ce dossier est <code>/var/lib/postgresql/data</code>. Si vous choisissez un autre dossier, le programme enregistre quand même ses fichiers dans son propre dossier, et ces fichiers sont perdus quand le conteneur est supprimé. Le volume reste vide. Pour trouver le bon dossier, lisez la page de l'image sur Docker Hub.</li>
+<li><strong>Essayer d'écrire un bind mount dans un Dockerfile.</strong> C'est impossible. Donnez-le avec <code>-v</code> ou Compose quand vous exécutez le conteneur.</li>
+<li><strong>Utiliser seulement <code>VOLUME</code> dans le Dockerfile.</strong> Si vous exécutez le conteneur sans <code>-v</code>, Docker crée quand même un volume, mais il lui donne un long nom aléatoire comme <code>a3f9c1...</code>. Plus tard, vous ne pouvez pas savoir quel volume appartient à quel conteneur, et il est facile de le supprimer par erreur. Donnez toujours votre propre nom quand vous exécutez le conteneur, par exemple <code>-v mydata:/data</code>.</li>
+<li><strong>Lancer <code>docker system prune --volumes</code> sans réfléchir.</strong> Cela supprime les volumes inutilisés, et leurs données.</li>
+<li><strong>Erreurs de permissions sur les bind mounts.</strong> L'utilisateur dans le conteneur peut ne pas être propriétaire des fichiers sur la machine hôte. Vérifiez l'utilisateur et le propriétaire des fichiers.</li>
+<li><strong>Un volume monté cache l'ancien contenu du dossier.</strong> Pour un bind mount, le dossier de l'hôte remplace ce que l'image avait dans ce dossier. Un dossier d'hôte vide donne un dossier vide dans le conteneur. (Un <strong>volume nommé</strong> neuf et vide est différent : Docker y copie les fichiers de l'image la première fois.)</li>
+<li><strong>Pas de sauvegardes.</strong> Un volume n'est pas une sauvegarde. Copiez les données importantes ailleurs.</li>
+</ul>
+<h2 id="schemas">Schémas</h2>
+<h3 id="ou-vivent-les-donnees">Où vivent les données</h3>
+<pre class="mermaid"><code>flowchart LR
+    subgraph g_c["Conteneur"]
+        n_app["Application"]
+    end
+    n_app --- n_vol["Volume&lt;br/&gt;géré par Docker"]
+    n_app --- n_bind["Bind mount&lt;br/&gt;dossier de l'hôte"]
+    n_app --- n_tmp["tmpfs&lt;br/&gt;mémoire seulement"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Application.</strong> Le programme du conteneur lit et écrit des fichiers.</li>
+<li><strong>Volume.</strong> Docker garde les données. Elles restent après la suppression du conteneur.</li>
+<li><strong>Bind mount.</strong> Les données sont dans un dossier qu'on peut ouvrir sur la machine hôte.</li>
+<li><strong>tmpfs.</strong> Les données vivent en mémoire et sont perdues quand le conteneur s'arrête.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Les fichiers propres d'un conteneur sont perdus quand il est supprimé (pas quand il est seulement arrêté).</li>
+<li>Utilisez un <strong>volume</strong> pour les données à garder, et un <strong>bind mount</strong> pour les fichiers que l'on modifie.</li>
+<li><code>-v source:target</code> signifie <strong>extérieur:intérieur</strong>.</li>
+<li>Les volumes et les bind mounts sont attachés quand le conteneur <strong>s'exécute</strong> (<code>docker run</code> ou Compose), pas écrits dans le Dockerfile.</li>
+<li>La seule instruction de Dockerfile liée à ce sujet est <code>VOLUME</code>, qui ne fait que déclarer le dossier de données.</li>
+<li>Utilisez <code>:ro</code> quand le conteneur n'a besoin que de lire.</li>
+<li>Supprimer un volume supprime les données, soyez donc prudent avec les commandes prune.</li>
+<li>Un volume n'est pas une sauvegarde.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://docs.docker.com/engine/storage/volumes/">https://docs.docker.com/engine/storage/volumes/</a></li>
+<li><a href="https://docs.docker.com/engine/storage/bind-mounts/">https://docs.docker.com/engine/storage/bind-mounts/</a></li>
+<li><a href="https://docs.docker.com/engine/storage/tmpfs/">https://docs.docker.com/engine/storage/tmpfs/</a></li>
+<li><a href="https://docs.docker.com/reference/dockerfile/#volume">https://docs.docker.com/reference/dockerfile/#volume</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-23">2026-11-23</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

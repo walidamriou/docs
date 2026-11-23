@@ -525,6 +525,148 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الشبكات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الشبكات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الذكاء الاصطناعي
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الذكاء الاصطناعي
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../articles.html" class="md-nav__link">
         
@@ -956,12 +1098,26 @@
 <p>بعد التثبيت، <strong>افتح نافذة طرفية جديدة</strong> وتحقق:</p>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--version
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>claude</code> هو برنامج Claude Code.</li>
+<li><code>--version</code> يطبع الإصدار المثبّت ثم ينتهي. لا يبدأ جلسة.</li>
+</ul>
+</div>
 <p>ظهور رقم إصدار يعني النجاح. وإذا قالت الطرفية إن <code>claude</code> غير موجود، فمجلد التثبيت ليس ضمن <code>PATH</code>.<br />
 في صفحة استكشاف الأخطاء الرسمية قسم بعنوان "Fix your PATH".</p>
 <p>ابدأ أول جلسة داخل مشروع وسجّل الدخول عند الطلب:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>example-project
 claude
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>cd example-project</code> ينقل الطرفية إلى مجلد مشروعك. استبدل <code>example-project</code> باسم مجلدك.</li>
+<li><code>claude</code> يبدأ جلسة Claude Code في ذلك المجلد. يستطيع Claude قراءة ملفات المجلد الذي تبدأ منه.</li>
+</ul>
+</div>
 <p>عند أول تشغيل، يطلب Claude Code تسجيل الدخول. اتبع التعليمات لتسجيل الدخول بأحد الحسابات المذكورة أعلاه.</p>
 <h3 id="_7">تحقق من الإعداد</h3>
 <table>
@@ -995,6 +1151,15 @@ claude
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>hello<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>hello
 claude
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>mkdir hello</code> ينشئ مجلداً جديداً اسمه <code>hello</code>.</li>
+<li><code>&amp;&amp;</code> ينفّذ الأمر التالي فقط إذا نجح الأول.</li>
+<li><code>cd hello</code> يدخل إلى المجلد الجديد.</li>
+<li><code>claude</code> يبدأ جلسة Claude Code في هذا المجلد الفارغ.</li>
+</ul>
+</div>
 <p>بعد تشغيل <code>claude</code>، تبدو الجلسة هكذا:</p>
 <p><img alt="Claude Code بعد التشغيل: الإصدار، والنموذج والخطة، ومجلد العمل، وإشعار وضع الأذونات، ومربع الإدخال، ووضع الأذونات في الأسفل" src="../../../../dev-tools/claude-code/01-what-is-claude-code/01-what-is-claude-code-01.png" /></p>
 <p>يظهر في الأعلى الإصدار والنموذج ومجلد العمل (<code>~/Desktop/hello</code>). ينتظر مربع الإدخال في الوسط رسالة. ويعرض السطر السفلي وضع الأذونات الحالي؛ وهو هنا <strong>الوضع التلقائي (auto mode)</strong>، حيث يفحص Claude كل إجراء بحثاً عن المخاطر، وينفذ الأقل خطورة ويمنع الباقي. اضغط <code>Shift+Tab</code> للتنقل بين الأوضاع.</p>
@@ -1036,6 +1201,17 @@ Run it with that example to verify.
 <div class="highlight"><pre><span></span><code>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">'s/print/prnt/'</span><span class="w"> </span>hello.py
 python3<span class="w"> </span>hello.py<span class="w"> </span>Sam
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>sed -i.bak 's/print/prnt/' hello.py</code> يستبدل الكلمة <code>print</code> بالكلمة <code>prnt</code> في <code>hello.py</code>. هذا ينشئ الخطأ الإملائي عمداً.<ul>
+<li><code>-i.bak</code> يعدّل الملف في مكانه ويحتفظ بنسخة من الأصل باسم <code>hello.py.bak</code>.</li>
+<li><code>'s/print/prnt/'</code> هي القاعدة: <strong>s</strong>ubstitute أي استبدل <code>print</code> بـ <code>prnt</code>.</li>
+</ul>
+</li>
+<li><code>python3 hello.py Sam</code> يشغّل البرنامج بالاسم <code>Sam</code>. ينهار الآن بسبب الخطأ.</li>
+</ul>
+</div>
 <p>يتعطل البرنامج الآن:</p>
 <div class="highlight"><span class="filename">المخرجات</span><pre><span></span><code>Traceback (most recent call last):
   File "hello.py", line 4, in &lt;module&gt;
@@ -1060,11 +1236,25 @@ The fix is to change line 4 back to print(f"Hello, {name}!"). I haven't made it,
 <p>يعرض Claude الـ diff: كلمة واحدة تتغير من <code>prnt</code> إلى <code>print</code>. اقرأه قبل الموافقة. ثم تحقق بنفسك:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>hello.py<span class="w"> </span>Willy
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>python3 hello.py Willy</code> يشغّل البرنامج من جديد بالاسم <code>Willy</code>.</li>
+<li>شغّله بنفسك ولا تكتفِ بتقرير Claude. رؤية المخرج الصحيح هي التحقق المستقل.</li>
+</ul>
+</div>
 <div class="highlight"><span class="filename">المخرجات</span><pre><span></span><code>Hello, Willy!
 </code></pre></div>
 <p>احذف ملف النسخة الاحتياطية الذي أنشأه أمر الخطأ الإملائي (اختياري):</p>
 <div class="highlight"><pre><span></span><code>rm<span class="w"> </span>hello.py.bak
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>rm hello.py.bak</code> يحذف ملف النسخة الاحتياطية الذي أنشأه <code>sed -i.bak</code>.</li>
+<li><code>rm</code> يحذف نهائياً وبلا سلة محذوفات. تحقق من اسم الملف قبل تنفيذه.</li>
+</ul>
+</div>
 <p>تنطبق العادات الأربع نفسها على أي مهمة:<br />
 حدد هدفاً واضحاً -&gt; وفّر طريقة لفحص النتيجة -&gt; اقرأ كل تغيير قبل الموافقة عليه -&gt; تأكد من النتيجة بشكل مستقل.</p>
 <h2 id="_9">أخطاء شائعة</h2>
@@ -1154,7 +1344,7 @@ sequenceDiagram
 <li><a href="https://code.claude.com/docs/en/how-claude-code-works">https://code.claude.com/docs/en/how-claude-code-works</a></li>
 <li><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></li>
 </ul>
-<p class="last-updated">آخر تحديث: <time datetime="2026-11-22">2026-11-22</time></p>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-23">2026-11-23</time></p>
 
 
 

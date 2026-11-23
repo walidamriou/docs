@@ -1,0 +1,1388 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>01 - What Docker is and when to use it - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-what-docker-is-and-when-to-use-it" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 - What Docker is and when to use it
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Artificial Intelligence
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-docker-solves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem Docker solves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-main-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The main words
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#container-or-virtual-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Container or virtual machine?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Container or virtual machine?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-virtual-machine-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a virtual machine works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-container-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a container works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#side-by-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side by side
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comparison
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-this-means-in-practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this means in practice
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#should-i-use-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Should I use Docker?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-and-set-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install and set up
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-run-a-web-server-in-one-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: run a web server in one command
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example: run a web server in one command">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-start-the-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Start the container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-look-at-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Look at it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-remove-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Remove it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-dockerfile-to-containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Dockerfile to containers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-on-docker-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens on docker run
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="01-what-docker-is-and-when-to-use-it">01 - What Docker is and when to use it</h1>
+<p>Docker runs a program in a small, closed box called a container. The box holds the program and everything it needs, so it runs the same on a laptop, on a teammate's machine, and on a server. These notes explains the main ideas and when Docker is the right tool.</p>
+<h3 id="the-problem-docker-solves">The problem Docker solves</h3>
+<p>"It works on my machine" is the classic problem. A program needs a certain language version, certain libraries, and certain settings. Another machine has different ones, and the program breaks. Docker packs the program together with its needs, so the machine matters much less.</p>
+<h3 id="the-main-words">The main words</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning for a beginner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Image</strong></td>
+<td>A read-only package, the program, its libraries, and a minimal file system. Like a recipe that never changes.</td>
+</tr>
+<tr>
+<td><strong>Container</strong></td>
+<td>A running copy of an image. Like a dish made from the recipe. Many can be started from one image.</td>
+</tr>
+<tr>
+<td><strong>Dockerfile</strong></td>
+<td>A text file with the steps to build an image.</td>
+</tr>
+<tr>
+<td><strong>Registry</strong></td>
+<td>A place that stores images, for example Docker Hub. Images are <em>pulled</em> from it and <em>pushed</em> to it.</td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Storage that lives outside the container, so data survives when the container is removed.</td>
+</tr>
+<tr>
+<td><strong>Docker Engine</strong></td>
+<td>The background service (the <em>daemon</em>) that builds images and runs containers.</td>
+</tr>
+<tr>
+<td><strong>Docker Compose</strong></td>
+<td>A tool that starts several containers together from one file.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="container-or-virtual-machine">Container or virtual machine?</h3>
+<p>Both isolate a program from the rest of the machine, but they do it at different levels. A virtual machine (VM) isolates at the <strong>hardware</strong> level. A container isolates at the <strong>operating system</strong> level.</p>
+<h4 id="how-a-virtual-machine-works">How a virtual machine works</h4>
+<p>A program called a <strong>hypervisor</strong> (for example KVM, VMware or Hyper-V) divides the real hardware into fake hardware: virtual CPUs, memory and disks. Each VM installs a <strong>complete guest operating system</strong> on that fake hardware, with its own kernel, drivers and system services. The program runs on top of that guest system.</p>
+<ul>
+<li>Each VM boots like a real computer, so starting takes from several seconds to minutes.</li>
+<li>Each VM reserves memory and disk for a whole operating system, even when idle.</li>
+<li>The isolation is strong, because VMs share only the hypervisor and the hardware.</li>
+</ul>
+<h4 id="how-a-container-works">How a container works</h4>
+<p>A container has <strong>no guest operating system and no kernel of its own</strong>. All containers on a machine share the one kernel of the host. A container is an ordinary process (or a few processes) that the kernel isolates with two Linux features:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Namespaces</strong></td>
+<td>Give a process its own private view of the system: its own process list, network, host name, mounted file systems and users. Inside the container, the program thinks it is alone on the machine.</td>
+</tr>
+<tr>
+<td><strong>Control groups (cgroups)</strong></td>
+<td>Limit and measure what the process may use: CPU, memory, disk speed and number of processes. A container that eats too much memory is stopped without harming the others.</td>
+</tr>
+<tr>
+<td><strong>Layered file system</strong></td>
+<td>The image layers are stacked and shown as one file system. A thin writable layer on top holds the container's own changes. Many containers can share the same image layers on disk.</td>
+</tr>
+</tbody>
+</table>
+<p>Because a container is only a process with limits and a private view, it starts in a fraction of a second and uses memory only for the program itself.</p>
+<div class="admonition note">
+<p class="admonition-title">Docker on macOS and Windows</p>
+<p>Containers need a Linux kernel. On Linux, Docker uses the kernel of the host directly. On macOS and Windows, Docker Desktop quietly runs <strong>one small Linux VM</strong>, and all containers share that VM's kernel. So containers are not a replacement for VMs everywhere. They often run inside one.</p>
+</div>
+<h4 id="side-by-side">Side by side</h4>
+<pre class="mermaid"><code>flowchart TB
+    subgraph g_vm["Virtual machines"]
+        direction TB
+        n_va["App A&lt;br/&gt;+ libraries"] --&gt; n_ga["Guest OS A&lt;br/&gt;own kernel"]
+        n_vb["App B&lt;br/&gt;+ libraries"] --&gt; n_gb["Guest OS B&lt;br/&gt;own kernel"]
+        n_ga --&gt; n_hyp["Hypervisor"]
+        n_gb --&gt; n_hyp
+        n_hyp --&gt; n_hw1["Host hardware"]
+    end
+    subgraph g_ct["Containers"]
+        direction TB
+        n_ca["App A&lt;br/&gt;+ libraries"] --&gt; n_eng["Docker Engine"]
+        n_cb["App B&lt;br/&gt;+ libraries"] --&gt; n_eng
+        n_eng --&gt; n_hos["Host OS&lt;br/&gt;one shared kernel"]
+        n_hos --&gt; n_hw2["Host hardware"]
+    end</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>VM apps.</strong> Each app sits on its own guest operating system.</li>
+<li><strong>Guest OS.</strong> Every VM carries a full kernel, so each one is large.</li>
+<li><strong>Hypervisor.</strong> It shares the real hardware between the VMs.</li>
+<li><strong>Container apps.</strong> Each app brings only its own libraries and files.</li>
+<li><strong>Docker Engine.</strong> It asks the host kernel to isolate each container.</li>
+<li><strong>Shared kernel.</strong> All containers use the same kernel, so they stay small and fast.</li>
+</ol>
+</details>
+<h4 id="comparison">Comparison</h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Container</th>
+<th>Virtual machine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Isolation level</strong></td>
+<td>Operating system (namespaces and cgroups)</td>
+<td>Hardware (hypervisor)</td>
+</tr>
+<tr>
+<td><strong>Kernel</strong></td>
+<td>Shared with the host</td>
+<td>Its own kernel per VM</td>
+</tr>
+<tr>
+<td><strong>Contains</strong></td>
+<td>The program, its libraries and files</td>
+<td>A full operating system plus the program</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Megabytes to a few hundred megabytes</td>
+<td>Gigabytes</td>
+</tr>
+<tr>
+<td><strong>Start time</strong></td>
+<td>A second or less</td>
+<td>Often tens of seconds to minutes</td>
+</tr>
+<tr>
+<td><strong>Memory use</strong></td>
+<td>Only what the program uses</td>
+<td>A whole operating system per VM</td>
+</tr>
+<tr>
+<td><strong>Density</strong></td>
+<td>Dozens or hundreds on one machine</td>
+<td>A few to a few dozen</td>
+</tr>
+<tr>
+<td><strong>Operating system</strong></td>
+<td>Same kernel family as the host (Linux containers need a Linux kernel)</td>
+<td>Any operating system, for example Windows on a Linux host</td>
+</tr>
+<tr>
+<td><strong>Security boundary</strong></td>
+<td>Good, but a kernel bug can affect every container</td>
+<td>Stronger, because an attacker must also escape the hypervisor</td>
+</tr>
+<tr>
+<td><strong>Changes and updates</strong></td>
+<td>Build a new image and replace the container</td>
+<td>Patch or snapshot the running system</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>Apps, services, build jobs, tests</td>
+<td>Full systems, other operating systems, strict separation</td>
+</tr>
+</tbody>
+</table>
+<h4 id="what-this-means-in-practice">What this means in practice</h4>
+<ul>
+<li><strong>Speed and size.</strong> An image of a small web service can be tens of megabytes. A VM image with a full system is many gigabytes. Starting 20 containers for a test is quick. Starting 20 VMs is slow.</li>
+<li><strong>Disposable by design.</strong> A container is made to be thrown away and recreated from its image. A VM is usually kept for months and patched.</li>
+<li><strong>Different kernel needed.</strong> A Linux container cannot run a Windows program on a Linux kernel. A VM can.</li>
+<li><strong>Untrusted code.</strong> For code from strangers, containers alone are a weaker wall than a VM, because they share the kernel. Strong setups add extra layers, such as running containers inside VMs or using sandboxed runtimes like gVisor or Kata Containers.</li>
+<li><strong>They work together.</strong> Most clouds run containers <strong>inside</strong> VMs. The VM gives the hard security wall, and the containers give fast, light packaging.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">A container is not a security sandbox by default</p>
+<p>A container shares the host kernel. Running a container as root, using <code>--privileged</code>, or mounting the Docker socket weakens the wall a lot. Treat a container as a convenient way to package and separate programs, not as a safe place to run hostile code.</p>
+</div>
+<h3 id="should-i-use-docker">Should I use Docker?</h3>
+<pre class="mermaid"><code>flowchart TD
+    Q["I want to run my program"] --&gt; A{"Does it need a&lt;br/&gt;specific setup?"}
+    A --&gt;|no| B["Run it directly"]
+    A --&gt;|yes| C{"Must others run it&lt;br/&gt;the same way?"}
+    C --&gt;|yes| D["Use Docker"]
+    C --&gt;|no| E{"Need a database or&lt;br/&gt;other service to test?"}
+    E --&gt;|yes| D
+    E --&gt;|no| B</code></pre>
+<h2 id="install-and-set-up">Install and set up</h2>
+<p>Install Docker Desktop (Windows, macOS, Linux) or Docker Engine (Linux). Then check it:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>--version
+docker<span class="w"> </span>run<span class="w"> </span>hello-world
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>docker --version</code> prints the installed Docker version. If it prints a version, Docker is installed.</li>
+<li><code>docker run hello-world</code> downloads a tiny test image and runs it. It prints a short message and exits. If the message appears, Docker can pull images and run containers.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Check the latest requirements</p>
+<p>Install steps and system requirements change. Follow the <a href="https://docs.docker.com/get-started/get-docker/">official install guide</a>.</p>
+</div>
+<h2 id="example-run-a-web-server-in-one-command">Example: run a web server in one command</h2>
+<h3 id="1-start-the-container">1. Start the container</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>--name<span class="w"> </span>web<span class="w"> </span>nginx
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>Unable to find image 'nginx:latest' locally
+latest: Pulling from library/nginx
+...
+3f1c2a7e9b1d...
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>docker run</code> creates a container from an image and starts it.</li>
+<li><code>-d</code> runs it in the background (<strong>d</strong>etached), so the terminal stays free.</li>
+<li><code>-p 8080:80</code> connects port <code>8080</code> on your machine to port <code>80</code> inside the container. Left is outside, right is inside.</li>
+<li><code>--name web</code> gives the container the name <code>web</code>, so you can use the name in later commands.</li>
+<li><code>nginx</code> is the image to run. Docker did not find it on the local machine, so it pulled it from Docker Hub first (see the output above).</li>
+</ul>
+</div>
+<h3 id="2-look-at-it">2. Look at it</h3>
+<p>Open <code>http://localhost:8080</code> in a browser. The nginx welcome page appears. Check the container:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>CONTAINER ID   IMAGE   COMMAND   STATUS         PORTS                  NAMES
+3f1c2a7e9b1d   nginx   ...       Up 10 seconds  0.0.0.0:8080-&gt;80/tcp   web
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>docker ps</code> lists the containers that are <strong>running</strong> now.</li>
+<li>Add <code>-a</code> (<code>docker ps -a</code>) to also see stopped ones.</li>
+<li>The columns are the container ID, the image, the command, the status, the ports and the name.</li>
+</ul>
+</div>
+<h3 id="3-remove-it">3. Remove it</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>web
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>docker rm</code> removes a container.</li>
+<li><code>-f</code> (force) stops the container first if it is still running.</li>
+<li><code>web</code> is the container name from step 1.</li>
+</ul>
+</div>
+<p>The server is gone, and nothing was installed on the host machine. That is the habit to learn: start a tool, use it, throw it away.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Thinking a container is a VM.</strong> A container is one program with its files. Do not treat it like a small server that is logged into and change by hand.</li>
+<li><strong>Keeping data inside the container.</strong> When the container is removed, its data is lost. Use a volume for anything that must be kept.</li>
+<li><strong>Using Docker when it is not needed.</strong> A tiny script with no special setup does not need a container.</li>
+<li><strong>Confusing image and container.</strong> The image is the fixed package. The container is a running copy. Changing a container does not change the image.</li>
+</ul>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="from-dockerfile-to-containers">From Dockerfile to containers</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_df["Dockerfile"] --&gt;|docker build| n_img["Image"]
+    n_img --&gt;|docker push| n_reg["Registry"]
+    n_reg --&gt;|docker pull| n_img2["Image on&lt;br/&gt;another machine"]
+    n_img --&gt;|docker run| n_c1["Container 1"]
+    n_img --&gt;|docker run| n_c2["Container 2"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Dockerfile.</strong> The text file with the build steps.</li>
+<li><strong>Image.</strong> The result of <code>docker build</code>. It never changes after that.</li>
+<li><strong>Registry.</strong> The image is pushed so others can get it.</li>
+<li><strong>Pull.</strong> Another machine downloads the same image.</li>
+<li><strong>Containers.</strong> Each <code>docker run</code> starts a new container from the image.</li>
+</ol>
+</details>
+<h3 id="what-happens-on-docker-run">What happens on <code>docker run</code></h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_you as Developer
+    participant p_cli as docker CLI
+    participant p_eng as Docker Engine
+    participant p_reg as Registry
+    p_you-&gt;&gt;p_cli: docker run nginx
+    p_cli-&gt;&gt;p_eng: Create and start a container
+    p_eng-&gt;&gt;p_reg: Pull nginx if missing
+    p_reg--&gt;&gt;p_eng: Image layers
+    p_eng--&gt;&gt;p_you: Container running</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Command.</strong> <code>docker run nginx</code> is typed.</li>
+<li><strong>Request.</strong> The CLI asks the Engine to create and start a container.</li>
+<li><strong>Pull.</strong> If the image is not on the local machine, the Engine downloads it.</li>
+<li><strong>Layers.</strong> The registry sends the image in layers.</li>
+<li><strong>Running.</strong> The container starts and is ready to use.</li>
+</ol>
+</details>
+<h2 id="so">So ...</h2>
+<ul>
+<li>Docker packs a program with everything it needs into an image.</li>
+<li>A container is a running copy of an image, and it is easy to remove and recreate.</li>
+<li>Containers share the host kernel, so they are lighter than VMs.</li>
+<li>Data inside a container is lost when the container is removed, so use volumes.</li>
+<li>Use Docker when the setup matters or when others must run the same thing.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://docs.docker.com/get-started/docker-overview/">https://docs.docker.com/get-started/docker-overview/</a></li>
+<li><a href="https://docs.docker.com/get-started/get-docker/">https://docs.docker.com/get-started/get-docker/</a></li>
+<li><a href="https://docs.docker.com/reference/cli/docker/">https://docs.docker.com/reference/cli/docker/</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-23">2026-11-23</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

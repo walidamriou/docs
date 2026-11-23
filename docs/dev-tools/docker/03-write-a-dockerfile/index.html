@@ -1,0 +1,1751 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>03 - Write a Dockerfile - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#03-write-a-dockerfile" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              03 - Write a Dockerfile
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Artificial Intelligence
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#the-main-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The main instructions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layers-and-the-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers and the cache
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Layers and the cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-layers-and-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: layers and cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-dockerignore-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The .dockerignore file
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The .dockerignore file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagram-from-files-to-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagram: from files to image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-think-before-writing-a-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to think before writing a container
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How to think before writing a container">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-six-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The six questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inputs-where-things-come-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inputs: where things come in
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outputs-where-things-go-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outputs: where things go out
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#think-in-roles-not-in-one-big-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Think in roles, not in one big container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ideas-for-a-big-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ideas for a big project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-in-a-big-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles in a big project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-package-a-small-nodejs-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: package a small Node.js app
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example: package a small Node.js app">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-the-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-the-dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The Dockerfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-build-and-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Build and run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-change-the-code-and-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Change the code and rebuild
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#containers-that-are-not-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containers that are not apps
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Containers that are not apps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-different-from-an-app-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is different from an app container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-plan-a-tool-or-build-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to plan a tool or build container
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firmware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firmware
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linux-distribution-kernel-or-root-file-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux distribution, kernel or root file system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-single-tool-linter-converter-document-builder-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A single tool (linter, converter, document builder, scanner)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-uses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other uses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#things-everyone-should-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Things everyone should know
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#roles-in-a-firmware-or-distro-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles in a firmware or distro project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="03-write-a-dockerfile">03 - Write a Dockerfile</h1>
+<p>A Dockerfile is a recipe or a list of steps that Docker follows to build an image. These notes cover the main instructions, how the order of these steps makes builds fast or slow, and how to plan a container before you write it. A small Node.js app shows the steps in practice. The last part applies the same ideas to heavy build jobs, such as compiling firmware or building a Linux distribution, where the container is a clean build machine and not the product.</p>
+<h3 id="the-main-instructions">The main instructions</h3>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FROM</code></td>
+<td>The base image to start from, for example <code>node:22-slim</code></td>
+</tr>
+<tr>
+<td><code>WORKDIR</code></td>
+<td>The folder inside the image where the next commands run</td>
+</tr>
+<tr>
+<td><code>COPY</code></td>
+<td>Copies files from the project into the image</td>
+</tr>
+<tr>
+<td><code>RUN</code></td>
+<td>Runs a command while building (install packages, compile)</td>
+</tr>
+<tr>
+<td><code>ENV</code></td>
+<td>Sets an environment variable</td>
+</tr>
+<tr>
+<td><code>EXPOSE</code></td>
+<td>Notes which port the app listens on (it does not open it)</td>
+</tr>
+<tr>
+<td><code>USER</code></td>
+<td>The user that runs the app (avoid root)</td>
+</tr>
+<tr>
+<td><code>CMD</code></td>
+<td>The command that starts when the container starts</td>
+</tr>
+<tr>
+<td><code>ENTRYPOINT</code></td>
+<td>A fixed command, where <code>CMD</code> gives default arguments</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layers-and-the-cache">Layers and the cache</h3>
+<p>Each instruction makes a <strong>layer</strong>. Docker saves layers and reuses them when nothing changed. When one layer changes, every layer after it is rebuilt.</p>
+<p>So put things that change rarely <strong>first</strong> (install libraries), and things that change often <strong>last</strong> (source code).</p>
+<h4 id="diagram-layers-and-cache">Diagram: layers and cache</h4>
+<pre class="mermaid"><code>flowchart TD
+    n_l1["FROM node:22-slim&lt;br/&gt;rarely changes"] --&gt; n_l2["COPY package.json"]
+    n_l2 --&gt; n_l3["RUN npm install&lt;br/&gt;slow, cached"]
+    n_l3 --&gt; n_l4["COPY . .&lt;br/&gt;changes often"]
+    n_l4 --&gt; n_l5["CMD"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Base.</strong> Changes rarely, so it is almost always cached.</li>
+<li><strong>Package file.</strong> Changes only when a library is added.</li>
+<li><strong>Install.</strong> The slowest step. It is reused while the package file is the same.</li>
+<li><strong>Source code.</strong> Changes all the time, so it comes late.</li>
+<li><strong>Start command.</strong> The last layer.</li>
+</ol>
+</details>
+<h3 id="the-dockerignore-file">The <code>.dockerignore</code> file</h3>
+<p>Create a <code>.dockerignore</code> file next to the Dockerfile. It lists files that must not be sent to the build:</p>
+<div class="highlight"><span class="filename">.dockerignore</span><pre><span></span><code>node_modules
+.git
+.env
+*.log
+</code></pre></div>
+<p>This makes builds faster and keeps secrets out of the image.</p>
+<h4 id="diagram-from-files-to-image">Diagram: from files to image</h4>
+<pre class="mermaid"><code>flowchart LR
+    n_src["Project"] --&gt; n_ign[".dockerignore&lt;br/&gt;filters files"]
+    n_ign --&gt; n_build["docker build"]
+    n_df["Dockerfile"] --&gt; n_build
+    n_build --&gt; n_img["Image with&lt;br/&gt;layers"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Project.</strong> The code and the Dockerfile are in one folder.</li>
+<li><strong>Filter.</strong> <code>.dockerignore</code> removes files that must not be in the build.</li>
+<li><strong>Build.</strong> Docker runs each instruction of the Dockerfile.</li>
+<li><strong>Image.</strong> The result is an image made of layers.</li>
+</ol>
+</details>
+<h3 id="how-to-think-before-writing-a-container">How to think before writing a container</h3>
+<p>Before writing the first line of a Dockerfile, think of the container as a <strong>function</strong> (something goes in, the container does one job, and something comes out). If the inputs, the output and the job are clear, the Dockerfile is easy to write. If they are vague, the container becomes a messy box that does everything.</p>
+<h4 id="the-six-questions">The six questions</h4>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What to decide</th>
+<th>Where it shows in Docker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. What is the one job?</strong></td>
+<td>Build the app, run tests, serve the app, or process data. Write it in one sentence.</td>
+<td>The <code>CMD</code> or <code>ENTRYPOINT</code></td>
+</tr>
+<tr>
+<td><strong>2. What goes in?</strong></td>
+<td>Source code, config, secrets, data files, network requests</td>
+<td><code>COPY</code>, <code>-v</code>, <code>-e</code>, <code>--env-file</code>, secrets, <code>-p</code></td>
+</tr>
+<tr>
+<td><strong>3. What comes out?</strong></td>
+<td>A built file, a test report, a web response, logs, a database change</td>
+<td>A mounted folder, a published port, stdout, an exit code</td>
+</tr>
+<tr>
+<td><strong>4. What must it have installed?</strong></td>
+<td>The exact tools, language version and system libraries for the job, and nothing more</td>
+<td><code>FROM</code> and <code>RUN</code></td>
+</tr>
+<tr>
+<td><strong>5. What must survive?</strong></td>
+<td>Anything that must exist after the container is removed</td>
+<td>Volumes, or an output folder on the host</td>
+</tr>
+<tr>
+<td><strong>6. Who does it talk to?</strong></td>
+<td>Other containers, a database, the internet, or nothing</td>
+<td>Networks and ports</td>
+</tr>
+</tbody>
+</table>
+<h4 id="inputs-where-things-come-in">Inputs: where things come in</h4>
+<table>
+<thead>
+<tr>
+<th>Kind of input</th>
+<th>Good way to give it</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Files that rarely change</strong> (dependency lists)</td>
+<td><code>COPY</code> into the image</td>
+<td>They become cached layers</td>
+</tr>
+<tr>
+<td><strong>Source code</strong></td>
+<td><code>COPY</code> for a build, or a bind mount (<code>-v</code>) while developing</td>
+<td>A bind mount shows changes at once</td>
+</tr>
+<tr>
+<td><strong>Settings</strong> (URLs, modes, ports)</td>
+<td>Environment variables (<code>-e</code>)</td>
+<td>The same image works in every place</td>
+</tr>
+<tr>
+<td><strong>Secrets</strong> (passwords, tokens)</td>
+<td>Run-time secrets or env files, never <code>COPY</code></td>
+<td>Anything in a layer can be read later</td>
+</tr>
+<tr>
+<td><strong>Data to process</strong></td>
+<td>A read-only mount (<code>-v data:/in:ro</code>)</td>
+<td>The container cannot damage the source</td>
+</tr>
+<tr>
+<td><strong>Arguments for one run</strong></td>
+<td>The command or <code>CMD</code> arguments</td>
+<td>The same image does different jobs</td>
+</tr>
+</tbody>
+</table>
+<h4 id="outputs-where-things-go-out">Outputs: where things go out</h4>
+<table>
+<thead>
+<tr>
+<th>Kind of output</th>
+<th>Good way to take it</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Built files</strong> (a binary, a website bundle)</td>
+<td>A mounted output folder, or <code>COPY --from</code> into another image</td>
+<td>The result outlives the container</td>
+</tr>
+<tr>
+<td><strong>Test results</strong></td>
+<td>An exit code (0 means pass) plus a report in a mounted folder</td>
+<td>A pipeline can read the exit code</td>
+</tr>
+<tr>
+<td><strong>A running service</strong></td>
+<td>A published port and a health check</td>
+<td>Others can call it and check it</td>
+</tr>
+<tr>
+<td><strong>Logs</strong></td>
+<td>Print to standard output and standard error</td>
+<td><code>docker logs</code> and log tools read them</td>
+</tr>
+<tr>
+<td><strong>State and data</strong></td>
+<td>A volume</td>
+<td>It survives the container</td>
+</tr>
+<tr>
+<td><strong>A finished product</strong></td>
+<td>An image pushed to a registry</td>
+<td>The image itself is the output</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">A good rule</p>
+<p>The container should not need hand-made changes inside it. Everything it needs goes in through the build or the run command, and everything it makes goes out through a defined place.</p>
+</div>
+<h4 id="think-in-roles-not-in-one-big-container">Think in roles, not in one big container</h4>
+<p>A big project is almost never one container. It is many containers, and each one has a role:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Job</th>
+<th>Input</th>
+<th>Output</th>
+<th>Lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Build</strong></td>
+<td>Compile and bundle the code</td>
+<td>Source code</td>
+<td>A binary or a bundle</td>
+<td>Short, thrown away</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Run unit and integration tests</td>
+<td>Source code, test data</td>
+<td>Exit code, report</td>
+<td>Short, thrown away</td>
+</tr>
+<tr>
+<td><strong>Runtime</strong></td>
+<td>Serve the app in production</td>
+<td>The build output, settings</td>
+<td>Responses, logs</td>
+<td>Long, replaced on updates</td>
+</tr>
+<tr>
+<td><strong>Development</strong></td>
+<td>Run the app while coding</td>
+<td>A bind-mounted source folder</td>
+<td>A running app with live reload</td>
+<td>Long, local only</td>
+</tr>
+<tr>
+<td><strong>Tool</strong></td>
+<td>A one-off job such as a database migration or a linter</td>
+<td>Arguments, a mounted folder</td>
+<td>Changes or a report</td>
+<td>One run, then removed</td>
+</tr>
+<tr>
+<td><strong>Worker</strong></td>
+<td>Process background jobs</td>
+<td>A queue</td>
+<td>Results in a database or a queue</td>
+<td>Long, can be scaled up</td>
+</tr>
+<tr>
+<td><strong>Data service</strong></td>
+<td>A database, a cache, a queue</td>
+<td>Settings, a volume</td>
+<td>Answers to queries</td>
+<td>Long, has a volume</td>
+</tr>
+</tbody>
+</table>
+<p>One image can serve several roles with <strong>stages</strong> in one Dockerfile (a <code>build</code> stage, a <code>test</code> stage and a <code>runtime</code> stage). Each stage has its own small job.</p>
+<h4 id="ideas-for-a-big-project">Ideas for a big project</h4>
+<p>Take a project with a web front end, an API, a worker and a database. Think about it step by step:</p>
+<ol>
+<li><strong>Draw the system first.</strong> List the parts and the arrows between them: who calls whom, who stores what. One box becomes one container, or one stage.</li>
+<li><strong>Give each part one job and one owner.</strong> The API serves requests. The worker processes jobs. They are different containers, so each one can be updated and scaled alone.</li>
+<li><strong>Separate build from run.</strong> Build tools (compilers, package managers, test tools) belong in a build stage. The final image holds only what is needed to run.</li>
+<li><strong>Make the image the unit of delivery.</strong> The same image goes through test, staging and production. Only the settings change, and they come in from outside.</li>
+<li><strong>Make containers stateless.</strong> Keep state in volumes or in a database service. Then any container can be killed and replaced at any time.</li>
+<li><strong>Treat settings as input.</strong> URLs, keys and feature flags come from environment variables or secrets. Never bake them into the image.</li>
+<li><strong>Define "healthy".</strong> Add a health check and make the app log to standard output, so the system can see its state.</li>
+<li><strong>Plan the failure.</strong> Decide what happens when the container is killed, restarted or run twice. A good container survives all three.</li>
+<li><strong>Keep one source of truth for versions.</strong> Pin the base image, the language version and the dependency lock file, so every build gives the same result.</li>
+<li><strong>Share what repeats.</strong> Use one shared base stage for what many services need (a language runtime, system certificates), and build the specific parts on top.</li>
+<li><strong>Make it small to move.</strong> A small image is pulled faster in a pipeline and has fewer places for security problems.</li>
+<li><strong>Test the container as a user would.</strong> Run the final image, call its port, read its output, check its exit code. The container is the thing that ships, so the container is the thing to test.</li>
+</ol>
+<p>Questions to ask for each container in the project:</p>
+<ul>
+<li>If it is deleted now, what is lost? (If the answer is "data", it needs a volume.)</li>
+<li>Can it start with no manual step after <code>docker run</code>?</li>
+<li>Can two copies run side by side without conflict?</li>
+<li>Does it stop cleanly when it receives a stop signal?</li>
+<li>Can a new team member build and run it with one command?</li>
+</ul>
+<h4 id="roles-in-a-big-project">Roles in a big project</h4>
+<pre class="mermaid"><code>flowchart LR
+    n_src["Source code"] --&gt; n_build["Build stage&lt;br/&gt;compile, bundle"]
+    n_build --&gt; n_test["Test stage&lt;br/&gt;exit code, report"]
+    n_build --&gt; n_run["Runtime image&lt;br/&gt;app only"]
+    n_run --&gt; n_reg["Registry"]
+    n_reg --&gt; n_api["api&lt;br/&gt;container"]
+    n_reg --&gt; n_wrk["worker&lt;br/&gt;container"]
+    n_api --&gt; n_db["database&lt;br/&gt;container + volume"]
+    n_wrk --&gt; n_db
+    n_env["Settings and secrets"] -.-&gt;|from outside| n_api
+    n_env -.-&gt;|from outside| n_wrk</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Source code.</strong> The input of the whole chain.</li>
+<li><strong>Build stage.</strong> Turns the code into a binary or a bundle. Build tools stay here.</li>
+<li><strong>Test stage.</strong> Runs the checks. The exit code decides if the chain goes on.</li>
+<li><strong>Runtime image.</strong> Holds only what is needed to run the app.</li>
+<li><strong>Registry.</strong> The image is the delivered product, and every environment pulls the same one.</li>
+<li><strong>Api and worker.</strong> Two containers with two jobs, made from the same image or from two images.</li>
+<li><strong>Database and volume.</strong> The state lives here, not in the other containers.</li>
+<li><strong>Settings and secrets.</strong> They enter from outside at run time, so the image never changes between environments.</li>
+</ol>
+</details>
+<h2 id="example-package-a-small-nodejs-app">Example: package a small Node.js app</h2>
+<h3 id="1-the-app">1. The app</h3>
+<div class="highlight"><span class="filename">server.js</span><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">http</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">require</span><span class="p">(</span><span class="s2">"http"</span><span class="p">);</span>
+<span class="nx">http</span><span class="p">.</span><span class="nx">createServer</span><span class="p">((</span><span class="nx">req</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">end</span><span class="p">(</span><span class="s2">"Hello from Docker\n"</span><span class="p">)).</span><span class="nx">listen</span><span class="p">(</span><span class="mf">3000</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">package.json</span><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hello"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span><span class="w"> </span><span class="nt">"scripts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node server.js"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<h3 id="2-the-dockerfile">2. The Dockerfile</h3>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">node:22-slim</span>
+<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<span class="k">COPY</span><span class="w"> </span>package*.json<span class="w"> </span>./
+<span class="k">RUN</span><span class="w"> </span>npm<span class="w"> </span>install<span class="w"> </span>--omit<span class="o">=</span>dev
+<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
+<span class="k">USER</span><span class="w"> </span><span class="s">node</span>
+<span class="k">EXPOSE</span><span class="w"> </span><span class="s">3000</span>
+<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"npm"</span><span class="p">,</span><span class="w"> </span><span class="s2">"start"</span><span class="p">]</span>
+</code></pre></div>
+<p>The <code>package.json</code> is copied and installed <strong>before</strong> the rest of the code. When only <code>server.js</code> changes, Docker reuses the slow install layer.</p>
+<h3 id="3-build-and-run">3. Build and run</h3>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>hello:1.0<span class="w"> </span>.
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">3000</span>:3000<span class="w"> </span>hello:1.0
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code> =&gt; [4/5] RUN npm install --omit=dev      0.9s
+ =&gt; exporting to image                    0.1s
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>docker build</code> builds an image from a Dockerfile.</li>
+<li><code>-t hello:1.0</code> gives the image a name and a tag (<code>hello</code> and <code>1.0</code>).</li>
+<li>The dot <code>.</code> at the end is the <strong>build context</strong>, the folder sent to Docker. Docker looks for the <code>Dockerfile</code> in it.</li>
+<li><code>docker run</code> starts a container from the new image.</li>
+<li><code>--rm</code> removes the container when it stops.</li>
+<li><code>-p 3000:3000</code> connects port <code>3000</code> on your machine to port <code>3000</code> in the container.</li>
+<li><code>hello:1.0</code> is the image to run.</li>
+</ul>
+</div>
+<p>Open <code>http://localhost:3000</code>. The page shows <code>Hello from Docker</code>.</p>
+<h3 id="4-change-the-code-and-rebuild">4. Change the code and rebuild</h3>
+<p>Edit <code>server.js</code> and run <code>docker build</code> again. The steps for the install now show <code>CACHED</code>, and the build takes a second.</p>
+<h2 id="containers-that-are-not-apps">Containers that are not apps</h2>
+<p>The Node.js example packages an app that keeps running. Many containers are not like that. They are <strong>tools</strong>: they start, do one job on some files, write a result and stop. Firmware builds, Linux distribution builds, linters, converters, document builders and test runners all work this way. The ideas below help you plan them.</p>
+<h3 id="what-is-different-from-an-app-container">What is different from an app container</h3>
+<table>
+<thead>
+<tr>
+<th>App container</th>
+<th>Tool or build container</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs for a long time</td>
+<td>Runs once and exits</td>
+</tr>
+<tr>
+<td>The image is the product</td>
+<td>The result is a <strong>file</strong> that comes out; the image is only the machine that made it</td>
+</tr>
+<tr>
+<td>Small image is a goal</td>
+<td>A big image is fine; <strong>repeatable</strong> is the goal</td>
+</tr>
+<tr>
+<td>Code is copied into the image</td>
+<td>Code is usually <strong>mounted</strong> from the host, so there is no copy and no rebuild on each edit</td>
+</tr>
+<tr>
+<td>Talks over a port</td>
+<td>Talks through files, arguments and the exit code</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-to-plan-a-tool-or-build-container">How to plan a tool or build container</h3>
+<p>Ask the same four questions for any project. The answers tell you what to write in the Dockerfile and how to run it.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Typical answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What goes in the image?</strong></td>
+<td>Only the tools: compiler, libraries, scripts. Things that rarely change.</td>
+</tr>
+<tr>
+<td><strong>What is mounted when it runs?</strong></td>
+<td>The source, the input files, and a cache folder.</td>
+</tr>
+<tr>
+<td><strong>What comes out?</strong></td>
+<td>A file in a mounted output folder, plus an exit code.</td>
+</tr>
+<tr>
+<td><strong>What must be fixed (pinned)?</strong></td>
+<td>Base image, tool versions, and anything that changes the result.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="firmware">Firmware</h3>
+<p>The image is a cross-compiler setup: the compiler for your chip, <code>make</code> or <code>CMake</code>, and the vendor SDK. You mount the source and take a <code>.bin</code>, <code>.hex</code> or <code>.elf</code> file out.</p>
+<ul>
+<li><strong>The compiler version changes the binary.</strong> Pin it, so a rebuild next year gives the same file.</li>
+<li><strong>Vendor tools are the hard part.</strong> Some SDKs need a manual installer, a login or a license. Check that you may put them in an image, and keep that image private.</li>
+<li><strong>Flashing is a host job.</strong> Reaching a USB programmer or a serial port from a container needs the device passed in, and it works differently on each system. Most teams build in the container and flash from the host.</li>
+<li><strong>Compiling is not testing.</strong> Run unit tests on the host, or use an emulator, and test on real hardware before a release.</li>
+</ul>
+<h3 id="linux-distribution-kernel-or-root-file-system">Linux distribution, kernel or root file system</h3>
+<p>Tools like Yocto, Buildroot, live-build and mkosi build a whole system. The container is a big, patient build machine.</p>
+<ul>
+<li><strong>Size.</strong> Expect tens to over a hundred GB of disk, many CPU cores and hours for the first build. Check the host before you start.</li>
+<li><strong>Cache.</strong> Downloads and the build cache go in a volume or a host folder. Without them every build starts from zero.</li>
+<li><strong>Not root.</strong> Most of these tools refuse to run as root, so the image needs a normal user.</li>
+<li><strong>Privileges.</strong> Steps that use <code>chroot</code>, <code>mount</code>, loop devices or <code>debootstrap</code> need extra rights. Give them to one step on a machine you trust, not to everything.</li>
+<li><strong>The file system.</strong> Use a Linux, case-sensitive file system for the source and the build folder. A folder shared from macOS or Windows can be slow and breaks some builds.</li>
+<li><strong>Test the result.</strong> Boot the image in an emulator such as <code>qemu</code> instead of trusting that it built.</li>
+</ul>
+<h3 id="a-single-tool-linter-converter-document-builder-scanner">A single tool (linter, converter, document builder, scanner)</h3>
+<p>The image is the install. You do not put the tool on your computer. You give the container a folder, it reads the files, writes a result and exits.</p>
+<ul>
+<li>Mount the input as <strong>read-only</strong> when the tool only reads.</li>
+<li>Use <code>--rm</code> so the container is removed after each run.</li>
+<li>Pin the version, so everyone on the team gets the same result.</li>
+</ul>
+<h3 id="other-uses">Other uses</h3>
+<ul>
+<li><strong>Old software.</strong> An old compiler or runtime that no longer installs on a new system can live in a container. Keep the Dockerfile, not just the image, so you can rebuild it.</li>
+<li><strong>Clean test machines.</strong> Test an installer or a script on a fresh system each time, then throw it away.</li>
+<li><strong>CI.</strong> Use the same image on your laptop and on the CI server, so "it works for me" means it works there too.</li>
+<li><strong>Data and ML jobs.</strong> Mount big datasets and never copy them into the image. GPU use needs the host driver and the NVIDIA container toolkit.</li>
+<li><strong>Development environment.</strong> One command gives a new team member every tool. The source is mounted, so the editor on the host still works.</li>
+</ul>
+<h3 id="things-everyone-should-know">Things everyone should know</h3>
+<ul>
+<li><strong>Files owned by root.</strong> By default a container runs as root, so files it writes into a mounted folder belong to root on the host. Run the container as a user with your own ids, or you will need <code>sudo</code> to delete the output.</li>
+<li><strong>Mount, do not copy.</strong> Mount the source and the output. Copy into the image only what rarely changes (the tools).</li>
+<li><strong>Keep caches outside.</strong> Downloads and compiled parts go in a named volume or a host folder, so the next build is fast and the cache survives <code>--rm</code>.</li>
+<li><strong>Pin everything.</strong> Base image, compiler, package versions and the date used in the build. If the inputs are the same, the output should be the same.</li>
+<li><strong>Two images are better than one.</strong> Keep the <em>tool image</em> (compiler and libraries) separate from your <em>project</em>, and update the tools on purpose, not by accident.</li>
+<li><strong>Resources.</strong> Big builds can fill the disk or use all memory. Know the limits of the host and set limits for the container when needed.</li>
+<li><strong>File system.</strong> Kernel and distro builds need a case-sensitive Linux file system and care with permissions. A mounted folder from macOS or Windows can be slow or case-insensitive.</li>
+<li><strong>Privileges are a risk.</strong> <code>--privileged</code> gives the container almost the power of the host. Use it for one step, on a trusted machine, never for code you do not trust.</li>
+<li><strong>Secrets stay out.</strong> Signing keys and tokens are given only to the step that needs them, at run time, and never stored in a layer.</li>
+<li><strong>Licenses.</strong> A vendor SDK or a proprietary toolchain may not be allowed in an image you publish. Keep such images private.</li>
+<li><strong>The container is not the test.</strong> Building a firmware image proves it compiles. It does not prove it works. Test on <code>qemu</code> or on real hardware.</li>
+</ul>
+<h3 id="roles-in-a-firmware-or-distro-project">Roles in a firmware or distro project</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Job</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tool image</strong></td>
+<td>Holds the compiler and tools, pinned</td>
+<td>Used by all the other roles</td>
+</tr>
+<tr>
+<td><strong>Build</strong></td>
+<td>Compile the firmware, kernel or root file system</td>
+<td>A binary or an image file</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Run unit tests on the host, or boot the image in an emulator</td>
+<td>Exit code, test log</td>
+</tr>
+<tr>
+<td><strong>Sign and package</strong></td>
+<td>Sign the image, make checksums and the release bundle</td>
+<td>A signed release file</td>
+</tr>
+<tr>
+<td><strong>Release</strong></td>
+<td>Upload the files to storage</td>
+<td>A published version</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    n_img["Tool image&lt;br/&gt;pinned versions"] --&gt; n_ctr["Build container&lt;br/&gt;normal user"]
+    n_src["Source&lt;br/&gt;mounted"] --&gt; n_ctr
+    n_cache["Cache volume&lt;br/&gt;downloads, build cache"] &lt;--&gt; n_ctr
+    n_ctr --&gt; n_out["Output folder&lt;br/&gt;binary, image, ISO"]
+    n_out --&gt; n_test["Test&lt;br/&gt;emulator or board"]
+    n_test --&gt; n_rel["Signed release"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Tool image.</strong> Built once from a Dockerfile, with every version fixed.</li>
+<li><strong>Build container.</strong> Started for one job and removed after it. It runs as a normal user.</li>
+<li><strong>Source.</strong> Mounted from the host, so edits show at once.</li>
+<li><strong>Cache volume.</strong> Keeps slow downloads and compiled parts for the next run.</li>
+<li><strong>Output folder.</strong> The result stays on the host when the container is gone.</li>
+<li><strong>Test.</strong> Done outside the build container, in an emulator or on a board.</li>
+<li><strong>Signed release.</strong> Only tested files are signed and published.</li>
+</ol>
+</details>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Copying everything first.</strong> <code>COPY . .</code> before the install breaks the cache on every code change.</li>
+<li><strong>No <code>.dockerignore</code>.</strong> <code>node_modules</code>, <code>.git</code> and secrets are sent into the build.</li>
+<li><strong>Running as root.</strong> If the app is attacked, the attacker has more power. Add <code>USER</code>.</li>
+<li><strong>Secrets in the image.</strong> Anything that is copied with <code>COPY</code> or set with <code>ENV</code> stays in the image layers. Pass secrets when the container runs.</li>
+<li><strong>Shell form for <code>CMD</code>.</strong> <code>CMD npm start</code> runs through a shell and may not get stop signals. Use the list form: <code>CMD ["npm", "start"]</code>.</li>
+<li><strong><code>latest</code> as the base.</strong> Pin the base image version.</li>
+<li><strong>Files owned by root after a build.</strong> A container that runs as root writes root-owned files into your project. Run as a user with your own ids.</li>
+<li><strong>Source copied into a build image.</strong> For firmware and distro builds, mount the source instead of copying it, or every edit rebuilds a huge layer.</li>
+<li><strong>No cache volume.</strong> Without one, a distro build downloads and compiles everything again each time.</li>
+<li><strong><code>--privileged</code> everywhere.</strong> Use it only for the one step that needs it, on a trusted machine.</li>
+</ul>
+<h2 id="so">So ...</h2>
+<ul>
+<li>A Dockerfile is a list of steps, and each step makes a layer.</li>
+<li>Order matters: slow and stable steps first, fast and changing steps last.</li>
+<li>Use <code>.dockerignore</code> to keep builds fast and secrets out.</li>
+<li>Run as a normal user, and pin versions.</li>
+<li>Build with <code>docker build -t name:tag .</code> and test with <code>docker run</code>.</li>
+<li>For firmware and distro builds, the image holds the tools, the source and the cache are mounted, and the output goes to a host folder.</li>
+<li>A build image is judged by repeatability, not by size.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://docs.docker.com/reference/dockerfile/">https://docs.docker.com/reference/dockerfile/</a></li>
+<li><a href="https://docs.docker.com/build/concepts/context/">https://docs.docker.com/build/concepts/context/</a></li>
+<li><a href="https://docs.docker.com/build/cache/">https://docs.docker.com/build/cache/</a></li>
+<li><a href="https://docs.yoctoproject.org/">https://docs.yoctoproject.org/</a></li>
+<li><a href="https://buildroot.org/docs.html">https://buildroot.org/docs.html</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-23">2026-11-23</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

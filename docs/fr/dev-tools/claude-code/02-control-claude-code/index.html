@@ -525,6 +525,148 @@
   
   
   
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../../../articles.html" class="md-nav__link">
         
@@ -988,10 +1130,24 @@
 <p><strong>1. Commencez avec une option, en lecture seule.</strong> Vous voulez seulement étudier un problème, pas changer le code :</p>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>--permission-mode<span class="w"> </span>plan
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>claude</code> démarre une session.</li>
+<li><code>--permission-mode plan</code> la démarre en <strong>mode plan</strong> : Claude peut lire et planifier, mais il ne modifie pas les fichiers.</li>
+</ul>
+</div>
 <p>En mode plan, Claude lit et fait un plan, mais il ne modifie pas les fichiers.</p>
 <p><strong>2. Comptez avec un préfixe shell. Aucune IA n'est nécessaire.</strong></p>
 <div class="highlight"><pre><span></span><code>! grep -c ERROR app.log
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li>Le <code>!</code> au début exécute le reste comme une commande shell normale, sans tour d'IA. La sortie est ajoutée à la conversation.</li>
+<li><code>grep -c ERROR app.log</code> compte (<code>-c</code>) les lignes de <code>app.log</code> qui contiennent <code>ERROR</code>.</li>
+</ul>
+</div>
 <p>Le résultat entre dans la conversation, Claude peut donc l'utiliser.</p>
 <p><strong>3. Apportez le fichier avec <code>@</code>.</strong></p>
 <div class="highlight"><pre><span></span><code>&gt; Using @app.log: when did the first ERROR happen, what release was deployed just before, and what do the error messages say?
@@ -1000,10 +1156,25 @@
 <div class="highlight"><pre><span></span><code>/usage
 /context
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>/usage</code> affiche l'utilisation de jetons et le coût de la session jusqu'ici.</li>
+<li><code>/context</code> affiche ce qui remplit la fenêtre de contexte : fichiers, messages et outils.</li>
+</ul>
+</div>
 <p>Un journal de 61 lignes est très petit. Un journal de 200 Mo ne l'est pas. Pour un gros journal, filtrez-le d'abord et n'envoyez que la partie dont vous avez besoin (étape suivante).</p>
 <p><strong>5. Relancez la même question depuis un script, en mode impression.</strong></p>
 <div class="highlight"><pre><span></span><code>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"ERROR|deploy|config"</span><span class="w"> </span>app.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>claude<span class="w"> </span>-p<span class="w"> </span><span class="s2">"Summarize: which deploy came before the first error and why"</span>
 </code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>grep -E "ERROR|deploy|config" app.log</code> garde seulement les lignes de <code>app.log</code> qui contiennent <code>ERROR</code>, <code>deploy</code> ou <code>config</code>. <code>-E</code> permet d'utiliser <code>|</code> (« ou ») dans le motif.</li>
+<li><code>|</code> (un tube) envoie la sortie de la première commande à la seconde comme entrée.</li>
+<li><code>claude -p "..."</code> exécute Claude en <strong>mode print</strong> : il lit le texte reçu par le tube, répond une fois puis se termine.</li>
+</ul>
+</div>
 <p><code>claude -p</code> lit le texte que vous lui envoyez par un tube (pipe), donne une seule réponse, puis quitte. Il se combine donc bien avec <code>grep</code>, <code>jq</code> et la CI. Filtrez les données <em>avant</em> que Claude les voie. Cela réduit le coût et enlève le bruit.</p>
 <p><strong>6. Demandez une conclusion que vous pouvez vérifier.</strong> Une bonne réponse renvoie à des lignes du journal (l'heure et le message). Vous vérifiez ensuite vous-même avec <code>grep -n "10:43:12" app.log</code>. N'agissez jamais sur un diagnostic que vous ne retrouvez pas dans les preuves.</p>
 <h2 id="erreurs-courantes">Erreurs courantes</h2>

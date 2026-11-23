@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>about.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="about.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/about.html"/>
@@ -10,7 +10,7 @@
     </url>
     <url>
         <loc>articles.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="articles.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/articles.html"/>
@@ -18,7 +18,7 @@
     </url>
     <url>
         <loc>index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/index.html"/>
@@ -26,15 +26,23 @@
     </url>
     <url>
         <loc>privacy.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="privacy.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/privacy.html"/>
     </url>
     <url>
+        <loc>artificial-intelligence/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="artificial-intelligence/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/artificial-intelligence/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/artificial-intelligence/index.html"/>
+    </url>
+    <url>
         <loc>data-files-formats/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/index.html"/>
@@ -42,7 +50,7 @@
     </url>
     <url>
         <loc>data-files-formats/intel-hex/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/intel-hex/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/intel-hex/index.html"/>
@@ -50,7 +58,7 @@
     </url>
     <url>
         <loc>data-files-formats/protobuf/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/protobuf/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/protobuf/index.html"/>
@@ -58,23 +66,31 @@
     </url>
     <url>
         <loc>dev-processes/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/index.html"/>
     </url>
     <url>
-        <loc>dev-processes/firmware-release-versioning/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <loc>dev-processes/embedded/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/firmware-release-versioning/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/firmware-release-versioning/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/embedded/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/embedded/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/embedded/index.html"/>
+    </url>
+    <url>
+        <loc>dev-processes/embedded/firmware-release-versioning/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/embedded/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/embedded/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/embedded/firmware-release-versioning/index.html"/>
     </url>
     <url>
         <loc>dev-tools/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/index.html"/>
@@ -82,7 +98,7 @@
     </url>
     <url>
         <loc>dev-tools/claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/index.html"/>
@@ -90,7 +106,7 @@
     </url>
     <url>
         <loc>dev-tools/claude-code/01-what-is-claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/01-what-is-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
@@ -98,23 +114,79 @@
     </url>
     <url>
         <loc>dev-tools/claude-code/02-control-claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/02-control-claude-code/index.html"/>
     </url>
     <url>
+        <loc>dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+    </url>
+    <url>
+        <loc>dev-tools/docker/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/index.html"/>
+    </url>
+    <url>
+        <loc>dev-tools/docker/01-what-is-docker/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/01-what-is-docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/01-what-is-docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/01-what-is-docker/index.html"/>
+    </url>
+    <url>
+        <loc>dev-tools/docker/02-run-your-first-containers/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/02-run-your-first-containers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/02-run-your-first-containers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/02-run-your-first-containers/index.html"/>
+    </url>
+    <url>
+        <loc>dev-tools/docker/03-write-a-dockerfile/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/03-write-a-dockerfile/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/03-write-a-dockerfile/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/03-write-a-dockerfile/index.html"/>
+    </url>
+    <url>
+        <loc>dev-tools/docker/04-keep-the-data/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/04-keep-the-data/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/04-keep-the-data/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/04-keep-the-data/index.html"/>
+    </url>
+    <url>
         <loc>embedded-systems/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/embedded-systems/index.html"/>
     </url>
     <url>
+        <loc>networking/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="networking/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/networking/index.html"/>
+    </url>
+    <url>
         <loc>ar/about.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/about.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="about.html"/>
@@ -122,7 +194,7 @@
     </url>
     <url>
         <loc>ar/articles.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/articles.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="articles.html"/>
@@ -130,7 +202,7 @@
     </url>
     <url>
         <loc>ar/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="index.html"/>
@@ -138,15 +210,23 @@
     </url>
     <url>
         <loc>ar/privacy.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="privacy.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/privacy.html"/>
     </url>
     <url>
+        <loc>ar/artificial-intelligence/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/artificial-intelligence/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="artificial-intelligence/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/artificial-intelligence/index.html"/>
+    </url>
+    <url>
         <loc>ar/data-files-formats/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/index.html"/>
@@ -154,7 +234,7 @@
     </url>
     <url>
         <loc>ar/data-files-formats/intel-hex/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/intel-hex/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/intel-hex/index.html"/>
@@ -162,7 +242,7 @@
     </url>
     <url>
         <loc>ar/data-files-formats/protobuf/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/protobuf/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/protobuf/index.html"/>
@@ -170,23 +250,31 @@
     </url>
     <url>
         <loc>ar/dev-processes/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/index.html"/>
     </url>
     <url>
-        <loc>ar/dev-processes/firmware-release-versioning/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <loc>ar/dev-processes/embedded/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/firmware-release-versioning/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/firmware-release-versioning/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/embedded/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/embedded/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/embedded/index.html"/>
+    </url>
+    <url>
+        <loc>ar/dev-processes/embedded/firmware-release-versioning/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/embedded/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/embedded/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/embedded/firmware-release-versioning/index.html"/>
     </url>
     <url>
         <loc>ar/dev-tools/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/index.html"/>
@@ -194,7 +282,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/index.html"/>
@@ -202,7 +290,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/claude-code/01-what-is-claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/01-what-is-claude-code/index.html"/>
@@ -210,23 +298,79 @@
     </url>
     <url>
         <loc>ar/dev-tools/claude-code/02-control-claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/02-control-claude-code/index.html"/>
     </url>
     <url>
+        <loc>ar/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+    </url>
+    <url>
+        <loc>ar/dev-tools/docker/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/index.html"/>
+    </url>
+    <url>
+        <loc>ar/dev-tools/docker/01-what-is-docker/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/01-what-is-docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/01-what-is-docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/01-what-is-docker/index.html"/>
+    </url>
+    <url>
+        <loc>ar/dev-tools/docker/02-run-your-first-containers/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/02-run-your-first-containers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/02-run-your-first-containers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/02-run-your-first-containers/index.html"/>
+    </url>
+    <url>
+        <loc>ar/dev-tools/docker/03-write-a-dockerfile/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/03-write-a-dockerfile/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/03-write-a-dockerfile/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/03-write-a-dockerfile/index.html"/>
+    </url>
+    <url>
+        <loc>ar/dev-tools/docker/04-keep-the-data/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/04-keep-the-data/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/04-keep-the-data/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/04-keep-the-data/index.html"/>
+    </url>
+    <url>
         <loc>ar/embedded-systems/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/embedded-systems/index.html"/>
     </url>
     <url>
+        <loc>ar/networking/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="networking/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/networking/index.html"/>
+    </url>
+    <url>
         <loc>fr/about.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/about.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/about.html"/>
@@ -234,7 +378,7 @@
     </url>
     <url>
         <loc>fr/articles.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/articles.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/articles.html"/>
@@ -242,7 +386,7 @@
     </url>
     <url>
         <loc>fr/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/index.html"/>
@@ -250,15 +394,23 @@
     </url>
     <url>
         <loc>fr/privacy.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="privacy.html"/>
     </url>
     <url>
+        <loc>fr/artificial-intelligence/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/artificial-intelligence/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/artificial-intelligence/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="artificial-intelligence/index.html"/>
+    </url>
+    <url>
         <loc>fr/data-files-formats/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/data-files-formats/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/index.html"/>
@@ -266,7 +418,7 @@
     </url>
     <url>
         <loc>fr/data-files-formats/intel-hex/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/data-files-formats/intel-hex/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/intel-hex/index.html"/>
@@ -274,7 +426,7 @@
     </url>
     <url>
         <loc>fr/data-files-formats/protobuf/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/data-files-formats/protobuf/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/protobuf/index.html"/>
@@ -282,23 +434,31 @@
     </url>
     <url>
         <loc>fr/dev-processes/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-processes/index.html"/>
     </url>
     <url>
-        <loc>fr/dev-processes/firmware-release-versioning/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <loc>fr/dev-processes/embedded/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/firmware-release-versioning/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/firmware-release-versioning/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/embedded/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/embedded/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/embedded/index.html"/>
+    </url>
+    <url>
+        <loc>fr/dev-processes/embedded/firmware-release-versioning/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/embedded/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/embedded/firmware-release-versioning/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-processes/embedded/firmware-release-versioning/index.html"/>
     </url>
     <url>
         <loc>fr/dev-tools/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/index.html"/>
@@ -306,7 +466,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/index.html"/>
@@ -314,7 +474,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/claude-code/01-what-is-claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
@@ -322,18 +482,74 @@
     </url>
     <url>
         <loc>fr/dev-tools/claude-code/02-control-claude-code/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/02-control-claude-code/index.html"/>
     </url>
     <url>
+        <loc>fr/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
+    </url>
+    <url>
+        <loc>fr/dev-tools/docker/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/index.html"/>
+    </url>
+    <url>
+        <loc>fr/dev-tools/docker/01-what-is-docker/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/01-what-is-docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/01-what-is-docker/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/01-what-is-docker/index.html"/>
+    </url>
+    <url>
+        <loc>fr/dev-tools/docker/02-run-your-first-containers/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/02-run-your-first-containers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/02-run-your-first-containers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/02-run-your-first-containers/index.html"/>
+    </url>
+    <url>
+        <loc>fr/dev-tools/docker/03-write-a-dockerfile/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/03-write-a-dockerfile/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/03-write-a-dockerfile/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/03-write-a-dockerfile/index.html"/>
+    </url>
+    <url>
+        <loc>fr/dev-tools/docker/04-keep-the-data/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/04-keep-the-data/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/04-keep-the-data/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/04-keep-the-data/index.html"/>
+    </url>
+    <url>
         <loc>fr/embedded-systems/index.html</loc>
-        <lastmod>2026-11-22</lastmod>
+        <lastmod>2026-11-23</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="embedded-systems/index.html"/>
+    </url>
+    <url>
+        <loc>fr/networking/index.html</loc>
+        <lastmod>2026-11-23</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/networking/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="networking/index.html"/>
     </url>
 </urlset>
