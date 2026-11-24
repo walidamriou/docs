@@ -1,0 +1,3376 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>01 - كيف تنتقل البيانات في الشبكة - وثائقي</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../../../index.html" title="وثائقي" class="md-header__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            وثائقي
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 - كيف تنتقل البيانات في الشبكة
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="وثائقي" class="md-nav__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    وثائقي
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    أدوات المطورين
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    أدوات المطورين
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    صيغ البيانات والملفات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    صيغ البيانات والملفات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عمليات التطوير
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    عمليات التطوير
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الشبكات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الشبكات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الذكاء الاصطناعي
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الذكاء الاصطناعي
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الفهرس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        لماذا نحتاج إلى خريطة الطبقات
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#encapsulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        التغليف (Encapsulation)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="التغليف (Encapsulation)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        طلب واحد، خطوة بخطوة
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الطبقة 1: المادية
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="الطبقة 1: المادية">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        هل الرابط يعمل؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ماذا تفاوض عليه الطرفان؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        هل الرابط نظيف؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ماذا يقول المشغّل؟
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الطبقة 2: ربط البيانات
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ethernet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        إطار Ethernet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الجسور والمبدّلات
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vlan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        شبكات VLAN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="شبكات VLAN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#access-trunk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        منافذ access ومنافذ trunk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        طرق أخرى لفصل الحركة
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الطبقة 3: الشبكة
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="الطبقة 3: الشبكة">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        كيف تختار النواة مساراً
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="كيف تختار النواة مساراً">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ماذا تعني البادئة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        كيف تفحص النواة التطابق
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الفحص نفسه بقناع
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ما هي القفزة التالية
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        بروتوكولات تساعد الطبقة 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP وجدول الجيران
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARP وجدول الجيران">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#arp_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        جرّبه: شاهد ARP يملأ جدول الجيران
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IPv6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ipv6_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        كيف يبدو عنوان IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أنواع العناوين
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        كيف يحصل الجهاز على عنوانه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndp-arp-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NDP: ARP لـ IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 في النواة وفي الأدوات
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#link-local-ndp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        جرّبه: link-local وعنوان خاص وNDP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ttl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TTL: عدّاد يوقف الحلقات
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الطبقة 4: النقل
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الطبقات 5 إلى 7: التطبيق
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tunnels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الأنفاق (Tunnels)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        من يستقبل الحزمة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أي طبقة أفحص أولاً؟
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        افحص الطبقات بسكربت
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        كيف يتحدث البرنامج مع الطبقات
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أين يظهر هذا في نظام تشغيل الموجّه والحاويات والسحابة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مثال: ابنِ شبكة من ثلاثة أجهزة واعثر على طبقة معطوبة
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مثال: ابنِ شبكة من ثلاثة أجهزة واعثر على طبقة معطوبة">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. أنشئ الأجهزة والكابلات
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-2-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. اختبر الطبقتين 2 و3 على كابل واحد
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. اعثر على المسار المفقود
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. اعثر على التمرير المفقود
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. شاهد عناوين MAC تتغير عند الموجّه
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. تحقق من النتيجة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. افعلها من الشيفرة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. نظّف
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        عادات ينبغي أن تحافظ عليها
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أخطاء شائعة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المخططات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المخططات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        التغليف: كل طبقة تضيف ترويسة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arp-ip-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP: من IP القفزة التالية إلى MAC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الخلاصة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="01-">01 - كيف تنتقل البيانات في الشبكة</h1>
+<p>تكون كل مشكلة في الشبكة أسهل في الحل إذا عرفنا الطبقة التي حدثت فيها. وتفيدنا الخريطة نفسها عند بناء الأنظمة أيضاً: فنظام تشغيل الموجّه (router OS) ومنصة الحاويات والخدمة السحابية كلها مبنية من الطبقات نفسها، وعلى الشيفرة أن تختار الطبقة المناسبة لتتعامل معها. تعرض هذه الملاحظات الطبقات، وما تضيفه كل طبقة إلى الحزمة، وأمر لينكس الذي يفحص كل طبقة، وواجهة النواة التي يستعملها البرنامج للتحكم فيها.</p>
+<h3 id="_1">لماذا نحتاج إلى خريطة الطبقات</h3>
+<p>يقسم <strong>نموذج OSI</strong> (ظهر في أواخر السبعينيات) عمل الشبكة إلى سبع طبقات. تعتمد كل طبقة على التي تحتها وتقدّم خدمتها للتي فوقها. ولا تُنفَّذ طبقات OSI حرفياً في الأنظمة الحقيقية، لكنها تصلح خريطة:</p>
+<ul>
+<li><strong>تشخيص الأعطال.</strong> عبارة "الموقع لا يعمل" قد تعني كابلاً مفصولاً، أو VLAN خاطئاً، أو عنوان IP غير صحيح، أو قاعدة في الجدار الناري، أو منفذاً مغلقاً، أو تطبيقاً متوقفاً. والطبقات تعطيك ترتيباً لاستبعاد هذه الاحتمالات واحداً بعد الآخر.</li>
+<li><strong>التفاهم مع الزملاء.</strong> عبارة "هذه مشكلة في L2" تدل زميلك على المكان الذي يبحث فيه.</li>
+<li><strong>اختيار الأداة.</strong> كل أداة تعمل على طبقة واحدة: <code>ethtool</code> للطبقة 1، و<code>bridge</code> للطبقة 2، و<code>ip route</code> للطبقة 3، و<code>ss</code> للطبقة 4، و<code>curl</code> للطبقة 7.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">قاعدة عملية</p>
+<p>إذا وقع العطل في الطبقة N، بدت كل الطبقات التي فوقها معطلة، وبقيت الطبقات التي تحتها سليمة. لذلك ابدأ بالطبقة 1 ثم اصعد طبقة بعد طبقة.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>الطبقة</th>
+<th>وحدة البيانات (PDU، وحدة بيانات البروتوكول)</th>
+<th>أمثلة</th>
+<th>أهم أدوات لينكس</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>التطبيق (Application)</td>
+<td>بيانات</td>
+<td>HTTP, DNS, SSH, DHCP</td>
+<td><code>curl</code>, <code>dig</code>, <code>ssh -v</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>العرض (Presentation)</td>
+<td>بيانات</td>
+<td>TLS, JSON, ترميزات المحارف</td>
+<td><code>openssl s_client</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>الجلسة (Session)</td>
+<td>بيانات</td>
+<td>RPC, SOCKS, جلسات TLS</td>
+<td><code>ss -p</code>، سجلات التطبيق</td>
+</tr>
+<tr>
+<td>4</td>
+<td>النقل (Transport)</td>
+<td>مقطع (segment) أو مخطط بيانات (datagram)</td>
+<td>TCP, UDP, QUIC</td>
+<td><code>ss</code>, <code>nc</code>, <code>nft</code>, <code>tcpdump</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>الشبكة (Network)</td>
+<td>حزمة (packet)</td>
+<td>IPv4, IPv6, ICMP</td>
+<td><code>ip addr</code>, <code>ip route</code>, <code>ping</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>ربط البيانات (Data link)</td>
+<td>إطار (frame)</td>
+<td>Ethernet, Wi-Fi MAC, VLAN, ARP</td>
+<td><code>ip link</code>, <code>bridge</code>, <code>ip neigh</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>المادية (Physical)</td>
+<td>بتات أو رموز</td>
+<td>1000BASE-T، راديو 802.11</td>
+<td><code>ethtool</code>, <code>dmesg</code>, <code>iw</code></td>
+</tr>
+</tbody>
+</table>
+<p>أما الأنظمة الحقيقية فتستعمل <strong>نموذج TCP/IP</strong> الأقصر. فيه تُدمج الطبقات 5 إلى 7 في طبقة "التطبيق"، وتبقى الطبقة 4 "النقل"، والطبقة 3 "الإنترنت"، وتُدمج الطبقتان 1 و2 في طبقة "الربط". وتتولى النواة الطبقات 1 إلى 4، أما الطبقات 5 إلى 7 فتعمل في برامج فضاء المستخدم (userspace).</p>
+<h3 id="encapsulation">التغليف (Encapsulation)</h3>
+<p>تضيف كل طبقة ترويسة (header) خاصة بها إلى البيانات التي تتسلمها من الطبقة التي فوقها. وترويسة الطبقة N تصبح جزءاً من حمولة (payload) الطبقة N-1. وعند الاستقبال تُزال الترويسات بالترتيب المعاكس.</p>
+<table>
+<thead>
+<tr>
+<th>الطبقة</th>
+<th>الوحدة</th>
+<th>ما تحمله</th>
+<th>ما تضيفه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التطبيق</td>
+<td>بيانات</td>
+<td>رسالة البرنامج</td>
+<td>لا شيء بعد</td>
+</tr>
+<tr>
+<td>L4 (النقل)</td>
+<td>مقطع</td>
+<td>ترويسة TCP + بيانات</td>
+<td>المنافذ، وأرقام التسلسل</td>
+</tr>
+<tr>
+<td>L3 (الشبكة)</td>
+<td>حزمة</td>
+<td>ترويسة IP + مقطع</td>
+<td>عنوانا IP للمصدر والوجهة</td>
+</tr>
+<tr>
+<td>L2 (الربط)</td>
+<td>إطار</td>
+<td>ترويسة Ethernet + حزمة + FCS</td>
+<td>عناوين MAC، وفحص الأخطاء (FCS)</td>
+</tr>
+</tbody>
+</table>
+<p>الشيء نفسه على شكل صناديق متداخلة، تُقرأ من الأسفل إلى الأعلى:</p>
+<div class="highlight"><span class="filename">Encapsulation</span><pre><span></span><code>Frame   [ Ethernet header | IP header | TCP header | data | FCS ]
+Packet                    [ IP header | TCP header | data ]
+Segment                               [ TCP header | data ]
+Data                                                [ data ]
+</code></pre></div>
+<p>كل طبقة تغلّف ما فوقها. والإطار هو الوحدة الوحيدة التي تضيف ذيلاً أيضاً (FCS).</p>
+<p>ثلاث حقائق تفيدك في كل التقاط للحزم:</p>
+<ul>
+<li>كل طبقة تقرأ ترويستها فقط، وتعدّ الباقي حمولة لا تقرؤها.</li>
+<li>لكل طبقة حدّ للحجم. و<strong>MTU</strong> (أقصى وحدة نقل، Maximum Transmission Unit) هي أكبر حمولة يستطيع الرابط حملها، وقيمتها الافتراضية على Ethernet هي 1500 بايت.</li>
+<li>عند المرور عبر الموجّهات، <strong>تبقى عناوين IP ثابتة من المصدر إلى الوجهة، أما عناوين Ethernet فتتغير عند كل قفزة</strong>.</li>
+</ul>
+<p><strong>القفزة</strong> (hop) هي خطوة واحدة في الرحلة: عندما تنتقل الحزمة من جهاز إلى الموجّه التالي فهذه قفزة واحدة. تخيّل حزمة تنتقل من حاسوب محمول إلى خادم عبر موجّهين:</p>
+<div class="highlight"><pre><span></span><code>laptop  --hop 1--&gt;  router A  --hop 2--&gt;  router B  --hop 3--&gt;  server
+</code></pre></div>
+<p><strong>القفزة التالية</strong> (next hop) هي الجهاز الذي تنتقل إليه الحزمة بعد ذلك على هذا المسار. فبالنسبة إلى الحاسوب المحمول القفزة التالية هي الموجّه A، مع أن الهدف النهائي هو الخادم. وتستعمل كل قفزة ترويسة Ethernet جديدة، لأن عنوان MAC لا يصلح إلا على رابط واحد.</p>
+<h4 id="_2">طلب واحد، خطوة بخطوة</h4>
+<p>يكتب مستخدم الأمر <code>curl http://192.168.1.20/</code>، والخادم على الشبكة المحلية نفسها:</p>
+<ol>
+<li><strong>L7.</strong> يبني <code>curl</code> الطلب <code>GET / HTTP/1.1</code> ويكتبه في مقبس (socket).</li>
+<li><strong>L4.</strong> بعد المصافحة الثلاثية (SYN, SYN/ACK, ACK) يضيف TCP منفذ المصدر (عشوائي، مثل 51514) ومنفذ الوجهة 80.</li>
+<li><strong>L3.</strong> يضيف IP عنوان المصدر <code>192.168.1.10</code> وعنوان الوجهة <code>192.168.1.20</code>. ويدل جدول التوجيه على أن الوجهة في شبكة متصلة مباشرة، فيُرسل إليها دون وسيط.</li>
+<li><strong>L2.</strong> تحتاج النواة إلى عنوان MAC للجهاز <code>192.168.1.20</code>، فتبحث عنه في جدول الجيران أو ترسل طلب ARP، ثم تضيف ترويسة Ethernet.</li>
+<li><strong>L1.</strong> تضيف بطاقة الشبكة المقدمة (preamble) ومجموع التحقق (FCS) ثم ترسل الإشارة.</li>
+</ol>
+<h3 id="1">الطبقة 1: المادية</h3>
+<p>تنقل الطبقة المادية البتات على شكل إشارات كهربائية أو ضوئية أو لاسلكية. وتتولى ذلك شريحة تسمى <strong>PHY</strong>، يتحكم فيها مشغّل (driver) في النواة. ويتفق جهازا PHY على السرعة ونمط الإرسال (duplex) بما يسمى <strong>التفاوض التلقائي</strong> (autonegotiation).</p>
+<p>إذا وقع خلل في هذه الطبقة فلن يعمل أي شيء فوقها. لذلك افحصها أولاً بأربعة أسئلة. نفّذ الأوامر في الطرفية، واستبدل <code>eth0</code> باسم واجهتك.</p>
+<h4 id="_3">هل الرابط يعمل؟</h4>
+<p>ابدأ بحالة كل واجهة. ستعرف فوراً هل تكتشف الواجهة الكابل.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>link
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>lo               UNKNOWN        00:00:00:00:00:00 &lt;LOOPBACK,UP,LOWER_UP&gt;
+eth0             UP             08:00:27:be:4a:6b &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;
+eth1             DOWN           08:00:27:11:22:33 &lt;NO-CARRIER,BROADCAST,MULTICAST,UP&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>ip -br link</code> يطبع سطراً قصيراً لكل واجهة مع حالتها.</li>
+<li>الحالة <code>UP</code> مع <code>LOWER_UP</code> تعني أن الرابط يعمل، و<code>NO-CARRIER</code> تعني أنه لا يوجد كابل أو لا توجد إشارة.</li>
+</ul>
+</div>
+<p>إذا كانت الحالة <code>UP</code> فتابع إلى الخطوة التالية. وإذا كانت <code>NO-CARRIER</code> فأصلح الكابل أو الطرف الآخر أولاً.</p>
+<h4 id="_4">ماذا تفاوض عليه الطرفان؟</h4>
+<p>قد يعمل الرابط وهو بطيء. اسأل PHY عن السرعة ونمط الإرسال (duplex) اللذين اتفق عليهما مع الطرف الآخر.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ethtool<span class="w"> </span>eth0
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>Settings for eth0:
+        Speed: 1000Mb/s
+        Duplex: Full
+        Auto-negotiation: on
+        Link detected: yes
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>ethtool eth0</code> يعرض السرعة المتفق عليها، ونمط الإرسال، و<code>Link detected: yes/no</code>.</li>
+</ul>
+</div>
+<p>إذا ظهرت سرعة 100 Mb/s على منفذ جيجابت، أو <code>Duplex: Half</code>، فالسبب غالباً كابل سيئ أو عدم توافق بين الطرفين.</p>
+<h4 id="_5">هل الرابط نظيف؟</h4>
+<p>قد يعمل الرابط بالسرعة الصحيحة ومع ذلك يفقد إطارات. انظر إلى عدّادات الأخطاء.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ethtool<span class="w"> </span>-S<span class="w"> </span>eth0<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">'err|drop|crc'</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>     rx_crc_errors: 0
+     rx_errors: 0
+     tx_dropped: 0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>ethtool -S eth0</code> يطبع عدّادات المشغّل. وتختلف أسماء العدّادات بين المشغّلات.</li>
+<li><code>grep -Ei 'err|drop|crc'</code> يُبقي الأسطر المتعلقة بالأخطاء والإطارات المُسقَطة وأخطاء CRC فقط.</li>
+</ul>
+</div>
+<p>نفّذ الأمر مرتين بينهما بضع ثوانٍ. العدّاد الذي يواصل الارتفاع هو المشكلة، أما رقم ثابت منذ الأسبوع الماضي فليس مشكلة.</p>
+<h4 id="_6">ماذا يقول المشغّل؟</h4>
+<p>تسجّل النواة كل تغيير في حالة الرابط، وتبيّن أيضاً سبب تعذّر تشغيله.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s1">'eth0|link'</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>[    5.412] eth0: Link is Up - 1000Mbps/Full - flow control rx/tx
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>dmesg</code> يطبع سجل النواة.</li>
+<li><code>grep -i -E 'eth0|link'</code> يُبقي الأسطر المتعلقة بهذه الواجهة وبالروابط فقط.</li>
+</ul>
+</div>
+<p>استعن بهذا الجدول لتفسير النتائج:</p>
+<table>
+<thead>
+<tr>
+<th>العَرَض</th>
+<th>السبب المحتمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO-CARRIER</code>, <code>Link detected: no</code></td>
+<td>كابل مفصول أو مكسور، أو منفذ تالف، أو الطرف الآخر متوقف</td>
+</tr>
+<tr>
+<td>الرابط يعمل بسرعة 100 Mb/s بدل 1000</td>
+<td>كابل تالف (يعمل زوجان فقط من أصل أربعة)</td>
+</tr>
+<tr>
+<td>ارتفاع <code>rx_crc_errors</code></td>
+<td>كابل سيئ، تداخل، موصّل سيئ</td>
+</tr>
+<tr>
+<td>أخطاء كثيرة وتصادمات متأخرة</td>
+<td>عدم توافق في duplex: أحد الطرفين مضبوط يدوياً والآخر يتفاوض تلقائياً</td>
+</tr>
+</tbody>
+</table>
+<p>في الحاسوب الشخصي يكون PHY داخل بطاقة الشبكة، ونادراً ما يسبب مشكلة. أما في اللوحات المدمجة فكثيراً ما يكون PHY شريحة منفصلة موصولة بالمعالج الرئيسي (SoC). ويختلف التوصيل بحسب السرعة واللوحة. هذه هي الوصلات التي تصادفها:</p>
+<table>
+<thead>
+<tr>
+<th>الوصلة</th>
+<th>بين</th>
+<th>السرعة</th>
+<th>أين تظهر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MII</strong></td>
+<td>MAC و PHY</td>
+<td>10/100 Mb/s</td>
+<td>تصاميم قديمة. تحتاج إلى أسلاك كثيرة (4 بتات بيانات في كل اتجاه).</td>
+</tr>
+<tr>
+<td><strong>RMII</strong></td>
+<td>MAC و PHY</td>
+<td>10/100 Mb/s</td>
+<td>لوحات رخيصة ومتحكمات دقيقة، مثل لوحات STM32 مع PHY من نوع LAN8720.</td>
+</tr>
+<tr>
+<td><strong>GMII</strong></td>
+<td>MAC و PHY</td>
+<td>1 Gb/s</td>
+<td>تصاميم جيجابت أقدم. تحتاج إلى أسلاك كثيرة، لذلك حلّ محلها RGMII.</td>
+</tr>
+<tr>
+<td><strong>RGMII</strong></td>
+<td>MAC و PHY</td>
+<td>10/100/1000 Mb/s</td>
+<td>وصلة الجيجابت الأكثر شيوعاً على لوحات SoC.</td>
+</tr>
+<tr>
+<td><strong>SGMII</strong></td>
+<td>MAC و PHY</td>
+<td>حتى 1 Gb/s</td>
+<td>الموجّهات والمبدّلات ووحدات SFP. تستعمل مساراً تسلسلياً سريعاً واحداً في كل اتجاه.</td>
+</tr>
+<tr>
+<td><strong>1000BASE-X, 2500BASE-X</strong></td>
+<td>MAC ووحدة ألياف</td>
+<td>1 و 2.5 Gb/s</td>
+<td>منافذ الألياف ومقابس SFP.</td>
+</tr>
+<tr>
+<td><strong>USXGMII, 10GBASE-R</strong></td>
+<td>MAC و PHY أو وحدة</td>
+<td>حتى 10 Gb/s</td>
+<td>موجّهات وخوادم سريعة.</td>
+</tr>
+<tr>
+<td><strong>USB أو PCIe</strong></td>
+<td>المضيف وشريحة الشبكة</td>
+<td>يختلف</td>
+<td>في بعض اللوحات يكون Ethernet داخل شريحة USB. يرى لينكس جهاز USB، ويكون PHY مخفياً بداخله.</td>
+</tr>
+<tr>
+<td><strong>MDIO</strong></td>
+<td>SoC و PHY (للتحكم فقط)</td>
+<td>لا ينقل بيانات</td>
+<td>ناقل صغير بسلكين (ساعة وبيانات). تقرأ النواة PHY وتضبطه عبره، مثلاً لتعرف هل الرابط يعمل. وتستعمل وحدات SFP ناقل I2C لهذا الغرض.</td>
+</tr>
+</tbody>
+</table>
+<p>الوصلات الأولى تنقل البيانات، أما MDIO فينقل رسائل التحكم فقط. لذلك تحتاج اللوحة دائماً إلى إحدى وصلات البيانات، وغالباً إلى MDIO أيضاً.</p>
+<p>وإذا أُعدّت وصلة إعداداً خاطئاً بقي الرابط معطلاً. وقد تعني "Link detected: no" في هذه الحالة أن عنوان PHY في شجرة الأجهزة (device tree) خاطئ، أو أن إشارة الساعة مفقودة. لذلك اقرأ <code>dmesg</code> أولاً.</p>
+<h3 id="2">الطبقة 2: ربط البيانات</h3>
+<p>تنقل الطبقة 2 <strong>الإطارات</strong> بين الأجهزة الموجودة في القطاع نفسه من الشبكة (segment). وتضيف عناوين MAC وفحصاً للأخطاء (FCS) وقواعد لتقاسم الوسط الناقل. وهنا تعمل المبدّلات (switches) ونقاط الوصول. يمرّر المبدّل الإطارات بحسب عنوان MAC ولا ينظر إلى عنوان IP.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>eth0<span class="w">                </span><span class="c1"># MAC, MTU, state, flags</span>
+ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>eth0<span class="w">             </span><span class="c1"># packet, error and drop counters</span>
+ip<span class="w"> </span>neigh<span class="w"> </span>show<span class="w">                    </span><span class="c1"># IP to MAC mappings learned by ARP or NDP</span>
+bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w">                  </span><span class="c1"># MACs a Linux bridge has learned, per port</span>
+sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w">      </span><span class="c1"># -e prints source and destination MAC</span>
+sudo<span class="w"> </span>arping<span class="w"> </span>-I<span class="w"> </span>eth0<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span><span class="c1"># a layer 2 "ping" that works even if ICMP is blocked</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip link show</code> يعرض عنوان MAC وقيمة MTU وأعلام الواجهة.</li>
+<li><code>ip -s link show</code> يضيف عدّادات الاستقبال والإرسال.</li>
+<li><code>ip neigh show</code> يعرض جدول الجيران (ستجد حالاته أدناه).</li>
+<li><code>bridge fdb show</code> يعرض قاعدة بيانات التمرير (FDB) في الجسر البرمجي.</li>
+<li><code>tcpdump -e</code> يعرض ترويسة Ethernet لكل إطار.</li>
+<li><code>arping</code> يرسل طلبات ARP وينتظر الرد.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>العَرَض</th>
+<th>السبب المحتمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الرابط يعمل لكن ping إلى جار يفشل، و<code>ip neigh</code> يعرض <code>FAILED</code> أو <code>INCOMPLETE</code></td>
+<td>VLAN خاطئ على منفذ المبدّل، أو مرشّح MAC، أو الجهاز مطفأ</td>
+</tr>
+<tr>
+<td>ping بحزم صغيرة ينجح بينما النقل الكبير يتوقف</td>
+<td>عدم توافق في MTU</td>
+</tr>
+<tr>
+<td>حلقة تُغرق الشبكة بالإطارات</td>
+<td>غياب بروتوكول الشجرة الممتدة (STP) في حلقة من الجسور</td>
+</tr>
+<tr>
+<td>تُسقَط إطارات تخص VLAN غير معروف</td>
+<td>عدم توافق بين منفذ trunk ومنفذ access</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ethernet">إطار Ethernet</h3>
+<div class="highlight"><pre><span></span><code> 7B        1B   6B       6B       2B         46-1500B      4B    12B
++---------+----+--------+--------+---------+-------------+-----+-----+
+|preamble |SFD |MAC dst |MAC src |ethertype|   payload   | FCS | IPG |
++---------+----+--------+--------+---------+-------------+-----+-----+
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>الحقل</th>
+<th>الحجم</th>
+<th>الغرض</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC الوجهة وMAC المصدر</td>
+<td>6 بايت لكل منهما</td>
+<td>يحددان بطاقتي الشبكة المرسلة والمستقبلة</td>
+</tr>
+<tr>
+<td>Ethertype</td>
+<td>2 بايت</td>
+<td>البروتوكول بالداخل: <code>0x0800</code> IPv4، <code>0x0806</code> ARP، <code>0x86DD</code> IPv6، <code>0x8100</code> وسم VLAN</td>
+</tr>
+<tr>
+<td>الحمولة (Payload)</td>
+<td>46 إلى 1500 بايت</td>
+<td>تُملأ بالأصفار إذا كانت أقصر من 46</td>
+</tr>
+<tr>
+<td>FCS</td>
+<td>4 بايت</td>
+<td>فحص CRC للإطار</td>
+</tr>
+</tbody>
+</table>
+<p>المقدمة (preamble) وSFD وFCS وIPG يتعامل معها العتاد، ولذلك لا يعرضها <code>tcpdump</code>. وعنوان MAC مكوّن من 48 بتاً، مثل <code>08:00:27:be:4a:6b</code>، والبايتات الثلاثة الأولى منه تدل على الشركة المصنّعة (OUI). أما <code>ff:ff:ff:ff:ff:ff</code> فهو عنوان البث (broadcast). وإذا كان الرقم السداسي عشري الثاني هو 2 أو 6 أو A أو E (بت "الإدارة المحلية") فمعنى ذلك أن العنوان عُيّن برمجياً، كما تفعل الآلات الافتراضية والحاويات.</p>
+<p>لترى إطاراً حقيقياً، التقط واحداً. يحتاج الاختبار إلى صلاحيات root وإلى جهاز لينكس، وهو يبني شبكة صغيرة داخل الحاسوب، فلا يمس شبكتك الحقيقية. وتقوم التجربة على فكرتين:</p>
+<table>
+<thead>
+<tr>
+<th>المصطلح</th>
+<th>معناه للمبتدئ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>فضاء أسماء الشبكة</strong> (Network namespace)</td>
+<td>نسخة معزولة من الجزء الخاص بالشبكة في لينكس، لها واجهاتها وعناوين IP ومساراتها. والبرنامج الذي يعمل داخلها لا يرى غيرها، كأنه على حاسوب صغير له بطاقات شبكة خاصة به.</td>
+</tr>
+<tr>
+<td><strong>زوج veth</strong></td>
+<td>كابل افتراضي له طرفان. الإطار الذي يدخل من أحد الطرفين يخرج من الآخر.</td>
+</tr>
+</tbody>
+</table>
+<p>نُنشئ الاثنين من أجل التجربة ثم نحذفهما في النهاية، فلا يبقى أثر في النظام. في هذه التجربة يمثّل فضاءا الأسماء <code>a</code> و<code>b</code> جهازين، ويصل بينهما كابل veth. ثم نرسل حركة مرور من <code>a</code> إلى <code>b</code> ونعرض الإطارات التي تمر على الكابل. إنها الفكرة نفسها كما لو وصلنا لوحتين بكابل Ethernet، لكن دون الحاجة إلى أي عتاد.</p>
+<p>اكتب هذه الأوامر في الطرفية:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>b
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>va<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>vb
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>va<span class="w"> </span>netns<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vb<span class="w"> </span>netns<span class="w"> </span>b
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>a<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.9.0.1/24<span class="w"> </span>dev<span class="w"> </span>va
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>b<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.9.0.2/24<span class="w"> </span>dev<span class="w"> </span>vb
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>a<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>va<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>b<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vb<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>a<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>va<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-XX<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>a<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.9.0.2
+<span class="nb">wait</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10:15:01.100 02:aa:00:00:00:01 &gt; ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.9.0.2 tell 10.9.0.1, length 28
+    0x0000:  ffff ffff ffff 02aa 0000 0001 0806 0001  ................
+10:15:01.100 02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype ARP (0x0806), length 42: Reply 10.9.0.2 is-at 02:bb:00:00:00:02, length 28
+10:15:01.101 02:aa:00:00:00:01 &gt; 02:bb:00:00:00:02, ethertype IPv4 (0x0800), length 98: 10.9.0.1 &gt; 10.9.0.2: ICMP echo request, id 7, seq 1, length 64
+    0x0000:  02bb 0000 0002 02aa 0000 0001 0800 4500  ..............E.
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip netns add a</code> و<code>ip netns add b</code> ينشئان حزمتي شبكة معزولتين، كأنهما جهازان صغيران.</li>
+<li><code>ip link add va type veth peer name vb</code> ينشئ كابلاً افتراضياً له طرف عند كل جهاز.</li>
+<li><code>ip link set ... netns</code> ينقل كل طرف إلى فضاء الأسماء الخاص به.</li>
+<li><code>ip -n a addr add ...</code> يمنح كل جهاز عنوان IP في الشبكة نفسها <code>10.9.0.0/24</code>، و<code>ip -n ... link set ... up</code> يشغّل الطرفين.</li>
+<li><code>tcpdump -i va -e -nn -XX -c 4</code> يلتقط 4 إطارات على <code>va</code>. الخيار <code>-e</code> يعرض ترويسة Ethernet، و<code>-nn</code> يمنع تحويل العناوين إلى أسماء، و<code>-XX</code> يعرض البايتات الخام، والرمز <code>&amp;</code> يشغّل الأمر في الخلفية.</li>
+<li><code>ping -c 1 10.9.0.2</code> يرسل طلب echo واحداً، فيولّد حركة المرور التي سنلتقطها.</li>
+<li><code>wait</code> ينتظر انتهاء الالتقاط.</li>
+</ul>
+</div>
+<p>ستختلف عناوين MAC والأوقات عندك. اقرأ النتيجة حقلاً حقلاً:</p>
+<table>
+<thead>
+<tr>
+<th>في الخرج</th>
+<th>ما هو</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:aa:... &gt; ff:ff:...</code></td>
+<td>MAC المصدر ثم MAC الوجهة. يُرسل الإطار الأول إلى عنوان البث لأن <code>a</code> لا يعرف بعد عنوان MAC للجهاز <code>10.9.0.2</code>.</td>
+</tr>
+<tr>
+<td><code>ethertype ARP (0x0806)</code></td>
+<td>البروتوكول الموجود داخل الإطار. وهنا يسأل ARP: "من يملك العنوان 10.9.0.2؟".</td>
+</tr>
+<tr>
+<td><code>ethertype IPv4 (0x0800)</code></td>
+<td>بعد أن يصل رد ARP، يستعمل ping إطار IPv4 يُرسل هذه المرة إلى عنوان MAC الحقيقي للطرف الآخر.</td>
+</tr>
+<tr>
+<td><code>0x0000: ffff ffff ffff 02aa ...</code></td>
+<td>أول 6 بايتات من البيانات الخام هي MAC الوجهة، والـ 6 التالية هي MAC المصدر، والبايتان بعدها (<code>0806</code> أو <code>0800</code>) هما Ethertype.</td>
+</tr>
+</tbody>
+</table>
+<p>نظّف في النهاية:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>b
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip netns del</code> يحذف كل فضاء أسماء، ويختفي الكابل الافتراضي معهما.</li>
+</ul>
+</div>
+<h3 id="_7">الجسور والمبدّلات</h3>
+<p><strong>القطاع</strong> (segment) مجموعة من الأجهزة يصل بعضها إلى بعض مباشرة في الطبقة 2. و<strong>الجسر</strong> (bridge) يربط قطاعين أو أكثر فيعملان كأنهما شبكة واحدة. أما <strong>المبدّل</strong> (switch) فهو جسر له منافذ كثيرة، والصندوق الذي فيه عدة مقابس Ethernet هو في الغالب مبدّل.</p>
+<p>يوفّر لينكس <strong>جسراً برمجياً</strong> (software bridge) تستعمله الحاويات والآلات الافتراضية واللوحات ذات منافذ Ethernet المتعددة بدل المبدّل. ولا تحتاج الأجهزة الموصولة بمنافذه إلى أي إعداد.</p>
+<p>يحتفظ الجسر بجدول اسمه <strong>قاعدة بيانات التمرير</strong> (forwarding database، FDB)، يبيّن أي عنوان MAC يقع خلف أي منفذ. ويبني الجسر هذا الجدول بنفسه، وينفّذ ثلاث خطوات مع كل إطار:</p>
+<ol>
+<li><strong>التعلّم.</strong> يقرأ عنوان MAC المصدر في الإطار ويسجله في الجدول مع المنفذ الذي وصل منه الإطار.</li>
+<li><strong>البحث.</strong> يبحث في الجدول عن عنوان MAC الوجهة.</li>
+<li><strong>التمرير أو الإغراق.</strong> إذا وجد الوجهة في الجدول أرسل الإطار إلى منفذها وحده. وإذا لم يجدها (أو كان الإطار بثاً) أرسله من كل المنافذ الأخرى، وهذا ما يسمى <strong>الإغراق</strong> (flooding).</li>
+</ol>
+<p>مثال صغير: مبدّل له ثلاثة منافذ، وجدوله فارغ في البداية:</p>
+<table>
+<thead>
+<tr>
+<th>الخطوة</th>
+<th>الإطار</th>
+<th>ماذا يفعل المبدّل</th>
+<th>الجدول بعد ذلك</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A يرسل إلى B</td>
+<td>يتعلم أن A على المنفذ 1. ولا يعرف مكان B، فيُغرق المنفذين 2 و3.</td>
+<td>A: المنفذ 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B يردّ على A</td>
+<td>يتعلم أن B على المنفذ 2. ويعرف مكان A، فيرسل الإطار إلى المنفذ 1 فقط.</td>
+<td>A: المنفذ 1، B: المنفذ 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A يرسل إلى B مرة أخرى</td>
+<td>يعرف مكان B، فيرسل الإطار إلى المنفذ 2 فقط، ولا يصل شيء إلى المنفذ 3.</td>
+<td>لا تغيير</td>
+</tr>
+</tbody>
+</table>
+<p>ولهذا يكون المبدّل أسرع وأكثر خصوصية من الموزّع القديم (hub) الذي يكرر كل إطار على كل المنافذ.</p>
+<p>يُحذف أي سجل لا يُستعمل مدة 300 ثانية (القيمة الافتراضية)، ثم يُتعلَّم الجهاز من جديد إذا انتقل إلى منفذ آخر.</p>
+<p>لتطّلع على جدول جسر لينكس، اكتب هذا في الطرفية:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w"> </span>br<span class="w"> </span>br0
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 dev veth1 master br0
+02:bb:00:00:00:02 dev veth2 master br0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>bridge fdb show br br0</code> يعرض جدول الجسر المسمى <code>br0</code>.</li>
+<li>كل سطر فيه عنوان MAC واحد والمنفذ (<code>dev</code>) الذي تعلّم الجسر هذا العنوان منه.</li>
+</ul>
+</div>
+<p>تختلف أسماء الجسور والعناوين من جهاز إلى آخر. وإذا لم يكن عندك جسر فسيكون الخرج فارغاً، أو سيخبرك الأمر أن الجهاز غير موجود.</p>
+<h3 id="vlan">شبكات VLAN</h3>
+<p><strong>نطاق البث</strong> (broadcast domain) هو مجموعة الأجهزة التي يصل إلى كل منها إطار البث الذي يرسله أي جهاز آخر فيها. وفي المبدّل العادي تكون كل المنافذ في نطاق واحد. وكلما كبرت الشبكة زاد الضجيج وضعفت الخصوصية، فأجهزة المكتب والكاميرات والضيوف يسمع بعضها بعضاً.</p>
+<p>تقسّم <strong>VLAN</strong> (الشبكة المحلية الافتراضية) شبكة مادية واحدة إلى عدة نطاقات بث منفصلة. فالأجهزة في VLAN 10 لا تصل إلى أجهزة VLAN 20 في الطبقة 2، حتى لو كانت موصولة بالمبدّل نفسه. ولربط الشبكتين نحتاج إلى موجّه يعمل في الطبقة 3.</p>
+<p>النوع الشائع هو <strong>802.1Q</strong>، وهو يضيف <strong>وسماً</strong> (tag) من 4 بايت إلى ترويسة Ethernet، بعد MAC المصدر مباشرة:</p>
+<div class="highlight"><pre><span></span><code>| MAC dst | MAC src | 0x8100 | tag: priority + VLAN ID | Ethertype | payload | FCS |
+                      4 bytes in total: 0x8100 marks "a tag follows"
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>جزء الوسم</th>
+<th>الحجم</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x8100</code></td>
+<td>2 بايت</td>
+<td>يُعلم المستقبِل أن وسم VLAN يتبعه</td>
+</tr>
+<tr>
+<td>الأولوية (Priority)</td>
+<td>3 بت</td>
+<td>أهمية الإطار (مثلاً تُقدَّم المكالمات الصوتية على التنزيلات)</td>
+</tr>
+<tr>
+<td>VLAN ID</td>
+<td>12 بت</td>
+<td>رقم VLAN، من 1 إلى 4094</td>
+</tr>
+</tbody>
+</table>
+<p>يزيد الوسم حجم الإطار 4 بايت. تبقى الحمولة 1500 بايت، لكن الإطار كله يكبر من 1518 إلى 1522 بايت. والجهاز الذي لا يتسع لهذا الإطار الأكبر يُسقطه، لذلك افحص الحد الأقصى لحجم الإطار في كل رابط. وإذا كان الرابط لا يقبل إطاراً أكبر فخفّض قيمة MTU على واجهة VLAN.</p>
+<h4 id="access-trunk">منافذ access ومنافذ trunk</h4>
+<p>يعمل منفذ المبدّل بإحدى طريقتين:</p>
+<table>
+<thead>
+<tr>
+<th>نوع المنفذ</th>
+<th>شبكات VLAN</th>
+<th>الوسم على السلك</th>
+<th>استخدمه لـ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Access</strong></td>
+<td>واحدة</td>
+<td>بلا وسم، فالمبدّل هو الذي يضيفه ويزيله.</td>
+<td>حاسوب أو كاميرا أو طابعة</td>
+</tr>
+<tr>
+<td><strong>Trunk</strong></td>
+<td>عدة</td>
+<td>موسوم</td>
+<td>الرابط بين مبدّلين، أو بين مبدّل وموجّه</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_8">طرق أخرى لفصل الحركة</h4>
+<table>
+<thead>
+<tr>
+<th>التقنية</th>
+<th>كيف تعمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.1ad (QinQ)</td>
+<td>وسمان متراكبان. يضيف مزوّد الخدمة وسماً خارجياً يحيط بوسوم العميل.</td>
+</tr>
+<tr>
+<td>VXLAN</td>
+<td>إطارات Ethernet داخل حزم UDP، مع معرّف شبكة من 24 بتاً. يتيح لشبكة من الطبقة 2 أن تمتد عبر شبكة من الطبقة 3.</td>
+</tr>
+<tr>
+<td>MACVLAN</td>
+<td>عدة واجهات افتراضية على بطاقة واحدة، يُميَّز بينها بعنوان MAC فقط.</td>
+</tr>
+</tbody>
+</table>
+<p>لترى واجهة VLAN في لينكس، اكتب هذا في الطرفية. يحتاج الأمر إلى صلاحيات root، ويستعمل واجهة dummy (واجهة شبكة افتراضية تمرّر الحزم داخلياً دون إرسالها عبر عتاد فعلي)، فلا تتأثر شبكتك الحقيقية:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>dm0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>dummy
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>link<span class="w"> </span>dm0<span class="w"> </span>name<span class="w"> </span>dm0.100<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>id<span class="w"> </span><span class="m">100</span>
+ip<span class="w"> </span>-d<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dm0.100
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>5: dm0.100@dm0: &lt;BROADCAST,MULTICAST&gt; mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 3a:5c:1e:00:aa:01 brd ff:ff:ff:ff:ff:ff promiscuity 0
+    vlan protocol 802.1Q id 100 &lt;REORDER_HDR&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip link add dm0 type dummy</code> ينشئ بطاقة شبكة افتراضية اسمها <code>dm0</code>.</li>
+<li><code>ip link add link dm0 name dm0.100 type vlan id 100</code> ينشئ فوقها واجهة VLAN. والإطارات التي تخرج من <code>dm0.100</code> تحمل وسماً فيه معرّف VLAN رقم 100.</li>
+<li><code>ip -d link show dm0.100</code> يعرض التفاصيل، والسطر <code>vlan protocol 802.1Q id 100</code> يؤكد أن الواجهة VLAN.</li>
+</ul>
+</div>
+<p>احذفهما في النهاية:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>del<span class="w"> </span>dm0.100
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>del<span class="w"> </span>dm0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>ip link del</code> يحذف واجهة VLAN أولاً ثم بطاقة dummy.</li>
+</ul>
+</div>
+<p>سيختلف رقم الواجهة وعنوان MAC عندك.</p>
+<h3 id="3">الطبقة 3: الشبكة</h3>
+<p>تمنح الطبقة 3 كل جهاز عنوان IP، وتنقل <strong>الحزم</strong> بين الشبكات عبر الموجّهات. وعناوين IPv4 طولها 32 بتاً، وعناوين IPv6 طولها 128 بتاً.</p>
+<h4 id="_9">كيف تختار النواة مساراً</h4>
+<p>مع كل حزمة تنفّذ النواة ثلاث خطوات:</p>
+<ol>
+<li><strong>الجمع.</strong> تنظر إلى عنوان الوجهة وتجمع كل المسارات التي تناسبه.</li>
+<li><strong>الاختيار.</strong> تختار المسار الأدق، أي الذي له <strong>أطول بادئة</strong> (longest prefix).</li>
+<li><strong>الإرسال.</strong> يحدد المسار المختار <strong>القفزة التالية</strong>، فترسل النواة الإطار إليها.</li>
+</ol>
+<p>توضح الأقسام التالية ذلك بأرقام حقيقية.</p>
+<h5 id="_10">ماذا تعني البادئة</h5>
+<p>عنوان IPv4 طوله 32 بتاً. والرقم الذي بعد الشرطة المائلة يبيّن عدد البتات، من جهة اليسار، التي يجب أن تتطابق. أما البتات الباقية فقيمتها حرة.</p>
+<table>
+<thead>
+<tr>
+<th>البادئة</th>
+<th>البتات التي يجب أن تتطابق</th>
+<th>البتات الحرة</th>
+<th>العناوين المغطاة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/0</code> (المسار الافتراضي)</td>
+<td>0</td>
+<td>32</td>
+<td>2³²، أي كل العناوين</td>
+</tr>
+<tr>
+<td><code>/8</code></td>
+<td>8</td>
+<td>24</td>
+<td>2²⁴ = 16,777,216</td>
+</tr>
+<tr>
+<td><code>/24</code></td>
+<td>24</td>
+<td>8</td>
+<td>2⁸ = 256</td>
+</tr>
+</tbody>
+</table>
+<p>كلما زادت البتات الثابتة قلّت البتات الحرة فصغرت المجموعة. ولهذا فإن الرقم الأكبر بعد الشرطة المائلة يعني مساراً أدق.</p>
+<h5 id="_11">كيف تفحص النواة التطابق</h5>
+<p>تقارن النواة أول N بتاً فقط من العنوان. وهذا هو العنوان <code>10.1.2.5</code> بالنظام الثنائي، لكل رقم كتلة من 8 بتات:</p>
+<div class="highlight"><pre><span></span><code>10        1         2         5
+00001010  00000001  00000010  00000101
+</code></pre></div>
+<p>جدول توجيه بثلاثة مسارات:</p>
+<table>
+<thead>
+<tr>
+<th>المسار</th>
+<th>ما يغطيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default via 192.168.1.1</code></td>
+<td>كل العناوين (طول البادئة 0)</td>
+</tr>
+<tr>
+<td><code>10.0.0.0/8</code></td>
+<td>كل عنوان يبدأ بـ <code>10.</code></td>
+</tr>
+<tr>
+<td><code>10.1.2.0/24</code></td>
+<td>كل عنوان يبدأ بـ <code>10.1.2.</code></td>
+</tr>
+</tbody>
+</table>
+<p>قارن <code>10.1.2.5</code> بكل مسار:</p>
+<div class="highlight"><pre><span></span><code>Route 10.0.0.0/8 (first 8 bits):
+  address  00001010 ...
+  route    00001010 ...                      same, so it matches
+
+Route 10.1.2.0/24 (first 24 bits):
+  address  00001010 00000001 00000010 ...
+  route    00001010 00000001 00000010 ...    same, so it matches
+
+Route default (0 bits):
+  nothing to compare                         it always matches
+</code></pre></div>
+<p>المسارات الثلاثة كلها تتطابق. فتختار النواة الذي له أكبر رقم بادئة: <code>/24</code> أفضل من <code>/8</code>، و<code>/8</code> أفضل من <code>/0</code>. والفائز هو <code>10.1.2.0/24</code>.</p>
+<p>والآن قارن <code>8.8.8.8</code>:</p>
+<div class="highlight"><pre><span></span><code>Route 10.0.0.0/8 needs the first 8 bits to be  00001010
+Address 8.8.8.8 has these first 8 bits         00001000
+                                                     ^ different, so no match
+</code></pre></div>
+<p>ولا يتطابق مع <code>10.1.2.0/24</code> أيضاً. فلا يتطابق إلا المسار الافتراضي، ولذلك يُختار.</p>
+<h5 id="_12">الفحص نفسه بقناع</h5>
+<p>لا تقارن النواة البتات واحداً واحداً، بل تستعمل <strong>قناعاً</strong> (mask)، وهو رقم تكون فيه البتات الثابتة مساوية لـ 1. وقناع <code>/24</code> هو <code>255.255.255.0</code>. والقاعدة: ناتج العملية (العنوان AND القناع) يجب أن يساوي شبكة المسار.</p>
+<table>
+<thead>
+<tr>
+<th>العنوان</th>
+<th>المسار والقناع</th>
+<th>العنوان AND القناع</th>
+<th>الشبكة</th>
+<th>هل يتطابق؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.1.2.5</code></td>
+<td><code>10.1.2.0/24</code>, <code>255.255.255.0</code></td>
+<td><code>10.1.2.0</code></td>
+<td><code>10.1.2.0</code></td>
+<td>نعم</td>
+</tr>
+<tr>
+<td><code>10.1.2.5</code></td>
+<td><code>10.0.0.0/8</code>, <code>255.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td>نعم</td>
+</tr>
+<tr>
+<td><code>8.8.8.8</code></td>
+<td><code>10.0.0.0/8</code>, <code>255.0.0.0</code></td>
+<td><code>8.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td>لا</td>
+</tr>
+</tbody>
+</table>
+<h5 id="_13">ما هي القفزة التالية</h5>
+<p>يحدد المسار الفائز للنواة أين ترسل الإطار. و<strong>القفزة التالية</strong> هي الجهاز التالي في الطريق، وليست الهدف النهائي.</p>
+<table>
+<thead>
+<tr>
+<th>المسار</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default via 192.168.1.1</code></td>
+<td>الهدف بعيد، فيُرسل الإطار إلى الموجّه <code>192.168.1.1</code>. يحمل الإطار عنوان MAC الخاص بالموجّه، لكن عنوان IP يبقى <code>8.8.8.8</code>.</td>
+</tr>
+<tr>
+<td><code>10.1.2.0/24 dev eth0</code> (بدون <code>via</code>)</td>
+<td>الهدف في شبكة موصولة بهذه الواجهة، فيُرسل الإطار مباشرة إلى الهدف.</td>
+</tr>
+</tbody>
+</table>
+<p>وللموجّه الذي يستقبل الإطار جدول توجيه خاص به، فيكرر الخطوات الثلاث نفسها لعنوان الوجهة نفسه ويرسل الحزمة إلى القفزة التي بعدها. ويستمر ذلك حتى يصل موجّه إلى الشبكة التي فيها الهدف.</p>
+<p>لتعرف أي مسار سيختاره الجهاز، اكتب هذا في الطرفية:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>8.8.8.8 via 192.168.1.1 dev eth0 src 192.168.1.10 uid 1000
+    cache
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>ip route get 8.8.8.8</code> يعرض المسار الذي ستختاره النواة لهذا العنوان، دون أن يرسل شيئاً.</li>
+<li><code>via 192.168.1.1</code> هي القفزة التالية، و<code>dev eth0</code> هي الواجهة، و<code>src</code> هو عنوان المصدر الذي ستستعمله.</li>
+</ul>
+</div>
+<p>ستختلف العناوين واسم الواجهة عندك.</p>
+<h4 id="3_1">بروتوكولات تساعد الطبقة 3</h4>
+<ul>
+<li><strong>ARP</strong> (في IPv4) و<strong>NDP</strong> (في IPv6) يعثران على عنوان MAC للقفزة التالية، وتُحفظ النتائج في جدول الجيران.</li>
+<li><strong>ICMP</strong> ينقل رسائل الأخطاء والتشخيص، مثل ping ورسالة "fragmentation needed".</li>
+<li><strong>TTL</strong> (حدّ القفزات) يحدد عدد الموجّهات التي يُسمح للحزمة بعبورها.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>addr<span class="w">                  </span><span class="c1"># addresses, one line per interface</span>
+ip<span class="w"> </span>route<span class="w">                     </span><span class="c1"># the routing table</span>
+ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">8</span>.8.8.8<span class="w">         </span><span class="c1"># which route, interface and source IP would be used</span>
+ping<span class="w"> </span>-c3<span class="w"> </span><span class="m">192</span>.168.1.1<span class="w">         </span><span class="c1"># is the gateway reachable?</span>
+ping<span class="w"> </span>-M<span class="w"> </span><span class="k">do</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1472</span><span class="w"> </span><span class="m">192</span>.168.1.1<span class="w">   </span><span class="c1"># test MTU 1500 without fragmentation</span>
+sysctl<span class="w"> </span>net.ipv4.ip_forward<span class="w">   </span><span class="c1"># is this machine acting as a router?</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip route get 8.8.8.8</code> يسأل النواة ماذا ستفعل مع هذه الوجهة، وهو أفضل أمر تبدأ به عند مشكلة في التوجيه.</li>
+<li><code>ping -M do -s 1472</code> يمنع التجزئة ويرسل 1472 بايتاً من البيانات. ومع 8 بايت لترويسة ICMP و20 بايتاً لترويسة IP يصبح حجم الحزمة 1500 بايت.</li>
+<li><code>sysctl net.ipv4.ip_forward</code> يعرض 1 إذا كانت النواة تمرّر الحزم بين الواجهات.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>العَرَض</th>
+<th>السبب المحتمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Network is unreachable</code></td>
+<td>لا يوجد مسار إلى هذه الوجهة، أو الواجهة معطلة</td>
+</tr>
+<tr>
+<td><code>Destination Host Unreachable</code> صادرة من عنوان IP الجهاز نفسه</td>
+<td>فشل ARP، فهي مشكلة في L2</td>
+</tr>
+<tr>
+<td><code>Destination Host Unreachable</code> صادرة من عنوان IP آخر</td>
+<td>موجّه في الطريق ليس لديه مسار إلى الوجهة</td>
+</tr>
+<tr>
+<td>البوابة تستجيب والإنترنت لا</td>
+<td>لا يوجد مسار افتراضي، أو مشكلة في NAT (الموجّه يستبدل العناوين الخاصة بعنوان عام)، أو مشكلة عند مزوّد الخدمة</td>
+</tr>
+<tr>
+<td>الحزم الصغيرة تعمل والكبيرة تفشل</td>
+<td>مشكلة في MTU، أو رسالة ICMP "fragmentation needed" محجوبة</td>
+</tr>
+</tbody>
+</table>
+<h4 id="arp">ARP وجدول الجيران</h4>
+<p>يعطينا المسار عنوان IP للقفزة التالية، لكن Ethernet يحتاج إلى عنوان MAC. لذلك يسأل ARP القطاع كله ببث من الطبقة 2، ويرد صاحب العنوان مباشرة، ثم تُخزَّن النتيجة مؤقتاً.</p>
+<table>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REACHABLE</code></td>
+<td>تأكد حديثاً أن الجار متاح</td>
+</tr>
+<tr>
+<td><code>STALE</code></td>
+<td>معروف، لكنه لم يتأكد منذ فترة. يُعاد فحصه عند مرور حركة إليه.</td>
+</tr>
+<tr>
+<td><code>DELAY</code>, <code>PROBE</code></td>
+<td>قيد إعادة الفحص</td>
+</tr>
+<tr>
+<td><code>INCOMPLETE</code></td>
+<td>أُرسل الطلب ولم يصل رد بعد</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>لا رد: الجهاز مطفأ، أو في VLAN آخر، أو محجوب بمرشّح</td>
+</tr>
+<tr>
+<td><code>PERMANENT</code></td>
+<td>سجل ثابت لا تنتهي صلاحيته</td>
+</tr>
+</tbody>
+</table>
+<h5 id="arp_1">جرّبه: شاهد ARP يملأ جدول الجيران</h5>
+<p>يحتاج هذا الاختبار إلى صلاحيات root وإلى جهاز لينكس. يبني جهازين مؤقتين (فضاءي أسماء شبكة) بينهما كابل افتراضي، فلا يمس شبكتك الحقيقية. اكتب كل كتلة في الطرفية.</p>
+<p><strong>1. ابنِ المختبر</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>h2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>v1<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>v2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v1<span class="w"> </span>netns<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v2<span class="w"> </span>netns<span class="w"> </span>h2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.8.0.1/24<span class="w"> </span>dev<span class="w"> </span>v1
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h2<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.8.0.2/24<span class="w"> </span>dev<span class="w"> </span>v2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v1<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h2<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v2<span class="w"> </span>up
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip netns add</code> ينشئ جهازين معزولين هما <code>h1</code> و<code>h2</code>.</li>
+<li><code>ip link add v1 type veth peer name v2</code> ينشئ كابلاً افتراضياً، و<code>ip link set ... netns</code> يضع طرفاً منه في كل جهاز.</li>
+<li><code>ip -n h1 addr add 10.8.0.1/24 dev v1</code> يمنح الجهاز الأول عنواناً، ويأخذ الجهاز الثاني العنوان <code>10.8.0.2/24</code> في الشبكة نفسها.</li>
+<li><code>ip -n ... link set ... up</code> يشغّل كل طرف.</li>
+</ul>
+</div>
+<p><strong>2. انظر إلى الجدول الفارغ</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<p>الخرج فارغ، لأن <code>h1</code> لا يعرف بعد عنوان MAC الخاص بـ <code>h2</code>.</p>
+<p><strong>3. شاهد طلب ARP ورده</strong></p>
+<p>شغّل التقاطاً في الخلفية، ثم أرسل ping واحداً:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>v1<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>arp<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.8.0.2
+<span class="nb">wait</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 &gt; ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.8.0.2 tell 10.8.0.1, length 28
+02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype ARP (0x0806), length 42: Reply 10.8.0.2 is-at 02:bb:00:00:00:02, length 28
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>tcpdump -i v1 -e -nn -c 2 arp &amp;</code> يلتقط إطاري ARP على <code>v1</code>. الخيار <code>-e</code> يعرض عناوين MAC، و<code>-nn</code> يمنع تحويل العناوين إلى أسماء، والرمز <code>&amp;</code> يشغّل الأمر في الخلفية.</li>
+<li><code>ping -c 1 10.8.0.2</code> يرسل طلب echo واحداً. وقبل إرساله يجب أن يسأل <code>h1</code> عن عنوان MAC.</li>
+</ul>
+</div>
+<p>اقرأ السطرين:</p>
+<ul>
+<li><strong>الطلب.</strong> يُرسل إلى <code>ff:ff:ff:ff:ff:ff</code>، وهو عنوان البث، فيسمعه كل جهاز في القطاع. ومضمونه: "من يملك العنوان 10.8.0.2؟".</li>
+<li><strong>الرد.</strong> يُرسل إلى السائل وحده. يقول صاحب العنوان: "10.8.0.2 عند 02:bb:...". وستختلف عناوين MAC عندك.</li>
+</ul>
+<p><strong>4. انظر إلى الجدول مرة أخرى</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.8.0.2 dev v1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<p>صار الرد مخزّناً مؤقتاً. فلو أرسلت ping ثانياً فلن يُرسل طلب ARP جديد، لأن السجل <code>REACHABLE</code>. وبعد فترة بلا حركة يصبح <code>STALE</code>، فتعيد النواة التحقق منه عندما تمر حركة جديدة.</p>
+<p><strong>5. شاهد بحثاً يفشل</strong></p>
+<p>أرسل ping إلى عنوان لا يملكه أحد:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.8.0.99
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.8.0.99 dev v1  FAILED
+10.8.0.2 dev v1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ping -c 1 -W 1 10.8.0.99</code> يرسل طلباً واحداً وينتظر ثانية واحدة. ولا يصل رد على طلب ARP.</li>
+<li><code>ip neigh show</code> يعرض السجل بحالة <code>INCOMPLETE</code> أثناء الانتظار، ثم <code>FAILED</code> بعد أن يتوقف عن المحاولة.</li>
+</ul>
+</div>
+<p>هذا ما يظهر عندما يكون الجهاز مطفأ، أو في VLAN آخر، أو محجوباً بمرشّح. وقد يختلف التوقيت، فإذا ظهرت <code>INCOMPLETE</code> أولاً فأعد تنفيذ الأمر.</p>
+<p><strong>6. نظّف</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>h2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip netns del</code> يحذف كل جهاز، ويختفي الكابل الافتراضي معهما.</li>
+</ul>
+</div>
+<p>ويمكنك تجربة الأوامر التالية على جهازك الحقيقي، فهي للقراءة فقط ولا تغيّر شيئاً: <code>ip neigh show</code> يعرض جدول الجيران في جهازك، و<code>arp -n</code> يعرض البيانات نفسها في الأنظمة الأقدم.</p>
+<h4 id="ipv6">IPv6</h4>
+<p>عنوان IPv4 طوله 32 بتاً، أي أن عدد العناوين المتاحة نحو 4.3 مليار عنوان. وهذا لا يكفي لكل هاتف ومستشعر وخادم. أما عنوان IPv6 فطوله 128 بتاً، وعدد عناوينه هائل بحيث لا ينفد. ويسهّل IPv6 بعض المهام أيضاً: فيستطيع الجهاز توليد عنوانه بنفسه، ولا تجزّئ الموجّهات الحزم. وتشغّل معظم الشبكات IPv4 وIPv6 معاً في الوقت نفسه، ويسمى هذا <strong>المكدس المزدوج</strong> (dual stack).</p>
+<h5 id="ipv6_1">كيف يبدو عنوان IPv6</h5>
+<p>يتألف العنوان من ثماني مجموعات، في كل منها أربعة أرقام سداسية عشرية، وتفصل بين المجموعات نقطتان رأسيتان. وتختصر قاعدتان العنوان:</p>
+<ol>
+<li>احذف الأصفار التي في بداية كل مجموعة.</li>
+<li>استبدل <strong>سلسلة واحدة</strong> من المجموعات المكوّنة من أصفار فقط بـ <code>::</code>. ولا يجوز فعل هذا إلا مرة واحدة في العنوان، وإلا لم نعرف عدد المجموعات المحذوفة.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>الخطوة</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>العنوان الكامل</td>
+<td><code>fe80:0000:0000:0000:0a00:27ff:fe8e:8aa8</code></td>
+</tr>
+<tr>
+<td>احذف الأصفار البادئة</td>
+<td><code>fe80:0:0:0:a00:27ff:fe8e:8aa8</code></td>
+</tr>
+<tr>
+<td>استبدل سلسلة الأصفار بـ <code>::</code></td>
+<td><code>fe80::a00:27ff:fe8e:8aa8</code></td>
+</tr>
+</tbody>
+</table>
+<p>ينقسم العنوان إلى نصفين: أول 64 بتاً هي <strong>بادئة الشبكة</strong> (network prefix)، وآخر 64 بتاً هي <strong>معرّف الواجهة</strong> (interface ID) الذي يحدد الجهاز داخل تلك الشبكة. وشبكة IPv6 المعتادة هي <code>/64</code>. ففي <code>2001:db8:1:2::10/64</code> تكون البادئة <code>2001:db8:1:2</code>، ويكون <code>::10</code> هو الجهاز.</p>
+<p>وعند استعمال عنوان link-local في رابط URL أو في أمر، يجب كتابة اسم الواجهة بعد الرمز <code>%</code>، مثل <code>fe80::1%eth0</code>. والسبب أن العنوان <code>fe80::</code> نفسه قد يوجد على كل واجهة.</p>
+<h5 id="_14">أنواع العناوين</h5>
+<p>لا يوجد <strong>بث</strong> في IPv6، وتُستعمل بدلاً منه ثلاثة أنواع من العناوين:</p>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unicast</strong> (أحادي)</td>
+<td>جهاز واحد. تصل الحزمة إلى هدف واحد.</td>
+</tr>
+<tr>
+<td><strong>Multicast</strong> (متعدد)</td>
+<td>مجموعة من الأجهزة. أعضاء المجموعة وحدهم يستقبلون الحزمة.</td>
+</tr>
+<tr>
+<td><strong>Anycast</strong> (لأقرب جهاز)</td>
+<td>العنوان نفسه موجود على عدة أجهزة. تصل الحزمة إلى أقربها.</td>
+</tr>
+</tbody>
+</table>
+<p>بادئات شائعة:</p>
+<table>
+<thead>
+<tr>
+<th>البادئة</th>
+<th>الاسم</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::1/128</code></td>
+<td>loopback</td>
+<td>الجهاز نفسه، مثل <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>fe80::/10</code></td>
+<td>link-local</td>
+<td>داخل قطاع واحد فقط. لكل واجهة IPv6 عنوان منه، ولا تمرّره الموجّهات أبداً.</td>
+</tr>
+<tr>
+<td><code>fc00::/7</code> (عملياً <code>fd00::/8</code>)</td>
+<td>unique local</td>
+<td>للشبكات الخاصة، مثل <code>10.0.0.0/8</code> في IPv4</td>
+</tr>
+<tr>
+<td><code>2000::/3</code></td>
+<td>global unicast</td>
+<td>عناوين يُوجَّه إليها على الإنترنت</td>
+</tr>
+<tr>
+<td><code>2001:db8::/32</code></td>
+<td>للتوثيق</td>
+<td>لا يُوجَّه أبداً. استعمله في الأمثلة.</td>
+</tr>
+<tr>
+<td><code>ff00::/8</code></td>
+<td>multicast</td>
+<td>العنوان <code>ff02::1</code> لكل العُقد على الرابط، و<code>ff02::2</code> لكل الموجّهات.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="_15">كيف يحصل الجهاز على عنوانه</h5>
+<ol>
+<li><strong>عنوان link-local أولاً.</strong> عندما تعمل الواجهة يولّد الجهاز عنواناً يبدأ بـ <code>fe80::</code> من معرّف واجهته. وهذا يعمل بلا موجّه وبلا أي إعداد.</li>
+<li><strong>فحص التكرار.</strong> يسأل الجهاز القطاع إن كان أحد يستعمل العنوان نفسه، وهذا هو <strong>DAD</strong> (كشف العناوين المكررة، duplicate address detection). وإلى أن ينتهي الفحص يكون العنوان في حالة <code>tentative</code> ولا يمكن استعماله.</li>
+<li><strong>طلب موجّه.</strong> يرسل الجهاز <strong>طلب موجّه</strong> (router solicitation) إلى <code>ff02::2</code>.</li>
+<li><strong>رد الموجّه.</strong> يرد الموجّه بـ <strong>إعلان موجّه</strong> (router advertisement) يحمل بادئة الشبكة. وترسل الموجّهات هذا الإعلان من تلقاء نفسها أيضاً كل بضع دقائق.</li>
+<li><strong>بناء العنوان.</strong> يضيف الجهاز معرّف واجهته إلى البادئة. وهذا هو <strong>SLAAC</strong> (الإعداد التلقائي للعنوان دون خادم، stateless address autoconfiguration)، فلا يحتفظ أي خادم بقائمة العناوين.</li>
+</ol>
+<p>وتستعمل بعض الشبكات <strong>DHCPv6</strong> بدلاً من SLAAC أو معه، ويحدد علَم في إعلان الموجّه أيهما يستعمل الجهاز. ويمكن أن يحمل إعلان الموجّه أيضاً عنوان البوابة الافتراضية وخوادم DNS.</p>
+<p>وقد يُشتق معرّف الواجهة من عنوان MAC، فتظهر القيمة نفسها في كل شبكة تتصل بها. ولحماية الخصوصية تولّد معظم الأنظمة <strong>عنواناً مؤقتاً عشوائياً</strong> وتغيّره من وقت إلى آخر.</p>
+<h5 id="ndp-arp-ipv6">NDP: ARP لـ IPv6</h5>
+<p>يؤدي <strong>NDP</strong> (بروتوكول اكتشاف الجيران، Neighbor Discovery Protocol) عمل ARP في IPv4 وزيادة. وهو يعمل فوق ICMPv6، ويستعمل multicast بدل البث، فلا تُزعَج الأجهزة غير المعنية.</p>
+<table>
+<thead>
+<tr>
+<th>الرسالة</th>
+<th>تُستخدم لـ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>طلب موجّه</strong> (RS)</td>
+<td>"هل يوجد موجّه هنا؟"</td>
+</tr>
+<tr>
+<td><strong>إعلان موجّه</strong> (RA)</td>
+<td>"أنا موجّه، وهذه هي البادئة."</td>
+</tr>
+<tr>
+<td><strong>طلب جار</strong> (NS)</td>
+<td>"من يملك عنوان IPv6 هذا؟" وهو يقابل طلب ARP.</td>
+</tr>
+<tr>
+<td><strong>إعلان جار</strong> (NA)</td>
+<td>"أنا أملكه، وعنوان MAC الخاص بي هو ..." وهو يقابل رد ARP.</td>
+</tr>
+</tbody>
+</table>
+<p>ولا يُرسل طلب الجار إلى الجميع، بل إلى <strong>عنوان multicast خاص بالعقدة المطلوبة</strong> (solicited-node) يُبنى من آخر 24 بتاً من عنوان الهدف. ولا يستمع إليه إلا الأجهزة ذات العناوين المطابقة، فيصل السؤال إلى عدد قليل من الأجهزة. وتُحفظ الردود في جدول الجيران نفسه الذي يستعمله ARP، وتكون الحالات (<code>REACHABLE</code>, <code>STALE</code>, <code>FAILED</code>) هي نفسها.</p>
+<h5 id="ipv6_2">IPv6 في النواة وفي الأدوات</h5>
+<ul>
+<li>الترويسة ثابتة الحجم (40 بايتاً) وليس فيها مجموع تحقق. و<strong>حدّ القفزات</strong> (hop limit) هو ما يقابل TTL.</li>
+<li>لا تجزّئ الموجّهات (fragment) الحزم أبداً، والمرسِل وحده يجوز له ذلك. وأصغر MTU يجب أن يدعمه كل رابط IPv6 هو 1280 بايتاً.</li>
+<li>الأدوات نفسها تعمل مع الخيار <code>-6</code>: <code>ip -6 addr</code> و<code>ip -6 route</code> و<code>ip -6 neigh</code>.</li>
+<li>لتمرير حزم IPv6 مفتاح خاص به هو <code>net.ipv6.conf.all.forwarding</code>، وهو منفصل عن <code>net.ipv4.ip_forward</code>.</li>
+<li>يحتاج ping إلى عنوان link-local أن تذكر اسم الواجهة، كما في <code>ping -6 -I eth0 ff02::1</code>.</li>
+</ul>
+<h5 id="link-local-ndp">جرّبه: link-local وعنوان خاص وNDP</h5>
+<p>يحتاج هذا الاختبار إلى صلاحيات root وإلى جهاز لينكس. يستعمل جهازين مؤقتين (فضاءي أسماء شبكة) بينهما كابل افتراضي، فلا يمس شبكتك الحقيقية. اكتب كل كتلة في الطرفية.</p>
+<p><strong>1. ابنِ المختبر</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>s2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>w1<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>w2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w1<span class="w"> </span>netns<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w2<span class="w"> </span>netns<span class="w"> </span>s2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w1<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w2<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:8::1/64<span class="w"> </span>dev<span class="w"> </span>w1<span class="w"> </span>nodad
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:8::2/64<span class="w"> </span>dev<span class="w"> </span>w2<span class="w"> </span>nodad
+sleep<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip netns add</code> ينشئ جهازين معزولين هما <code>s1</code> و<code>s2</code>، و<code>ip link add ... type veth</code> ينشئ كابلاً افتراضياً بينهما.</li>
+<li><code>ip -n s1 link set w1 up</code> يشغّل كل طرف، وعندها يولّد IPv6 عنوان link-local على كل جهة من تلقاء نفسه.</li>
+<li><code>ip -n s1 addr add fd00:8::1/64 dev w1 nodad</code> يضيف عنواناً خاصاً (unique local)، والخيار <code>nodad</code> يتخطى فحص التكرار ليعمل العنوان فوراً.</li>
+<li><code>sleep 2</code> يمنح عنوان link-local وقتاً ليكمل فحص التكرار.</li>
+</ul>
+</div>
+<p><strong>2. انظر إلى العناوين</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>w1
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>2: w1@if3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 state UP qlen 1000
+    inet6 fd00:8::1/64 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5c3a:1ff:fe22:3344/64 scope link
+       valid_lft forever preferred_lft forever
+</code></pre></div>
+<p>يعرض الخرج عنوانين: العنوان الخاص الذي ضبطناه (<code>scope global</code>)، وعنوان link-local الذي ولّده لينكس (<code>scope link</code>). وسيختلف عنوان link-local عندك.</p>
+<p><strong>3. أرسل ping إلى العنوانين</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>fd00:8::2
+<span class="nv">LL</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>w2<span class="w"> </span>scope<span class="w"> </span>link<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/inet6/ {print $2}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d/<span class="w"> </span>-f1<span class="k">)</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-I<span class="w"> </span>w1<span class="w"> </span><span class="s2">"</span><span class="nv">$LL</span><span class="s2">"</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING fd00:8::2(fd00:8::2) 56 data bytes
+64 bytes from fd00:8::2: icmp_seq=1 ttl=64 time=0.060 ms
+
+PING fe80::7d2f:9aff:fe10:5566(fe80::7d2f:9aff:fe10:5566) from fe80::5c3a:1ff:fe22:3344 w1: 56 data bytes
+64 bytes from fe80::7d2f:9aff:fe10:5566%w1: icmp_seq=1 ttl=64 time=0.070 ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ping -6 -c 1 fd00:8::2</code> يرسل ping إلى العنوان الخاص.</li>
+<li>السطر <code>LL=$(...)</code> يقرأ عنوان link-local الخاص بـ <code>s2</code>: الأمر <code>ip -6 addr show ... scope link</code> يعرضه، و<code>awk</code> يأخذ حقل العنوان، و<code>cut</code> يحذف <code>/64</code>.</li>
+<li><code>ping -6 -I w1 "$LL"</code> يرسل ping إلى هذا العنوان. ويحتاج عنوان link-local إلى الخيار <code>-I</code> مع اسم الواجهة، لأن العنوان <code>fe80::</code> نفسه قد يوجد على كل واجهة.</li>
+</ul>
+</div>
+<p><strong>4. انظر إلى جدول الجيران ورسائل NDP</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>neigh<span class="w"> </span>flush<span class="w"> </span>all
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>w1<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp6<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>fd00:8::2
+<span class="nb">wait</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>-6<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 &gt; 33:33:ff:00:00:02, ethertype IPv6 (0x86dd), length 86: fe80::... &gt; ff02::1:ff00:2: ICMP6, neighbor solicitation, who has fd00:8::2, length 32
+02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fd00:8::2 &gt; fd00:8::1: ICMP6, neighbor advertisement, tgt is fd00:8::2, length 32
+fd00:8::2 dev w1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip neigh flush all</code> يفرّغ جدول الجيران، فيضطر الجهاز إلى السؤال من جديد.</li>
+<li><code>tcpdump ... icmp6</code> يلتقط أول إطاري ICMPv6، والرمز <code>&amp;</code> يشغّله في الخلفية.</li>
+<li><code>ip -6 neigh show</code> يعرض الرد المخزّن.</li>
+</ul>
+</div>
+<p>اقرأ الخرج. السؤال هو <strong>طلب جار</strong> (neighbor solicitation)، وهو مُرسَل إلى عنوان multicast يبدأ بـ <code>ff02::1:ff</code>، وعنوان MAC يبدأ بـ <code>33:33</code>، وهي بادئة multicast في IPv6. لا نرى هنا عنوان البث <code>ff:ff:ff:ff:ff:ff</code>، لأن IPv6 لا يستعمل البث. ثم يأتي الرد <strong>إعلان جار</strong> (neighbor advertisement)، فيسجل الجدول الجار بحالة <code>REACHABLE</code>. وستختلف عناوين MAC عندك.</p>
+<p><strong>5. نظّف</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>s2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip netns del</code> يزيل كل جهاز. ويختفي الكابل الافتراضي معهما.</li>
+</ul>
+</div>
+<p>ويمكنك أيضاً قراءة إعدادات IPv6 الفعلية في جهازك دون تغيير شيء: <code>ip -6 addr</code> و<code>ip -6 route</code> و<code>ip -6 neigh</code>.</p>
+<h4 id="ttl">TTL: عدّاد يوقف الحلقات</h4>
+<p><strong>TTL</strong> اختصار لعبارة "time to live" أي "مدة البقاء"، وتسمى في IPv6 <strong>حدّ القفزات</strong> (hop limit). وهو رقم في ترويسة IP يعمل كعدّاد لعدد القفزات التي ما زال مسموحاً للحزمة أن تقطعها.</p>
+<ol>
+<li>يحدد المرسِل القيمة الابتدائية. يستعمل لينكس القيمة 64، وويندوز 128، وبعض أجهزة الشبكة 255.</li>
+<li>كل موجّه يمرّر الحزمة ينقص الرقم بمقدار 1.</li>
+<li>إذا وصل الرقم إلى 0 أسقط الموجّه الحزمة، وأرسل إلى المرسِل رسالة ICMP من نوع "time exceeded".</li>
+</ol>
+<p>سبب وجوده: قد تكون جداول التوجيه خاطئة، فتدور حزمة بين موجّهين في حلقة لا تنتهي. ولولا هذا العدّاد لتراكمت مثل هذه الحزم وامتلأت الروابط بها. أما مع العدّاد فتنتهي الحزمة التائهة بعد 255 قفزة على الأكثر.</p>
+<p>مثال بقيمة ابتدائية 3:</p>
+<div class="highlight"><pre><span></span><code>laptop (TTL 3) --&gt; router A (TTL 2) --&gt; router B (TTL 1) --&gt; router C: TTL reaches 0, dropped
+                                                             router C sends "time exceeded" back
+</code></pre></div>
+<p>وتظهر الفكرة نفسها في ردود ping. فالرد الذي فيه <code>ttl=63</code> وقد بدأ من 64 يدل على أن الحزمة عبرت موجّهاً واحداً بالضبط.</p>
+<p>وتستفيد أداة <code>traceroute</code> من هذا عن قصد، فترسل حزماً بقيمة TTL تساوي 1، ثم 2، ثم 3، وهكذا. وكل موجّه يسقط إحداها يرد برسالة "time exceeded"، فتعرف الأداة عنوان كل موجّه على المسار.</p>
+<p>جرّب ذلك بـ <code>ping</code> مع قيمة TTL منخفضة جداً. اكتب هذا في الطرفية على جهاز متصل بالإنترنت:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-t<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+From 192.168.1.1 icmp_seq=1 Time to live exceeded
+
+--- 8.8.8.8 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>ping -c 1</code> يرسل طلب echo واحداً.</li>
+<li><code>-t 1</code> يضبط قيمة TTL الابتدائية على 1، فيسقط أول موجّه الحزمة.</li>
+<li><code>From 192.168.1.1 ... Time to live exceeded</code> هو رد ذلك الموجّه، وهو القفزة الأولى، وغالباً موجّه البيت.</li>
+</ul>
+</div>
+<p>جرّب <code>-t 2</code> ثم <code>-t 3</code>. في كل مرة يأتي الرد من الموجّه التالي على المسار. وستختلف العناوين عندك، وبعض الموجّهات لا ترد.</p>
+<h3 id="4">الطبقة 4: النقل</h3>
+<p>تضيف الطبقة 4 <strong>المنافذ</strong> (من 0 إلى 65535) للتمييز بين التطبيقات. ويتحدد الاتصال بخمس قيم: البروتوكول، وعنوان IP المصدر، ومنفذ المصدر، وعنوان IP الوجهة، ومنفذ الوجهة.</p>
+<table>
+<thead>
+<tr>
+<th>البروتوكول</th>
+<th>قائم على اتصال</th>
+<th>موثوق</th>
+<th>حدود الرسائل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP</td>
+<td>نعم</td>
+<td>نعم، ومرتّب</td>
+<td>لا، فهو تدفق من البايتات</td>
+</tr>
+<tr>
+<td>UDP</td>
+<td>لا</td>
+<td>لا</td>
+<td>نعم، مخطط بيانات (datagram) واحد في كل مرة</td>
+</tr>
+<tr>
+<td>QUIC</td>
+<td>نعم، فوق UDP</td>
+<td>نعم، لكل تدفق</td>
+<td>تدفقات (streams) مع تشفير مدمج</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tulpn<span class="w">                    </span><span class="c1"># listening sockets and their processes</span>
+ss<span class="w"> </span>-tn<span class="w"> </span>state<span class="w"> </span>established<span class="w">     </span><span class="c1"># active TCP connections</span>
+nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span><span class="m">22</span><span class="w">       </span><span class="c1"># can I open a TCP connection to port 22?</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ss -tulpn</code> يعرض مقابس <strong>t</strong>cp و<strong>u</strong>dp التي تستمع (<strong>l</strong>istening)، مع العملية (<strong>p</strong>rocess) ومنافذها بالأرقام (<strong>n</strong>umeric).</li>
+<li><code>ss -tn state established</code> يعرض اتصالات TCP المفتوحة.</li>
+<li><code>nc -vz host port</code> يحاول الاتصال (<code>-z</code>) ويعرض النتيجة (<code>-v</code>).</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>العَرَض</th>
+<th>السبب المحتمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Connection refused</code></td>
+<td>رد الجهاز، لكن لا يوجد برنامج يستمع على هذا المنفذ، أو أنه يستمع على <code>127.0.0.1</code> فقط</td>
+</tr>
+<tr>
+<td><code>Connection timed out</code></td>
+<td>تُسقَط الحزم بصمت: بسبب جدار ناري، أو مسار خاطئ، أو الجهاز مطفأ</td>
+</tr>
+<tr>
+<td>يعمل الاتصال ثم يتوقف</td>
+<td>مشكلة في MTU أو فقدان للحزم</td>
+</tr>
+<tr>
+<td><code>Address already in use</code></td>
+<td>عملية أخرى تستخدم هذا المنفذ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-7">الطبقات 5 إلى 7: التطبيق</h3>
+<p>تعمل هذه الطبقات في فضاء المستخدم، والنواة لا تقرؤها.</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+short<span class="w"> </span>example.com<span class="w">           </span><span class="c1"># does name resolution work?</span>
+dig<span class="w"> </span>@1.1.1.1<span class="w"> </span>example.com<span class="w">         </span><span class="c1"># ask a specific resolver</span>
+curl<span class="w"> </span>-v<span class="w"> </span>http://192.168.1.20/<span class="w">     </span><span class="c1"># connect, request and response headers</span>
+openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>example.com:443<span class="w"> </span>-servername<span class="w"> </span>example.com<span class="w">   </span><span class="c1"># check the TLS certificate</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>dig +short</code> يعرض نتيجة استعلام DNS فقط.</li>
+<li><code>dig @1.1.1.1</code> يرسل الاستعلام إلى خادم تختاره أنت، لتفرّق بين أن يكون DNS عندك معطلاً وأن يكون DNS غير متاح أصلاً.</li>
+<li><code>curl -v</code> يعرض كل خطوة من خطوات طلب HTTP.</li>
+<li><code>openssl s_client</code> يفتح اتصال TLS ويعرض سلسلة الشهادات.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>العَرَض</th>
+<th>السبب المحتمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ping 8.8.8.8</code> ينجح و<code>ping example.com</code> يفشل</td>
+<td>مشكلة في DNS. افحص <code>/etc/resolv.conf</code> أو <code>resolvectl status</code>.</td>
+</tr>
+<tr>
+<td>اتصال TCP ينجح لكن HTTP يعيد 502 أو 503</td>
+<td>العطل في التطبيق أو الوكيل (proxy) وليس في الشبكة</td>
+</tr>
+<tr>
+<td>خطأ TLS: الشهادة منتهية</td>
+<td>افحص ساعة النظام أولاً. فالأجهزة التي لا تملك بطارية للساعة يكون تاريخها خاطئاً في الغالب.</td>
+</tr>
+</tbody>
+</table>
+<p>يستطيع <code>curl</code> أن يوضح أين يضيع الوقت، طبقة بطبقة:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} first-byte=%{time_starttransfer} total=%{time_total}\n'</span><span class="w"> </span>https://example.com
+</code></pre></div>
+<p>هذه القيم تراكمية، أي أن كل قيمة تشمل الزمن الذي قبلها. فإذا كانت قيمة <code>dns</code> كبيرة فالمشكلة في المحلّل (resolver)، وإذا كانت قيمة <code>tcp</code> كبيرة فالمشكلة في التوجيه أو فقدان الحزم، وإذا كان الفرق كبيراً بين <code>tcp</code> و<code>tls</code> فالمشكلة في مصافحة TLS، وإذا كان الفرق كبيراً قبل <code>first-byte</code> فالتطبيق بطيء.</p>
+<h3 id="tunnels">الأنفاق (Tunnels)</h3>
+<p><strong>النفق</strong> (tunnel) يضع بروتوكولاً داخل بروتوكول آخر، مثل حزمة IP مشفّرة داخل حزمة UDP (في WireGuard) أو Ethernet داخل UDP (في VXLAN). ولذلك ثلاث نتائج:</p>
+<ul>
+<li>قد تحمل الحزمة ترويسات أكثر من عدد الطبقات.</li>
+<li>كل نفق يضيف بيانات زائدة إلى الحزمة، فيصغر MTU الداخلي (نحو 1420 في WireGuard و1450 في VXLAN على رابط MTU فيه 1500). ونسيان ذلك يسبب المشكلة المعروفة: الحزم الصغيرة تعمل والكبيرة تتوقف.</li>
+<li>عند الالتقاط عليك أن تقرر أي واجهة تراقب: الخارجية (مشفّرة) أم واجهة النفق (بنص واضح).</li>
+</ul>
+<h3 id="_16">من يستقبل الحزمة</h3>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>المستقبِلون</th>
+<th>أمثلة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unicast</strong></td>
+<td>جهاز واحد</td>
+<td>ويب، SSH، ping</td>
+</tr>
+<tr>
+<td><strong>Multicast</strong></td>
+<td>الأجهزة التي انضمت إلى مجموعة</td>
+<td>mDNS، اكتشاف الجيران في IPv6</td>
+</tr>
+<tr>
+<td><strong>Broadcast</strong></td>
+<td>كل الأجهزة في القطاع أو الشبكة الفرعية</td>
+<td>طلب ARP، DHCP discover</td>
+</tr>
+<tr>
+<td><strong>Anycast</strong></td>
+<td>أقرب عضو في مجموعة</td>
+<td>خوادم DNS الجذرية</td>
+</tr>
+</tbody>
+</table>
+<p>بث الطبقة 2 (<code>ff:ff:ff:ff:ff:ff</code>) لا يعبر موجّهاً أبداً. أما بث الطبقة 3 (مثل <code>192.168.1.255</code>) فيصل إلى كل جهاز في تلك الشبكة الفرعية.</p>
+<p>تُعرَّف بطاقة الشبكة بـ <strong>عنوان MAC</strong>، والجهاز بـ <strong>عنوان IP</strong>، والتطبيق بـ <strong>المنفذ</strong>. أما رقم البروتوكول في ترويسة IP (TCP هو 6، وUDP هو 17، وICMP هو 1) فمدوّن في الملف <code>/etc/protocols</code>، والمنافذ المعروفة مدوّنة في <code>/etc/services</code>.</p>
+<h3 id="_17">أي طبقة أفحص أولاً؟</h3>
+<p>اختر إحدى ثلاث استراتيجيات:</p>
+<ul>
+<li><strong>من الأسفل إلى الأعلى.</strong> ابدأ من الطبقة 1 واصعد. تناسب الحالة التي لا يعمل فيها شيء إطلاقاً.</li>
+<li><strong>من الأعلى إلى الأسفل.</strong> ابدأ برسالة الخطأ التي يعرضها التطبيق. تناسب الحالة التي تفشل فيها خدمة واحدة فقط.</li>
+<li><strong>التقسيم من المنتصف.</strong> أرسل ping إلى عنوان IP الوجهة أولاً. إذا نجح فالطبقات من 1 إلى 3 سليمة، فاصعد. وإذا فشل فانزل.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>ما يظهر لك</th>
+<th>الطبقة التي تفحصها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO-CARRIER</code>، أو أخطاء CRC، أو سرعة 100 Mb/s فقط</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>ip neigh</code> يعرض <code>FAILED</code>، وARP بلا رد</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>Network is unreachable</code></td>
+<td>3 (المسار)</td>
+</tr>
+<tr>
+<td>البوابة تستجيب والإنترنت لا</td>
+<td>3 (المسار الافتراضي، NAT)</td>
+</tr>
+<tr>
+<td>الحزم الصغيرة تمر والكبيرة تتوقف</td>
+<td>3 (MTU)</td>
+</tr>
+<tr>
+<td>العنوان IP يعمل والاسم لا يعمل</td>
+<td>7 (DNS)</td>
+</tr>
+<tr>
+<td><code>Connection refused</code></td>
+<td>4 (لا أحد يستمع على المنفذ)</td>
+</tr>
+<tr>
+<td><code>Connection timed out</code></td>
+<td>3 أو 4 (جدار ناري، توجيه)</td>
+</tr>
+<tr>
+<td>خطأ في مصافحة TLS</td>
+<td>6 (الشهادة، الساعة)</td>
+</tr>
+<tr>
+<td>HTTP 5xx</td>
+<td>7 (التطبيق)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_18">افحص الطبقات بسكربت</h3>
+<p>الجدول السابق مفيد عند الفحص اليدوي. وهذا السكربت يجري عنك الفحوص نفسها من الأسفل إلى الأعلى، من الطبقة 1 حتى الطبقة 4 مع DNS، ويتوقف عند أول فحص يفشل. احفظه باسم <code>netcheck.sh</code>، ونفّذ <code>chmod +x netcheck.sh</code>، ثم شغّله هكذا على جهاز حقيقي: <code>./netcheck.sh eth0 example.com 443</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nv">IF</span><span class="o">=</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="nv">eth0</span><span class="si">}</span><span class="p">;</span><span class="w"> </span><span class="nv">HOST</span><span class="o">=</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="nv">example</span><span class="p">.com</span><span class="si">}</span><span class="p">;</span><span class="w"> </span><span class="nv">PORT</span><span class="o">=</span><span class="si">${</span><span class="nv">3</span><span class="k">:-</span><span class="nv">443</span><span class="si">}</span>
+ok<span class="o">()</span><span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[ OK ] %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+bad<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[FAIL] %s\n       hint: %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+<span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>/sys/class/net/<span class="nv">$IF</span>/carrier<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L1 link is up on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L1 no carrier on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"cable, port, driver: check dmesg and ethtool </span><span class="nv">$IF</span><span class="s2">"</span>
+ip<span class="w"> </span>-4<span class="w"> </span>-br<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span><span class="s2">"</span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span>inet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 </span><span class="nv">$IF</span><span class="s2"> has an IPv4 address"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L3 no IPv4 address on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"DHCP or static address"</span>
+<span class="nv">GW</span><span class="o">=</span><span class="k">$(</span>ip<span class="w"> </span>-4<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>default<span class="w"> </span>dev<span class="w"> </span><span class="s2">"</span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $3; exit}'</span><span class="k">)</span>
+<span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 default gateway is </span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L3 no default route"</span><span class="w"> </span><span class="s2">"ip route add default via GATEWAY"</span>
+ping<span class="w"> </span>-c1<span class="w"> </span>-W2<span class="w"> </span><span class="s2">"</span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L2/L3 gateway answers"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"gateway does not answer"</span><span class="w"> </span><span class="s2">"ip neigh show </span><span class="nv">$GW</span><span class="s2">: FAILED means an L2 problem"</span>
+ping<span class="w"> </span>-c1<span class="w"> </span>-W2<span class="w"> </span><span class="m">1</span>.1.1.1<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 internet reachable by IP"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"cannot reach 1.1.1.1"</span><span class="w"> </span><span class="s2">"NAT, upstream or firewall"</span>
+getent<span class="w"> </span>ahostsv4<span class="w"> </span><span class="s2">"</span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L7 DNS resolves </span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"DNS cannot resolve </span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span><span class="s2">"resolvectl status, /etc/resolv.conf"</span>
+timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"exec 3&lt;&gt;/dev/tcp/</span><span class="nv">$HOST</span><span class="s2">/</span><span class="nv">$PORT</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L4 TCP </span><span class="nv">$HOST</span><span class="s2">:</span><span class="nv">$PORT</span><span class="s2"> accepts connections"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"TCP </span><span class="nv">$HOST</span><span class="s2">:</span><span class="nv">$PORT</span><span class="s2"> failed"</span><span class="w"> </span><span class="s2">"refused: no service. timeout: firewall or route"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"All checked layers are fine. If the application still fails, read its logs."</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا السكربت</p>
+<ul>
+<li>يقرأ الملف <code>/sys/class/net/IF/carrier</code> ليختبر الرابط (الطبقة 1).</li>
+<li>يتحقق من وجود عنوان ومسار افتراضي ورد من البوابة (الطبقتان 2 و3).</li>
+<li>يرسل ping إلى عنوان IP عام، ويحلّ اسماً، ويفتح اتصال TCP (الطبقات 3 و7 و4).</li>
+<li>يطبع كل فحص <code>[ OK ]</code> أو <code>[FAIL]</code> مع تلميح، ويتوقف السكربت عند أول فحص يفشل.</li>
+</ul>
+</div>
+<h3 id="_19">كيف يتحدث البرنامج مع الطبقات</h3>
+<p>الخدمة التي تعمل في الخلفية (daemon)، أو أحد مكوّنات نظام تشغيل الموجّه، أو عميل السحابة، لا يشغّل الأمر <code>ip</code> يدوياً. بل يتحدث البرنامج مع النواة عبر عدة واجهات:</p>
+<table>
+<thead>
+<tr>
+<th>الواجهة</th>
+<th>ما هي</th>
+<th>استخدمها لـ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>واجهة المقابس</strong> (Socket API)</td>
+<td>استدعاءات مثل <code>socket()</code> و<code>bind()</code> و<code>connect()</code> و<code>send()</code>.</td>
+<td>إرسال البيانات واستقبالها في الطبقات 4 إلى 7</td>
+</tr>
+<tr>
+<td><strong>Netlink</strong></td>
+<td>نوع خاص من المقابس (<code>AF_NETLINK</code>) لتبادل الرسائل بين البرنامج والنواة. يستعمله الأمر <code>ip</code>.</td>
+<td>قراءة الواجهات والعناوين والمسارات والجيران وتغييرها (الطبقات 1 إلى 3)</td>
+</tr>
+<tr>
+<td><strong>rtnetlink</strong></td>
+<td>الجزء من netlink الخاص بالتوجيه والروابط. تبدو أسماء رسائله مثل <code>RTM_NEWLINK</code> و<code>RTM_NEWROUTE</code>.</td>
+<td>إنشاء الجسور وشبكات VLAN وأزواج veth، وإضافة المسارات</td>
+</tr>
+<tr>
+<td><strong>مقبس <code>AF_PACKET</code></strong></td>
+<td>مقبس خام يرسل الإطارات الكاملة ويستقبلها.</td>
+<td>أدوات الالتقاط وبروتوكولات الطبقة 2 المخصصة</td>
+</tr>
+<tr>
+<td><strong>sysfs وprocfs</strong></td>
+<td>ملفات تحت <code>/sys/class/net</code> و<code>/proc/sys/net</code>.</td>
+<td>قراءة حالة الرابط، وقراءة مفاتيح مثل <code>ip_forward</code> وتغييرها</td>
+</tr>
+<tr>
+<td><strong>ioctl</strong></td>
+<td>الطريقة الأقدم: سؤال واحد لجهاز واحد في كل استدعاء.</td>
+<td>الأدوات القديمة. فضّل netlink في الشيفرة الجديدة.</td>
+</tr>
+</tbody>
+</table>
+<p>يمكنك الوصول إلى netlink بثلاث طرق، من الأسهل إلى الأصعب:</p>
+<table>
+<thead>
+<tr>
+<th>الطريقة</th>
+<th>جيدة لـ</th>
+<th>ملاحظات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تشغيل <code>ip -j ...</code> وقراءة JSON</td>
+<td>السكربتات والأدوات السريعة</td>
+<td>يحتاج إلى برنامج <code>ip</code>. لا تحلّل النص العادي أبداً، فشكله يتغير بين الإصدارات.</td>
+</tr>
+<tr>
+<td>مكتبة مثل <code>pyroute2</code> (بايثون)، أو <code>libmnl</code> أو <code>libnl</code> (لغة C)، أو حزمة netlink للغة Go</td>
+<td>الخدمات التي تعمل مدة طويلة</td>
+<td>تبني المكتبة الرسائل وتقرأ الردود نيابة عنك.</td>
+</tr>
+<tr>
+<td>رسائل netlink الخام</td>
+<td>التعلم، والبرامج الصغيرة جداً</td>
+<td>تبني كل بايت وتقرؤه بنفسك.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">تحقق من الأحدث</p>
+<p>تتغير أسماء المكتبات وإصداراتها. راجع <a href="https://docs.pyroute2.org/">توثيق pyroute2</a> و<a href="https://www.netfilter.org/projects/libmnl/">صفحة مشروع libmnl</a> قبل أن تختار.</p>
+</div>
+<h3 id="_20">أين يظهر هذا في نظام تشغيل الموجّه والحاويات والسحابة</h3>
+<p>الأجزاء التي شرحناها في هذه الملاحظات هي لبنات الأنظمة الأكبر:</p>
+<table>
+<thead>
+<tr>
+<th>النظام</th>
+<th>ما يبنيه من الطبقات</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>نظام تشغيل موجّه مثل OpenWrt</strong></td>
+<td>تقرأ خدمة في الخلفية الإعدادات من <code>/etc/config/network</code> (UCI)، وتستعمل netlink لضبط الروابط والعناوين والمسارات، وتفعّل <code>ip_forward</code>. وتسألها برامج أخرى عن الحالة عبر <code>ubus</code>. وتتولى قواعد الجدار الناري عمل الطبقتين 3 و4.</td>
+</tr>
+<tr>
+<td><strong>شبكة الجسر في Docker</strong></td>
+<td>ينشئ Docker لكل حاوية فضاء أسماء شبكة وزوج veth. يوضع أحد الطرفين داخل الحاوية ويُوصل الطرف الآخر بالجسر <code>docker0</code>. وتتيح قواعد NAT للحاوية الوصول إلى الإنترنت.</td>
+</tr>
+<tr>
+<td><strong>Kubernetes</strong></td>
+<td>يحصل كل pod على فضاء أسماء شبكة خاص به. وينشئ مكوّن CNI (برنامج يستدعيه مشغّل الحاويات) زوج veth، ويمنح الـ pod عنوان IP، ويضيف المسارات. ويكتب <code>kube-proxy</code> القواعد التي توجّه حركة المرور الخاصة بالخدمة (Service) إلى الـ pods. وبعض المكوّنات، مثل Cilium، تستعمل eBPF بدلاً من قواعد الجدار الناري.</td>
+</tr>
+<tr>
+<td><strong>الشبكات الافتراضية السحابية (VPC)</strong></td>
+<td>يغلّف المزوّد الحزم داخل حزم أخرى ويرسلها بين الخوادم المضيفة (وهذا نفق، مثل فكرة VXLAN في هذه الملاحظات). ويرى النظام الضيف واجهة Ethernet عادية وجدول مسارات.</td>
+</tr>
+<tr>
+<td><strong>موازنات الحمل</strong></td>
+<td>موازن الطبقة 4 ينظر إلى عناوين IP والمنافذ فقط، ولذلك فهو سريع. وموازن الطبقة 7 يقرأ طلب HTTP، فيستطيع التوجيه بحسب المسار أو الترويسة.</td>
+</tr>
+</tbody>
+</table>
+<p>عندما تصمم نظاماً بهذه الأجزاء، تذكّر هذه النقاط:</p>
+<ul>
+<li><strong>استعمل أدنى طبقة تؤدي المهمة.</strong> قاعدة في الطبقة 4 أقل كلفة من وكيل (proxy) في الطبقة 7.</li>
+<li><strong>خطّط لقيمة MTU.</strong> كل نفق يصغّر الحزمة الداخلية، فاضبط MTU عن قصد.</li>
+<li><strong>ادعم IPv6 من البداية.</strong> لا تخزّن العناوين في حقل لا يتسع إلا لـ 4 بايت.</li>
+<li><strong>لا تكتب أسماء الواجهات ثابتة في الشيفرة.</strong> قد يكون <code>eth0</code> هو <code>enp3s0</code> أو <code>lan1</code> على لوحة أخرى. ابحث عن الواجهة بعنوان MAC أو بقيمة <code>ifindex</code> أو بدورها في الإعدادات.</li>
+<li><strong>راعِ حجم الجداول.</strong> للجداول الكبيرة حدود، مثل جدول الجيران (<code>net.ipv4.neigh.default.gc_thresh3</code>) وجدول تتبع الاتصالات (<code>net.netfilter.nf_conntrack_max</code>).</li>
+<li><strong>قلّل الصلاحيات.</strong> تغيير إعدادات الشبكة يحتاج إلى القدرة <code>CAP_NET_ADMIN</code>. امنحها للعملية الوحيدة التي تحتاجها، لا لكل العمليات.</li>
+</ul>
+<h2 id="_21">مثال: ابنِ شبكة من ثلاثة أجهزة واعثر على طبقة معطوبة</h2>
+<p>في هذا المختبر نبني <code>client</code> و<code>router</code> و<code>server</code> كفضاءات أسماء شبكة على جهاز واحد. فضاء الأسماء نسخة معزولة من حزمة الشبكة، وزوج <code>veth</code> كابل افتراضي له طرفان. ولا شيء هنا يمس شبكتك الحقيقية. اكتب كل كتلة في الطرفية. تحتاج إلى <code>sudo</code> وإلى الأمر <code>ip</code>، وثبّت <code>tcpdump</code> إن لم يكن مثبتاً.</p>
+<div class="highlight"><pre><span></span><code>client 10.0.1.2 &lt;--veth--&gt; 10.0.1.1 router 10.0.2.1 &lt;--veth--&gt; 10.0.2.2 server
+</code></pre></div>
+<h3 id="1_1">1. أنشئ الأجهزة والكابلات</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>server
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>vc<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>rc<span class="w">     </span><span class="c1"># cable between client and router</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>rs<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>vs<span class="w">     </span><span class="c1"># cable between router and server</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vc<span class="w"> </span>netns<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rc<span class="w"> </span>netns<span class="w"> </span>router
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rs<span class="w"> </span>netns<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vs<span class="w"> </span>netns<span class="w"> </span>server
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.1.2/24<span class="w"> </span>dev<span class="w"> </span>vc
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.1.1/24<span class="w"> </span>dev<span class="w"> </span>rc
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.2.1/24<span class="w"> </span>dev<span class="w"> </span>rs
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>vs
+<span class="k">for</span><span class="w"> </span>ns<span class="w"> </span><span class="k">in</span><span class="w"> </span>client<span class="w"> </span>router<span class="w"> </span>server<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ns</span><span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>lo<span class="w"> </span>up<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vc<span class="w"> </span>up<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rc<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rs<span class="w"> </span>up<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vs<span class="w"> </span>up
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip netns add</code> ينشئ حزمة شبكة فارغة لها واجهاتها ومساراتها وجدارها الناري.</li>
+<li><code>ip link add ... type veth peer name ...</code> ينشئ كابلاً افتراضياً له طرفان.</li>
+<li><code>ip link set ... netns ...</code> ينقل أحد طرفي الكابل إلى فضاء أسماء.</li>
+<li><code>ip -n NAME addr add</code> يمنح واجهة داخل فضاء الأسماء عنواناً.</li>
+<li><code>ip -n NAME link set ... up</code> يشغّل الواجهة.</li>
+</ul>
+</div>
+<h3 id="2-2-3">2. اختبر الطبقتين 2 و3 على كابل واحد</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">10</span>.0.1.1
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 10.0.1.1 (10.0.1.1) 56(84) bytes of data.
+64 bytes from 10.0.1.1: icmp_seq=1 ttl=64 time=0.060 ms
+64 bytes from 10.0.1.1: icmp_seq=2 ttl=64 time=0.040 ms
+
+2 packets transmitted, 2 received, 0% packet loss
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>ip netns exec client</code> ينفّذ الأمر الذي بعده داخل فضاء الأسماء <code>client</code>.</li>
+<li><code>ping -c 2</code> يرسل طلبي echo ثم يتوقف.</li>
+</ul>
+</div>
+<p>يصل العميل إلى الموجّه، فالطبقات L1 وL2 وL3 تعمل على هذا الكابل. وستختلف الأزمنة من جهاز إلى آخر.</p>
+<h3 id="3_2">3. اعثر على المسار المفقود</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>ping: connect: Network is unreachable
+</code></pre></div>
+<p>الرسالة <code>Network is unreachable</code> تخص الطبقة 3: فالعميل ليس لديه مسار إلى <code>10.0.2.0/24</code>. أضف مساراً افتراضياً عبر الموجّه:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.0.1.1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.0.2.2 via 10.0.1.1 dev vc src 10.0.1.2 uid 0
+    cache
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip route add default via 10.0.1.1</code> يرسل إلى الموجّه كل حركة ليس لها مسار أدق.</li>
+<li><code>ip route get 10.0.2.2</code> يعرض المسار والواجهة وعنوان المصدر التي ستستعملها النواة. أما الجزءان <code>uid</code> و<code>cache</code> فيعتمدان على إصدار النواة.</li>
+</ul>
+</div>
+<h3 id="4_1">4. اعثر على التمرير المفقود</h3>
+<p>أضف مسار العودة على الخادم، ثم أعد إرسال ping:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.0.2.1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 10.0.2.2 (10.0.2.2) 56(84) bytes of data.
+
+2 packets transmitted, 0 received, 100% packet loss
+</code></pre></div>
+<p>صار المسار موجوداً، لكن الحزم ما زالت تختفي. السبب أن الموجّه لا يمرّر الحزم بين واجهتيه بعد. افحص ثم أصلح:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>net.ipv4.ip_forward
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span class="o">=</span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>net.ipv4.ip_forward = 0
+net.ipv4.ip_forward = 1
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=63 time=0.080 ms
+64 bytes from 10.0.2.2: icmp_seq=2 ttl=63 time=0.060 ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>sysctl net.ipv4.ip_forward</code> يقرأ مفتاح التمرير في فضاء أسماء الموجّه. وفضاء الأسماء الجديد يبدأ عادةً بالقيمة 0.</li>
+<li><code>sysctl -w ...=1</code> يفعّل التمرير في هذا الفضاء إلى أن يُحذف.</li>
+<li>الرد <code>ttl=63</code> يدل على أن الحزمة عبرت موجّهاً واحداً: بدأت قيمة TTL من 64 وأنقصها الموجّه بمقدار 1.</li>
+</ul>
+</div>
+<h3 id="5-mac">5. شاهد عناوين MAC تتغير عند الموجّه</h3>
+<p>التقط الحزم على جانبي الموجّه بينما يرسل العميل ping. افتح طرفية ثانية للالتقاط، أو شغّل ping في الخلفية:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">10</span>.0.2.2<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="p">&amp;</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>rc<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>rs<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>aa:aa:aa:aa:aa:01 &gt; bb:bb:bb:bb:bb:01, ethertype IPv4 (0x0800), length 98: 10.0.1.2 &gt; 10.0.2.2: ICMP echo request
+cc:cc:cc:cc:cc:01 &gt; dd:dd:dd:dd:dd:01, ethertype IPv4 (0x0800), length 98: 10.0.1.2 &gt; 10.0.2.2: ICMP echo request
+</code></pre></div>
+<p>عناوين MAC مختلفة على الكابلين، أما عناوين IP فهي نفسها. وستختلف قيم MAC عندك عن هذه الأمثلة. يستعمل الالتقاط الأول واجهة الموجّه <code>rc</code>، ويستعمل الثاني <code>rs</code>. وقد يلزم أن يكون ping ما زال يعمل أثناء الالتقاط، فإذا بقي <code>tcpdump</code> ينتظر فأعد تشغيل ping.</p>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ping ... &amp;</code> يعمل في الخلفية ليتمكن الأمر التالي من البدء.</li>
+<li><code>tcpdump -i rc</code> يستمع على الواجهة <code>rc</code> داخل فضاء أسماء الموجّه.</li>
+<li><code>-e</code> يعرض عناوين MAC، و<code>-nn</code> يعرض الأرقام بدل الأسماء، و<code>-c 2</code> يتوقف بعد حزمتين، و<code>icmp</code> يُبقي حزم ping فقط.</li>
+</ul>
+</div>
+<h3 id="6">6. تحقق من النتيجة</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>neigh
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.0.1.1 dev vc lladdr bb:bb:bb:bb:bb:01 REACHABLE
+</code></pre></div>
+<p>لا يعرف العميل إلا عنوان MAC الخاص ببوابته. ولا يتعلم عنوان MAC الخاص بالخادم أبداً، لأن موجّهاً يقع بينهما.</p>
+<h3 id="7">7. افعلها من الشيفرة</h3>
+<p>استعملنا في الخطوات 2 إلى 6 أوامر الطرفية. أما نظام تشغيل الموجّه أو عميل السحابة فيجري الفحوص نفسها من الشيفرة. وهذا برنامج قصير بلغة بايثون لا يستعمل إلا المكتبة القياسية. يشغّل الأمر <code>ip -j</code> الذي يعرض JSON، فلا يحتاج البرنامج إلى تحليل نص. احفظه باسم <code>layers.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># layers.py - check the three-host lab from code.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run 'ip -j ...' and return the JSON as Python data."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"ip"</span><span class="p">,</span> <span class="s2">"-j"</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">stdout</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="k">if</span> <span class="n">out</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">in_ns</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="o">*</span><span class="n">cmd</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run a command inside a namespace. Return (exit code, text)."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"ip"</span><span class="p">,</span> <span class="s2">"netns"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">,</span> <span class="n">ns</span><span class="p">,</span> <span class="o">*</span><span class="n">cmd</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="c1"># Layers 1 and 2: is every interface up, and what is its MAC address?</span>
+<span class="k">for</span> <span class="n">ns</span><span class="p">,</span> <span class="n">dev</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"client"</span><span class="p">,</span> <span class="s2">"vc"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"rc"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"rs"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"server"</span><span class="p">,</span> <span class="s2">"vs"</span><span class="p">)]:</span>
+    <span class="n">link</span> <span class="o">=</span> <span class="n">ip</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="n">ns</span><span class="p">,</span> <span class="s2">"link"</span><span class="p">,</span> <span class="s2">"show"</span><span class="p">,</span> <span class="s2">"dev"</span><span class="p">,</span> <span class="n">dev</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="s2">"UP"</span> <span class="k">if</span> <span class="s2">"LOWER_UP"</span> <span class="ow">in</span> <span class="n">link</span><span class="p">[</span><span class="s2">"flags"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"NO-CARRIER"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"L1/L2 </span><span class="si">{</span><span class="n">ns</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">dev</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2"> mac=</span><span class="si">{</span><span class="n">link</span><span class="p">[</span><span class="s1">'address'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Layer 3: which route would the client use for the server?</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">ip</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"client"</span><span class="p">,</span> <span class="s2">"route"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"10.0.2.2"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"L3 client route: next hop"</span><span class="p">,</span> <span class="n">route</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gateway"</span><span class="p">,</span> <span class="s2">"none (direct)"</span><span class="p">),</span> <span class="s2">"on"</span><span class="p">,</span> <span class="n">route</span><span class="p">[</span><span class="s2">"dev"</span><span class="p">])</span>
+
+<span class="c1"># Layer 3: does the router forward packets?</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">fwd</span> <span class="o">=</span> <span class="n">in_ns</span><span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"/proc/sys/net/ipv4/ip_forward"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"L3 router forwarding:"</span><span class="p">,</span> <span class="s2">"on"</span> <span class="k">if</span> <span class="n">fwd</span> <span class="o">==</span> <span class="s2">"1"</span> <span class="k">else</span> <span class="s2">"OFF"</span><span class="p">)</span>
+
+<span class="c1"># End to end: ping from the client to the server</span>
+<span class="n">code</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">in_ns</span><span class="p">(</span><span class="s2">"client"</span><span class="p">,</span> <span class="s2">"ping"</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"-W"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"10.0.2.2"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ping client -&gt; server:"</span><span class="p">,</span> <span class="s2">"OK"</span> <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"FAILED"</span><span class="p">)</span>
+</code></pre></div>
+<p>شغّله ما دام المختبر الذي بنيناه في الخطوات 1 إلى 4 موجوداً:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>python3<span class="w"> </span>layers.py
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>L1/L2 client:vc UP mac=aa:aa:aa:aa:aa:01
+L1/L2 router:rc UP mac=bb:bb:bb:bb:bb:01
+L1/L2 router:rs UP mac=cc:cc:cc:cc:cc:01
+L1/L2 server:vs UP mac=dd:dd:dd:dd:dd:01
+L3 client route: next hop 10.0.1.1 on vc
+L3 router forwarding: on
+Ping client -&gt; server: OK
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الشيفرة</p>
+<ul>
+<li><code>ip(...)</code> يشغّل <code>ip -j</code> ويحوّل رد JSON إلى قوائم وقواميس بايثون. والخيار <code>-n NAME</code> يجعل <code>ip</code> يعمل داخل فضاء الأسماء المذكور.</li>
+<li><code>in_ns(...)</code> ينفّذ أمراً داخل فضاء أسماء بواسطة <code>ip netns exec</code>، ويعيد رمز الخروج ليتمكن البرنامج من التمييز بين النجاح والفشل.</li>
+<li>تقرأ الحلقة كل واجهة. وظهور <code>LOWER_UP</code> في الأعلام يعني أن الرابط يستقبل إشارة، و<code>address</code> هو عنوان MAC.</li>
+<li><code>route get</code> يسأل النواة أي مسار ستستعمل، والحقل <code>gateway</code> هو القفزة التالية.</li>
+<li>يقرأ البرنامج الملف <code>/proc/sys/net/ipv4/ip_forward</code> داخل فضاء أسماء الموجّه، وهو المفتاح نفسه الذي رأيناه في الخطوة 4.</li>
+<li>ستختلف عناوين MAC عندك. ويحتاج البرنامج إلى صلاحيات root لأن <code>ip netns exec</code> يحتاجها.</li>
+</ul>
+</div>
+<p>والآن عطّل شيئاً في المختبر وأعد تشغيل البرنامج:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span class="o">=</span><span class="m">0</span>
+sudo<span class="w"> </span>python3<span class="w"> </span>layers.py
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>net.ipv4.ip_forward = 0
+...
+L3 router forwarding: OFF
+Ping client -&gt; server: FAILED
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>sysctl -w net.ipv4.ip_forward=0</code> يوقف التمرير في فضاء أسماء الموجّه.</li>
+<li>يبلّغ البرنامج الآن عن الحالة <code>OFF</code> وعن فشل ping. والطبقات الأدنى من الطبقة 3 ما زالت <code>UP</code>، فالمشكلة في الطبقة 3. وهذه هي القاعدة العملية نفسها التي ذكرناها سابقاً، لكن في الشيفرة هذه المرة.</li>
+</ul>
+</div>
+<p>وإذا كنت تكتب خدمة تعمل مدة طويلة فاستعمل مكتبة netlink مثل <code>pyroute2</code> بدلاً من تشغيل <code>ip</code> عند كل استدعاء. فالمكتبة تُبقي مقبس netlink واحداً مفتوحاً، وتستطيع انتظار الأحداث مثل "توقفت الواجهة عن العمل" دون فحص متكرر.</p>
+<h3 id="8">8. نظّف</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>server
+ip<span class="w"> </span>netns<span class="w"> </span>list
+</code></pre></div>
+<p>حذف فضاءات الأسماء يحذف كابلات veth معها. والأمر الأخير لا يعرض شيئاً.</p>
+<h3 id="_22">عادات ينبغي أن تحافظ عليها</h3>
+<p>غيّر شيئاً واحداً في كل مرة. واقرأ رسالة الخطأ أولاً، لأن كل رسالة تدل على طبقة. وفضّل <code>ip</code> على الأدوات القديمة <code>ifconfig</code> و<code>route</code> و<code>arp</code> و<code>netstat</code>. واستعمل <code>ip -j</code> في السكربتات للحصول على JSON، ولا تحلّل الخرج النصي.</p>
+<h2 id="_23">أخطاء شائعة</h2>
+<ul>
+<li><strong>البدء من التطبيق.</strong> تضيّع الوقت في قراءة السجلات بينما الكابل مفصول. ابدأ من الطبقة 1، أو قسّم المشكلة من المنتصف بإرسال ping إلى عنوان IP.</li>
+<li><strong>تغيير أشياء كثيرة معاً.</strong> يصعب بعدها أن تعرف أي تغيير أصلح العطل أو تسبب فيه. غيّر شيئاً واحداً ودوّن الخرج قبل التغيير وبعده.</li>
+<li><strong>الخلط بين "refused" و"timed out".</strong> تعني Refused أن الجهاز رد ولا أحد يستمع على المنفذ. وتعني Timed out أن الحزم تُسقَط، فافحص الجدران النارية والمسارات.</li>
+<li><strong>نسيان MTU في الأنفاق وشبكات VLAN.</strong> يعمل ping بحزم صغيرة ويتوقف النقل الكبير. اختبر بالأمر <code>ping -M do -s SIZE</code>.</li>
+<li><strong>ربط الخادم بالعنوان <code>127.0.0.1</code> ثم الحيرة في سبب عجز الآخرين عن الاتصال به.</strong> افحص بالأمر <code>ss -tlpn</code>.</li>
+<li><strong>استعمال الأدوات القديمة.</strong> <code>ifconfig</code> و<code>route</code> و<code>arp</code> و<code>netstat</code> أدوات قديمة. استعمل <code>ip</code> و<code>bridge</code> و<code>ss</code>.</li>
+<li><strong>اتهام الشبكة مبكراً.</strong> أرِ زميلك مخرجات <code>tcpdump</code> فيها ردود سليمة قبل أن تقول "المشكلة ليست في الشبكة".</li>
+<li><strong>كتابة أسماء الواجهات ثابتة في الشيفرة.</strong> الاسم <code>eth0</code> ليس واحداً في كل لوحة أو توزيعة. ابحث عن الواجهة بعنوان MAC أو <code>ifindex</code> أو بدورها في الإعدادات.</li>
+<li><strong>تحليل الخرج النصي للأمر <code>ip</code>.</strong> يتغير شكله بين الإصدارات فيتعطل البرنامج. استعمل <code>ip -j</code> أو مكتبة netlink.</li>
+<li><strong>تجاهل الأخطاء وحالات التسابق (races).</strong> قد تختفي واجهة بين لحظة عرض القائمة ولحظة التعديل، وقد لا تكون الواجهة موجودة عند بدء البرنامج. افحص رمز الإرجاع في كل استدعاء، وانتظر أحداث netlink بدلاً من <code>sleep</code> ثابتة.</li>
+<li><strong>دعم IPv4 وحده.</strong> تعتمد شبكات السحابة والجوال على IPv6 أكثر عاماً بعد عام. اختبر الاثنين.</li>
+</ul>
+<h2 id="_24">المخططات</h2>
+<h3 id="_25">التغليف: كل طبقة تضيف ترويسة</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_app["التطبيق&lt;br/&gt;بيانات"] --&gt; n_l4["L4 تضيف&lt;br/&gt;ترويسة TCP"]
+    n_l4 --&gt; n_l3["L3 تضيف&lt;br/&gt;ترويسة IP"]
+    n_l3 --&gt; n_l2["L2 تضيف&lt;br/&gt;ترويسة Ethernet + FCS"]
+    n_l2 --&gt; n_l1["L1 ترسل&lt;br/&gt;بتات على السلك"]</code></pre>
+<details class="note">
+<summary>ملاحظات</summary>
+<ol>
+<li><strong>التطبيق.</strong> يكتب البرنامج البيانات في مقبس.</li>
+<li><strong>L4.</strong> يضيف TCP منفذي المصدر والوجهة.</li>
+<li><strong>L3.</strong> يضيف IP عنواني المصدر والوجهة، ويختار جدول التوجيه القفزة التالية.</li>
+<li><strong>L2.</strong> تعرف النواة عنوان MAC الخاص بالقفزة التالية وتضيف ترويسة Ethernet ومجموع التحقق.</li>
+<li><strong>L1.</strong> تحوّل البطاقة الإطار إلى إشارات. وعند الاستقبال تُزال الترويسات بالترتيب المعاكس.</li>
+</ol>
+</details>
+<h3 id="arp-ip-mac">ARP: من IP القفزة التالية إلى MAC</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_a as الجهاز A 192.168.1.10
+    participant p_lan as الشبكة المحلية
+    participant p_b as الجهاز B 192.168.1.20
+    p_a-&gt;&gt;p_lan: طلب ARP إلى ff:ff:ff:ff:ff:ff, من يملك 192.168.1.20؟
+    p_lan-&gt;&gt;p_b: يصل إلى كل بطاقة في القطاع
+    p_b--&gt;&gt;p_a: رد ARP, 192.168.1.20 عند 08:00:27:be:4a:6b
+    Note over p_a: يصبح سجل الجار REACHABLE
+    p_a-&gt;&gt;p_b: حزمة IP داخل إطار موجّه إلى ذلك MAC</code></pre>
+<details class="note">
+<summary>ملاحظات</summary>
+<ol>
+<li><strong>الطلب.</strong> ليس لدى الجهاز A عنوان MAC للقفزة التالية، فيبث سؤالاً إلى القطاع كله. ولا تمرّره الموجّهات.</li>
+<li><strong>التسليم.</strong> تستقبل كل بطاقة في القطاع الطلب، ولا يرد إلا صاحب العنوان.</li>
+<li><strong>الرد.</strong> يرد الجهاز B على الجهاز A مباشرة بعنوان MAC الخاص به.</li>
+<li><strong>التخزين.</strong> يحفظ الجهاز A الرد. يكون السجل <code>REACHABLE</code> ثم يصبح <code>STALE</code> لاحقاً.</li>
+<li><strong>الإرسال.</strong> تُرسل الحزمة التي كانت تنتظر داخل إطار موجّه إلى ذلك العنوان. وإذا لم يرد أحد يصبح السجل <code>FAILED</code> ويعرض ping الرسالة "Destination Host Unreachable".</li>
+</ol>
+</details>
+<h2 id="_26">الخلاصة</h2>
+<ul>
+<li>الطبقات خريطة: كل أداة وكل رسالة خطأ تنتمي إلى طبقة.</li>
+<li>التغليف يضيف ترويسة أثناء النزول بين الطبقات ويزيلها أثناء الصعود.</li>
+<li>الطبقة 2 تستعمل عناوين MAC داخل قطاع واحد، والطبقة 3 تستعمل عناوين IP عبر الموجّهات، والطبقة 4 تستعمل المنافذ لتمييز التطبيقات.</li>
+<li>عند كل موجّه تتغير عناوين MAC بينما تبقى عناوين IP كما هي.</li>
+<li>الرسالة "Network is unreachable" تعني مشكلة في المسار، و"Connection refused" تعني أن لا أحد يستمع على المنفذ، و"Timed out" تعني أن الحزم تُسقَط.</li>
+<li>الأنفاق ووسوم VLAN تكبّر الحزم، فتحقق من قيمة MTU.</li>
+<li>فضاءات أسماء الشبكة وأزواج veth توفر مختبراً آمناً على أي جهاز لينكس.</li>
+<li>تتحكم البرامج في الطبقات عبر المقابس وnetlink وsysfs وsysctl. استعمل <code>ip -j</code> أو مكتبة netlink بدلاً من تحليل النص.</li>
+<li>أنظمة تشغيل الموجّهات وDocker وKubernetes وشبكات السحابة مبنية من الأجزاء نفسها: فضاءات الأسماء وأزواج veth والجسور والمسارات وقواعد الجدار الناري.</li>
+</ul>
+<h2 id="_27">المراجع</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc791">https://www.rfc-editor.org/rfc/rfc791</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8200">https://www.rfc-editor.org/rfc/rfc8200</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4291">https://www.rfc-editor.org/rfc/rfc4291</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc826">https://www.rfc-editor.org/rfc/rfc826</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4861">https://www.rfc-editor.org/rfc/rfc4861</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc792">https://www.rfc-editor.org/rfc/rfc792</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9293">https://www.rfc-editor.org/rfc/rfc9293</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc768">https://www.rfc-editor.org/rfc/rfc768</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7348">https://www.rfc-editor.org/rfc/rfc7348</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1918">https://www.rfc-editor.org/rfc/rfc1918</a></li>
+<li><a href="https://1.ieee802.org/">https://1.ieee802.org/</a></li>
+<li><a href="https://docs.kernel.org/networking/bridge.html">https://docs.kernel.org/networking/bridge.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip.8.html">https://man7.org/linux/man-pages/man8/ip.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip-route.8.html">https://man7.org/linux/man-pages/man8/ip-route.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip-neighbour.8.html">https://man7.org/linux/man-pages/man8/ip-neighbour.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/bridge.8.html">https://man7.org/linux/man-pages/man8/bridge.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ss.8.html">https://man7.org/linux/man-pages/man8/ss.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ethtool.8.html">https://man7.org/linux/man-pages/man8/ethtool.8.html</a></li>
+<li><a href="https://www.tcpdump.org/manpages/tcpdump.1.html">https://www.tcpdump.org/manpages/tcpdump.1.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/network_namespaces.7.html">https://man7.org/linux/man-pages/man7/network_namespaces.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man4/veth.4.html">https://man7.org/linux/man-pages/man4/veth.4.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/netlink.7.html">https://man7.org/linux/man-pages/man7/netlink.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/rtnetlink.7.html">https://man7.org/linux/man-pages/man7/rtnetlink.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/namespaces.7.html">https://man7.org/linux/man-pages/man7/namespaces.7.html</a></li>
+<li><a href="https://docs.kernel.org/userspace-api/netlink/intro.html">https://docs.kernel.org/userspace-api/netlink/intro.html</a></li>
+<li><a href="https://docs.pyroute2.org/">https://docs.pyroute2.org/</a></li>
+<li><a href="https://www.netfilter.org/projects/libmnl/">https://www.netfilter.org/projects/libmnl/</a></li>
+<li><a href="https://docs.kernel.org/networking/ip-sysctl.html">https://docs.kernel.org/networking/ip-sysctl.html</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/">https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/services-networking/">https://kubernetes.io/docs/concepts/services-networking/</a></li>
+<li><a href="https://docs.docker.com/engine/network/drivers/bridge/">https://docs.docker.com/engine/network/drivers/bridge/</a></li>
+<li><a href="https://docs.cilium.io/en/stable/overview/intro/">https://docs.cilium.io/en/stable/overview/intro/</a></li>
+<li><a href="https://openwrt.org/docs/techref/ubus">https://openwrt.org/docs/techref/ubus</a></li>
+<li><a href="https://openwrt.org/docs/guide-user/base-system/uci">https://openwrt.org/docs/guide-user/base-system/uci</a></li>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html">https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html</a></li>
+</ul>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>عد إلى الأعلى</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    هذه وثائق شخصية.
+  </span>
+  <small>
+    <a href="../../../about.html">حول الموقع</a>
+    <a href="../../../privacy.html">الخصوصية</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

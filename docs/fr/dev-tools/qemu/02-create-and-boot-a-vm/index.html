@@ -1,0 +1,1302 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>02 - Créer un disque et démarrer une machine virtuelle - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#02-creer-un-disque-et-demarrer-une-machine-virtuelle" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              02 - Créer un disque et démarrer une machine virtuelle
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#les-elements-dune-commande" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les éléments d'une commande
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-installer-et-demarrer-un-invite-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : installer et démarrer un invité Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : installer et démarrer un invité Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#planifier-la-vm-dabord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Planifier la VM d'abord
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choisir-laccelerateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choisir l'accélérateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-creer-le-disque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Créer le disque
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-demarrer-linstallateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Démarrer l'installateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-demarrer-le-systeme-installe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Démarrer le système installé
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-verifier-redimensionner-et-convertir-le-disque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Vérifier, redimensionner et convertir le disque
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-controler-la-fenetre-de-la-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Contrôler la fenêtre de la VM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#du-disque-vide-au-systeme-en-marche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Du disque vide au système en marche
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ce-que-voit-linvite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que voit l'invité
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="02-creer-un-disque-et-demarrer-une-machine-virtuelle">02 - Créer un disque et démarrer une machine virtuelle</h1>
+<p>Une VM QEMU a besoin d'une image disque, et d'un ISO d'installation ou d'une image système existante. Cet article crée un disque, installe un système d'exploitation depuis un ISO, puis le démarre depuis le disque.</p>
+<h3 id="les-elements-dune-commande">Les éléments d'une commande</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-machine</code></td>
+<td>Le type de machine (<code>q35</code>, <code>virt</code>).</td>
+</tr>
+<tr>
+<td><code>-accel</code></td>
+<td>L'accélérateur pour le processeur invité (<code>kvm</code> sur Linux, <code>hvf</code> sur macOS, <code>whpx</code> sur Windows, <code>tcg</code> partout).</td>
+</tr>
+<tr>
+<td><code>-cpu</code></td>
+<td>Le modèle de processeur. <code>host</code> utilise le modèle du processeur hôte (Linux et macOS). <code>max</code> active toutes les fonctions et marche sur tous les hôtes.</td>
+</tr>
+<tr>
+<td><code>-smp</code></td>
+<td>Nombre de processeurs virtuels.</td>
+</tr>
+<tr>
+<td><code>-m</code></td>
+<td>La mémoire, par exemple <code>4G</code>.</td>
+</tr>
+<tr>
+<td><code>-drive</code></td>
+<td>Attache une image disque à l'invité.</td>
+</tr>
+<tr>
+<td><code>-cdrom</code></td>
+<td>Attache un fichier ISO comme lecteur de CD.</td>
+</tr>
+<tr>
+<td><code>-nic</code></td>
+<td>Ajoute une interface réseau.</td>
+</tr>
+<tr>
+<td><code>-display</code></td>
+<td>Le type d'affichage (<code>cocoa</code> sur macOS, <code>gtk</code> ou <code>sdl</code> sur Linux et Windows, <code>none</code> sans fenêtre). Omettez-le pour garder la valeur par défaut.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez les dernières options</p>
+<p>Les options changent selon les versions. Consultez le <a href="https://www.qemu.org/docs/master/system/index.html">manuel de l'émulation système</a> et lancez <code>qemu-system-x86_64 -h</code>.</p>
+</div>
+<h2 id="exemple-installer-et-demarrer-un-invite-linux">Exemple : installer et démarrer un invité Linux</h2>
+<p>Les commandes ci-dessous utilisent un invité x86-64 et un ISO nommé <code>linux.iso</code>. Remplacez les noms par ceux de vos fichiers. Chaque commande tient sur une ligne, vous pouvez donc la coller dans n'importe quel interpréteur (shell).</p>
+<h3 id="planifier-la-vm-dabord">Planifier la VM d'abord</h3>
+<p>Décidez de ces valeurs avant de commencer. De mauvaises valeurs sont la cause la plus fréquente d'une VM lente ou en échec.</p>
+<table>
+<thead>
+<tr>
+<th>Choix</th>
+<th>Conseil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Processeurs (<code>-smp</code>)</strong></td>
+<td>2 suffisent pour la plupart des tests. N'en donnez pas plus de la moitié de ceux de l'hôte.</td>
+</tr>
+<tr>
+<td><strong>Mémoire (<code>-m</code>)</strong></td>
+<td>2 Go pour un petit serveur Linux, 4 Go pour un bureau. Gardez assez de mémoire pour l'hôte.</td>
+</tr>
+<tr>
+<td><strong>Taille du disque</strong></td>
+<td>20 Go suffisent pour un système Linux de test. Un fichier <code>qcow2</code> n'utilise que l'espace écrit par l'invité.</td>
+</tr>
+<tr>
+<td><strong>Type de machine</strong></td>
+<td><code>q35</code> pour x86-64, <code>virt</code> pour ARM64.</td>
+</tr>
+<tr>
+<td><strong>Interface disque</strong></td>
+<td><code>virtio</code> pour les invités Linux. <code>ide</code> ou <code>sata</code> pour les invités sans pilote virtio.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="choisir-laccelerateur">Choisir l'accélérateur</h3>
+<p>L'accélérateur dépend de votre système hôte. Le reste de la commande ne change pas.</p>
+<table>
+<thead>
+<tr>
+<th>Hôte</th>
+<th>Option d'accélérateur</th>
+<th>Option de processeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux</td>
+<td><code>-accel kvm</code></td>
+<td><code>-cpu host</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>-accel hvf</code></td>
+<td><code>-cpu host</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>-accel whpx</code></td>
+<td><code>-cpu max</code></td>
+</tr>
+<tr>
+<td>Tous (sans accélérateur)</td>
+<td><code>-accel tcg</code></td>
+<td><code>-cpu max</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Seulement la même famille de processeurs</p>
+<p>KVM, HVF et WHPX ne marchent que si l'invité et l'hôte ont la même architecture de processeur. Un invité x86-64 sur un Mac Apple Silicon doit utiliser <code>-accel tcg</code>.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Laisser QEMU choisir</p>
+<p>Vous pouvez donner <code>-accel</code> deux fois, par exemple <code>-accel whpx -accel tcg</code>. QEMU essaie le premier et utilise le second si le premier échoue.</p>
+</div>
+<h3 id="1-creer-le-disque">1. Créer le disque</h3>
+<div class="highlight"><pre><span></span><code>qemu-img<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>qcow2<span class="w"> </span>disk.qcow2<span class="w"> </span>20G
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>Formatting 'disk.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=21474836480 ...
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>qemu-img create</code> crée une nouvelle image disque vide.</li>
+<li><code>-f qcow2</code> définit le format. <code>qcow2</code> grandit quand l'invité écrit, donc le fichier démarre petit.</li>
+<li><code>disk.qcow2</code> est le nom du fichier.</li>
+<li><code>20G</code> est la taille maximale que voit l'invité.</li>
+</ul>
+</div>
+<h3 id="2-demarrer-linstallateur">2. Démarrer l'installateur</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-accel<span class="w"> </span>kvm<span class="w"> </span>-cpu<span class="w"> </span>host<span class="w"> </span>-smp<span class="w"> </span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>4G<span class="w"> </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>disk.qcow2,if<span class="o">=</span>virtio<span class="w"> </span>-cdrom<span class="w"> </span>linux.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-nic<span class="w"> </span>user
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-accel<span class="w"> </span>hvf<span class="w"> </span>-cpu<span class="w"> </span>host<span class="w"> </span>-smp<span class="w"> </span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>4G<span class="w"> </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>disk.qcow2,if<span class="o">=</span>virtio<span class="w"> </span>-cdrom<span class="w"> </span>linux.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-nic<span class="w"> </span>user
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">qemu-system-x86_64</span> <span class="n">-machine</span> <span class="n">q35</span> <span class="n">-accel</span> <span class="n">whpx</span> <span class="n">-cpu</span> <span class="n">max</span> <span class="n">-smp</span> <span class="n">2</span> <span class="n">-m</span> <span class="n">4G</span> <span class="n">-drive</span> <span class="n">file</span><span class="p">=</span><span class="n">disk</span><span class="p">.</span><span class="n">qcow2</span><span class="p">,</span><span class="k">if</span><span class="p">=</span><span class="n">virtio</span> <span class="n">-cdrom</span> <span class="n">linux</span><span class="p">.</span><span class="n">iso</span> <span class="n">-boot</span> <span class="n">d</span> <span class="n">-nic</span> <span class="n">user</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>qemu-system-x86_64</code> démarre une VM x86 64 bits. Tapez-la dans votre propre terminal, pas dans l'invité.</li>
+<li><code>-machine q35</code> choisit un type de machine PC moderne.</li>
+<li><code>-accel ...</code> et <code>-cpu ...</code> viennent du tableau ci-dessus.</li>
+<li><code>-smp 2 -m 4G</code> donne à l'invité 2 processeurs et 4 Go de mémoire.</li>
+<li><code>-drive file=disk.qcow2,if=virtio</code> attache le disque avec l'interface virtio, qui est rapide. Certains invités n'ont pas de pilote virtio (par exemple un installateur Windows). Utilisez <code>if=ide</code> pour eux.</li>
+<li><code>-cdrom linux.iso -boot d</code> attache l'ISO et démarre dessus en premier.</li>
+<li><code>-nic user</code> donne à l'invité un accès à Internet par le réseau de l'hôte.</li>
+</ul>
+</div>
+<p>Une fenêtre s'ouvre. Lancez l'installateur comme sur une vraie machine, et installez sur le disque.</p>
+<h3 id="3-demarrer-le-systeme-installe">3. Démarrer le système installé</h3>
+<p>Utilisez la même commande que l'étape 2, <strong>sans</strong> <code>-cdrom linux.iso -boot d</code>. Par exemple sur Linux :</p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-accel<span class="w"> </span>kvm<span class="w"> </span>-cpu<span class="w"> </span>host<span class="w"> </span>-smp<span class="w"> </span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>4G<span class="w"> </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>disk.qcow2,if<span class="o">=</span>virtio<span class="w"> </span>-nic<span class="w"> </span>user
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li>C'est la commande de l'étape 2 sans l'ISO, donc l'invité démarre depuis son propre disque.</li>
+</ul>
+</div>
+<p>L'invité démarre maintenant depuis <code>disk.qcow2</code>. Toutes les données de l'invité sont stockées dans ce fichier.</p>
+<div class="admonition tip">
+<p class="admonition-title">Exécuter un invité ARM</p>
+<p>Utilisez <code>qemu-system-aarch64 -machine virt -cpu max</code>, et ajoutez un fichier de micrologiciel UEFI avec <code>-bios</code> (ou <code>-drive if=pflash</code>). La machine ARM <code>virt</code> n'a pas de micrologiciel intégré, donc sans lui l'invité n'affiche rien. Sur un hôte ARM, ajoutez aussi <code>-accel hvf</code> (macOS) ou <code>-accel kvm</code> (Linux).</p>
+</div>
+<h3 id="4-verifier-redimensionner-et-convertir-le-disque">4. Vérifier, redimensionner et convertir le disque</h3>
+<p>Utilisez <code>qemu-img</code> à tout moment, quand la VM est arrêtée.</p>
+<div class="highlight"><pre><span></span><code>qemu-img<span class="w"> </span>info<span class="w"> </span>disk.qcow2
+qemu-img<span class="w"> </span>resize<span class="w"> </span>disk.qcow2<span class="w"> </span>+10G
+qemu-img<span class="w"> </span>convert<span class="w"> </span>-O<span class="w"> </span>raw<span class="w"> </span>disk.qcow2<span class="w"> </span>disk.raw
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>image: disk.qcow2
+file format: qcow2
+virtual size: 20 GiB (21474836480 bytes)
+disk size: 4.2 GiB
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>qemu-img info disk.qcow2</code> affiche le format, la taille virtuelle (ce que voit l'invité) et la taille disque (ce que le fichier utilise sur l'hôte).</li>
+<li><code>qemu-img resize disk.qcow2 +10G</code> agrandit le disque virtuel de 10 Go. Vous devez ensuite agrandir la partition et le système de fichiers dans l'invité.</li>
+<li><code>qemu-img convert -O raw disk.qcow2 disk.raw</code> écrit une copie du disque dans un autre format. <code>-O</code> définit le format de sortie.</li>
+</ul>
+</div>
+<h3 id="5-controler-la-fenetre-de-la-vm">5. Contrôler la fenêtre de la VM</h3>
+<table>
+<thead>
+<tr>
+<th>Tâche</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Libérer la souris</td>
+<td>Appuyez sur <code>Ctrl+Alt+G</code>.</td>
+</tr>
+<tr>
+<td>Plein écran</td>
+<td>Appuyez sur <code>Ctrl+Alt+F</code>.</td>
+</tr>
+<tr>
+<td>Exécuter sans fenêtre</td>
+<td>Ajoutez <code>-display none</code> et utilisez SSH ou la console série (serial console).</td>
+</tr>
+<tr>
+<td>Afficher le menu de démarrage</td>
+<td>Ajoutez <code>-boot menu=on</code> et appuyez sur <code>Esc</code> ou <code>F12</code> au démarrage.</td>
+</tr>
+<tr>
+<td>Arrêter la VM</td>
+<td>Éteignez depuis l'invité, ou fermez la fenêtre.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez les dernières touches</p>
+<p>Les combinaisons de touches et les types d'affichage dépendent de la version de QEMU et de l'hôte. Consultez le <a href="https://www.qemu.org/docs/master/system/invocation.html">manuel d'invocation</a>.</p>
+</div>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Garder <code>-cdrom</code> après l'installation.</strong> L'invité démarre de nouveau sur l'installateur. Supprimez l'option.</li>
+<li><strong>Pas d'accélérateur.</strong> QEMU retombe sur TCG, qui est lent. Ajoutez le <code>-accel</code> de votre hôte (voir le tableau) quand l'invité a la même architecture.</li>
+<li><strong>Mauvais accélérateur pour l'hôte.</strong> <code>-accel kvm</code> échoue sur macOS et Windows. Utilisez <code>hvf</code> ou <code>whpx</code> là-bas.</li>
+<li><strong>Trop peu de mémoire ou de disque.</strong> L'installateur peut échouer avec des erreurs peu claires. Utilisez au moins 2 Go de mémoire et un disque assez grand.</li>
+<li><strong>Supprimer le fichier disque.</strong> Le fichier contient tout le système invité. Copiez-le avant d'expérimenter.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="du-disque-vide-au-systeme-en-marche">Du disque vide au système en marche</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_c["qemu-img create"] --&gt; n_d["Disque vide"]
+    n_i["ISO d'installation"] --&gt; n_b["Démarrage avec -cdrom"]
+    n_d --&gt; n_b
+    n_b --&gt; n_s["Disque installé"]
+    n_s --&gt; n_r["Démarrage depuis le disque"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Création.</strong> <code>qemu-img</code> crée le disque vide.</li>
+<li><strong>Installateur.</strong> Vous attachez l'ISO pour le premier démarrage.</li>
+<li><strong>Installation.</strong> L'installateur écrit le système sur le disque.</li>
+<li><strong>Démarrage.</strong> Les démarrages suivants utilisent seulement le disque.</li>
+</ol>
+</details>
+<h3 id="ce-que-voit-linvite">Ce que voit l'invité</h3>
+<pre class="mermaid"><code>flowchart TB
+    n_cmd["Commande qemu-system"] --&gt; n_cpu["Processeurs et mémoire virtuels"]
+    n_cmd --&gt; n_disk["Disque virtio depuis disk.qcow2"]
+    n_cmd --&gt; n_net["Carte réseau en mode utilisateur"]
+    n_cmd --&gt; n_scr["Fenêtre d'écran"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Commande.</strong> Chaque option ajoute un périphérique virtuel.</li>
+<li><strong>Processeur et mémoire.</strong> Définis par <code>-smp</code> et <code>-m</code>.</li>
+<li><strong>Disque.</strong> Le fichier image apparaît comme un lecteur dans l'invité.</li>
+<li><strong>Réseau et écran.</strong> Définis par <code>-nic</code> et <code>-display</code>.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Une VM QEMU a besoin d'une image disque, et d'un ISO d'installation ou d'un système installé.</li>
+<li><code>qemu-img create -f qcow2</code> crée un fichier disque qui grandit selon le besoin.</li>
+<li>Installez une fois avec <code>-cdrom</code>, puis démarrez depuis le disque seulement.</li>
+<li>Choisissez l'accélérateur de votre hôte : <code>kvm</code> (Linux), <code>hvf</code> (macOS), <code>whpx</code> (Windows).</li>
+<li>Les invités ARM ont besoin d'un fichier de micrologiciel UEFI.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://www.qemu.org/docs/master/system/index.html">https://www.qemu.org/docs/master/system/index.html</a></li>
+<li><a href="https://www.qemu.org/docs/master/tools/qemu-img.html">https://www.qemu.org/docs/master/tools/qemu-img.html</a></li>
+<li><a href="https://www.qemu.org/docs/master/system/invocation.html">https://www.qemu.org/docs/master/system/invocation.html</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

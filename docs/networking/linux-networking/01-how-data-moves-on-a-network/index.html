@@ -1,0 +1,3376 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>01 - How data moves on a network - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-how-data-moves-on-a-network" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 - How data moves on a network
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Artificial Intelligence
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#why-a-layer-map-helps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why a layer map helps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#encapsulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Encapsulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-request-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One request, step by step
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layer-1-physical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 1: physical
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Layer 1: physical">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#is-the-link-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is the link up?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-did-the-two-sides-agree-on" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What did the two sides agree on?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is-the-link-clean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Is the link clean?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-did-the-driver-say" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What did the driver say?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layer-2-data-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 2: data link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ethernet-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Ethernet frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bridges-and-switches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bridges and switches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vlans" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLANs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VLANs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#access-and-trunk-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access and trunk ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-ways-to-separate-traffic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other ways to separate traffic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layer-3-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 3: network
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Layer 3: network">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-the-kernel-chooses-a-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the kernel chooses a route
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the kernel chooses a route">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-the-prefix-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the prefix means
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-kernel-checks-a-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the kernel checks a match
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-same-check-with-a-mask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same check with a mask
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-next-hop-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the next hop is
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocols-that-help-layer-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocols that help layer 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arp-and-the-neighbor-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP and the neighbor table
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARP and the neighbor table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-it-watch-arp-fill-the-neighbor-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test it: watch ARP fill the neighbor table
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IPv6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-an-ipv6-address-looks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How an IPv6 address looks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#address-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Address types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-host-gets-its-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a host gets its address
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndp-arp-for-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NDP: ARP for IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-in-the-kernel-and-in-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 in the kernel and in tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-it-link-local-a-private-address-and-ndp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test it: link-local, a private address and NDP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ttl-a-counter-that-stops-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TTL: a counter that stops loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layer-4-transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layer 4: transport
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layers-5-to-7-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers 5 to 7: application
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tunnels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tunnels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#who-receives-a-packet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who receives a packet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-layer-do-i-check-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which layer do I check first?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#check-the-layers-with-a-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the layers with a script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-software-talks-to-the-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How software talks to the layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-this-shows-up-in-a-router-os-containers-and-the-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where this shows up in a router OS, containers and the cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-build-a-three-host-network-and-find-a-broken-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: build a three-host network and find a broken layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example: build a three-host network and find a broken layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-create-the-hosts-and-cables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Create the hosts and cables
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-test-layer-2-and-3-on-one-cable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Test layer 2 and 3 on one cable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-find-the-missing-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Find the missing route
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-find-the-missing-forwarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Find the missing forwarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-see-the-mac-addresses-change-at-the-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. See the MAC addresses change at the router
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-check-it-worked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Check it worked
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-do-it-from-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Do it from code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-clean-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Clean up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#habits-to-keep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Habits to keep
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-each-layer-adds-a-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation: each layer adds a header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arp-from-next-hop-ip-to-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP: from next-hop IP to MAC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="01-how-data-moves-on-a-network">01 - How data moves on a network</h1>
+<p>Every network problem is easier to solve when the layer it lives in is known. The same map helps when building things. A router OS, a container platform and a cloud backend are all stacks of the same layers, and the code must choose the right layer to talk to. These notes show the layers, what each one adds to a packet, the Linux command that checks each one, and the kernel interface that a program uses to control it.</p>
+<h3 id="why-a-layer-map-helps">Why a layer map helps</h3>
+<p>The <strong>OSI model</strong> (late 1970s) splits networking into seven layers. Each layer uses the one below it and serves the one above it. OSI is not implemented. It is used as a map:</p>
+<ul>
+<li><strong>Troubleshooting.</strong> "The website is down" can mean a cable, a VLAN, a wrong IP, a firewall rule, a closed port or a crashed application. The layers give an order to rule things out.</li>
+<li><strong>Talking to others.</strong> "It is an L2 problem" tells a colleague where to look.</li>
+<li><strong>Choosing a tool.</strong> Each tool works at one layer. <code>ethtool</code> sees L1, <code>bridge</code> sees L2, <code>ip route</code> sees L3, <code>ss</code> sees L4, <code>curl</code> sees L7.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Rule of thumb</p>
+<p>A problem at layer N makes every layer above N look broken. The layers below N look fine. So start at layer 1 and go up.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Layer</th>
+<th>Data unit (PDU, protocol data unit)</th>
+<th>Examples</th>
+<th>Main Linux tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Application</td>
+<td>data</td>
+<td>HTTP, DNS, SSH, DHCP</td>
+<td><code>curl</code>, <code>dig</code>, <code>ssh -v</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Presentation</td>
+<td>data</td>
+<td>TLS, JSON, character sets</td>
+<td><code>openssl s_client</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Session</td>
+<td>data</td>
+<td>RPC, SOCKS, TLS sessions</td>
+<td><code>ss -p</code>, application logs</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Transport</td>
+<td>segment or datagram</td>
+<td>TCP, UDP, QUIC</td>
+<td><code>ss</code>, <code>nc</code>, <code>nft</code>, <code>tcpdump</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Network</td>
+<td>packet</td>
+<td>IPv4, IPv6, ICMP</td>
+<td><code>ip addr</code>, <code>ip route</code>, <code>ping</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data link</td>
+<td>frame</td>
+<td>Ethernet, Wi-Fi MAC, VLAN, ARP</td>
+<td><code>ip link</code>, <code>bridge</code>, <code>ip neigh</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Physical</td>
+<td>bits or symbols</td>
+<td>1000BASE-T, 802.11 radio</td>
+<td><code>ethtool</code>, <code>dmesg</code>, <code>iw</code></td>
+</tr>
+</tbody>
+</table>
+<p>Real stacks use the shorter <strong>TCP/IP model</strong>. Layers 5 to 7 become "application", layer 4 is "transport", layer 3 is "internet", and layers 1 and 2 are "link". The kernel handles layers 1 to 4. Layers 5 to 7 run in userspace programs.</p>
+<h3 id="encapsulation">Encapsulation</h3>
+<p>Each layer adds its own header to the data it gets from the layer above. A header of layer N is part of the payload of layer N-1. The receiver strips the headers in reverse order.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Unit</th>
+<th>What it holds</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Data</td>
+<td>The message from the program</td>
+<td>Nothing yet</td>
+</tr>
+<tr>
+<td>L4 (transport)</td>
+<td>Segment</td>
+<td>TCP header + data</td>
+<td>Ports, sequence numbers</td>
+</tr>
+<tr>
+<td>L3 (network)</td>
+<td>Packet</td>
+<td>IP header + segment</td>
+<td>Source and destination IP addresses</td>
+</tr>
+<tr>
+<td>L2 (link)</td>
+<td>Frame</td>
+<td>Ethernet header + packet + FCS</td>
+<td>MAC addresses, error check (FCS)</td>
+</tr>
+</tbody>
+</table>
+<p>The same thing as nested boxes, read from the bottom up:</p>
+<div class="highlight"><span class="filename">Encapsulation</span><pre><span></span><code>Frame   [ Ethernet header | IP header | TCP header | data | FCS ]
+Packet                    [ IP header | TCP header | data ]
+Segment                               [ TCP header | data ]
+Data                                                [ data ]
+</code></pre></div>
+<p>Each layer wraps the one above it. The frame is the only unit that also adds a trailer (the FCS).</p>
+<p>Three facts help in every capture:</p>
+<ul>
+<li>Each layer reads only its own header and treats the rest as a payload it does not read.</li>
+<li>Each layer has its own size limit. The <strong>MTU</strong> (Maximum Transmission Unit) is the largest payload a link carries. On Ethernet it is 1500 bytes by default.</li>
+<li>Across routers, the <strong>IP addresses stay the same end to end, but the Ethernet addresses change at every hop</strong>.</li>
+</ul>
+<p>A <strong>hop</strong> is one step of the trip: the packet goes from one device to the next router, and that is one hop. Take a packet from a laptop to a server through two routers:</p>
+<div class="highlight"><pre><span></span><code>laptop  --hop 1--&gt;  router A  --hop 2--&gt;  router B  --hop 3--&gt;  server
+</code></pre></div>
+<p>The <strong>next hop</strong> is the device that comes next on this path. For the laptop, the next hop is router A, even though the final target is the server. Each hop uses a new Ethernet header, because a MAC address only works on one link.</p>
+<h4 id="one-request-step-by-step">One request, step by step</h4>
+<p>A user types <code>curl http://192.168.1.20/</code>, and the server is on the same LAN:</p>
+<ol>
+<li><strong>L7.</strong> <code>curl</code> builds <code>GET / HTTP/1.1</code> and writes it to a socket.</li>
+<li><strong>L4.</strong> TCP adds the source port (random, such as 51514) and destination port 80, after the three-way handshake (SYN, SYN/ACK, ACK).</li>
+<li><strong>L3.</strong> IP adds the source <code>192.168.1.10</code> and destination <code>192.168.1.20</code>. The routing table says "connected network, send directly".</li>
+<li><strong>L2.</strong> The kernel needs the MAC of <code>192.168.1.20</code>. It checks the neighbor table or sends an ARP request, then adds the Ethernet header.</li>
+<li><strong>L1.</strong> The network card adds the preamble and checksum (FCS) and sends the signal.</li>
+</ol>
+<h3 id="layer-1-physical">Layer 1: physical</h3>
+<p>The physical layer moves bits as electrical, optical or radio signals. A chip called a <strong>PHY</strong> does this work, and a kernel driver controls it. Two PHYs agree on speed and duplex with <strong>autonegotiation</strong>.</p>
+<p>When something is wrong at this layer, nothing above it can work. So check layer 1 first, with four questions. Run the commands in a terminal. Replace <code>eth0</code> with the interface name.</p>
+<h4 id="is-the-link-up">Is the link up?</h4>
+<p>Start with the state of every interface. This shows at once whether a cable is seen.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>link
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>lo               UNKNOWN        00:00:00:00:00:00 &lt;LOOPBACK,UP,LOWER_UP&gt;
+eth0             UP             08:00:27:be:4a:6b &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;
+eth1             DOWN           08:00:27:11:22:33 &lt;NO-CARRIER,BROADCAST,MULTICAST,UP&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>ip -br link</code> prints one short line per interface with its state.</li>
+<li><code>UP</code> with <code>LOWER_UP</code> means the link works. <code>NO-CARRIER</code> means no cable or no signal.</li>
+</ul>
+</div>
+<p>If the state is <code>UP</code>, go on. If it is <code>NO-CARRIER</code>, fix the cable or the remote side first.</p>
+<h4 id="what-did-the-two-sides-agree-on">What did the two sides agree on?</h4>
+<p>A link can be up but slow. Ask the PHY what speed and duplex it negotiated.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ethtool<span class="w"> </span>eth0
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>Settings for eth0:
+        Speed: 1000Mb/s
+        Duplex: Full
+        Auto-negotiation: on
+        Link detected: yes
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>ethtool eth0</code> shows the negotiated speed, the duplex and <code>Link detected: yes/no</code>.</li>
+</ul>
+</div>
+<p>Speed 100 Mb/s on a gigabit port, or <code>Duplex: Half</code>, points to a bad cable or a mismatch.</p>
+<h4 id="is-the-link-clean">Is the link clean?</h4>
+<p>A link can be up at the right speed and still lose frames. Look at the error counters.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ethtool<span class="w"> </span>-S<span class="w"> </span>eth0<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">'err|drop|crc'</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>     rx_crc_errors: 0
+     rx_errors: 0
+     tx_dropped: 0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>ethtool -S eth0</code> prints the driver counters. Counter names differ between drivers.</li>
+<li><code>grep -Ei 'err|drop|crc'</code> keeps only the lines about errors, drops and CRC failures.</li>
+</ul>
+</div>
+<p>Run it twice, a few seconds apart. A counter that keeps rising is the problem. A fixed number from last week is not.</p>
+<h4 id="what-did-the-driver-say">What did the driver say?</h4>
+<p>The kernel logs every link change. This also shows why a link did not come up.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s1">'eth0|link'</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>[    5.412] eth0: Link is Up - 1000Mbps/Full - flow control rx/tx
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>dmesg</code> prints the kernel log.</li>
+<li><code>grep -i -E 'eth0|link'</code> keeps the lines about this interface and about links.</li>
+</ul>
+</div>
+<p>Put the answers together with this table:</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO-CARRIER</code>, <code>Link detected: no</code></td>
+<td>cable unplugged or broken, dead port, remote side down</td>
+</tr>
+<tr>
+<td>Link at 100 Mb/s instead of 1000</td>
+<td>damaged cable (only 2 of 4 pairs work)</td>
+</tr>
+<tr>
+<td>Rising <code>rx_crc_errors</code></td>
+<td>bad cable, interference, bad connector</td>
+</tr>
+<tr>
+<td>Many errors and late collisions</td>
+<td>duplex mismatch: one side forced, the other autonegotiating</td>
+</tr>
+</tbody>
+</table>
+<p>On a PC, the PHY sits inside the network card, and it is rarely a concern. On an embedded board, the PHY is often a separate chip that is wired to the SoC (the main processor). The wiring depends on the speed and on the board. These are the connections that appear:</p>
+<table>
+<thead>
+<tr>
+<th>Connection</th>
+<th>Between</th>
+<th>Speed</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MII</strong></td>
+<td>MAC and PHY</td>
+<td>10/100 Mb/s</td>
+<td>Old designs. It uses many wires (4 data bits each way).</td>
+</tr>
+<tr>
+<td><strong>RMII</strong></td>
+<td>MAC and PHY</td>
+<td>10/100 Mb/s</td>
+<td>Cheap boards and microcontrollers, such as STM32 boards with an LAN8720 PHY.</td>
+</tr>
+<tr>
+<td><strong>GMII</strong></td>
+<td>MAC and PHY</td>
+<td>1 Gb/s</td>
+<td>Older gigabit designs. It uses many wires, so RGMII replaced it.</td>
+</tr>
+<tr>
+<td><strong>RGMII</strong></td>
+<td>MAC and PHY</td>
+<td>10/100/1000 Mb/s</td>
+<td>The most common gigabit link on SoC boards.</td>
+</tr>
+<tr>
+<td><strong>SGMII</strong></td>
+<td>MAC and PHY</td>
+<td>Up to 1 Gb/s</td>
+<td>Routers, switches and SFP modules. It uses one fast serial lane in each direction.</td>
+</tr>
+<tr>
+<td><strong>1000BASE-X, 2500BASE-X</strong></td>
+<td>MAC and fiber module</td>
+<td>1 and 2.5 Gb/s</td>
+<td>Fiber ports and SFP cages.</td>
+</tr>
+<tr>
+<td><strong>USXGMII, 10GBASE-R</strong></td>
+<td>MAC and PHY or module</td>
+<td>Up to 10 Gb/s</td>
+<td>Fast routers and servers.</td>
+</tr>
+<tr>
+<td><strong>USB or PCIe</strong></td>
+<td>Host and network chip</td>
+<td>Varies</td>
+<td>Some boards have Ethernet inside a USB chip. Linux sees a USB device and the PHY is hidden inside it.</td>
+</tr>
+<tr>
+<td><strong>MDIO</strong></td>
+<td>SoC and PHY (control only)</td>
+<td>Not for data</td>
+<td>A small two-wire bus (clock and data). The kernel reads and sets the PHY with it, for example to ask whether the link is up. SFP modules use I2C for this job.</td>
+</tr>
+</tbody>
+</table>
+<p>The first rows carry data. MDIO only carries control messages, so a board always needs one of the data connections and usually MDIO as well.</p>
+<p>If a connection is set up wrongly, the link stays down. "Link detected: no" can then mean a wrong PHY address in the device tree or a missing clock, so read <code>dmesg</code> first.</p>
+<h3 id="layer-2-data-link">Layer 2: data link</h3>
+<p>Layer 2 moves <strong>frames</strong> between devices on the same segment. It adds MAC addresses, an error check (the FCS) and rules for sharing the medium. Switches and access points work here. A switch forwards by MAC address and ignores IP.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>eth0<span class="w">                </span><span class="c1"># MAC, MTU, state, flags</span>
+ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>eth0<span class="w">             </span><span class="c1"># packet, error and drop counters</span>
+ip<span class="w"> </span>neigh<span class="w"> </span>show<span class="w">                    </span><span class="c1"># IP to MAC mappings learned by ARP or NDP</span>
+bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w">                  </span><span class="c1"># MACs a Linux bridge has learned, per port</span>
+sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w">      </span><span class="c1"># -e prints source and destination MAC</span>
+sudo<span class="w"> </span>arping<span class="w"> </span>-I<span class="w"> </span>eth0<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span><span class="c1"># a layer 2 "ping" that works even if ICMP is blocked</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip link show</code> lists the MAC address, MTU and flags of an interface.</li>
+<li><code>ip -s link show</code> adds receive and transmit counters.</li>
+<li><code>ip neigh show</code> prints the neighbor table (see the states below).</li>
+<li><code>bridge fdb show</code> prints the forwarding database of a software bridge.</li>
+<li><code>tcpdump -e</code> prints the Ethernet header of each frame.</li>
+<li><code>arping</code> sends ARP requests and waits for a reply.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Link up, ping to a neighbor fails, <code>ip neigh</code> shows <code>FAILED</code> or <code>INCOMPLETE</code></td>
+<td>wrong VLAN on the switch port, MAC filter, host is off</td>
+</tr>
+<tr>
+<td>Small pings work, large transfers hang</td>
+<td>MTU mismatch</td>
+</tr>
+<tr>
+<td>A loop floods the network</td>
+<td>missing Spanning Tree Protocol (STP) on a bridged loop</td>
+</tr>
+<tr>
+<td>Frames with an unknown VLAN are dropped</td>
+<td>trunk and access port mismatch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-ethernet-frame">The Ethernet frame</h3>
+<div class="highlight"><pre><span></span><code> 7B        1B   6B       6B       2B         46-1500B      4B    12B
++---------+----+--------+--------+---------+-------------+-----+-----+
+|preamble |SFD |MAC dst |MAC src |ethertype|   payload   | FCS | IPG |
++---------+----+--------+--------+---------+-------------+-----+-----+
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Destination and source MAC</td>
+<td>6 bytes each</td>
+<td>identify the network cards</td>
+</tr>
+<tr>
+<td>Ethertype</td>
+<td>2 bytes</td>
+<td>the protocol inside: <code>0x0800</code> IPv4, <code>0x0806</code> ARP, <code>0x86DD</code> IPv6, <code>0x8100</code> VLAN tag</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>46 to 1500 bytes</td>
+<td>padded with zeros if shorter than 46</td>
+</tr>
+<tr>
+<td>FCS</td>
+<td>4 bytes</td>
+<td>CRC check of the frame</td>
+</tr>
+</tbody>
+</table>
+<p>The preamble, SFD, FCS and IPG belong to the hardware. <code>tcpdump</code> does not show them. A MAC address has 48 bits, such as <code>08:00:27:be:4a:6b</code>. The first 3 bytes are the manufacturer (OUI). <code>ff:ff:ff:ff:ff:ff</code> is the broadcast address. If the second hex digit is 2, 6, A or E (the "locally administered" bit), the address was set by software, as VMs and containers do.</p>
+<p>To see a real frame, capture one. The test needs root and a Linux machine. It builds a tiny network inside the computer, so it does not touch the real network. Two ideas make this work:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning for a beginner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Network namespace</strong></td>
+<td>A separate copy of the network part of Linux. It has its own interfaces, IP addresses and routes. A program inside it sees only that copy, like a small computer with its own network cards.</td>
+</tr>
+<tr>
+<td><strong>veth pair</strong></td>
+<td>A virtual cable with two ends. A frame that goes in one end comes out of the other.</td>
+</tr>
+</tbody>
+</table>
+<p>Both are created for the test and deleted at the end, so nothing stays on the system. In this test, namespace <code>a</code> and namespace <code>b</code> act as two hosts. The veth cable joins them. Then traffic goes from <code>a</code> to <code>b</code>, and the frames on the cable are shown. This is the same idea as plugging two boards together with an Ethernet cable, but it needs no hardware.</p>
+<p>Type these commands in a terminal:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>b
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>va<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>vb
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>va<span class="w"> </span>netns<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vb<span class="w"> </span>netns<span class="w"> </span>b
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>a<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.9.0.1/24<span class="w"> </span>dev<span class="w"> </span>va
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>b<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.9.0.2/24<span class="w"> </span>dev<span class="w"> </span>vb
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>a<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>va<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>b<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vb<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>a<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>va<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-XX<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>a<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.9.0.2
+<span class="nb">wait</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10:15:01.100 02:aa:00:00:00:01 &gt; ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.9.0.2 tell 10.9.0.1, length 28
+    0x0000:  ffff ffff ffff 02aa 0000 0001 0806 0001  ................
+10:15:01.100 02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype ARP (0x0806), length 42: Reply 10.9.0.2 is-at 02:bb:00:00:00:02, length 28
+10:15:01.101 02:aa:00:00:00:01 &gt; 02:bb:00:00:00:02, ethertype IPv4 (0x0800), length 98: 10.9.0.1 &gt; 10.9.0.2: ICMP echo request, id 7, seq 1, length 64
+    0x0000:  02bb 0000 0002 02aa 0000 0001 0800 4500  ..............E.
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip netns add a</code> and <code>ip netns add b</code> create two isolated network stacks, like two small hosts.</li>
+<li><code>ip link add va type veth peer name vb</code> creates a virtual cable with one end on each side.</li>
+<li><code>ip link set ... netns</code> moves each end into its own namespace.</li>
+<li><code>ip -n a addr add ...</code> gives each host an IP address in the same network <code>10.9.0.0/24</code>. <code>ip -n ... link set ... up</code> turns the ends on.</li>
+<li><code>tcpdump -i va -e -nn -XX -c 4</code> captures 4 frames on <code>va</code>. <code>-e</code> shows the Ethernet header, <code>-nn</code> turns off name lookups, <code>-XX</code> prints the raw bytes, and <code>&amp;</code> runs it in the background.</li>
+<li><code>ping -c 1 10.9.0.2</code> sends one echo request, which makes the traffic to capture.</li>
+<li><code>wait</code> waits for the capture to finish.</li>
+</ul>
+</div>
+<p>MAC addresses and times differ. Read the result field by field:</p>
+<table>
+<thead>
+<tr>
+<th>In the output</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:aa:... &gt; ff:ff:...</code></td>
+<td>Source MAC, then destination MAC. The first frame goes to the broadcast address because <code>a</code> does not know the MAC of <code>10.9.0.2</code> yet.</td>
+</tr>
+<tr>
+<td><code>ethertype ARP (0x0806)</code></td>
+<td>The protocol inside the frame. ARP asks "who has 10.9.0.2?".</td>
+</tr>
+<tr>
+<td><code>ethertype IPv4 (0x0800)</code></td>
+<td>After ARP answers, the ping uses an IPv4 frame, now sent to the real MAC of the other side.</td>
+</tr>
+<tr>
+<td><code>0x0000: ffff ffff ffff 02aa ...</code></td>
+<td>The first 6 bytes of the raw data are the destination MAC, the next 6 the source MAC, and the next 2 (<code>0806</code> or <code>0800</code>) the Ethertype.</td>
+</tr>
+</tbody>
+</table>
+<p>Clean up at the end:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>b
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip netns del</code> removes each namespace. The virtual cable disappears with them.</li>
+</ul>
+</div>
+<h3 id="bridges-and-switches">Bridges and switches</h3>
+<p>A <strong>segment</strong> is a group of devices that can reach each other directly at layer 2. A <strong>bridge</strong> joins two or more segments, so they work as one network. A <strong>switch</strong> is a bridge with many ports, and a box with several Ethernet sockets is usually a switch.</p>
+<p>Linux has a <strong>software bridge</strong>. Containers, VMs and boards with several Ethernet ports use it as a switch. The devices on the ports need no setup.</p>
+<p>A bridge keeps a table called the <strong>forwarding database (FDB)</strong>. It lists which MAC address lives behind which port. The bridge builds the table by itself, with three steps for every frame:</p>
+<ol>
+<li><strong>Learn.</strong> Read the source MAC of the frame and write it into the table with the port it came from.</li>
+<li><strong>Look up.</strong> Find the destination MAC in the table.</li>
+<li><strong>Forward or flood.</strong> If the table knows the destination, send the frame to that port only. If it does not (or the frame is a broadcast), send it out of every other port. This is called <strong>flooding</strong>.</li>
+</ol>
+<p>A small example with a switch that has three ports and a table that starts empty:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Frame</th>
+<th>What the switch does</th>
+<th>Table afterward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A sends to B</td>
+<td>Learns A is on port 1. It does not know B, so it floods ports 2 and 3.</td>
+<td>A: port 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B replies to A</td>
+<td>Learns B is on port 2. It knows A, so it sends only to port 1.</td>
+<td>A: port 1, B: port 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A sends to B again</td>
+<td>It knows B, so it sends only to port 2. Port 3 sees nothing.</td>
+<td>no change</td>
+</tr>
+</tbody>
+</table>
+<p>This is why a switch is faster and more private than an old hub, which repeats every frame on every port.</p>
+<p>An entry that is not used for 300 seconds (the default) is removed. A device that moves to another port is then learned again.</p>
+<p>To look at the table of a Linux bridge, type this in a terminal:</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w"> </span>br<span class="w"> </span>br0
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 dev veth1 master br0
+02:bb:00:00:00:02 dev veth2 master br0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>bridge fdb show br br0</code> prints the table of the bridge named <code>br0</code>.</li>
+<li>Each line is one MAC address and the port (<code>dev</code>) where the bridge learned it.</li>
+</ul>
+</div>
+<p>Bridge names and addresses differ. Without a bridge, the output is empty or the command says the device does not exist.</p>
+<h3 id="vlans">VLANs</h3>
+<p>A <strong>broadcast domain</strong> is the group of devices that all receive a broadcast frame from each other. On a plain switch, every port is in the same one. As the network grows, this brings noise and weak privacy: the office, the cameras and the guests all hear each other.</p>
+<p>A <strong>VLAN</strong> (virtual LAN) splits one physical network into several separate broadcast domains. Devices in VLAN 10 cannot reach devices in VLAN 20 at layer 2, even when they use the same switch. To connect them, a router at layer 3 is needed.</p>
+<p>The common type is <strong>802.1Q</strong>. It adds a 4-byte <strong>tag</strong> into the Ethernet header, right after the source MAC:</p>
+<div class="highlight"><pre><span></span><code>| MAC dst | MAC src | 0x8100 | tag: priority + VLAN ID | Ethertype | payload | FCS |
+                      4 bytes in total: 0x8100 marks "a tag follows"
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Part of the tag</th>
+<th>Size</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x8100</code></td>
+<td>2 bytes</td>
+<td>Tells the receiver that a VLAN tag follows</td>
+</tr>
+<tr>
+<td>Priority</td>
+<td>3 bits</td>
+<td>How important the frame is (for example, voice before downloads)</td>
+</tr>
+<tr>
+<td>VLAN ID</td>
+<td>12 bits</td>
+<td>The VLAN number, 1 to 4094</td>
+</tr>
+</tbody>
+</table>
+<p>The tag makes the frame 4 bytes larger. The payload can stay at 1500 bytes, but the whole frame grows from 1518 to 1522 bytes. A device that cannot carry the larger frame drops it, so check the frame size limit on every link. On a link that cannot grow, lower the MTU on the VLAN interface.</p>
+<h4 id="access-and-trunk-ports">Access and trunk ports</h4>
+<p>A switch port works in one of two ways:</p>
+<table>
+<thead>
+<tr>
+<th>Port type</th>
+<th>VLANs</th>
+<th>Tag on the wire</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Access</strong></td>
+<td>One</td>
+<td>No tag. The switch adds and removes it.</td>
+<td>A PC, a camera or a printer</td>
+</tr>
+<tr>
+<td><strong>Trunk</strong></td>
+<td>Many</td>
+<td>Tagged</td>
+<td>The link between two switches, or between a switch and a router</td>
+</tr>
+</tbody>
+</table>
+<h4 id="other-ways-to-separate-traffic">Other ways to separate traffic</h4>
+<table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.1ad (QinQ)</td>
+<td>Two stacked tags. A provider adds an outer tag around the customer tags.</td>
+</tr>
+<tr>
+<td>VXLAN</td>
+<td>Ethernet frames inside UDP packets, with a 24-bit network ID. It lets a layer 2 network cross a layer 3 network.</td>
+</tr>
+<tr>
+<td>MACVLAN</td>
+<td>Several virtual interfaces on one card, told apart only by their MAC address.</td>
+</tr>
+</tbody>
+</table>
+<p>To see a VLAN interface in Linux, type this in a terminal. It needs root and uses a dummy interface (a virtual network interface that routes packets internally without transmitting them over physical hardware), so the real network is not touched:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>dm0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>dummy
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>link<span class="w"> </span>dm0<span class="w"> </span>name<span class="w"> </span>dm0.100<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>id<span class="w"> </span><span class="m">100</span>
+ip<span class="w"> </span>-d<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dm0.100
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>5: dm0.100@dm0: &lt;BROADCAST,MULTICAST&gt; mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 3a:5c:1e:00:aa:01 brd ff:ff:ff:ff:ff:ff promiscuity 0
+    vlan protocol 802.1Q id 100 &lt;REORDER_HDR&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip link add dm0 type dummy</code> creates a virtual network card named <code>dm0</code>.</li>
+<li><code>ip link add link dm0 name dm0.100 type vlan id 100</code> creates a VLAN interface on top of it. Frames that leave <code>dm0.100</code> carry the tag with VLAN ID 100.</li>
+<li><code>ip -d link show dm0.100</code> prints the details. The line <code>vlan protocol 802.1Q id 100</code> confirms the VLAN.</li>
+</ul>
+</div>
+<p>Remove it at the end:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>del<span class="w"> </span>dm0.100
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>del<span class="w"> </span>dm0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip link del</code> removes the VLAN interface first and then the dummy card.</li>
+</ul>
+</div>
+<p>The interface number and MAC address differ.</p>
+<h3 id="layer-3-network">Layer 3: network</h3>
+<p>Layer 3 gives every host an IP address and moves <strong>packets</strong> between networks through routers. IPv4 addresses have 32 bits and IPv6 addresses have 128 bits.</p>
+<h4 id="how-the-kernel-chooses-a-route">How the kernel chooses a route</h4>
+<p>For every packet, the kernel does three things:</p>
+<ol>
+<li><strong>Collect.</strong> It looks at the destination address and lists every route that fits it.</li>
+<li><strong>Choose.</strong> It picks the most exact route, the one with the <strong>longest prefix</strong>.</li>
+<li><strong>Send.</strong> The chosen route names the <strong>next hop</strong>, so the kernel sends the frame there.</li>
+</ol>
+<p>The next parts show how this works with real numbers.</p>
+<h5 id="what-the-prefix-means">What the prefix means</h5>
+<p>An IPv4 address has 32 bits. The number after the slash says how many bits, counting from the left, must match. The other bits can be anything.</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Bits that must match</th>
+<th>Free bits</th>
+<th>Addresses covered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/0</code> (default route)</td>
+<td>0</td>
+<td>32</td>
+<td>2³², every address</td>
+</tr>
+<tr>
+<td><code>/8</code></td>
+<td>8</td>
+<td>24</td>
+<td>2²⁴ = 16,777,216</td>
+</tr>
+<tr>
+<td><code>/24</code></td>
+<td>24</td>
+<td>8</td>
+<td>2⁸ = 256</td>
+</tr>
+</tbody>
+</table>
+<p>More fixed bits leave fewer free bits, so the group is smaller. This is why a bigger number after the slash means a more exact route.</p>
+<h5 id="how-the-kernel-checks-a-match">How the kernel checks a match</h5>
+<p>The kernel compares only the first N bits of the address. Here is <code>10.1.2.5</code> in binary, one block per number:</p>
+<div class="highlight"><pre><span></span><code>10        1         2         5
+00001010  00000001  00000010  00000101
+</code></pre></div>
+<p>A routing table with three routes:</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default via 192.168.1.1</code></td>
+<td>Every address (prefix length 0)</td>
+</tr>
+<tr>
+<td><code>10.0.0.0/8</code></td>
+<td>Every address that starts with <code>10.</code></td>
+</tr>
+<tr>
+<td><code>10.1.2.0/24</code></td>
+<td>Every address that starts with <code>10.1.2.</code></td>
+</tr>
+</tbody>
+</table>
+<p>Check <code>10.1.2.5</code> against each route:</p>
+<div class="highlight"><pre><span></span><code>Route 10.0.0.0/8 (first 8 bits):
+  address  00001010 ...
+  route    00001010 ...                      same, so it matches
+
+Route 10.1.2.0/24 (first 24 bits):
+  address  00001010 00000001 00000010 ...
+  route    00001010 00000001 00000010 ...    same, so it matches
+
+Route default (0 bits):
+  nothing to compare                         it always matches
+</code></pre></div>
+<p>All three match. The kernel keeps the one with the biggest prefix number: <code>/24</code> beats <code>/8</code>, and <code>/8</code> beats <code>/0</code>. The winner is <code>10.1.2.0/24</code>.</p>
+<p>Now check <code>8.8.8.8</code>:</p>
+<div class="highlight"><pre><span></span><code>Route 10.0.0.0/8 needs the first 8 bits to be  00001010
+Address 8.8.8.8 has these first 8 bits         00001000
+                                                     ^ different, so no match
+</code></pre></div>
+<p>It does not match <code>10.1.2.0/24</code> either. Only the default route matches, so it wins.</p>
+<h5 id="the-same-check-with-a-mask">The same check with a mask</h5>
+<p>The kernel does not read bits one by one. It uses a <strong>mask</strong>, a number with the fixed bits set to 1. The mask for <code>/24</code> is <code>255.255.255.0</code>. The rule is: the address AND the mask must equal the network of the route.</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Route and mask</th>
+<th>Address AND mask</th>
+<th>Network</th>
+<th>Match?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.1.2.5</code></td>
+<td><code>10.1.2.0/24</code>, <code>255.255.255.0</code></td>
+<td><code>10.1.2.0</code></td>
+<td><code>10.1.2.0</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>10.1.2.5</code></td>
+<td><code>10.0.0.0/8</code>, <code>255.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>8.8.8.8</code></td>
+<td><code>10.0.0.0/8</code>, <code>255.0.0.0</code></td>
+<td><code>8.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h5 id="what-the-next-hop-is">What the next hop is</h5>
+<p>The winning route tells the kernel where to send the frame. The <strong>next hop</strong> is the next device on the way, not the final target.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default via 192.168.1.1</code></td>
+<td>The target is far away. Send the frame to the router <code>192.168.1.1</code>. The frame gets the router's MAC address, but the IP address stays <code>8.8.8.8</code>.</td>
+</tr>
+<tr>
+<td><code>10.1.2.0/24 dev eth0</code> (no <code>via</code>)</td>
+<td>The target is on a network that this interface is on. Send the frame straight to the target.</td>
+</tr>
+</tbody>
+</table>
+<p>The router that receives the frame has its own routing table. It repeats the same three steps for the same destination and sends the packet one step further. This repeats until a router reaches the network where the target is.</p>
+<p>To ask the machine which route it would use, type this in a terminal:</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>8.8.8.8 via 192.168.1.1 dev eth0 src 192.168.1.10 uid 1000
+    cache
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>ip route get 8.8.8.8</code> shows the route the kernel would pick for that address, without sending anything.</li>
+<li><code>via 192.168.1.1</code> is the next hop, <code>dev eth0</code> is the interface, and <code>src</code> is the source address it would use.</li>
+</ul>
+</div>
+<p>Addresses and the interface name differ.</p>
+<h4 id="protocols-that-help-layer-3">Protocols that help layer 3</h4>
+<ul>
+<li><strong>ARP</strong> (IPv4) and <strong>NDP</strong> (IPv6) find the MAC address of the next hop. The answers go into the neighbor table.</li>
+<li><strong>ICMP</strong> carries errors and diagnostics, such as ping and "fragmentation needed".</li>
+<li><strong>TTL</strong> (hop limit) limits how many routers a packet may cross.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>addr<span class="w">                  </span><span class="c1"># addresses, one line per interface</span>
+ip<span class="w"> </span>route<span class="w">                     </span><span class="c1"># the routing table</span>
+ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">8</span>.8.8.8<span class="w">         </span><span class="c1"># which route, interface and source IP would be used</span>
+ping<span class="w"> </span>-c3<span class="w"> </span><span class="m">192</span>.168.1.1<span class="w">         </span><span class="c1"># is the gateway reachable?</span>
+ping<span class="w"> </span>-M<span class="w"> </span><span class="k">do</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1472</span><span class="w"> </span><span class="m">192</span>.168.1.1<span class="w">   </span><span class="c1"># test MTU 1500 without fragmentation</span>
+sysctl<span class="w"> </span>net.ipv4.ip_forward<span class="w">   </span><span class="c1"># is this machine acting as a router?</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip route get 8.8.8.8</code> asks the kernel what it would do for that destination. It is the best first command for a routing problem.</li>
+<li><code>ping -M do -s 1472</code> forbids fragmentation and sends 1472 bytes of data. With 8 bytes of ICMP header and 20 bytes of IP header, the packet is 1500 bytes.</li>
+<li><code>sysctl net.ipv4.ip_forward</code> prints 1 if the kernel forwards packets between interfaces.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Network is unreachable</code></td>
+<td>no route to that destination, or the interface is down</td>
+</tr>
+<tr>
+<td><code>Destination Host Unreachable</code> from the host's own IP</td>
+<td>ARP failed, so it is an L2 problem</td>
+</tr>
+<tr>
+<td><code>Destination Host Unreachable</code> from another IP</td>
+<td>a router has no route onward</td>
+</tr>
+<tr>
+<td>Gateway answers, internet does not</td>
+<td>missing default route, NAT (the router rewrites private addresses to a public one) or upstream problem</td>
+</tr>
+<tr>
+<td>Small packets work, large ones fail</td>
+<td>MTU problem or blocked ICMP "fragmentation needed"</td>
+</tr>
+</tbody>
+</table>
+<h4 id="arp-and-the-neighbor-table">ARP and the neighbor table</h4>
+<p>A route gives a next-hop IP, but Ethernet needs a MAC. ARP asks the whole segment with a layer 2 broadcast. The owner answers directly. The result is cached.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REACHABLE</code></td>
+<td>confirmed recently</td>
+</tr>
+<tr>
+<td><code>STALE</code></td>
+<td>known, but not confirmed lately. It is checked again when traffic flows.</td>
+</tr>
+<tr>
+<td><code>DELAY</code>, <code>PROBE</code></td>
+<td>being checked again</td>
+</tr>
+<tr>
+<td><code>INCOMPLETE</code></td>
+<td>request sent, no answer yet</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>no answer: the host is off, in another VLAN, or filtered</td>
+</tr>
+<tr>
+<td><code>PERMANENT</code></td>
+<td>static entry that never expires</td>
+</tr>
+</tbody>
+</table>
+<h5 id="test-it-watch-arp-fill-the-neighbor-table">Test it: watch ARP fill the neighbor table</h5>
+<p>This test needs root and a Linux machine. It builds two temporary hosts (network namespaces) joined by a virtual cable, so it does not touch the real network. Type every block in a terminal.</p>
+<p><strong>1. Build the lab</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>h2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>v1<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>v2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v1<span class="w"> </span>netns<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v2<span class="w"> </span>netns<span class="w"> </span>h2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.8.0.1/24<span class="w"> </span>dev<span class="w"> </span>v1
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h2<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.8.0.2/24<span class="w"> </span>dev<span class="w"> </span>v2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v1<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h2<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v2<span class="w"> </span>up
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip netns add</code> creates two isolated hosts, <code>h1</code> and <code>h2</code>.</li>
+<li><code>ip link add v1 type veth peer name v2</code> creates a virtual cable. <code>ip link set ... netns</code> puts one end in each host.</li>
+<li><code>ip -n h1 addr add 10.8.0.1/24 dev v1</code> gives the first host an address. The second host gets <code>10.8.0.2/24</code>, in the same network.</li>
+<li><code>ip -n ... link set ... up</code> turns each end on.</li>
+</ul>
+</div>
+<p><strong>2. Look at the empty table</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<p>The output is empty. Host <code>h1</code> does not know the MAC address of <code>h2</code> yet.</p>
+<p><strong>3. Watch the ARP request and reply</strong></p>
+<p>Start a capture in the background, then send one ping:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>v1<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>arp<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.8.0.2
+<span class="nb">wait</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 &gt; ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.8.0.2 tell 10.8.0.1, length 28
+02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype ARP (0x0806), length 42: Reply 10.8.0.2 is-at 02:bb:00:00:00:02, length 28
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>tcpdump -i v1 -e -nn -c 2 arp &amp;</code> captures 2 ARP frames on <code>v1</code>. <code>-e</code> shows the MAC addresses, <code>-nn</code> skips name lookups, and <code>&amp;</code> runs it in the background.</li>
+<li><code>ping -c 1 10.8.0.2</code> sends one echo request. Before it can send, <code>h1</code> must ask for the MAC address.</li>
+</ul>
+</div>
+<p>Read the two lines:</p>
+<ul>
+<li><strong>Request.</strong> Sent to <code>ff:ff:ff:ff:ff:ff</code>, the broadcast address, so every device on the segment hears it. It asks "who has 10.8.0.2?".</li>
+<li><strong>Reply.</strong> Sent only to the asker. The owner says "10.8.0.2 is at 02:bb:...". MAC addresses differ.</li>
+</ul>
+<p><strong>4. Look at the table again</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.8.0.2 dev v1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<p>The answer is cached. A second ping sends no new ARP request, because the entry is <code>REACHABLE</code>. After a while, with no traffic, it becomes <code>STALE</code>, and the kernel checks it again when traffic flows.</p>
+<p><strong>5. See a failed lookup</strong></p>
+<p>Ping an address that nobody owns:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.8.0.99
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.8.0.99 dev v1  FAILED
+10.8.0.2 dev v1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ping -c 1 -W 1 10.8.0.99</code> sends one request and waits 1 second. The ARP request gets no answer.</li>
+<li><code>ip neigh show</code> lists the entry as <code>INCOMPLETE</code> while it waits and <code>FAILED</code> after it gives up.</li>
+</ul>
+</div>
+<p>This is what appears when a host is off, in another VLAN or filtered. Timing can differ. If <code>INCOMPLETE</code> shows first, run the command again.</p>
+<p><strong>6. Clean up</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>h2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip netns del</code> removes each host. The virtual cable disappears with them.</li>
+</ul>
+</div>
+<p>These can also be tried on a real machine. They only read and do not change anything: <code>ip neigh show</code> lists the machine's own table, and <code>arp -n</code> shows the same data on older systems.</p>
+<h4 id="ipv6">IPv6</h4>
+<p>IPv4 has 32 bits, so it has about 4.3 billion addresses. That is not enough for every phone, sensor and server. IPv6 has 128 bits, which gives a number of addresses too big to run out. IPv6 also makes some jobs simpler: a host can make its own address, and routers do not split packets. Most networks run both IPv4 and IPv6 at the same time. This is called <strong>dual stack</strong>.</p>
+<h5 id="how-an-ipv6-address-looks">How an IPv6 address looks</h5>
+<p>An address has eight groups of four hex digits, separated by colons. Two rules make it shorter:</p>
+<ol>
+<li>Drop the leading zeros in each group.</li>
+<li>Replace <strong>one</strong> run of groups that are all zeros with <code>::</code>. This can be done only once in an address, or the reader could not tell how many groups are missing.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full address</td>
+<td><code>fe80:0000:0000:0000:0a00:27ff:fe8e:8aa8</code></td>
+</tr>
+<tr>
+<td>Drop leading zeros</td>
+<td><code>fe80:0:0:0:a00:27ff:fe8e:8aa8</code></td>
+</tr>
+<tr>
+<td>Replace the zero run with <code>::</code></td>
+<td><code>fe80::a00:27ff:fe8e:8aa8</code></td>
+</tr>
+</tbody>
+</table>
+<p>An address has two halves. The first 64 bits are the <strong>network prefix</strong> and the last 64 bits are the <strong>interface ID</strong>, which names the device inside that network. A normal IPv6 network is a <code>/64</code>. In <code>2001:db8:1:2::10/64</code>, the prefix is <code>2001:db8:1:2</code>, and <code>::10</code> is the device.</p>
+<p>In a URL or a command, a link-local address needs the interface name after a <code>%</code>, such as <code>fe80::1%eth0</code>. The reason is that the same <code>fe80::</code> address can exist on every interface.</p>
+<h5 id="address-types">Address types</h5>
+<p>IPv6 has <strong>no broadcast</strong>. It uses three kinds of address instead:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unicast</strong></td>
+<td>One device. A packet goes to one target.</td>
+</tr>
+<tr>
+<td><strong>Multicast</strong></td>
+<td>A group of devices. Only the members receive the packet.</td>
+</tr>
+<tr>
+<td><strong>Anycast</strong></td>
+<td>The same address on several devices. The packet goes to the nearest one.</td>
+</tr>
+</tbody>
+</table>
+<p>Common prefixes:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Name</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::1/128</code></td>
+<td>loopback</td>
+<td>The machine itself, like <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>fe80::/10</code></td>
+<td>link-local</td>
+<td>One segment only. Every IPv6 interface has one, and routers never forward it.</td>
+</tr>
+<tr>
+<td><code>fc00::/7</code> (in practice <code>fd00::/8</code>)</td>
+<td>unique local</td>
+<td>Private networks, like <code>10.0.0.0/8</code> in IPv4</td>
+</tr>
+<tr>
+<td><code>2000::/3</code></td>
+<td>global unicast</td>
+<td>Routed on the internet</td>
+</tr>
+<tr>
+<td><code>2001:db8::/32</code></td>
+<td>documentation</td>
+<td>Never routed. Use it in examples.</td>
+</tr>
+<tr>
+<td><code>ff00::/8</code></td>
+<td>multicast</td>
+<td><code>ff02::1</code> is all nodes on the link. <code>ff02::2</code> is all routers.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="how-a-host-gets-its-address">How a host gets its address</h5>
+<ol>
+<li><strong>Link-local first.</strong> When the interface comes up, the host makes a <code>fe80::</code> address from its own interface ID. This works with no router and no setup.</li>
+<li><strong>Duplicate check.</strong> The host asks the segment whether anyone already uses the address. This is <strong>DAD</strong> (duplicate address detection). Until it finishes, the address is <code>tentative</code> and cannot be used.</li>
+<li><strong>Ask for a router.</strong> The host sends a <strong>router solicitation</strong> to <code>ff02::2</code>.</li>
+<li><strong>Router answers.</strong> A router replies with a <strong>router advertisement</strong> that carries the network prefix. Routers also send this on their own, every few minutes.</li>
+<li><strong>Build the address.</strong> The host adds its interface ID to the prefix. This is <strong>SLAAC</strong> (stateless address autoconfiguration). No server keeps a list of addresses.</li>
+</ol>
+<p>Some networks use <strong>DHCPv6</strong> instead of SLAAC, or together with it. A flag in the router advertisement tells the host which to use. The router advertisement can also carry the default gateway and DNS servers.</p>
+<p>The interface ID can come from the MAC address, which would show the same value on every network. To protect privacy, most systems create a <strong>random, temporary address</strong> and change it from time to time.</p>
+<h5 id="ndp-arp-for-ipv6">NDP: ARP for IPv6</h5>
+<p><strong>NDP</strong> (Neighbor Discovery Protocol) does what ARP does in IPv4, and more. It runs on top of ICMPv6, and it uses multicast, not broadcast, so devices that do not care are not disturbed.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Router solicitation</strong> (RS)</td>
+<td>"Is there a router?"</td>
+</tr>
+<tr>
+<td><strong>Router advertisement</strong> (RA)</td>
+<td>"I am a router. This is the prefix."</td>
+</tr>
+<tr>
+<td><strong>Neighbor solicitation</strong> (NS)</td>
+<td>"Who has this IPv6 address?" This is the ARP request.</td>
+</tr>
+<tr>
+<td><strong>Neighbor advertisement</strong> (NA)</td>
+<td>"I have it. My MAC is ..." This is the ARP reply.</td>
+</tr>
+</tbody>
+</table>
+<p>A neighbor solicitation does not go to everyone. It goes to a <strong>solicited-node multicast address</strong>, made from the last 24 bits of the target address. Only devices with a matching address listen to it, so the question reaches few devices. The answers go into the same neighbor table as ARP, and the states (<code>REACHABLE</code>, <code>STALE</code>, <code>FAILED</code>) are the same.</p>
+<h5 id="ipv6-in-the-kernel-and-in-tools">IPv6 in the kernel and in tools</h5>
+<ul>
+<li>The header is a fixed 40 bytes, with no checksum. The <strong>hop limit</strong> is the TTL.</li>
+<li>Routers never split (fragment) packets. Only the sender may. The smallest MTU that every IPv6 link must support is 1280 bytes.</li>
+<li>The same tools work with <code>-6</code>: <code>ip -6 addr</code>, <code>ip -6 route</code>, <code>ip -6 neigh</code>.</li>
+<li>IPv6 forwarding has its own switch: <code>net.ipv6.conf.all.forwarding</code>. It is separate from <code>net.ipv4.ip_forward</code>.</li>
+<li>A link-local ping needs the interface name, as in <code>ping -6 -I eth0 ff02::1</code>.</li>
+</ul>
+<h5 id="test-it-link-local-a-private-address-and-ndp">Test it: link-local, a private address and NDP</h5>
+<p>This test needs root and a Linux machine. It uses two temporary hosts (network namespaces) joined by a virtual cable, so it does not touch the real network. Type every block in a terminal.</p>
+<p><strong>1. Build the lab</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>s2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>w1<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>w2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w1<span class="w"> </span>netns<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w2<span class="w"> </span>netns<span class="w"> </span>s2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w1<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w2<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:8::1/64<span class="w"> </span>dev<span class="w"> </span>w1<span class="w"> </span>nodad
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:8::2/64<span class="w"> </span>dev<span class="w"> </span>w2<span class="w"> </span>nodad
+sleep<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip netns add</code> creates two isolated hosts, <code>s1</code> and <code>s2</code>. <code>ip link add ... type veth</code> creates a virtual cable between them.</li>
+<li><code>ip -n s1 link set w1 up</code> turns each end on. IPv6 now creates a link-local address on each side by itself.</li>
+<li><code>ip -n s1 addr add fd00:8::1/64 dev w1 nodad</code> adds a private (unique local) address. <code>nodad</code> skips the duplicate check so the address works at once.</li>
+<li><code>sleep 2</code> gives the link-local address time to finish its duplicate check.</li>
+</ul>
+</div>
+<p><strong>2. Look at the addresses</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>w1
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>2: w1@if3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 state UP qlen 1000
+    inet6 fd00:8::1/64 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5c3a:1ff:fe22:3344/64 scope link
+       valid_lft forever preferred_lft forever
+</code></pre></div>
+<p>The output shows two addresses: the private one that was set (<code>scope global</code>) and a link-local one that Linux made (<code>scope link</code>). The link-local address differs.</p>
+<p><strong>3. Ping both addresses</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>fd00:8::2
+<span class="nv">LL</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>w2<span class="w"> </span>scope<span class="w"> </span>link<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/inet6/ {print $2}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d/<span class="w"> </span>-f1<span class="k">)</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-I<span class="w"> </span>w1<span class="w"> </span><span class="s2">"</span><span class="nv">$LL</span><span class="s2">"</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING fd00:8::2(fd00:8::2) 56 data bytes
+64 bytes from fd00:8::2: icmp_seq=1 ttl=64 time=0.060 ms
+
+PING fe80::7d2f:9aff:fe10:5566(fe80::7d2f:9aff:fe10:5566) from fe80::5c3a:1ff:fe22:3344 w1: 56 data bytes
+64 bytes from fe80::7d2f:9aff:fe10:5566%w1: icmp_seq=1 ttl=64 time=0.070 ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ping -6 -c 1 fd00:8::2</code> pings the private address.</li>
+<li>The <code>LL=$(...)</code> line reads the link-local address of <code>s2</code>: <code>ip -6 addr show ... scope link</code> lists it, <code>awk</code> takes the address field, and <code>cut</code> removes the <code>/64</code>.</li>
+<li><code>ping -6 -I w1 "$LL"</code> pings it. A link-local address needs <code>-I</code> with the interface name, because the same <code>fe80::</code> address can exist on every interface.</li>
+</ul>
+</div>
+<p><strong>4. Look at the neighbor table and the NDP messages</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>neigh<span class="w"> </span>flush<span class="w"> </span>all
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>w1<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp6<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>fd00:8::2
+<span class="nb">wait</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>-6<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 &gt; 33:33:ff:00:00:02, ethertype IPv6 (0x86dd), length 86: fe80::... &gt; ff02::1:ff00:2: ICMP6, neighbor solicitation, who has fd00:8::2, length 32
+02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fd00:8::2 &gt; fd00:8::1: ICMP6, neighbor advertisement, tgt is fd00:8::2, length 32
+fd00:8::2 dev w1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip neigh flush all</code> empties the neighbor table, so the host must ask again.</li>
+<li><code>tcpdump ... icmp6</code> captures the first 2 ICMPv6 frames. The <code>&amp;</code> runs it in the background.</li>
+<li><code>ip -6 neigh show</code> shows the cached answer.</li>
+</ul>
+</div>
+<p>Read the output. The question is a <strong>neighbor solicitation</strong>. It goes to a multicast address that starts with <code>ff02::1:ff</code>, and the MAC address starts with <code>33:33</code>, the prefix for IPv6 multicast. There is no <code>ff:ff:ff:ff:ff:ff</code> broadcast, so IPv6 has no broadcast. The <strong>neighbor advertisement</strong> answers, and the table gets <code>REACHABLE</code>. MAC addresses differ.</p>
+<p><strong>5. Clean up</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>s2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip netns del</code> removes each host. The virtual cable disappears with them.</li>
+</ul>
+</div>
+<p>The real IPv6 settings can also be read without changing anything: <code>ip -6 addr</code>, <code>ip -6 route</code> and <code>ip -6 neigh</code>.</p>
+<h4 id="ttl-a-counter-that-stops-loops">TTL: a counter that stops loops</h4>
+<p><strong>TTL</strong> means "time to live". In IPv6 it is called the <strong>hop limit</strong>. It is a number in the IP header, and it works as a counter of the hops the packet may still make.</p>
+<ol>
+<li>The sender sets the starting value. Linux uses 64. Windows uses 128. Some network devices use 255.</li>
+<li>Each router that forwards the packet lowers the number by 1.</li>
+<li>If the number reaches 0, the router drops the packet. It sends back an ICMP message "time exceeded" to the sender.</li>
+</ol>
+<p>Why it exists: routing tables can be wrong, and a packet can travel in a circle between two routers forever. Without the counter, such packets would pile up and fill the links. With it, a lost packet dies after at most 255 hops.</p>
+<p>An example with a starting value of 3:</p>
+<div class="highlight"><pre><span></span><code>laptop (TTL 3) --&gt; router A (TTL 2) --&gt; router B (TTL 1) --&gt; router C: TTL reaches 0, dropped
+                                                             router C sends "time exceeded" back
+</code></pre></div>
+<p>The same idea shows in ping replies. A reply with <code>ttl=63</code> that started at 64 crossed exactly one router.</p>
+<p>The <code>traceroute</code> tool uses this on purpose. It sends packets with TTL 1, then 2, then 3, and so on. Each router that drops one answers "time exceeded", so the tool learns the address of every router on the path.</p>
+<p>Test it with <code>ping</code> and a very low TTL. Type this in a terminal on a machine with internet access:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-t<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+From 192.168.1.1 icmp_seq=1 Time to live exceeded
+
+--- 8.8.8.8 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>ping -c 1</code> sends one echo request.</li>
+<li><code>-t 1</code> sets the starting TTL to 1, so the first router drops the packet.</li>
+<li><code>From 192.168.1.1 ... Time to live exceeded</code> is the answer from that router. This is the first hop, usually the home router.</li>
+</ul>
+</div>
+<p>Try <code>-t 2</code>, then <code>-t 3</code>. Each time, the answer comes from the next router on the path. Addresses differ, and some routers do not answer.</p>
+<h3 id="layer-4-transport">Layer 4: transport</h3>
+<p>Layer 4 adds <strong>ports</strong> (0 to 65535) to tell applications apart. A connection is identified by five values: protocol, source IP, source port, destination IP, destination port.</p>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Connection</th>
+<th>Reliable</th>
+<th>Message boundaries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP</td>
+<td>yes</td>
+<td>yes, ordered</td>
+<td>no, it is a byte stream</td>
+</tr>
+<tr>
+<td>UDP</td>
+<td>no</td>
+<td>no</td>
+<td>yes, one datagram at a time</td>
+</tr>
+<tr>
+<td>QUIC</td>
+<td>yes, over UDP</td>
+<td>yes, per stream</td>
+<td>streams, with built-in encryption</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tulpn<span class="w">                    </span><span class="c1"># listening sockets and their processes</span>
+ss<span class="w"> </span>-tn<span class="w"> </span>state<span class="w"> </span>established<span class="w">     </span><span class="c1"># active TCP connections</span>
+nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span><span class="m">22</span><span class="w">       </span><span class="c1"># can I open a TCP connection to port 22?</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ss -tulpn</code> lists <strong>t</strong>cp and <strong>u</strong>dp sockets that are <strong>l</strong>istening, with the <strong>p</strong>rocess and <strong>n</strong>umeric ports.</li>
+<li><code>ss -tn state established</code> lists open TCP connections.</li>
+<li><code>nc -vz host port</code> tries to connect (<code>-z</code>) and prints the result (<code>-v</code>).</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Connection refused</code></td>
+<td>the host answered, but no program listens on that port, or it listens only on <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>Connection timed out</code></td>
+<td>packets are dropped silently: firewall, wrong route, host down</td>
+</tr>
+<tr>
+<td>Connection works, then stalls</td>
+<td>MTU problem or packet loss</td>
+</tr>
+<tr>
+<td><code>Address already in use</code></td>
+<td>another process owns the port</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layers-5-to-7-application">Layers 5 to 7: application</h3>
+<p>These layers run in userspace. The kernel does not read them.</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+short<span class="w"> </span>example.com<span class="w">           </span><span class="c1"># does name resolution work?</span>
+dig<span class="w"> </span>@1.1.1.1<span class="w"> </span>example.com<span class="w">         </span><span class="c1"># ask a specific resolver</span>
+curl<span class="w"> </span>-v<span class="w"> </span>http://192.168.1.20/<span class="w">     </span><span class="c1"># connect, request and response headers</span>
+openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>example.com:443<span class="w"> </span>-servername<span class="w"> </span>example.com<span class="w">   </span><span class="c1"># check the TLS certificate</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>dig +short</code> prints only the answer of a DNS query.</li>
+<li><code>dig @1.1.1.1</code> sends the query to one chosen server, to separate "my DNS is broken" from "no DNS".</li>
+<li><code>curl -v</code> shows each step of an HTTP request.</li>
+<li><code>openssl s_client</code> opens a TLS connection and prints the certificate chain.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ping 8.8.8.8</code> works, <code>ping example.com</code> fails</td>
+<td>DNS problem. Check <code>/etc/resolv.conf</code> or <code>resolvectl status</code>.</td>
+</tr>
+<tr>
+<td>TCP connects, HTTP returns 502 or 503</td>
+<td>the application or proxy is broken, not the network</td>
+</tr>
+<tr>
+<td>TLS error: certificate expired</td>
+<td>check the system clock first. Devices without a clock battery often have a wrong date.</td>
+</tr>
+</tbody>
+</table>
+<p><code>curl</code> can show where the time goes, layer by layer:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} first-byte=%{time_starttransfer} total=%{time_total}\n'</span><span class="w"> </span>https://example.com
+</code></pre></div>
+<p>The values add up over time. A large <code>dns</code> points to the resolver. A large <code>tcp</code> points to routing or packet loss. A big gap between <code>tcp</code> and <code>tls</code> points to the TLS handshake. A big gap before <code>first-byte</code> points to a slow application.</p>
+<h3 id="tunnels">Tunnels</h3>
+<p>A <strong>tunnel</strong> puts one protocol inside another, for example an encrypted IP packet inside a UDP packet (WireGuard) or Ethernet inside UDP (VXLAN). Three results follow:</p>
+<ul>
+<li>A packet can carry more headers than there are layers.</li>
+<li>Every tunnel adds overhead, so the inner MTU gets smaller (about 1420 for WireGuard and 1450 for VXLAN on a 1500-byte link). Forgetting this causes "small packets work, big ones hang".</li>
+<li>In a capture, decide which interface to watch: the outer one (encrypted) or the tunnel interface (clear text).</li>
+</ul>
+<h3 id="who-receives-a-packet">Who receives a packet</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Receivers</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unicast</strong></td>
+<td>one host</td>
+<td>web, SSH, ping</td>
+</tr>
+<tr>
+<td><strong>Multicast</strong></td>
+<td>hosts that joined a group</td>
+<td>mDNS, IPv6 neighbor discovery</td>
+</tr>
+<tr>
+<td><strong>Broadcast</strong></td>
+<td>everyone on the segment or subnet</td>
+<td>ARP request, DHCP discover</td>
+</tr>
+<tr>
+<td><strong>Anycast</strong></td>
+<td>the nearest member of a group</td>
+<td>root DNS servers</td>
+</tr>
+</tbody>
+</table>
+<p>A layer 2 broadcast (<code>ff:ff:ff:ff:ff:ff</code>) never crosses a router. A layer 3 broadcast (such as <code>192.168.1.255</code>) reaches every host of that subnet.</p>
+<p>A network card is identified by its <strong>MAC address</strong>, a host by its <strong>IP address</strong>, and an application by its <strong>port</strong>. The protocol number in the IP header (TCP is 6, UDP is 17, ICMP is 1) is listed in <code>/etc/protocols</code>. Well-known ports are in <code>/etc/services</code>.</p>
+<h3 id="which-layer-do-i-check-first">Which layer do I check first?</h3>
+<p>Pick one of three strategies:</p>
+<ul>
+<li><strong>Bottom-up.</strong> Start at layer 1 and go up. Best when nothing works at all.</li>
+<li><strong>Top-down.</strong> Start with the application error message. Best when only one service fails.</li>
+<li><strong>Split the stack.</strong> Ping the destination IP first. If it works, layers 1 to 3 are fine, so go up. If it fails, go down.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>What appears</th>
+<th>Look at layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO-CARRIER</code>, CRC errors, only 100 Mb/s</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>ip neigh</code> shows <code>FAILED</code>, ARP unanswered</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>Network is unreachable</code></td>
+<td>3 (route)</td>
+</tr>
+<tr>
+<td>Gateway answers, internet does not</td>
+<td>3 (default route, NAT)</td>
+</tr>
+<tr>
+<td>Small packets pass, large ones stall</td>
+<td>3 (MTU)</td>
+</tr>
+<tr>
+<td>IP works, name does not</td>
+<td>7 (DNS)</td>
+</tr>
+<tr>
+<td><code>Connection refused</code></td>
+<td>4 (nothing listening)</td>
+</tr>
+<tr>
+<td><code>Connection timed out</code></td>
+<td>3 or 4 (firewall, routing)</td>
+</tr>
+<tr>
+<td>TLS handshake error</td>
+<td>6 (certificate, clock)</td>
+</tr>
+<tr>
+<td>HTTP 5xx</td>
+<td>7 (application)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="check-the-layers-with-a-script">Check the layers with a script</h3>
+<p>The list above works well by hand. This script does the same bottom-up checks for you, from layer 1 up to layer 4 and DNS, and stops at the first failure. Save it as <code>netcheck.sh</code>, run <code>chmod +x netcheck.sh</code>, and then <code>./netcheck.sh eth0 example.com 443</code> on a real machine.</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nv">IF</span><span class="o">=</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="nv">eth0</span><span class="si">}</span><span class="p">;</span><span class="w"> </span><span class="nv">HOST</span><span class="o">=</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="nv">example</span><span class="p">.com</span><span class="si">}</span><span class="p">;</span><span class="w"> </span><span class="nv">PORT</span><span class="o">=</span><span class="si">${</span><span class="nv">3</span><span class="k">:-</span><span class="nv">443</span><span class="si">}</span>
+ok<span class="o">()</span><span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[ OK ] %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+bad<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[FAIL] %s\n       hint: %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+<span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>/sys/class/net/<span class="nv">$IF</span>/carrier<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L1 link is up on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L1 no carrier on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"cable, port, driver: check dmesg and ethtool </span><span class="nv">$IF</span><span class="s2">"</span>
+ip<span class="w"> </span>-4<span class="w"> </span>-br<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span><span class="s2">"</span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span>inet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 </span><span class="nv">$IF</span><span class="s2"> has an IPv4 address"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L3 no IPv4 address on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"DHCP or static address"</span>
+<span class="nv">GW</span><span class="o">=</span><span class="k">$(</span>ip<span class="w"> </span>-4<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>default<span class="w"> </span>dev<span class="w"> </span><span class="s2">"</span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $3; exit}'</span><span class="k">)</span>
+<span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 default gateway is </span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L3 no default route"</span><span class="w"> </span><span class="s2">"ip route add default via GATEWAY"</span>
+ping<span class="w"> </span>-c1<span class="w"> </span>-W2<span class="w"> </span><span class="s2">"</span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L2/L3 gateway answers"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"gateway does not answer"</span><span class="w"> </span><span class="s2">"ip neigh show </span><span class="nv">$GW</span><span class="s2">: FAILED means an L2 problem"</span>
+ping<span class="w"> </span>-c1<span class="w"> </span>-W2<span class="w"> </span><span class="m">1</span>.1.1.1<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 internet reachable by IP"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"cannot reach 1.1.1.1"</span><span class="w"> </span><span class="s2">"NAT, upstream or firewall"</span>
+getent<span class="w"> </span>ahostsv4<span class="w"> </span><span class="s2">"</span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L7 DNS resolves </span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"DNS cannot resolve </span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span><span class="s2">"resolvectl status, /etc/resolv.conf"</span>
+timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"exec 3&lt;&gt;/dev/tcp/</span><span class="nv">$HOST</span><span class="s2">/</span><span class="nv">$PORT</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L4 TCP </span><span class="nv">$HOST</span><span class="s2">:</span><span class="nv">$PORT</span><span class="s2"> accepts connections"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"TCP </span><span class="nv">$HOST</span><span class="s2">:</span><span class="nv">$PORT</span><span class="s2"> failed"</span><span class="w"> </span><span class="s2">"refused: no service. timeout: firewall or route"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"All checked layers are fine. If the application still fails, read its logs."</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this script does</p>
+<ul>
+<li>It reads <code>/sys/class/net/IF/carrier</code> to test the link (layer 1).</li>
+<li>It checks for an address, a default route, and a reply from the gateway (layers 2 and 3).</li>
+<li>It pings a public IP, resolves a name, and opens a TCP connection (layers 3, 7 and 4).</li>
+<li>Each check prints <code>[ OK ]</code> or <code>[FAIL]</code> with a hint, and the script stops at the first failure.</li>
+</ul>
+</div>
+<h3 id="how-software-talks-to-the-layers">How software talks to the layers</h3>
+<p>A daemon, a router OS component or a cloud agent does not run <code>ip</code> by hand. The program talks to the kernel through a few interfaces:</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>What it is</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Socket API</strong></td>
+<td>Calls such as <code>socket()</code>, <code>bind()</code>, <code>connect()</code> and <code>send()</code>.</td>
+<td>Sending and receiving data on layers 4 to 7</td>
+</tr>
+<tr>
+<td><strong>Netlink</strong></td>
+<td>A special socket type (<code>AF_NETLINK</code>) for messages between a program and the kernel. The <code>ip</code> command uses it.</td>
+<td>Reading and changing interfaces, addresses, routes and neighbors (layers 1 to 3)</td>
+</tr>
+<tr>
+<td><strong>rtnetlink</strong></td>
+<td>The part of netlink for routing and links. Message names look like <code>RTM_NEWLINK</code> and <code>RTM_NEWROUTE</code>.</td>
+<td>Creating bridges, VLANs and veth pairs, adding routes</td>
+</tr>
+<tr>
+<td><strong><code>AF_PACKET</code> socket</strong></td>
+<td>A raw socket that sends and receives whole frames.</td>
+<td>Capture tools and custom layer 2 protocols</td>
+</tr>
+<tr>
+<td><strong>sysfs and procfs</strong></td>
+<td>Files under <code>/sys/class/net</code> and <code>/proc/sys/net</code>.</td>
+<td>Reading link state, reading and setting switches such as <code>ip_forward</code></td>
+</tr>
+<tr>
+<td><strong>ioctl</strong></td>
+<td>The older way to ask one device a question, one call at a time.</td>
+<td>Old tools. Prefer netlink for new code.</td>
+</tr>
+</tbody>
+</table>
+<p>Netlink can be reached in three ways, from easiest to hardest:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Good for</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run <code>ip -j ...</code> and read the JSON</td>
+<td>Scripts and quick tools</td>
+<td>Needs the <code>ip</code> program. Never parse the plain text, it changes between versions.</td>
+</tr>
+<tr>
+<td>A library such as <code>pyroute2</code> (Python), <code>libmnl</code> or <code>libnl</code> (C), or a netlink package for Go</td>
+<td>Long-running services</td>
+<td>The library builds the messages and reads the answers.</td>
+</tr>
+<tr>
+<td>Raw netlink messages</td>
+<td>Learning, very small programs</td>
+<td>Every byte is built and read by hand.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Check the latest</p>
+<p>Library names and versions change. Check the <a href="https://docs.pyroute2.org/">pyroute2 documentation</a> and the <a href="https://www.netfilter.org/projects/libmnl/">libmnl project page</a> before choosing one.</p>
+</div>
+<h3 id="where-this-shows-up-in-a-router-os-containers-and-the-cloud">Where this shows up in a router OS, containers and the cloud</h3>
+<p>The parts in these notes are the building blocks of larger systems:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>What it builds from the layers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A router OS such as OpenWrt</strong></td>
+<td>A daemon reads the settings from <code>/etc/config/network</code> (UCI), uses netlink to set links, addresses and routes, and turns <code>ip_forward</code> on. Other programs ask it for the state through <code>ubus</code>. The firewall rules do the layer 3 and 4 work.</td>
+</tr>
+<tr>
+<td><strong>Docker bridge network</strong></td>
+<td>For each container, Docker makes a network namespace and a veth pair. One end goes into the container and the other end plugs into the <code>docker0</code> bridge. NAT rules let the container reach the internet.</td>
+</tr>
+<tr>
+<td><strong>Kubernetes</strong></td>
+<td>Each pod gets its own network namespace. A CNI plugin (a program the container runtime calls) creates the veth pair, gives the pod an IP address and adds the routes. <code>kube-proxy</code> writes the rules that send traffic for a Service to the pods. Some plugins, such as Cilium, use eBPF instead of firewall rules.</td>
+</tr>
+<tr>
+<td><strong>Cloud virtual networks (VPC)</strong></td>
+<td>The provider wraps the packets in another packet and sends them between hosts (a tunnel, like the VXLAN idea in these notes). The instance still sees a normal Ethernet interface and a route table.</td>
+</tr>
+<tr>
+<td><strong>Load balancers</strong></td>
+<td>A layer 4 balancer looks only at IP addresses and ports, so it is fast. A layer 7 balancer reads the HTTP request, so it can route by path or header.</td>
+</tr>
+</tbody>
+</table>
+<p>When designing with these parts, keep these points in mind:</p>
+<ul>
+<li><strong>Use the lowest layer that does the job.</strong> A layer 4 rule is cheaper than a layer 7 proxy.</li>
+<li><strong>Plan the MTU.</strong> Every tunnel makes the inner packet smaller. Set the MTU on purpose.</li>
+<li><strong>Support IPv6 from the start.</strong> Do not store addresses in a field that fits only 4 bytes.</li>
+<li><strong>Do not hard-code names.</strong> <code>eth0</code> can be <code>enp3s0</code> or <code>lan1</code> on another board. Find the interface by its MAC address, its <code>ifindex</code> or its role in the config.</li>
+<li><strong>Plan for scale.</strong> Big tables have limits: the neighbor table (<code>net.ipv4.neigh.default.gc_thresh3</code>) and the connection-tracking table (<code>net.netfilter.nf_conntrack_max</code>).</li>
+<li><strong>Limit the rights.</strong> Changing the network needs the <code>CAP_NET_ADMIN</code> capability. Give it to the one process that needs it, not to every process.</li>
+</ul>
+<h2 id="example-build-a-three-host-network-and-find-a-broken-layer">Example: build a three-host network and find a broken layer</h2>
+<p>The lab builds <code>client</code>, <code>router</code> and <code>server</code> as network namespaces on one machine. A namespace is an isolated copy of the network stack. A <code>veth</code> pair is a virtual cable with two ends. Nothing here touches the real network. Type every block in a terminal. This needs <code>sudo</code> and the <code>ip</code> command. Install <code>tcpdump</code> if it is missing.</p>
+<div class="highlight"><pre><span></span><code>client 10.0.1.2 &lt;--veth--&gt; 10.0.1.1 router 10.0.2.1 &lt;--veth--&gt; 10.0.2.2 server
+</code></pre></div>
+<h3 id="1-create-the-hosts-and-cables">1. Create the hosts and cables</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>server
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>vc<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>rc<span class="w">     </span><span class="c1"># cable between client and router</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>rs<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>vs<span class="w">     </span><span class="c1"># cable between router and server</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vc<span class="w"> </span>netns<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rc<span class="w"> </span>netns<span class="w"> </span>router
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rs<span class="w"> </span>netns<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vs<span class="w"> </span>netns<span class="w"> </span>server
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.1.2/24<span class="w"> </span>dev<span class="w"> </span>vc
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.1.1/24<span class="w"> </span>dev<span class="w"> </span>rc
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.2.1/24<span class="w"> </span>dev<span class="w"> </span>rs
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>vs
+<span class="k">for</span><span class="w"> </span>ns<span class="w"> </span><span class="k">in</span><span class="w"> </span>client<span class="w"> </span>router<span class="w"> </span>server<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ns</span><span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>lo<span class="w"> </span>up<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vc<span class="w"> </span>up<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rc<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rs<span class="w"> </span>up<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vs<span class="w"> </span>up
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip netns add</code> creates an empty network stack with its own interfaces, routes and firewall.</li>
+<li><code>ip link add ... type veth peer name ...</code> creates a virtual cable with two ends.</li>
+<li><code>ip link set ... netns ...</code> moves one end of a cable into a namespace.</li>
+<li><code>ip -n NAME addr add</code> gives an address to an interface inside a namespace.</li>
+<li><code>ip -n NAME link set ... up</code> turns the interface on.</li>
+</ul>
+</div>
+<h3 id="2-test-layer-2-and-3-on-one-cable">2. Test layer 2 and 3 on one cable</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">10</span>.0.1.1
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 10.0.1.1 (10.0.1.1) 56(84) bytes of data.
+64 bytes from 10.0.1.1: icmp_seq=1 ttl=64 time=0.060 ms
+64 bytes from 10.0.1.1: icmp_seq=2 ttl=64 time=0.040 ms
+
+2 packets transmitted, 2 received, 0% packet loss
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>ip netns exec client</code> runs the command that follows inside the <code>client</code> namespace.</li>
+<li><code>ping -c 2</code> sends two echo requests and stops.</li>
+</ul>
+</div>
+<p>The client reaches the router, so L1, L2 and L3 work on this cable. Times differ on each machine.</p>
+<h3 id="3-find-the-missing-route">3. Find the missing route</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>ping: connect: Network is unreachable
+</code></pre></div>
+<p><code>Network is unreachable</code> is a layer 3 message: the client has no route to <code>10.0.2.0/24</code>. Add a default route through the router:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.0.1.1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.0.2.2 via 10.0.1.1 dev vc src 10.0.1.2 uid 0
+    cache
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ip route add default via 10.0.1.1</code> sends everything without a better route to the router.</li>
+<li><code>ip route get 10.0.2.2</code> shows the route, interface and source address the kernel would use. The <code>uid</code> and <code>cache</code> parts depend on the kernel version.</li>
+</ul>
+</div>
+<h3 id="4-find-the-missing-forwarding">4. Find the missing forwarding</h3>
+<p>Add the return route on the server, then ping again:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.0.2.1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 10.0.2.2 (10.0.2.2) 56(84) bytes of data.
+
+2 packets transmitted, 0 received, 100% packet loss
+</code></pre></div>
+<p>Now the route exists, but packets still vanish. The router does not forward between its two interfaces yet. Check and fix it:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>net.ipv4.ip_forward
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span class="o">=</span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>net.ipv4.ip_forward = 0
+net.ipv4.ip_forward = 1
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=63 time=0.080 ms
+64 bytes from 10.0.2.2: icmp_seq=2 ttl=63 time=0.060 ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>sysctl net.ipv4.ip_forward</code> reads the forwarding switch of the router namespace. A new namespace usually starts with 0.</li>
+<li><code>sysctl -w ...=1</code> turns forwarding on, for this namespace and until it is deleted.</li>
+<li>The reply <code>ttl=63</code> shows the packet crossed one router: the TTL started at 64 and the router lowered it by 1.</li>
+</ul>
+</div>
+<h3 id="5-see-the-mac-addresses-change-at-the-router">5. See the MAC addresses change at the router</h3>
+<p>Capture on both sides of the router while the client pings. Open a second terminal for the capture, or run the ping in the background:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">10</span>.0.2.2<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="p">&amp;</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>rc<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>rs<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>aa:aa:aa:aa:aa:01 &gt; bb:bb:bb:bb:bb:01, ethertype IPv4 (0x0800), length 98: 10.0.1.2 &gt; 10.0.2.2: ICMP echo request
+cc:cc:cc:cc:cc:01 &gt; dd:dd:dd:dd:dd:01, ethertype IPv4 (0x0800), length 98: 10.0.1.2 &gt; 10.0.2.2: ICMP echo request
+</code></pre></div>
+<p>The MAC addresses are different on the two cables, but the IP addresses are the same. MAC values differ from these examples. The first capture uses the router's <code>rc</code> interface, and the second uses <code>rs</code>. The captures may need the ping to still be running, so repeat the ping if <code>tcpdump</code> waits.</p>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>ping ... &amp;</code> runs in the background so the next command can start.</li>
+<li><code>tcpdump -i rc</code> listens on the interface <code>rc</code> inside the router namespace.</li>
+<li><code>-e</code> prints MAC addresses, <code>-nn</code> prints numbers instead of names, <code>-c 2</code> stops after two packets, and <code>icmp</code> keeps only ping packets.</li>
+</ul>
+</div>
+<h3 id="6-check-it-worked">6. Check it worked</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>neigh
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.0.1.1 dev vc lladdr bb:bb:bb:bb:bb:01 REACHABLE
+</code></pre></div>
+<p>The client knows the MAC of its gateway only. It never learns the MAC of the server, because a router sits between them.</p>
+<h3 id="7-do-it-from-code">7. Do it from code</h3>
+<p>Steps 2 to 6 used commands. A router OS or a cloud agent does the same checks from code. This short Python program uses only the standard library. It runs <code>ip -j</code>, which prints JSON, so the program never parses text. Save it as <code>layers.py</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># layers.py - check the three-host lab from code.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run 'ip -j ...' and return the JSON as Python data."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"ip"</span><span class="p">,</span> <span class="s2">"-j"</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">stdout</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="k">if</span> <span class="n">out</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">in_ns</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="o">*</span><span class="n">cmd</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run a command inside a namespace. Return (exit code, text)."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"ip"</span><span class="p">,</span> <span class="s2">"netns"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">,</span> <span class="n">ns</span><span class="p">,</span> <span class="o">*</span><span class="n">cmd</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="c1"># Layers 1 and 2: is every interface up, and what is its MAC address?</span>
+<span class="k">for</span> <span class="n">ns</span><span class="p">,</span> <span class="n">dev</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"client"</span><span class="p">,</span> <span class="s2">"vc"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"rc"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"rs"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"server"</span><span class="p">,</span> <span class="s2">"vs"</span><span class="p">)]:</span>
+    <span class="n">link</span> <span class="o">=</span> <span class="n">ip</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="n">ns</span><span class="p">,</span> <span class="s2">"link"</span><span class="p">,</span> <span class="s2">"show"</span><span class="p">,</span> <span class="s2">"dev"</span><span class="p">,</span> <span class="n">dev</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="s2">"UP"</span> <span class="k">if</span> <span class="s2">"LOWER_UP"</span> <span class="ow">in</span> <span class="n">link</span><span class="p">[</span><span class="s2">"flags"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"NO-CARRIER"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"L1/L2 </span><span class="si">{</span><span class="n">ns</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">dev</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2"> mac=</span><span class="si">{</span><span class="n">link</span><span class="p">[</span><span class="s1">'address'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Layer 3: which route would the client use for the server?</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">ip</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"client"</span><span class="p">,</span> <span class="s2">"route"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"10.0.2.2"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"L3 client route: next hop"</span><span class="p">,</span> <span class="n">route</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gateway"</span><span class="p">,</span> <span class="s2">"none (direct)"</span><span class="p">),</span> <span class="s2">"on"</span><span class="p">,</span> <span class="n">route</span><span class="p">[</span><span class="s2">"dev"</span><span class="p">])</span>
+
+<span class="c1"># Layer 3: does the router forward packets?</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">fwd</span> <span class="o">=</span> <span class="n">in_ns</span><span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"/proc/sys/net/ipv4/ip_forward"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"L3 router forwarding:"</span><span class="p">,</span> <span class="s2">"on"</span> <span class="k">if</span> <span class="n">fwd</span> <span class="o">==</span> <span class="s2">"1"</span> <span class="k">else</span> <span class="s2">"OFF"</span><span class="p">)</span>
+
+<span class="c1"># End to end: ping from the client to the server</span>
+<span class="n">code</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">in_ns</span><span class="p">(</span><span class="s2">"client"</span><span class="p">,</span> <span class="s2">"ping"</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"-W"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"10.0.2.2"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ping client -&gt; server:"</span><span class="p">,</span> <span class="s2">"OK"</span> <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"FAILED"</span><span class="p">)</span>
+</code></pre></div>
+<p>Run it while the lab from steps 1 to 4 still exists:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>python3<span class="w"> </span>layers.py
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>L1/L2 client:vc UP mac=aa:aa:aa:aa:aa:01
+L1/L2 router:rc UP mac=bb:bb:bb:bb:bb:01
+L1/L2 router:rs UP mac=cc:cc:cc:cc:cc:01
+L1/L2 server:vs UP mac=dd:dd:dd:dd:dd:01
+L3 client route: next hop 10.0.1.1 on vc
+L3 router forwarding: on
+Ping client -&gt; server: OK
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>ip(...)</code> runs <code>ip -j</code> and turns the JSON answer into Python lists and dictionaries. <code>-n NAME</code> makes <code>ip</code> work inside that namespace.</li>
+<li><code>in_ns(...)</code> runs a command inside a namespace with <code>ip netns exec</code>. It gives back the exit code, so the program can tell success from failure.</li>
+<li>The loop reads each interface. <code>LOWER_UP</code> in the flags means the link has a signal, and <code>address</code> is the MAC.</li>
+<li><code>route get</code> asks the kernel which route it would use. The <code>gateway</code> field is the next hop.</li>
+<li>The program reads <code>/proc/sys/net/ipv4/ip_forward</code> inside the router namespace. This is the same switch as in step 4.</li>
+<li>MAC addresses differ. The program needs root, because <code>ip netns exec</code> does.</li>
+</ul>
+</div>
+<p>Now break the lab and run the program again:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span class="o">=</span><span class="m">0</span>
+sudo<span class="w"> </span>python3<span class="w"> </span>layers.py
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>net.ipv4.ip_forward = 0
+...
+L3 router forwarding: OFF
+Ping client -&gt; server: FAILED
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>sysctl -w net.ipv4.ip_forward=0</code> turns forwarding off in the router namespace.</li>
+<li>The program now reports <code>OFF</code> and a failed ping. The layers below layer 3 still show <code>UP</code>, so the problem is at layer 3. This is the same rule of thumb as before, now in code.</li>
+</ul>
+</div>
+<p>For a long-running service, use a netlink library such as <code>pyroute2</code> instead of starting <code>ip</code> for every call. A library keeps one netlink socket open and can wait for events, such as "interface went down", without polling.</p>
+<h3 id="8-clean-up">8. Clean up</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>server
+ip<span class="w"> </span>netns<span class="w"> </span>list
+</code></pre></div>
+<p>Deleting the namespaces also removes the veth cables. The last command prints nothing.</p>
+<h3 id="habits-to-keep">Habits to keep</h3>
+<p>Change one thing at a time. Read the error message first, because each message points to a layer. Prefer <code>ip</code> over the old <code>ifconfig</code>, <code>route</code>, <code>arp</code> and <code>netstat</code>. Use <code>ip -j</code> for JSON output in scripts, and do not parse the text output.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Starting at the application.</strong> Time is lost reading logs when the cable is unplugged. Start at layer 1, or split the stack by pinging an IP address.</li>
+<li><strong>Changing many things at once.</strong> It is hard to tell which change fixed or broke it. Change one thing and write down the output before and after.</li>
+<li><strong>Confusing "refused" and "timed out".</strong> Refused means the host answered and nothing listens. Timed out means packets are dropped, so check firewalls and routes.</li>
+<li><strong>Forgetting the MTU of tunnels and VLANs.</strong> Small pings work and large transfers hang. Test with <code>ping -M do -s SIZE</code>.</li>
+<li><strong>Binding a server to <code>127.0.0.1</code> and wondering why others cannot connect.</strong> Check with <code>ss -tlpn</code>.</li>
+<li><strong>Using the old tools.</strong> <code>ifconfig</code>, <code>route</code>, <code>arp</code> and <code>netstat</code> are obsolete. Use <code>ip</code>, <code>bridge</code> and <code>ss</code>.</li>
+<li><strong>Blaming the network too early.</strong> Show a <code>tcpdump</code> with correct replies before saying "it is not the network".</li>
+<li><strong>Hard-coding interface names in code.</strong> <code>eth0</code> is not the same on every board or distro. Look the interface up by MAC address, <code>ifindex</code> or its role in the config.</li>
+<li><strong>Parsing the text output of <code>ip</code>.</strong> The format changes between versions and breaks the program. Use <code>ip -j</code> or a netlink library.</li>
+<li><strong>Ignoring errors and races.</strong> An interface can disappear between "list" and "change", and an interface may not exist yet when the program starts. Check every return code, and wait for netlink events, not for a fixed <code>sleep</code>.</li>
+<li><strong>Supporting only IPv4.</strong> Cloud and mobile networks use IPv6 more every year. Test both.</li>
+</ul>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="encapsulation-each-layer-adds-a-header">Encapsulation: each layer adds a header</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_app["Application&lt;br/&gt;data"] --&gt; n_l4["L4 adds&lt;br/&gt;TCP header"]
+    n_l4 --&gt; n_l3["L3 adds&lt;br/&gt;IP header"]
+    n_l3 --&gt; n_l2["L2 adds&lt;br/&gt;Ethernet header + FCS"]
+    n_l2 --&gt; n_l1["L1 sends&lt;br/&gt;bits on the wire"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Application.</strong> The program writes data to a socket.</li>
+<li><strong>L4.</strong> TCP adds source and destination ports.</li>
+<li><strong>L3.</strong> IP adds source and destination addresses. The routing table picks the next hop.</li>
+<li><strong>L2.</strong> The kernel finds the next hop's MAC address and adds the Ethernet header and checksum.</li>
+<li><strong>L1.</strong> The card turns the frame into signals. The receiver removes the headers in the reverse order.</li>
+</ol>
+</details>
+<h3 id="arp-from-next-hop-ip-to-mac">ARP: from next-hop IP to MAC</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_a as Host A 192.168.1.10
+    participant p_lan as LAN
+    participant p_b as Host B 192.168.1.20
+    p_a-&gt;&gt;p_lan: ARP request to ff:ff:ff:ff:ff:ff, who has 192.168.1.20?
+    p_lan-&gt;&gt;p_b: delivered to every card on the segment
+    p_b--&gt;&gt;p_a: ARP reply, 192.168.1.20 is at 08:00:27:be:4a:6b
+    Note over p_a: neighbor entry becomes REACHABLE
+    p_a-&gt;&gt;p_b: IP packet in a frame addressed to that MAC</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Request.</strong> Host A has no MAC for the next hop, so it broadcasts a question to the whole segment. Routers do not forward it.</li>
+<li><strong>Delivery.</strong> Every card on the segment receives the request. Only the owner of the address answers.</li>
+<li><strong>Reply.</strong> Host B answers directly to host A with its MAC address.</li>
+<li><strong>Cache.</strong> Host A stores the answer. The entry is <code>REACHABLE</code>, later <code>STALE</code>.</li>
+<li><strong>Send.</strong> The waiting packet goes out in a frame for that MAC. If nobody answers, the entry is <code>FAILED</code> and ping says "Destination Host Unreachable".</li>
+</ol>
+</details>
+<h2 id="so">So ...</h2>
+<ul>
+<li>The layers are a map. Each tool and each error message belongs to one layer.</li>
+<li>Encapsulation adds a header on the way down and removes it on the way up.</li>
+<li>L2 uses MAC addresses on one segment. L3 uses IP addresses across routers. L4 uses ports for applications.</li>
+<li>At every router the MAC addresses change, but the IP addresses stay the same.</li>
+<li>"Network is unreachable" is a route problem. "Connection refused" means nothing listens. "Timed out" means packets are dropped.</li>
+<li>Tunnels and VLAN tags make packets bigger, so check the MTU.</li>
+<li>Network namespaces and veth pairs give a safe lab on any Linux machine.</li>
+<li>Programs control the layers through sockets, netlink, sysfs and sysctl. Use <code>ip -j</code> or a netlink library, not text parsing.</li>
+<li>Router OSes, Docker, Kubernetes and cloud networks are built from the same parts: namespaces, veth pairs, bridges, routes and firewall rules.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc791">https://www.rfc-editor.org/rfc/rfc791</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8200">https://www.rfc-editor.org/rfc/rfc8200</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4291">https://www.rfc-editor.org/rfc/rfc4291</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc826">https://www.rfc-editor.org/rfc/rfc826</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4861">https://www.rfc-editor.org/rfc/rfc4861</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc792">https://www.rfc-editor.org/rfc/rfc792</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9293">https://www.rfc-editor.org/rfc/rfc9293</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc768">https://www.rfc-editor.org/rfc/rfc768</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7348">https://www.rfc-editor.org/rfc/rfc7348</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1918">https://www.rfc-editor.org/rfc/rfc1918</a></li>
+<li><a href="https://1.ieee802.org/">https://1.ieee802.org/</a></li>
+<li><a href="https://docs.kernel.org/networking/bridge.html">https://docs.kernel.org/networking/bridge.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip.8.html">https://man7.org/linux/man-pages/man8/ip.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip-route.8.html">https://man7.org/linux/man-pages/man8/ip-route.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip-neighbour.8.html">https://man7.org/linux/man-pages/man8/ip-neighbour.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/bridge.8.html">https://man7.org/linux/man-pages/man8/bridge.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ss.8.html">https://man7.org/linux/man-pages/man8/ss.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ethtool.8.html">https://man7.org/linux/man-pages/man8/ethtool.8.html</a></li>
+<li><a href="https://www.tcpdump.org/manpages/tcpdump.1.html">https://www.tcpdump.org/manpages/tcpdump.1.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/network_namespaces.7.html">https://man7.org/linux/man-pages/man7/network_namespaces.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man4/veth.4.html">https://man7.org/linux/man-pages/man4/veth.4.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/netlink.7.html">https://man7.org/linux/man-pages/man7/netlink.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/rtnetlink.7.html">https://man7.org/linux/man-pages/man7/rtnetlink.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/namespaces.7.html">https://man7.org/linux/man-pages/man7/namespaces.7.html</a></li>
+<li><a href="https://docs.kernel.org/userspace-api/netlink/intro.html">https://docs.kernel.org/userspace-api/netlink/intro.html</a></li>
+<li><a href="https://docs.pyroute2.org/">https://docs.pyroute2.org/</a></li>
+<li><a href="https://www.netfilter.org/projects/libmnl/">https://www.netfilter.org/projects/libmnl/</a></li>
+<li><a href="https://docs.kernel.org/networking/ip-sysctl.html">https://docs.kernel.org/networking/ip-sysctl.html</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/">https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/services-networking/">https://kubernetes.io/docs/concepts/services-networking/</a></li>
+<li><a href="https://docs.docker.com/engine/network/drivers/bridge/">https://docs.docker.com/engine/network/drivers/bridge/</a></li>
+<li><a href="https://docs.cilium.io/en/stable/overview/intro/">https://docs.cilium.io/en/stable/overview/intro/</a></li>
+<li><a href="https://openwrt.org/docs/techref/ubus">https://openwrt.org/docs/techref/ubus</a></li>
+<li><a href="https://openwrt.org/docs/guide-user/base-system/uci">https://openwrt.org/docs/guide-user/base-system/uci</a></li>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html">https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

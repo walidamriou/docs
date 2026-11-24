@@ -1,0 +1,3376 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>01 - Comment les données circulent sur un réseau - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-comment-les-donnees-circulent-sur-un-reseau" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 - Comment les données circulent sur un réseau
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-une-carte-des-couches-aide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi une carte des couches aide
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lencapsulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'encapsulation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L&#39;encapsulation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#une-requete-etape-par-etape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une requête, étape par étape
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#couche-1-physique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Couche 1 : physique
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Couche 1 : physique">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-lien-est-il-actif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le lien est-il actif ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sur-quoi-les-deux-cotes-se-sont-ils-accordes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sur quoi les deux côtés se sont-ils accordés ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-lien-est-il-propre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le lien est-il propre ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qua-dit-le-pilote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'a dit le pilote ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#couche-2-liaison-de-donnees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Couche 2 : liaison de données
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-trame-ethernet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La trame Ethernet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ponts-et-commutateurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ponts et commutateurs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vlan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VLAN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VLAN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ports-access-et-trunk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ports access et trunk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autres-facons-de-separer-le-trafic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autres façons de séparer le trafic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#couche-3-reseau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Couche 3 : réseau
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Couche 3 : réseau">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#comment-le-noyau-choisit-une-route" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment le noyau choisit une route
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comment le noyau choisit une route">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ce-que-veut-dire-le-prefixe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que veut dire le préfixe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comment-le-noyau-verifie-une-correspondance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment le noyau vérifie une correspondance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-meme-verification-avec-un-masque" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La même vérification avec un masque
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ce-quest-le-saut-suivant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'est le saut suivant
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protocoles-qui-aident-la-couche-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocoles qui aident la couche 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arp-et-la-table-des-voisins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP et la table des voisins
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ARP et la table des voisins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#essayez-voir-arp-remplir-la-table-des-voisins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Essayez : voir ARP remplir la table des voisins
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IPv6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-quoi-ressemble-une-adresse-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À quoi ressemble une adresse IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-dadresses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types d'adresses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comment-un-hote-obtient-son-adresse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment un hôte obtient son adresse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ndp-arp-pour-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NDP : ARP pour IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ipv6-dans-le-noyau-et-dans-les-outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IPv6 dans le noyau et dans les outils
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#essayez-link-local-une-adresse-privee-et-ndp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Essayez : link-local, une adresse privée et NDP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ttl-un-compteur-qui-arrete-les-boucles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TTL : un compteur qui arrête les boucles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#couche-4-transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Couche 4 : transport
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#couches-5-a-7-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Couches 5 à 7 : application
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tunnels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tunnels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qui-recoit-un-paquet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qui reçoit un paquet
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quelle-couche-verifier-en-premier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quelle couche vérifier en premier ?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifier-les-couches-avec-un-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier les couches avec un script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-un-logiciel-parle-aux-couches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment un logiciel parle aux couches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ou-cela-apparait-dans-un-os-de-routeur-les-conteneurs-et-le-cloud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Où cela apparaît dans un OS de routeur, les conteneurs et le cloud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-construire-un-reseau-de-trois-hotes-et-trouver-une-couche-cassee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : construire un réseau de trois hôtes et trouver une couche cassée
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : construire un réseau de trois hôtes et trouver une couche cassée">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-creer-les-hotes-et-les-cables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Créer les hôtes et les câbles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-tester-les-couches-2-et-3-sur-un-cable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tester les couches 2 et 3 sur un câble
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-trouver-la-route-manquante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Trouver la route manquante
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-trouver-la-transmission-manquante" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Trouver la transmission manquante
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-voir-les-adresses-mac-changer-au-routeur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Voir les adresses MAC changer au routeur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-verifier-que-ca-marche" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Vérifier que ça marche
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-le-faire-depuis-du-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Le faire depuis du code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-nettoyer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Nettoyer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#habitudes-a-garder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Habitudes à garder
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schémas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Schémas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encapsulation-chaque-couche-ajoute-un-en-tete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation : chaque couche ajoute un en-tête
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arp-de-lip-du-saut-suivant-a-la-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ARP : de l'IP du saut suivant à la MAC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="01-comment-les-donnees-circulent-sur-un-reseau">01 - Comment les données circulent sur un réseau</h1>
+<p>Chaque problème réseau est plus facile à résoudre quand on connaît la couche où il se trouve. La même carte aide aussi quand on construit des systèmes. Un système d'exploitation de routeur, une plateforme de conteneurs et un back-end cloud sont tous des piles des mêmes couches, et le code doit choisir la bonne couche pour dialoguer. Ces notes présentent les couches, ce que chacune ajoute à un paquet, la commande Linux qui vérifie chacune, et l'interface du noyau qu'un programme utilise pour la contrôler.</p>
+<h3 id="pourquoi-une-carte-des-couches-aide">Pourquoi une carte des couches aide</h3>
+<p>Le <strong>modèle OSI</strong> (fin des années 1970) découpe le réseau en sept couches. Chaque couche utilise celle du dessous et sert celle du dessus. OSI n'est pas implémenté tel quel. On l'utilise comme une carte :</p>
+<ul>
+<li><strong>Dépannage.</strong> « Le site est en panne » peut vouloir dire un câble, un VLAN, une mauvaise IP, une règle de pare-feu, un port fermé ou une application plantée. Les couches donnent un ordre pour éliminer les causes.</li>
+<li><strong>Parler aux autres.</strong> « C'est un problème L2 » dit à un collègue où regarder.</li>
+<li><strong>Choisir un outil.</strong> Chaque outil travaille à une couche. <code>ethtool</code> voit L1, <code>bridge</code> voit L2, <code>ip route</code> voit L3, <code>ss</code> voit L4, <code>curl</code> voit L7.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Règle pratique</p>
+<p>Un problème à la couche N fait paraître cassées toutes les couches au-dessus de N. Les couches en dessous de N semblent saines. Commencez donc à la couche 1 et montez.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Couche</th>
+<th>Unité de données (PDU, protocol data unit)</th>
+<th>Exemples</th>
+<th>Principaux outils Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>Application</td>
+<td>données</td>
+<td>HTTP, DNS, SSH, DHCP</td>
+<td><code>curl</code>, <code>dig</code>, <code>ssh -v</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Présentation</td>
+<td>données</td>
+<td>TLS, JSON, jeux de caractères</td>
+<td><code>openssl s_client</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Session</td>
+<td>données</td>
+<td>RPC, SOCKS, sessions TLS</td>
+<td><code>ss -p</code>, journaux de l'application</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Transport</td>
+<td>segment ou datagramme</td>
+<td>TCP, UDP, QUIC</td>
+<td><code>ss</code>, <code>nc</code>, <code>nft</code>, <code>tcpdump</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Réseau</td>
+<td>paquet</td>
+<td>IPv4, IPv6, ICMP</td>
+<td><code>ip addr</code>, <code>ip route</code>, <code>ping</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Liaison de données</td>
+<td>trame</td>
+<td>Ethernet, MAC Wi-Fi, VLAN, ARP</td>
+<td><code>ip link</code>, <code>bridge</code>, <code>ip neigh</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Physique</td>
+<td>bits ou symboles</td>
+<td>1000BASE-T, radio 802.11</td>
+<td><code>ethtool</code>, <code>dmesg</code>, <code>iw</code></td>
+</tr>
+</tbody>
+</table>
+<p>Les piles réelles utilisent le <strong>modèle TCP/IP</strong>, plus court. Les couches 5 à 7 deviennent « application », la couche 4 est « transport », la couche 3 est « internet », et les couches 1 et 2 sont « liaison ». Le noyau gère les couches 1 à 4. Les couches 5 à 7 tournent dans des programmes de l'espace utilisateur (userspace).</p>
+<h3 id="lencapsulation">L'encapsulation</h3>
+<p>Chaque couche ajoute son propre en-tête aux données reçues de la couche du dessus. L'en-tête de la couche N fait partie de la charge utile (payload) de la couche N-1. Le récepteur retire les en-têtes dans l'ordre inverse.</p>
+<table>
+<thead>
+<tr>
+<th>Couche</th>
+<th>Unité</th>
+<th>Ce qu'elle contient</th>
+<th>Ce qu'elle ajoute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>Données</td>
+<td>Le message du programme</td>
+<td>Rien encore</td>
+</tr>
+<tr>
+<td>L4 (transport)</td>
+<td>Segment</td>
+<td>En-tête TCP + données</td>
+<td>Ports, numéros de séquence</td>
+</tr>
+<tr>
+<td>L3 (réseau)</td>
+<td>Paquet</td>
+<td>En-tête IP + segment</td>
+<td>Adresses IP source et destination</td>
+</tr>
+<tr>
+<td>L2 (liaison)</td>
+<td>Trame</td>
+<td>En-tête Ethernet + paquet + FCS</td>
+<td>Adresses MAC, contrôle d'erreur (FCS)</td>
+</tr>
+</tbody>
+</table>
+<p>La même chose en boîtes imbriquées, à lire de bas en haut :</p>
+<div class="highlight"><span class="filename">Encapsulation</span><pre><span></span><code>Frame   [ Ethernet header | IP header | TCP header | data | FCS ]
+Packet                    [ IP header | TCP header | data ]
+Segment                               [ TCP header | data ]
+Data                                                [ data ]
+</code></pre></div>
+<p>Chaque couche enveloppe celle du dessus. La trame est la seule unité qui ajoute aussi une fin (la FCS).</p>
+<p>Trois faits aident dans chaque capture :</p>
+<ul>
+<li>Chaque couche lit seulement son propre en-tête et traite le reste comme une charge utile qu'elle ne lit pas.</li>
+<li>Chaque couche a sa propre limite de taille. Le <strong>MTU</strong> (Maximum Transmission Unit) est la plus grande charge utile qu'un lien transporte. Sur Ethernet, c'est 1500 octets par défaut.</li>
+<li>À travers les routeurs, les <strong>adresses IP restent les mêmes de bout en bout, mais les adresses Ethernet changent à chaque saut</strong>.</li>
+</ul>
+<p>Un <strong>saut</strong> (hop) est une étape du trajet : le paquet va d'un appareil au routeur suivant, et cela fait un saut. Prenons un paquet d'un portable vers un serveur à travers deux routeurs :</p>
+<div class="highlight"><pre><span></span><code>laptop  --hop 1--&gt;  router A  --hop 2--&gt;  router B  --hop 3--&gt;  server
+</code></pre></div>
+<p>Le <strong>saut suivant</strong> (next hop) est l'appareil qui vient ensuite sur ce chemin. Pour le portable, le saut suivant est le routeur A, même si la cible finale est le serveur. Chaque saut utilise un nouvel en-tête Ethernet, car une adresse MAC ne fonctionne que sur un seul lien.</p>
+<h4 id="une-requete-etape-par-etape">Une requête, étape par étape</h4>
+<p>Un utilisateur tape <code>curl http://192.168.1.20/</code>, et le serveur est sur le même réseau local :</p>
+<ol>
+<li><strong>L7.</strong> <code>curl</code> construit <code>GET / HTTP/1.1</code> et l'écrit dans un socket.</li>
+<li><strong>L4.</strong> TCP ajoute le port source (aléatoire, comme 51514) et le port destination 80, après la poignée de main en trois temps (SYN, SYN/ACK, ACK).</li>
+<li><strong>L3.</strong> IP ajoute la source <code>192.168.1.10</code> et la destination <code>192.168.1.20</code>. La table de routage dit « réseau connecté, envoyer directement ».</li>
+<li><strong>L2.</strong> Le noyau a besoin de la MAC de <code>192.168.1.20</code>. Il consulte la table des voisins ou envoie une requête ARP, puis ajoute l'en-tête Ethernet.</li>
+<li><strong>L1.</strong> La carte réseau ajoute le préambule et la somme de contrôle (FCS) et envoie le signal.</li>
+</ol>
+<h3 id="couche-1-physique">Couche 1 : physique</h3>
+<p>La couche physique transporte des bits sous forme de signaux électriques, optiques ou radio. Une puce appelée <strong>PHY</strong> fait ce travail, et un pilote du noyau la contrôle. Deux PHY s'accordent sur la vitesse et le duplex par <strong>auto-négociation</strong>.</p>
+<p>Quand quelque chose ne va pas à cette couche, rien au-dessus ne peut fonctionner. Vérifiez donc d'abord la couche 1, avec quatre questions. Lancez les commandes dans un terminal. Remplacez <code>eth0</code> par le nom de l'interface.</p>
+<h4 id="le-lien-est-il-actif">Le lien est-il actif ?</h4>
+<p>Commencez par l'état de chaque interface. Cela montre tout de suite si un câble est détecté.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>link
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>lo               UNKNOWN        00:00:00:00:00:00 &lt;LOOPBACK,UP,LOWER_UP&gt;
+eth0             UP             08:00:27:be:4a:6b &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt;
+eth1             DOWN           08:00:27:11:22:33 &lt;NO-CARRIER,BROADCAST,MULTICAST,UP&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>ip -br link</code> affiche une ligne courte par interface avec son état.</li>
+<li><code>UP</code> avec <code>LOWER_UP</code> veut dire que le lien fonctionne. <code>NO-CARRIER</code> veut dire pas de câble ou pas de signal.</li>
+</ul>
+</div>
+<p>Si l'état est <code>UP</code>, continuez. S'il est <code>NO-CARRIER</code>, réparez d'abord le câble ou l'autre côté.</p>
+<h4 id="sur-quoi-les-deux-cotes-se-sont-ils-accordes">Sur quoi les deux côtés se sont-ils accordés ?</h4>
+<p>Un lien peut être actif mais lent. Demandez au PHY quelle vitesse et quel duplex il a négociés.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ethtool<span class="w"> </span>eth0
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>Settings for eth0:
+        Speed: 1000Mb/s
+        Duplex: Full
+        Auto-negotiation: on
+        Link detected: yes
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>ethtool eth0</code> montre la vitesse négociée, le duplex et <code>Link detected: yes/no</code>.</li>
+</ul>
+</div>
+<p>Une vitesse de 100 Mb/s sur un port gigabit, ou <code>Duplex: Half</code>, indique un mauvais câble ou une incompatibilité.</p>
+<h4 id="le-lien-est-il-propre">Le lien est-il propre ?</h4>
+<p>Un lien peut être actif à la bonne vitesse et perdre quand même des trames. Regardez les compteurs d'erreurs.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ethtool<span class="w"> </span>-S<span class="w"> </span>eth0<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-Ei<span class="w"> </span><span class="s1">'err|drop|crc'</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>     rx_crc_errors: 0
+     rx_errors: 0
+     tx_dropped: 0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>ethtool -S eth0</code> affiche les compteurs du pilote. Les noms des compteurs diffèrent d'un pilote à l'autre.</li>
+<li><code>grep -Ei 'err|drop|crc'</code> ne garde que les lignes sur les erreurs, les pertes et les échecs CRC.</li>
+</ul>
+</div>
+<p>Lancez-la deux fois, à quelques secondes d'intervalle. Un compteur qui continue de monter est le problème. Un nombre fixe de la semaine dernière n'en est pas un.</p>
+<h4 id="qua-dit-le-pilote">Qu'a dit le pilote ?</h4>
+<p>Le noyau journalise chaque changement de lien. Cela montre aussi pourquoi un lien n'est pas monté.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s1">'eth0|link'</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>[    5.412] eth0: Link is Up - 1000Mbps/Full - flow control rx/tx
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>dmesg</code> affiche le journal du noyau.</li>
+<li><code>grep -i -E 'eth0|link'</code> garde les lignes sur cette interface et sur les liens.</li>
+</ul>
+</div>
+<p>Rassemblez les réponses avec ce tableau :</p>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO-CARRIER</code>, <code>Link detected: no</code></td>
+<td>câble débranché ou cassé, port mort, autre côté éteint</td>
+</tr>
+<tr>
+<td>Lien à 100 Mb/s au lieu de 1000</td>
+<td>câble abîmé (seulement 2 paires sur 4 fonctionnent)</td>
+</tr>
+<tr>
+<td><code>rx_crc_errors</code> qui monte</td>
+<td>mauvais câble, interférences, mauvais connecteur</td>
+</tr>
+<tr>
+<td>Beaucoup d'erreurs et de collisions tardives</td>
+<td>duplex incompatible : un côté forcé, l'autre en auto-négociation</td>
+</tr>
+</tbody>
+</table>
+<p>Sur un PC, le PHY est dans la carte réseau, et c'est rarement un souci. Sur une carte embarquée, le PHY est souvent une puce séparée reliée au SoC (le processeur principal). Le câblage dépend de la vitesse et de la carte. Voici les connexions qui apparaissent :</p>
+<table>
+<thead>
+<tr>
+<th>Connexion</th>
+<th>Entre</th>
+<th>Vitesse</th>
+<th>Où on la trouve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MII</strong></td>
+<td>MAC et PHY</td>
+<td>10/100 Mb/s</td>
+<td>Anciennes conceptions. Utilise beaucoup de fils (4 bits de données dans chaque sens).</td>
+</tr>
+<tr>
+<td><strong>RMII</strong></td>
+<td>MAC et PHY</td>
+<td>10/100 Mb/s</td>
+<td>Cartes bon marché et microcontrôleurs, comme les cartes STM32 avec un PHY LAN8720.</td>
+</tr>
+<tr>
+<td><strong>GMII</strong></td>
+<td>MAC et PHY</td>
+<td>1 Gb/s</td>
+<td>Anciennes conceptions gigabit. Utilise beaucoup de fils, donc RGMII l'a remplacée.</td>
+</tr>
+<tr>
+<td><strong>RGMII</strong></td>
+<td>MAC et PHY</td>
+<td>10/100/1000 Mb/s</td>
+<td>Le lien gigabit le plus courant sur les cartes SoC.</td>
+</tr>
+<tr>
+<td><strong>SGMII</strong></td>
+<td>MAC et PHY</td>
+<td>Jusqu'à 1 Gb/s</td>
+<td>Routeurs, commutateurs et modules SFP. Utilise une voie série rapide dans chaque sens.</td>
+</tr>
+<tr>
+<td><strong>1000BASE-X, 2500BASE-X</strong></td>
+<td>MAC et module fibre</td>
+<td>1 et 2,5 Gb/s</td>
+<td>Ports fibre et cages SFP.</td>
+</tr>
+<tr>
+<td><strong>USXGMII, 10GBASE-R</strong></td>
+<td>MAC et PHY ou module</td>
+<td>Jusqu'à 10 Gb/s</td>
+<td>Routeurs et serveurs rapides.</td>
+</tr>
+<tr>
+<td><strong>USB ou PCIe</strong></td>
+<td>Hôte et puce réseau</td>
+<td>Variable</td>
+<td>Certaines cartes ont l'Ethernet dans une puce USB. Linux voit un appareil USB et le PHY est caché à l'intérieur.</td>
+</tr>
+<tr>
+<td><strong>MDIO</strong></td>
+<td>SoC et PHY (contrôle seulement)</td>
+<td>Pas pour les données</td>
+<td>Un petit bus à deux fils (horloge et données). Le noyau lit et règle le PHY avec lui, par exemple pour savoir si le lien est actif. Les modules SFP utilisent l'I2C pour cela.</td>
+</tr>
+</tbody>
+</table>
+<p>Les premières lignes transportent des données. MDIO ne transporte que des messages de contrôle, donc une carte a toujours besoin d'une des connexions de données et, en général, de MDIO aussi.</p>
+<p>Si une connexion est mal réglée, le lien reste inactif. « Link detected: no » peut alors signifier une mauvaise adresse de PHY dans le device tree ou une horloge manquante, donc lisez d'abord <code>dmesg</code>.</p>
+<h3 id="couche-2-liaison-de-donnees">Couche 2 : liaison de données</h3>
+<p>La couche 2 déplace des <strong>trames</strong> entre des appareils du même segment. Elle ajoute des adresses MAC, un contrôle d'erreur (la FCS) et des règles pour partager le support. Les commutateurs et les points d'accès travaillent ici. Un commutateur transmet selon l'adresse MAC et ignore l'IP.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>eth0<span class="w">                </span><span class="c1"># MAC, MTU, state, flags</span>
+ip<span class="w"> </span>-s<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>eth0<span class="w">             </span><span class="c1"># packet, error and drop counters</span>
+ip<span class="w"> </span>neigh<span class="w"> </span>show<span class="w">                    </span><span class="c1"># IP to MAC mappings learned by ARP or NDP</span>
+bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w">                  </span><span class="c1"># MACs a Linux bridge has learned, per port</span>
+sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>eth0<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w">      </span><span class="c1"># -e prints source and destination MAC</span>
+sudo<span class="w"> </span>arping<span class="w"> </span>-I<span class="w"> </span>eth0<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span><span class="c1"># a layer 2 "ping" that works even if ICMP is blocked</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip link show</code> affiche l'adresse MAC, le MTU et les drapeaux d'une interface.</li>
+<li><code>ip -s link show</code> ajoute les compteurs de réception et d'émission.</li>
+<li><code>ip neigh show</code> affiche la table des voisins (voir les états plus bas).</li>
+<li><code>bridge fdb show</code> affiche la base de transmission d'un pont logiciel.</li>
+<li><code>tcpdump -e</code> affiche l'en-tête Ethernet de chaque trame.</li>
+<li><code>arping</code> envoie des requêtes ARP et attend une réponse.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lien actif, le ping vers un voisin échoue, <code>ip neigh</code> montre <code>FAILED</code> ou <code>INCOMPLETE</code></td>
+<td>mauvais VLAN sur le port du commutateur, filtre MAC, hôte éteint</td>
+</tr>
+<tr>
+<td>Les petits pings passent, les gros transferts se bloquent</td>
+<td>MTU incompatible</td>
+</tr>
+<tr>
+<td>Une boucle inonde le réseau</td>
+<td>Spanning Tree Protocol (STP) absent sur une boucle en pont</td>
+</tr>
+<tr>
+<td>Les trames d'un VLAN inconnu sont perdues</td>
+<td>port trunk et port access incompatibles</td>
+</tr>
+</tbody>
+</table>
+<h3 id="la-trame-ethernet">La trame Ethernet</h3>
+<div class="highlight"><pre><span></span><code> 7B        1B   6B       6B       2B         46-1500B      4B    12B
++---------+----+--------+--------+---------+-------------+-----+-----+
+|preamble |SFD |MAC dst |MAC src |ethertype|   payload   | FCS | IPG |
++---------+----+--------+--------+---------+-------------+-----+-----+
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Taille</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC destination et source</td>
+<td>6 octets chacune</td>
+<td>identifient les cartes réseau</td>
+</tr>
+<tr>
+<td>Ethertype</td>
+<td>2 octets</td>
+<td>le protocole à l'intérieur : <code>0x0800</code> IPv4, <code>0x0806</code> ARP, <code>0x86DD</code> IPv6, <code>0x8100</code> étiquette VLAN</td>
+</tr>
+<tr>
+<td>Charge utile (payload)</td>
+<td>46 à 1500 octets</td>
+<td>complétée par des zéros si elle fait moins de 46</td>
+</tr>
+<tr>
+<td>FCS</td>
+<td>4 octets</td>
+<td>contrôle CRC de la trame</td>
+</tr>
+</tbody>
+</table>
+<p>Le préambule, le SFD, la FCS et l'IPG appartiennent au matériel. <code>tcpdump</code> ne les montre pas. Une adresse MAC a 48 bits, par exemple <code>08:00:27:be:4a:6b</code>. Les 3 premiers octets désignent le fabricant (OUI). <code>ff:ff:ff:ff:ff:ff</code> est l'adresse de diffusion (broadcast). Si le deuxième chiffre hexadécimal est 2, 6, A ou E (le bit « administré localement »), l'adresse a été fixée par logiciel, comme le font les machines virtuelles et les conteneurs.</p>
+<p>Pour voir une vraie trame, capturez-en une. Le test demande root et une machine Linux. Il construit un petit réseau à l'intérieur de l'ordinateur, donc il ne touche pas au vrai réseau. Deux idées le rendent possible :</p>
+<table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Sens pour un débutant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Espace de noms réseau</strong> (network namespace)</td>
+<td>Une copie séparée de la partie réseau de Linux. Il a ses propres interfaces, adresses IP et routes. Un programme à l'intérieur ne voit que cette copie, comme un petit ordinateur avec ses propres cartes réseau.</td>
+</tr>
+<tr>
+<td><strong>Paire veth</strong></td>
+<td>Un câble virtuel à deux bouts. Une trame qui entre par un bout ressort par l'autre.</td>
+</tr>
+</tbody>
+</table>
+<p>Les deux sont créés pour le test et supprimés à la fin, donc rien ne reste sur le système. Dans ce test, l'espace de noms <code>a</code> et l'espace de noms <code>b</code> jouent le rôle de deux hôtes. Le câble veth les relie. Ensuite le trafic va de <code>a</code> vers <code>b</code>, et les trames sur le câble sont affichées. C'est la même idée que brancher deux cartes avec un câble Ethernet, mais sans matériel.</p>
+<p>Tapez ces commandes dans un terminal :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>b
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>va<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>vb
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>va<span class="w"> </span>netns<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vb<span class="w"> </span>netns<span class="w"> </span>b
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>a<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.9.0.1/24<span class="w"> </span>dev<span class="w"> </span>va
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>b<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.9.0.2/24<span class="w"> </span>dev<span class="w"> </span>vb
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>a<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>va<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>b<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vb<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>a<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>va<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-XX<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>a<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.9.0.2
+<span class="nb">wait</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10:15:01.100 02:aa:00:00:00:01 &gt; ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.9.0.2 tell 10.9.0.1, length 28
+    0x0000:  ffff ffff ffff 02aa 0000 0001 0806 0001  ................
+10:15:01.100 02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype ARP (0x0806), length 42: Reply 10.9.0.2 is-at 02:bb:00:00:00:02, length 28
+10:15:01.101 02:aa:00:00:00:01 &gt; 02:bb:00:00:00:02, ethertype IPv4 (0x0800), length 98: 10.9.0.1 &gt; 10.9.0.2: ICMP echo request, id 7, seq 1, length 64
+    0x0000:  02bb 0000 0002 02aa 0000 0001 0800 4500  ..............E.
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip netns add a</code> et <code>ip netns add b</code> créent deux piles réseau isolées, comme deux petits hôtes.</li>
+<li><code>ip link add va type veth peer name vb</code> crée un câble virtuel avec un bout de chaque côté.</li>
+<li><code>ip link set ... netns</code> déplace chaque bout dans son propre espace de noms.</li>
+<li><code>ip -n a addr add ...</code> donne à chaque hôte une adresse IP dans le même réseau <code>10.9.0.0/24</code>. <code>ip -n ... link set ... up</code> active les bouts.</li>
+<li><code>tcpdump -i va -e -nn -XX -c 4</code> capture 4 trames sur <code>va</code>. <code>-e</code> montre l'en-tête Ethernet, <code>-nn</code> désactive la résolution des noms, <code>-XX</code> affiche les octets bruts, et <code>&amp;</code> le lance en arrière-plan.</li>
+<li><code>ping -c 1 10.9.0.2</code> envoie une requête echo, ce qui crée le trafic à capturer.</li>
+<li><code>wait</code> attend la fin de la capture.</li>
+</ul>
+</div>
+<p>Les adresses MAC et les heures diffèrent. Lisez le résultat champ par champ :</p>
+<table>
+<thead>
+<tr>
+<th>Dans la sortie</th>
+<th>Ce que c'est</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>02:aa:... &gt; ff:ff:...</code></td>
+<td>MAC source, puis MAC destination. La première trame va à l'adresse de diffusion car <code>a</code> ne connaît pas encore la MAC de <code>10.9.0.2</code>.</td>
+</tr>
+<tr>
+<td><code>ethertype ARP (0x0806)</code></td>
+<td>Le protocole dans la trame. ARP demande « qui a 10.9.0.2 ? ».</td>
+</tr>
+<tr>
+<td><code>ethertype IPv4 (0x0800)</code></td>
+<td>Après la réponse ARP, le ping utilise une trame IPv4, envoyée cette fois à la vraie MAC de l'autre côté.</td>
+</tr>
+<tr>
+<td><code>0x0000: ffff ffff ffff 02aa ...</code></td>
+<td>Les 6 premiers octets des données brutes sont la MAC destination, les 6 suivants la MAC source, et les 2 suivants (<code>0806</code> ou <code>0800</code>) l'Ethertype.</td>
+</tr>
+</tbody>
+</table>
+<p>Nettoyez à la fin :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>a
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>b
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip netns del</code> supprime chaque espace de noms. Le câble virtuel disparaît avec eux.</li>
+</ul>
+</div>
+<h3 id="ponts-et-commutateurs">Ponts et commutateurs</h3>
+<p>Un <strong>segment</strong> est un groupe d'appareils qui peuvent se joindre directement à la couche 2. Un <strong>pont</strong> (bridge) relie deux segments ou plus, qui fonctionnent alors comme un seul réseau. Un <strong>commutateur</strong> (switch) est un pont avec beaucoup de ports, et un boîtier avec plusieurs prises Ethernet est en général un commutateur.</p>
+<p>Linux a un <strong>pont logiciel</strong>. Les conteneurs, les machines virtuelles et les cartes avec plusieurs ports Ethernet l'utilisent comme commutateur. Les appareils sur les ports n'ont besoin d'aucune configuration.</p>
+<p>Un pont garde une table appelée <strong>base de transmission</strong> (forwarding database, FDB). Elle indique quelle adresse MAC se trouve derrière quel port. Le pont construit la table tout seul, avec trois étapes pour chaque trame :</p>
+<ol>
+<li><strong>Apprendre.</strong> Lire la MAC source de la trame et l'écrire dans la table avec le port d'où elle vient.</li>
+<li><strong>Chercher.</strong> Trouver la MAC destination dans la table.</li>
+<li><strong>Transmettre ou inonder.</strong> Si la table connaît la destination, envoyer la trame à ce port seulement. Sinon (ou si la trame est une diffusion), l'envoyer par tous les autres ports. C'est ce qu'on appelle l'<strong>inondation</strong> (flooding).</li>
+</ol>
+<p>Un petit exemple avec un commutateur à trois ports et une table qui commence vide :</p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Trame</th>
+<th>Ce que fait le commutateur</th>
+<th>Table ensuite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A envoie à B</td>
+<td>Apprend que A est sur le port 1. Il ne connaît pas B, donc il inonde les ports 2 et 3.</td>
+<td>A : port 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>B répond à A</td>
+<td>Apprend que B est sur le port 2. Il connaît A, donc il envoie seulement au port 1.</td>
+<td>A : port 1, B : port 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A envoie à B à nouveau</td>
+<td>Il connaît B, donc il envoie seulement au port 2. Le port 3 ne voit rien.</td>
+<td>pas de changement</td>
+</tr>
+</tbody>
+</table>
+<p>C'est pourquoi un commutateur est plus rapide et plus privé qu'un ancien concentrateur (hub), qui répète chaque trame sur chaque port.</p>
+<p>Une entrée non utilisée pendant 300 secondes (valeur par défaut) est supprimée. Un appareil qui change de port est alors appris de nouveau.</p>
+<p>Pour voir la table d'un pont Linux, tapez ceci dans un terminal :</p>
+<div class="highlight"><pre><span></span><code>bridge<span class="w"> </span>fdb<span class="w"> </span>show<span class="w"> </span>br<span class="w"> </span>br0
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 dev veth1 master br0
+02:bb:00:00:00:02 dev veth2 master br0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>bridge fdb show br br0</code> affiche la table du pont nommé <code>br0</code>.</li>
+<li>Chaque ligne est une adresse MAC et le port (<code>dev</code>) où le pont l'a apprise.</li>
+</ul>
+</div>
+<p>Les noms de ponts et les adresses diffèrent. Sans pont, la sortie est vide ou la commande dit que l'appareil n'existe pas.</p>
+<h3 id="vlan">VLAN</h3>
+<p>Un <strong>domaine de diffusion</strong> (broadcast domain) est le groupe d'appareils qui reçoivent tous une trame de diffusion les uns des autres. Sur un commutateur simple, tous les ports sont dans le même. Quand le réseau grandit, cela amène du bruit et une confidentialité faible : le bureau, les caméras et les invités s'entendent tous.</p>
+<p>Un <strong>VLAN</strong> (réseau local virtuel) découpe un réseau physique en plusieurs domaines de diffusion séparés. Les appareils du VLAN 10 ne peuvent pas joindre ceux du VLAN 20 à la couche 2, même s'ils utilisent le même commutateur. Pour les connecter, il faut un routeur à la couche 3.</p>
+<p>Le type courant est <strong>802.1Q</strong>. Il ajoute une <strong>étiquette</strong> (tag) de 4 octets dans l'en-tête Ethernet, juste après la MAC source :</p>
+<div class="highlight"><pre><span></span><code>| MAC dst | MAC src | 0x8100 | tag: priority + VLAN ID | Ethertype | payload | FCS |
+                      4 bytes in total: 0x8100 marks "a tag follows"
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Partie de l'étiquette</th>
+<th>Taille</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x8100</code></td>
+<td>2 octets</td>
+<td>Dit au récepteur qu'une étiquette VLAN suit</td>
+</tr>
+<tr>
+<td>Priorité</td>
+<td>3 bits</td>
+<td>L'importance de la trame (par exemple, la voix avant les téléchargements)</td>
+</tr>
+<tr>
+<td>VLAN ID</td>
+<td>12 bits</td>
+<td>Le numéro du VLAN, de 1 à 4094</td>
+</tr>
+</tbody>
+</table>
+<p>L'étiquette rend la trame plus grande de 4 octets. La charge utile peut rester à 1500 octets, mais la trame entière passe de 1518 à 1522 octets. Un appareil qui ne peut pas transporter la trame plus grande la perd, donc vérifiez la limite de taille de trame sur chaque lien. Sur un lien qui ne peut pas grandir, baissez le MTU sur l'interface VLAN.</p>
+<h4 id="ports-access-et-trunk">Ports access et trunk</h4>
+<p>Un port de commutateur fonctionne de deux façons :</p>
+<table>
+<thead>
+<tr>
+<th>Type de port</th>
+<th>VLAN</th>
+<th>Étiquette sur le fil</th>
+<th>À utiliser pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Access</strong></td>
+<td>Un seul</td>
+<td>Pas d'étiquette. Le commutateur l'ajoute et la retire.</td>
+<td>Un PC, une caméra ou une imprimante</td>
+</tr>
+<tr>
+<td><strong>Trunk</strong></td>
+<td>Plusieurs</td>
+<td>Étiqueté</td>
+<td>Le lien entre deux commutateurs, ou entre un commutateur et un routeur</td>
+</tr>
+</tbody>
+</table>
+<h4 id="autres-facons-de-separer-le-trafic">Autres façons de séparer le trafic</h4>
+<table>
+<thead>
+<tr>
+<th>Technologie</th>
+<th>Comment elle fonctionne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>802.1ad (QinQ)</td>
+<td>Deux étiquettes empilées. Un fournisseur ajoute une étiquette externe autour des étiquettes du client.</td>
+</tr>
+<tr>
+<td>VXLAN</td>
+<td>Des trames Ethernet dans des paquets UDP, avec un identifiant de réseau de 24 bits. Il permet à un réseau de couche 2 de traverser un réseau de couche 3.</td>
+</tr>
+<tr>
+<td>MACVLAN</td>
+<td>Plusieurs interfaces virtuelles sur une seule carte, distinguées seulement par leur adresse MAC.</td>
+</tr>
+</tbody>
+</table>
+<p>Pour voir une interface VLAN sous Linux, tapez ceci dans un terminal. Il faut root, et on utilise une interface dummy (une interface réseau virtuelle qui route les paquets en interne sans les émettre sur du matériel physique), donc le vrai réseau n'est pas touché :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>dm0<span class="w"> </span><span class="nb">type</span><span class="w"> </span>dummy
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>link<span class="w"> </span>dm0<span class="w"> </span>name<span class="w"> </span>dm0.100<span class="w"> </span><span class="nb">type</span><span class="w"> </span>vlan<span class="w"> </span>id<span class="w"> </span><span class="m">100</span>
+ip<span class="w"> </span>-d<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dm0.100
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>5: dm0.100@dm0: &lt;BROADCAST,MULTICAST&gt; mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 3a:5c:1e:00:aa:01 brd ff:ff:ff:ff:ff:ff promiscuity 0
+    vlan protocol 802.1Q id 100 &lt;REORDER_HDR&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip link add dm0 type dummy</code> crée une carte réseau virtuelle nommée <code>dm0</code>.</li>
+<li><code>ip link add link dm0 name dm0.100 type vlan id 100</code> crée une interface VLAN par-dessus. Les trames qui quittent <code>dm0.100</code> portent l'étiquette avec le VLAN ID 100.</li>
+<li><code>ip -d link show dm0.100</code> affiche les détails. La ligne <code>vlan protocol 802.1Q id 100</code> confirme le VLAN.</li>
+</ul>
+</div>
+<p>Supprimez-la à la fin :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>del<span class="w"> </span>dm0.100
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>del<span class="w"> </span>dm0
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>ip link del</code> supprime d'abord l'interface VLAN, puis la carte dummy.</li>
+</ul>
+</div>
+<p>Le numéro d'interface et l'adresse MAC diffèrent.</p>
+<h3 id="couche-3-reseau">Couche 3 : réseau</h3>
+<p>La couche 3 donne à chaque hôte une adresse IP et déplace des <strong>paquets</strong> entre des réseaux grâce aux routeurs. Les adresses IPv4 ont 32 bits et les adresses IPv6 ont 128 bits.</p>
+<h4 id="comment-le-noyau-choisit-une-route">Comment le noyau choisit une route</h4>
+<p>Pour chaque paquet, le noyau fait trois choses :</p>
+<ol>
+<li><strong>Rassembler.</strong> Il regarde l'adresse de destination et liste toutes les routes qui lui conviennent.</li>
+<li><strong>Choisir.</strong> Il prend la route la plus précise, celle qui a le <strong>plus long préfixe</strong> (longest prefix).</li>
+<li><strong>Envoyer.</strong> La route choisie nomme le <strong>saut suivant</strong>, donc le noyau y envoie la trame.</li>
+</ol>
+<p>Les parties suivantes montrent comment cela marche avec de vrais nombres.</p>
+<h5 id="ce-que-veut-dire-le-prefixe">Ce que veut dire le préfixe</h5>
+<p>Une adresse IPv4 a 32 bits. Le nombre après la barre oblique dit combien de bits, en comptant depuis la gauche, doivent correspondre. Les autres bits peuvent être quelconques.</p>
+<table>
+<thead>
+<tr>
+<th>Préfixe</th>
+<th>Bits qui doivent correspondre</th>
+<th>Bits libres</th>
+<th>Adresses couvertes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/0</code> (route par défaut)</td>
+<td>0</td>
+<td>32</td>
+<td>2³², toutes les adresses</td>
+</tr>
+<tr>
+<td><code>/8</code></td>
+<td>8</td>
+<td>24</td>
+<td>2²⁴ = 16 777 216</td>
+</tr>
+<tr>
+<td><code>/24</code></td>
+<td>24</td>
+<td>8</td>
+<td>2⁸ = 256</td>
+</tr>
+</tbody>
+</table>
+<p>Plus il y a de bits fixes, moins il y a de bits libres, donc le groupe est plus petit. C'est pourquoi un nombre plus grand après la barre oblique veut dire une route plus précise.</p>
+<h5 id="comment-le-noyau-verifie-une-correspondance">Comment le noyau vérifie une correspondance</h5>
+<p>Le noyau compare seulement les N premiers bits de l'adresse. Voici <code>10.1.2.5</code> en binaire, un bloc par nombre :</p>
+<div class="highlight"><pre><span></span><code>10        1         2         5
+00001010  00000001  00000010  00000101
+</code></pre></div>
+<p>Une table de routage avec trois routes :</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Couvre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default via 192.168.1.1</code></td>
+<td>Toutes les adresses (longueur de préfixe 0)</td>
+</tr>
+<tr>
+<td><code>10.0.0.0/8</code></td>
+<td>Toutes les adresses qui commencent par <code>10.</code></td>
+</tr>
+<tr>
+<td><code>10.1.2.0/24</code></td>
+<td>Toutes les adresses qui commencent par <code>10.1.2.</code></td>
+</tr>
+</tbody>
+</table>
+<p>Vérifiez <code>10.1.2.5</code> avec chaque route :</p>
+<div class="highlight"><pre><span></span><code>Route 10.0.0.0/8 (first 8 bits):
+  address  00001010 ...
+  route    00001010 ...                      same, so it matches
+
+Route 10.1.2.0/24 (first 24 bits):
+  address  00001010 00000001 00000010 ...
+  route    00001010 00000001 00000010 ...    same, so it matches
+
+Route default (0 bits):
+  nothing to compare                         it always matches
+</code></pre></div>
+<p>Les trois routes correspondent. Le noyau garde celle qui a le plus grand préfixe : <code>/24</code> bat <code>/8</code>, et <code>/8</code> bat <code>/0</code>. La gagnante est <code>10.1.2.0/24</code>.</p>
+<p>Vérifiez maintenant <code>8.8.8.8</code> :</p>
+<div class="highlight"><pre><span></span><code>Route 10.0.0.0/8 needs the first 8 bits to be  00001010
+Address 8.8.8.8 has these first 8 bits         00001000
+                                                     ^ different, so no match
+</code></pre></div>
+<p>Elle ne correspond pas non plus à <code>10.1.2.0/24</code>. Seule la route par défaut correspond, donc elle gagne.</p>
+<h5 id="la-meme-verification-avec-un-masque">La même vérification avec un masque</h5>
+<p>Le noyau ne lit pas les bits un par un. Il utilise un <strong>masque</strong>, un nombre dont les bits fixes valent 1. Le masque de <code>/24</code> est <code>255.255.255.0</code>. La règle est : l'adresse ET le masque doit être égal au réseau de la route.</p>
+<table>
+<thead>
+<tr>
+<th>Adresse</th>
+<th>Route et masque</th>
+<th>Adresse ET masque</th>
+<th>Réseau</th>
+<th>Correspond ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.1.2.5</code></td>
+<td><code>10.1.2.0/24</code>, <code>255.255.255.0</code></td>
+<td><code>10.1.2.0</code></td>
+<td><code>10.1.2.0</code></td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><code>10.1.2.5</code></td>
+<td><code>10.0.0.0/8</code>, <code>255.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><code>8.8.8.8</code></td>
+<td><code>10.0.0.0/8</code>, <code>255.0.0.0</code></td>
+<td><code>8.0.0.0</code></td>
+<td><code>10.0.0.0</code></td>
+<td>Non</td>
+</tr>
+</tbody>
+</table>
+<h5 id="ce-quest-le-saut-suivant">Ce qu'est le saut suivant</h5>
+<p>La route gagnante dit au noyau où envoyer la trame. Le <strong>saut suivant</strong> est l'appareil suivant sur le chemin, pas la cible finale.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default via 192.168.1.1</code></td>
+<td>La cible est loin. Envoyer la trame au routeur <code>192.168.1.1</code>. La trame reçoit l'adresse MAC du routeur, mais l'adresse IP reste <code>8.8.8.8</code>.</td>
+</tr>
+<tr>
+<td><code>10.1.2.0/24 dev eth0</code> (sans <code>via</code>)</td>
+<td>La cible est sur un réseau où se trouve cette interface. Envoyer la trame directement à la cible.</td>
+</tr>
+</tbody>
+</table>
+<p>Le routeur qui reçoit la trame a sa propre table de routage. Il répète les mêmes trois étapes pour la même destination et envoie le paquet un pas plus loin. Cela se répète jusqu'à ce qu'un routeur atteigne le réseau où se trouve la cible.</p>
+<p>Pour demander à la machine quelle route elle utiliserait, tapez ceci dans un terminal :</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>8.8.8.8 via 192.168.1.1 dev eth0 src 192.168.1.10 uid 1000
+    cache
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>ip route get 8.8.8.8</code> montre la route que le noyau choisirait pour cette adresse, sans rien envoyer.</li>
+<li><code>via 192.168.1.1</code> est le saut suivant, <code>dev eth0</code> est l'interface, et <code>src</code> est l'adresse source qu'il utiliserait.</li>
+</ul>
+</div>
+<p>Les adresses et le nom de l'interface diffèrent.</p>
+<h4 id="protocoles-qui-aident-la-couche-3">Protocoles qui aident la couche 3</h4>
+<ul>
+<li><strong>ARP</strong> (IPv4) et <strong>NDP</strong> (IPv6) trouvent l'adresse MAC du saut suivant. Les réponses vont dans la table des voisins.</li>
+<li><strong>ICMP</strong> transporte les erreurs et les diagnostics, comme le ping et « fragmentation needed ».</li>
+<li><strong>TTL</strong> (limite de sauts) limite le nombre de routeurs qu'un paquet peut traverser.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>addr<span class="w">                  </span><span class="c1"># addresses, one line per interface</span>
+ip<span class="w"> </span>route<span class="w">                     </span><span class="c1"># the routing table</span>
+ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">8</span>.8.8.8<span class="w">         </span><span class="c1"># which route, interface and source IP would be used</span>
+ping<span class="w"> </span>-c3<span class="w"> </span><span class="m">192</span>.168.1.1<span class="w">         </span><span class="c1"># is the gateway reachable?</span>
+ping<span class="w"> </span>-M<span class="w"> </span><span class="k">do</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1472</span><span class="w"> </span><span class="m">192</span>.168.1.1<span class="w">   </span><span class="c1"># test MTU 1500 without fragmentation</span>
+sysctl<span class="w"> </span>net.ipv4.ip_forward<span class="w">   </span><span class="c1"># is this machine acting as a router?</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip route get 8.8.8.8</code> demande au noyau ce qu'il ferait pour cette destination. C'est la meilleure première commande pour un problème de routage.</li>
+<li><code>ping -M do -s 1472</code> interdit la fragmentation et envoie 1472 octets de données. Avec 8 octets d'en-tête ICMP et 20 octets d'en-tête IP, le paquet fait 1500 octets.</li>
+<li><code>sysctl net.ipv4.ip_forward</code> affiche 1 si le noyau transmet des paquets entre les interfaces.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Network is unreachable</code></td>
+<td>pas de route vers cette destination, ou l'interface est inactive</td>
+</tr>
+<tr>
+<td><code>Destination Host Unreachable</code> venant de l'IP de l'hôte lui-même</td>
+<td>ARP a échoué, donc c'est un problème L2</td>
+</tr>
+<tr>
+<td><code>Destination Host Unreachable</code> venant d'une autre IP</td>
+<td>un routeur n'a pas de route plus loin</td>
+</tr>
+<tr>
+<td>La passerelle répond, pas internet</td>
+<td>route par défaut manquante, NAT (le routeur réécrit les adresses privées en une adresse publique) ou problème chez le fournisseur</td>
+</tr>
+<tr>
+<td>Les petits paquets passent, les gros échouent</td>
+<td>problème de MTU ou ICMP « fragmentation needed » bloqué</td>
+</tr>
+</tbody>
+</table>
+<h4 id="arp-et-la-table-des-voisins">ARP et la table des voisins</h4>
+<p>Une route donne une IP de saut suivant, mais Ethernet a besoin d'une MAC. ARP interroge tout le segment par une diffusion de couche 2. Le propriétaire répond directement. Le résultat est mis en cache.</p>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REACHABLE</code></td>
+<td>confirmé récemment</td>
+</tr>
+<tr>
+<td><code>STALE</code></td>
+<td>connu, mais pas confirmé dernièrement. Il est revérifié quand du trafic passe.</td>
+</tr>
+<tr>
+<td><code>DELAY</code>, <code>PROBE</code></td>
+<td>en cours de revérification</td>
+</tr>
+<tr>
+<td><code>INCOMPLETE</code></td>
+<td>requête envoyée, pas encore de réponse</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>pas de réponse : l'hôte est éteint, dans un autre VLAN, ou filtré</td>
+</tr>
+<tr>
+<td><code>PERMANENT</code></td>
+<td>entrée statique qui n'expire jamais</td>
+</tr>
+</tbody>
+</table>
+<h5 id="essayez-voir-arp-remplir-la-table-des-voisins">Essayez : voir ARP remplir la table des voisins</h5>
+<p>Ce test demande root et une machine Linux. Il construit deux hôtes temporaires (espaces de noms réseau) reliés par un câble virtuel, donc il ne touche pas au vrai réseau. Tapez chaque bloc dans un terminal.</p>
+<p><strong>1. Construire le labo</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>h2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>v1<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>v2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v1<span class="w"> </span>netns<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v2<span class="w"> </span>netns<span class="w"> </span>h2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.8.0.1/24<span class="w"> </span>dev<span class="w"> </span>v1
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h2<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.8.0.2/24<span class="w"> </span>dev<span class="w"> </span>v2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v1<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h2<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>v2<span class="w"> </span>up
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip netns add</code> crée deux hôtes isolés, <code>h1</code> et <code>h2</code>.</li>
+<li><code>ip link add v1 type veth peer name v2</code> crée un câble virtuel. <code>ip link set ... netns</code> met un bout dans chaque hôte.</li>
+<li><code>ip -n h1 addr add 10.8.0.1/24 dev v1</code> donne une adresse au premier hôte. Le second hôte reçoit <code>10.8.0.2/24</code>, dans le même réseau.</li>
+<li><code>ip -n ... link set ... up</code> active chaque bout.</li>
+</ul>
+</div>
+<p><strong>2. Regarder la table vide</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<p>La sortie est vide. L'hôte <code>h1</code> ne connaît pas encore l'adresse MAC de <code>h2</code>.</p>
+<p><strong>3. Observer la requête et la réponse ARP</strong></p>
+<p>Lancez une capture en arrière-plan, puis envoyez un ping :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>v1<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>arp<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.8.0.2
+<span class="nb">wait</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 &gt; ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.8.0.2 tell 10.8.0.1, length 28
+02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype ARP (0x0806), length 42: Reply 10.8.0.2 is-at 02:bb:00:00:00:02, length 28
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>tcpdump -i v1 -e -nn -c 2 arp &amp;</code> capture 2 trames ARP sur <code>v1</code>. <code>-e</code> montre les adresses MAC, <code>-nn</code> saute la résolution des noms, et <code>&amp;</code> le lance en arrière-plan.</li>
+<li><code>ping -c 1 10.8.0.2</code> envoie une requête echo. Avant de pouvoir l'envoyer, <code>h1</code> doit demander l'adresse MAC.</li>
+</ul>
+</div>
+<p>Lisez les deux lignes :</p>
+<ul>
+<li><strong>Requête.</strong> Envoyée à <code>ff:ff:ff:ff:ff:ff</code>, l'adresse de diffusion, donc tous les appareils du segment l'entendent. Elle demande « qui a 10.8.0.2 ? ».</li>
+<li><strong>Réponse.</strong> Envoyée seulement à celui qui a demandé. Le propriétaire dit « 10.8.0.2 est à 02:bb:... ». Les adresses MAC diffèrent.</li>
+</ul>
+<p><strong>4. Regarder à nouveau la table</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.8.0.2 dev v1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<p>La réponse est en cache. Un second ping n'envoie pas de nouvelle requête ARP, car l'entrée est <code>REACHABLE</code>. Après un moment sans trafic, elle devient <code>STALE</code>, et le noyau la revérifie quand du trafic passe.</p>
+<p><strong>5. Voir une recherche échouer</strong></p>
+<p>Faites un ping vers une adresse que personne ne possède :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>h1<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.8.0.99
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>h1<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.8.0.99 dev v1  FAILED
+10.8.0.2 dev v1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ping -c 1 -W 1 10.8.0.99</code> envoie une requête et attend 1 seconde. La requête ARP ne reçoit pas de réponse.</li>
+<li><code>ip neigh show</code> liste l'entrée comme <code>INCOMPLETE</code> pendant l'attente et <code>FAILED</code> après l'abandon.</li>
+</ul>
+</div>
+<p>C'est ce qui apparaît quand un hôte est éteint, dans un autre VLAN ou filtré. Le timing peut varier. Si <code>INCOMPLETE</code> s'affiche d'abord, relancez la commande.</p>
+<p><strong>6. Nettoyer</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>h1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>h2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip netns del</code> supprime chaque hôte. Le câble virtuel disparaît avec eux.</li>
+</ul>
+</div>
+<p>On peut aussi essayer ceci sur une vraie machine. Ces commandes ne font que lire et ne changent rien : <code>ip neigh show</code> liste la table de la machine elle-même, et <code>arp -n</code> montre les mêmes données sur les anciens systèmes.</p>
+<h4 id="ipv6">IPv6</h4>
+<p>IPv4 a 32 bits, donc environ 4,3 milliards d'adresses. Ce n'est pas assez pour chaque téléphone, capteur et serveur. IPv6 a 128 bits, ce qui donne un nombre d'adresses trop grand pour s'épuiser. IPv6 simplifie aussi certaines tâches : un hôte peut fabriquer sa propre adresse, et les routeurs ne fragmentent pas les paquets. La plupart des réseaux font tourner IPv4 et IPv6 en même temps. C'est ce qu'on appelle la <strong>double pile</strong> (dual stack).</p>
+<h5 id="a-quoi-ressemble-une-adresse-ipv6">À quoi ressemble une adresse IPv6</h5>
+<p>Une adresse a huit groupes de quatre chiffres hexadécimaux, séparés par des deux-points. Deux règles la raccourcissent :</p>
+<ol>
+<li>Supprimer les zéros de tête dans chaque groupe.</li>
+<li>Remplacer <strong>une</strong> suite de groupes tous à zéro par <code>::</code>. On ne peut le faire qu'une fois dans une adresse, sinon le lecteur ne saurait pas combien de groupes manquent.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse complète</td>
+<td><code>fe80:0000:0000:0000:0a00:27ff:fe8e:8aa8</code></td>
+</tr>
+<tr>
+<td>Supprimer les zéros de tête</td>
+<td><code>fe80:0:0:0:a00:27ff:fe8e:8aa8</code></td>
+</tr>
+<tr>
+<td>Remplacer la suite de zéros par <code>::</code></td>
+<td><code>fe80::a00:27ff:fe8e:8aa8</code></td>
+</tr>
+</tbody>
+</table>
+<p>Une adresse a deux moitiés. Les 64 premiers bits sont le <strong>préfixe réseau</strong> (network prefix) et les 64 derniers bits sont l'<strong>identifiant d'interface</strong> (interface ID), qui nomme l'appareil dans ce réseau. Un réseau IPv6 normal est un <code>/64</code>. Dans <code>2001:db8:1:2::10/64</code>, le préfixe est <code>2001:db8:1:2</code>, et <code>::10</code> est l'appareil.</p>
+<p>Dans une URL ou une commande, une adresse link-local a besoin du nom de l'interface après un <code>%</code>, comme <code>fe80::1%eth0</code>. La raison est que la même adresse <code>fe80::</code> peut exister sur chaque interface.</p>
+<h5 id="types-dadresses">Types d'adresses</h5>
+<p>IPv6 n'a <strong>pas de diffusion</strong>. Il utilise trois types d'adresses à la place :</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unicast</strong></td>
+<td>Un appareil. Un paquet va vers une cible.</td>
+</tr>
+<tr>
+<td><strong>Multicast</strong></td>
+<td>Un groupe d'appareils. Seuls les membres reçoivent le paquet.</td>
+</tr>
+<tr>
+<td><strong>Anycast</strong></td>
+<td>La même adresse sur plusieurs appareils. Le paquet va vers le plus proche.</td>
+</tr>
+</tbody>
+</table>
+<p>Préfixes courants :</p>
+<table>
+<thead>
+<tr>
+<th>Préfixe</th>
+<th>Nom</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>::1/128</code></td>
+<td>loopback</td>
+<td>La machine elle-même, comme <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>fe80::/10</code></td>
+<td>link-local</td>
+<td>Un seul segment. Chaque interface IPv6 en a une, et les routeurs ne la transmettent jamais.</td>
+</tr>
+<tr>
+<td><code>fc00::/7</code> (en pratique <code>fd00::/8</code>)</td>
+<td>unique local</td>
+<td>Réseaux privés, comme <code>10.0.0.0/8</code> en IPv4</td>
+</tr>
+<tr>
+<td><code>2000::/3</code></td>
+<td>global unicast</td>
+<td>Routé sur internet</td>
+</tr>
+<tr>
+<td><code>2001:db8::/32</code></td>
+<td>documentation</td>
+<td>Jamais routé. À utiliser dans les exemples.</td>
+</tr>
+<tr>
+<td><code>ff00::/8</code></td>
+<td>multicast</td>
+<td><code>ff02::1</code> est tous les nœuds du lien. <code>ff02::2</code> est tous les routeurs.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="comment-un-hote-obtient-son-adresse">Comment un hôte obtient son adresse</h5>
+<ol>
+<li><strong>D'abord link-local.</strong> Quand l'interface monte, l'hôte fabrique une adresse <code>fe80::</code> à partir de son propre identifiant d'interface. Cela marche sans routeur et sans configuration.</li>
+<li><strong>Vérification des doublons.</strong> L'hôte demande au segment si quelqu'un utilise déjà l'adresse. C'est le <strong>DAD</strong> (détection d'adresse en double, duplicate address detection). Tant qu'il n'est pas fini, l'adresse est <code>tentative</code> et ne peut pas être utilisée.</li>
+<li><strong>Demander un routeur.</strong> L'hôte envoie une <strong>sollicitation de routeur</strong> (router solicitation) à <code>ff02::2</code>.</li>
+<li><strong>Le routeur répond.</strong> Un routeur répond avec une <strong>annonce de routeur</strong> (router advertisement) qui porte le préfixe réseau. Les routeurs en envoient aussi d'eux-mêmes, toutes les quelques minutes.</li>
+<li><strong>Construire l'adresse.</strong> L'hôte ajoute son identifiant d'interface au préfixe. C'est le <strong>SLAAC</strong> (autoconfiguration d'adresse sans état, stateless address autoconfiguration). Aucun serveur ne garde une liste d'adresses.</li>
+</ol>
+<p>Certains réseaux utilisent <strong>DHCPv6</strong> au lieu de SLAAC, ou en plus. Un drapeau dans l'annonce de routeur dit à l'hôte lequel utiliser. L'annonce de routeur peut aussi porter la passerelle par défaut et les serveurs DNS.</p>
+<p>L'identifiant d'interface peut venir de l'adresse MAC, ce qui montrerait la même valeur sur chaque réseau. Pour protéger la vie privée, la plupart des systèmes créent une <strong>adresse temporaire aléatoire</strong> et la changent de temps en temps.</p>
+<h5 id="ndp-arp-pour-ipv6">NDP : ARP pour IPv6</h5>
+<p><strong>NDP</strong> (Neighbor Discovery Protocol) fait ce que fait ARP en IPv4, et plus. Il tourne au-dessus d'ICMPv6, et il utilise le multicast, pas la diffusion, donc les appareils non concernés ne sont pas dérangés.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Utilisé pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sollicitation de routeur</strong> (RS)</td>
+<td>« Y a-t-il un routeur ? »</td>
+</tr>
+<tr>
+<td><strong>Annonce de routeur</strong> (RA)</td>
+<td>« Je suis un routeur. Voici le préfixe. »</td>
+</tr>
+<tr>
+<td><strong>Sollicitation de voisin</strong> (NS)</td>
+<td>« Qui a cette adresse IPv6 ? » C'est la requête ARP.</td>
+</tr>
+<tr>
+<td><strong>Annonce de voisin</strong> (NA)</td>
+<td>« Je l'ai. Ma MAC est ... » C'est la réponse ARP.</td>
+</tr>
+</tbody>
+</table>
+<p>Une sollicitation de voisin ne va pas à tout le monde. Elle va à une <strong>adresse multicast de nœud sollicité</strong> (solicited-node), fabriquée à partir des 24 derniers bits de l'adresse cible. Seuls les appareils avec une adresse correspondante l'écoutent, donc la question atteint peu d'appareils. Les réponses vont dans la même table des voisins qu'ARP, et les états (<code>REACHABLE</code>, <code>STALE</code>, <code>FAILED</code>) sont les mêmes.</p>
+<h5 id="ipv6-dans-le-noyau-et-dans-les-outils">IPv6 dans le noyau et dans les outils</h5>
+<ul>
+<li>L'en-tête fait 40 octets fixes, sans somme de contrôle. La <strong>limite de sauts</strong> (hop limit) est le TTL.</li>
+<li>Les routeurs ne fragmentent jamais les paquets. Seul l'émetteur le peut. Le plus petit MTU que chaque lien IPv6 doit accepter est 1280 octets.</li>
+<li>Les mêmes outils marchent avec <code>-6</code> : <code>ip -6 addr</code>, <code>ip -6 route</code>, <code>ip -6 neigh</code>.</li>
+<li>Le routage IPv6 a son propre interrupteur : <code>net.ipv6.conf.all.forwarding</code>. Il est séparé de <code>net.ipv4.ip_forward</code>.</li>
+<li>Un ping link-local a besoin du nom de l'interface, comme dans <code>ping -6 -I eth0 ff02::1</code>.</li>
+</ul>
+<h5 id="essayez-link-local-une-adresse-privee-et-ndp">Essayez : link-local, une adresse privée et NDP</h5>
+<p>Ce test demande root et une machine Linux. Il utilise deux hôtes temporaires (espaces de noms réseau) reliés par un câble virtuel, donc il ne touche pas au vrai réseau. Tapez chaque bloc dans un terminal.</p>
+<p><strong>1. Construire le labo</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>s2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>w1<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>w2
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w1<span class="w"> </span>netns<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w2<span class="w"> </span>netns<span class="w"> </span>s2
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w1<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>w2<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:8::1/64<span class="w"> </span>dev<span class="w"> </span>w1<span class="w"> </span>nodad
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span>fd00:8::2/64<span class="w"> </span>dev<span class="w"> </span>w2<span class="w"> </span>nodad
+sleep<span class="w"> </span><span class="m">2</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip netns add</code> crée deux hôtes isolés, <code>s1</code> et <code>s2</code>. <code>ip link add ... type veth</code> crée un câble virtuel entre eux.</li>
+<li><code>ip -n s1 link set w1 up</code> active chaque bout. IPv6 crée maintenant tout seul une adresse link-local de chaque côté.</li>
+<li><code>ip -n s1 addr add fd00:8::1/64 dev w1 nodad</code> ajoute une adresse privée (unique local). <code>nodad</code> saute la vérification des doublons pour que l'adresse marche tout de suite.</li>
+<li><code>sleep 2</code> laisse à l'adresse link-local le temps de finir sa vérification des doublons.</li>
+</ul>
+</div>
+<p><strong>2. Regarder les adresses</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>w1
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>2: w1@if3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 state UP qlen 1000
+    inet6 fd00:8::1/64 scope global nodad
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5c3a:1ff:fe22:3344/64 scope link
+       valid_lft forever preferred_lft forever
+</code></pre></div>
+<p>La sortie montre deux adresses : la privée qui a été fixée (<code>scope global</code>) et une link-local que Linux a créée (<code>scope link</code>). L'adresse link-local diffère.</p>
+<p><strong>3. Faire un ping sur les deux adresses</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>fd00:8::2
+<span class="nv">LL</span><span class="o">=</span><span class="k">$(</span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s2<span class="w"> </span>-6<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>w2<span class="w"> </span>scope<span class="w"> </span>link<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/inet6/ {print $2}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d/<span class="w"> </span>-f1<span class="k">)</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-I<span class="w"> </span>w1<span class="w"> </span><span class="s2">"</span><span class="nv">$LL</span><span class="s2">"</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING fd00:8::2(fd00:8::2) 56 data bytes
+64 bytes from fd00:8::2: icmp_seq=1 ttl=64 time=0.060 ms
+
+PING fe80::7d2f:9aff:fe10:5566(fe80::7d2f:9aff:fe10:5566) from fe80::5c3a:1ff:fe22:3344 w1: 56 data bytes
+64 bytes from fe80::7d2f:9aff:fe10:5566%w1: icmp_seq=1 ttl=64 time=0.070 ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ping -6 -c 1 fd00:8::2</code> envoie un ping à l'adresse privée.</li>
+<li>La ligne <code>LL=$(...)</code> lit l'adresse link-local de <code>s2</code> : <code>ip -6 addr show ... scope link</code> la liste, <code>awk</code> prend le champ de l'adresse, et <code>cut</code> retire le <code>/64</code>.</li>
+<li><code>ping -6 -I w1 "$LL"</code> lui envoie un ping. Une adresse link-local a besoin de <code>-I</code> avec le nom de l'interface, car la même adresse <code>fe80::</code> peut exister sur chaque interface.</li>
+</ul>
+</div>
+<p><strong>4. Regarder la table des voisins et les messages NDP</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>neigh<span class="w"> </span>flush<span class="w"> </span>all
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>w1<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp6<span class="w"> </span><span class="p">&amp;</span>
+sleep<span class="w"> </span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>s1<span class="w"> </span>ping<span class="w"> </span>-6<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>fd00:8::2
+<span class="nb">wait</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>s1<span class="w"> </span>-6<span class="w"> </span>neigh<span class="w"> </span>show
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>02:aa:00:00:00:01 &gt; 33:33:ff:00:00:02, ethertype IPv6 (0x86dd), length 86: fe80::... &gt; ff02::1:ff00:2: ICMP6, neighbor solicitation, who has fd00:8::2, length 32
+02:bb:00:00:00:02 &gt; 02:aa:00:00:00:01, ethertype IPv6 (0x86dd), length 86: fd00:8::2 &gt; fd00:8::1: ICMP6, neighbor advertisement, tgt is fd00:8::2, length 32
+fd00:8::2 dev w1 lladdr 02:bb:00:00:00:02 REACHABLE
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip neigh flush all</code> vide la table des voisins, donc l'hôte doit redemander.</li>
+<li><code>tcpdump ... icmp6</code> capture les 2 premières trames ICMPv6. Le <code>&amp;</code> le lance en arrière-plan.</li>
+<li><code>ip -6 neigh show</code> montre la réponse en cache.</li>
+</ul>
+</div>
+<p>Lisez la sortie. La question est une <strong>sollicitation de voisin</strong> (neighbor solicitation). Elle va à une adresse multicast qui commence par <code>ff02::1:ff</code>, et l'adresse MAC commence par <code>33:33</code>, le préfixe du multicast IPv6. Il n'y a pas de diffusion <code>ff:ff:ff:ff:ff:ff</code>, car IPv6 n'a pas de diffusion. L'<strong>annonce de voisin</strong> (neighbor advertisement) répond, et la table obtient <code>REACHABLE</code>. Les adresses MAC diffèrent.</p>
+<p><strong>5. Nettoyer</strong></p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>s1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>s2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip netns del</code> supprime chaque hôte. Le câble virtuel disparaît avec eux.</li>
+</ul>
+</div>
+<p>On peut aussi lire les vrais réglages IPv6 sans rien changer : <code>ip -6 addr</code>, <code>ip -6 route</code> et <code>ip -6 neigh</code>.</p>
+<h4 id="ttl-un-compteur-qui-arrete-les-boucles">TTL : un compteur qui arrête les boucles</h4>
+<p><strong>TTL</strong> veut dire « time to live » (durée de vie). En IPv6, on l'appelle la <strong>limite de sauts</strong> (hop limit). C'est un nombre dans l'en-tête IP, qui sert de compteur des sauts que le paquet peut encore faire.</p>
+<ol>
+<li>L'émetteur fixe la valeur de départ. Linux utilise 64. Windows utilise 128. Certains équipements réseau utilisent 255.</li>
+<li>Chaque routeur qui transmet le paquet baisse le nombre de 1.</li>
+<li>Si le nombre atteint 0, le routeur perd le paquet. Il renvoie à l'émetteur un message ICMP « time exceeded ».</li>
+</ol>
+<p>Pourquoi il existe : les tables de routage peuvent être fausses, et un paquet peut tourner en rond entre deux routeurs pour toujours. Sans le compteur, ces paquets s'accumuleraient et rempliraient les liens. Avec lui, un paquet perdu meurt après 255 sauts au plus.</p>
+<p>Un exemple avec une valeur de départ de 3 :</p>
+<div class="highlight"><pre><span></span><code>laptop (TTL 3) --&gt; router A (TTL 2) --&gt; router B (TTL 1) --&gt; router C: TTL reaches 0, dropped
+                                                             router C sends "time exceeded" back
+</code></pre></div>
+<p>La même idée apparaît dans les réponses de ping. Une réponse avec <code>ttl=63</code> partie de 64 a traversé exactement un routeur.</p>
+<p>L'outil <code>traceroute</code> s'en sert exprès. Il envoie des paquets avec TTL 1, puis 2, puis 3, et ainsi de suite. Chaque routeur qui en perd un répond « time exceeded », donc l'outil apprend l'adresse de chaque routeur sur le chemin.</p>
+<p>Essayez avec <code>ping</code> et un TTL très bas. Tapez ceci dans un terminal sur une machine avec accès à internet :</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span>-t<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">8</span>.8.8.8
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+From 192.168.1.1 icmp_seq=1 Time to live exceeded
+
+--- 8.8.8.8 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>ping -c 1</code> envoie une requête echo.</li>
+<li><code>-t 1</code> fixe le TTL de départ à 1, donc le premier routeur perd le paquet.</li>
+<li><code>From 192.168.1.1 ... Time to live exceeded</code> est la réponse de ce routeur. C'est le premier saut, en général le routeur de la maison.</li>
+</ul>
+</div>
+<p>Essayez <code>-t 2</code>, puis <code>-t 3</code>. Chaque fois, la réponse vient du routeur suivant sur le chemin. Les adresses diffèrent, et certains routeurs ne répondent pas.</p>
+<h3 id="couche-4-transport">Couche 4 : transport</h3>
+<p>La couche 4 ajoute des <strong>ports</strong> (0 à 65535) pour distinguer les applications. Une connexion est identifiée par cinq valeurs : protocole, IP source, port source, IP destination, port destination.</p>
+<table>
+<thead>
+<tr>
+<th>Protocole</th>
+<th>Connexion</th>
+<th>Fiable</th>
+<th>Limites de messages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TCP</td>
+<td>oui</td>
+<td>oui, ordonné</td>
+<td>non, c'est un flux d'octets</td>
+</tr>
+<tr>
+<td>UDP</td>
+<td>non</td>
+<td>non</td>
+<td>oui, un datagramme à la fois</td>
+</tr>
+<tr>
+<td>QUIC</td>
+<td>oui, au-dessus d'UDP</td>
+<td>oui, par flux</td>
+<td>des flux, avec chiffrement intégré</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>ss<span class="w"> </span>-tulpn<span class="w">                    </span><span class="c1"># listening sockets and their processes</span>
+ss<span class="w"> </span>-tn<span class="w"> </span>state<span class="w"> </span>established<span class="w">     </span><span class="c1"># active TCP connections</span>
+nc<span class="w"> </span>-vz<span class="w"> </span><span class="m">192</span>.168.1.20<span class="w"> </span><span class="m">22</span><span class="w">       </span><span class="c1"># can I open a TCP connection to port 22?</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ss -tulpn</code> liste les sockets <strong>t</strong>cp et <strong>u</strong>dp en écoute (<strong>l</strong>istening), avec le <strong>p</strong>rocessus et les ports en format <strong>n</strong>umérique.</li>
+<li><code>ss -tn state established</code> liste les connexions TCP ouvertes.</li>
+<li><code>nc -vz host port</code> essaie de se connecter (<code>-z</code>) et affiche le résultat (<code>-v</code>).</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Connection refused</code></td>
+<td>l'hôte a répondu, mais aucun programme n'écoute sur ce port, ou il écoute seulement sur <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>Connection timed out</code></td>
+<td>les paquets sont perdus en silence : pare-feu, mauvaise route, hôte éteint</td>
+</tr>
+<tr>
+<td>La connexion marche, puis se bloque</td>
+<td>problème de MTU ou perte de paquets</td>
+</tr>
+<tr>
+<td><code>Address already in use</code></td>
+<td>un autre processus possède le port</td>
+</tr>
+</tbody>
+</table>
+<h3 id="couches-5-a-7-application">Couches 5 à 7 : application</h3>
+<p>Ces couches tournent dans l'espace utilisateur. Le noyau ne les lit pas.</p>
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>+short<span class="w"> </span>example.com<span class="w">           </span><span class="c1"># does name resolution work?</span>
+dig<span class="w"> </span>@1.1.1.1<span class="w"> </span>example.com<span class="w">         </span><span class="c1"># ask a specific resolver</span>
+curl<span class="w"> </span>-v<span class="w"> </span>http://192.168.1.20/<span class="w">     </span><span class="c1"># connect, request and response headers</span>
+openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>example.com:443<span class="w"> </span>-servername<span class="w"> </span>example.com<span class="w">   </span><span class="c1"># check the TLS certificate</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>dig +short</code> n'affiche que la réponse d'une requête DNS.</li>
+<li><code>dig @1.1.1.1</code> envoie la requête à un serveur choisi, pour distinguer « mon DNS est cassé » de « pas de DNS ».</li>
+<li><code>curl -v</code> montre chaque étape d'une requête HTTP.</li>
+<li><code>openssl s_client</code> ouvre une connexion TLS et affiche la chaîne de certificats.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Cause probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ping 8.8.8.8</code> marche, <code>ping example.com</code> échoue</td>
+<td>problème de DNS. Vérifiez <code>/etc/resolv.conf</code> ou <code>resolvectl status</code>.</td>
+</tr>
+<tr>
+<td>TCP se connecte, HTTP renvoie 502 ou 503</td>
+<td>l'application ou le proxy est cassé, pas le réseau</td>
+</tr>
+<tr>
+<td>Erreur TLS : certificat expiré</td>
+<td>vérifiez d'abord l'horloge du système. Les appareils sans pile d'horloge ont souvent une mauvaise date.</td>
+</tr>
+</tbody>
+</table>
+<p><code>curl</code> peut montrer où va le temps, couche par couche :</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} first-byte=%{time_starttransfer} total=%{time_total}\n'</span><span class="w"> </span>https://example.com
+</code></pre></div>
+<p>Les valeurs s'additionnent dans le temps. Un <code>dns</code> élevé pointe vers le résolveur. Un <code>tcp</code> élevé pointe vers le routage ou la perte de paquets. Un grand écart entre <code>tcp</code> et <code>tls</code> pointe vers la poignée de main TLS. Un grand écart avant <code>first-byte</code> pointe vers une application lente.</p>
+<h3 id="tunnels">Tunnels</h3>
+<p>Un <strong>tunnel</strong> met un protocole dans un autre, par exemple un paquet IP chiffré dans un paquet UDP (WireGuard) ou de l'Ethernet dans de l'UDP (VXLAN). Trois conséquences :</p>
+<ul>
+<li>Un paquet peut porter plus d'en-têtes qu'il n'y a de couches.</li>
+<li>Chaque tunnel ajoute de la surcharge, donc le MTU interne diminue (environ 1420 pour WireGuard et 1450 pour VXLAN sur un lien de 1500 octets). L'oublier cause « les petits paquets passent, les gros se bloquent ».</li>
+<li>Dans une capture, décidez quelle interface surveiller : l'externe (chiffrée) ou l'interface du tunnel (en clair).</li>
+</ul>
+<h3 id="qui-recoit-un-paquet">Qui reçoit un paquet</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Récepteurs</th>
+<th>Exemples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unicast</strong></td>
+<td>un hôte</td>
+<td>web, SSH, ping</td>
+</tr>
+<tr>
+<td><strong>Multicast</strong></td>
+<td>les hôtes qui ont rejoint un groupe</td>
+<td>mDNS, découverte de voisins IPv6</td>
+</tr>
+<tr>
+<td><strong>Broadcast</strong></td>
+<td>tout le monde sur le segment ou le sous-réseau</td>
+<td>requête ARP, DHCP discover</td>
+</tr>
+<tr>
+<td><strong>Anycast</strong></td>
+<td>le membre le plus proche d'un groupe</td>
+<td>serveurs DNS racine</td>
+</tr>
+</tbody>
+</table>
+<p>Une diffusion de couche 2 (<code>ff:ff:ff:ff:ff:ff</code>) ne traverse jamais un routeur. Une diffusion de couche 3 (comme <code>192.168.1.255</code>) atteint tous les hôtes de ce sous-réseau.</p>
+<p>Une carte réseau est identifiée par son <strong>adresse MAC</strong>, un hôte par son <strong>adresse IP</strong>, et une application par son <strong>port</strong>. Le numéro de protocole dans l'en-tête IP (TCP est 6, UDP est 17, ICMP est 1) est listé dans <code>/etc/protocols</code>. Les ports connus sont dans <code>/etc/services</code>.</p>
+<h3 id="quelle-couche-verifier-en-premier">Quelle couche vérifier en premier ?</h3>
+<p>Choisissez une de ces trois stratégies :</p>
+<ul>
+<li><strong>De bas en haut.</strong> Commencez à la couche 1 et montez. Idéal quand plus rien ne marche.</li>
+<li><strong>De haut en bas.</strong> Commencez par le message d'erreur de l'application. Idéal quand un seul service échoue.</li>
+<li><strong>Couper la pile en deux.</strong> Faites d'abord un ping vers l'IP de destination. S'il marche, les couches 1 à 3 sont bonnes, donc montez. S'il échoue, descendez.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ce qui apparaît</th>
+<th>Regarder la couche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO-CARRIER</code>, erreurs CRC, seulement 100 Mb/s</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>ip neigh</code> montre <code>FAILED</code>, ARP sans réponse</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>Network is unreachable</code></td>
+<td>3 (route)</td>
+</tr>
+<tr>
+<td>La passerelle répond, pas internet</td>
+<td>3 (route par défaut, NAT)</td>
+</tr>
+<tr>
+<td>Les petits paquets passent, les gros se bloquent</td>
+<td>3 (MTU)</td>
+</tr>
+<tr>
+<td>L'IP marche, le nom non</td>
+<td>7 (DNS)</td>
+</tr>
+<tr>
+<td><code>Connection refused</code></td>
+<td>4 (rien n'écoute)</td>
+</tr>
+<tr>
+<td><code>Connection timed out</code></td>
+<td>3 ou 4 (pare-feu, routage)</td>
+</tr>
+<tr>
+<td>Erreur de poignée de main TLS</td>
+<td>6 (certificat, horloge)</td>
+</tr>
+<tr>
+<td>HTTP 5xx</td>
+<td>7 (application)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verifier-les-couches-avec-un-script">Vérifier les couches avec un script</h3>
+<p>La liste ci-dessus marche bien à la main. Ce script fait pour vous les mêmes vérifications de bas en haut, de la couche 1 jusqu'à la couche 4 et au DNS, et s'arrête au premier échec. Enregistrez-le sous <code>netcheck.sh</code>, lancez <code>chmod +x netcheck.sh</code>, puis <code>./netcheck.sh eth0 example.com 443</code> sur une vraie machine.</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nv">IF</span><span class="o">=</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="nv">eth0</span><span class="si">}</span><span class="p">;</span><span class="w"> </span><span class="nv">HOST</span><span class="o">=</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="nv">example</span><span class="p">.com</span><span class="si">}</span><span class="p">;</span><span class="w"> </span><span class="nv">PORT</span><span class="o">=</span><span class="si">${</span><span class="nv">3</span><span class="k">:-</span><span class="nv">443</span><span class="si">}</span>
+ok<span class="o">()</span><span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[ OK ] %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+bad<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'[FAIL] %s\n       hint: %s\n'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="o">}</span>
+
+<span class="o">[</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>/sys/class/net/<span class="nv">$IF</span>/carrier<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L1 link is up on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L1 no carrier on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"cable, port, driver: check dmesg and ethtool </span><span class="nv">$IF</span><span class="s2">"</span>
+ip<span class="w"> </span>-4<span class="w"> </span>-br<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span><span class="s2">"</span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span>inet<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 </span><span class="nv">$IF</span><span class="s2"> has an IPv4 address"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L3 no IPv4 address on </span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="s2">"DHCP or static address"</span>
+<span class="nv">GW</span><span class="o">=</span><span class="k">$(</span>ip<span class="w"> </span>-4<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>default<span class="w"> </span>dev<span class="w"> </span><span class="s2">"</span><span class="nv">$IF</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'{print $3; exit}'</span><span class="k">)</span>
+<span class="o">[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 default gateway is </span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"L3 no default route"</span><span class="w"> </span><span class="s2">"ip route add default via GATEWAY"</span>
+ping<span class="w"> </span>-c1<span class="w"> </span>-W2<span class="w"> </span><span class="s2">"</span><span class="nv">$GW</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L2/L3 gateway answers"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"gateway does not answer"</span><span class="w"> </span><span class="s2">"ip neigh show </span><span class="nv">$GW</span><span class="s2">: FAILED means an L2 problem"</span>
+ping<span class="w"> </span>-c1<span class="w"> </span>-W2<span class="w"> </span><span class="m">1</span>.1.1.1<span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L3 internet reachable by IP"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"cannot reach 1.1.1.1"</span><span class="w"> </span><span class="s2">"NAT, upstream or firewall"</span>
+getent<span class="w"> </span>ahostsv4<span class="w"> </span><span class="s2">"</span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L7 DNS resolves </span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"DNS cannot resolve </span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span><span class="s2">"resolvectl status, /etc/resolv.conf"</span>
+timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"exec 3&lt;&gt;/dev/tcp/</span><span class="nv">$HOST</span><span class="s2">/</span><span class="nv">$PORT</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>ok<span class="w"> </span><span class="s2">"L4 TCP </span><span class="nv">$HOST</span><span class="s2">:</span><span class="nv">$PORT</span><span class="s2"> accepts connections"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>bad<span class="w"> </span><span class="s2">"TCP </span><span class="nv">$HOST</span><span class="s2">:</span><span class="nv">$PORT</span><span class="s2"> failed"</span><span class="w"> </span><span class="s2">"refused: no service. timeout: firewall or route"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"All checked layers are fine. If the application still fails, read its logs."</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce script</p>
+<ul>
+<li>Il lit <code>/sys/class/net/IF/carrier</code> pour tester le lien (couche 1).</li>
+<li>Il vérifie la présence d'une adresse, d'une route par défaut, et d'une réponse de la passerelle (couches 2 et 3).</li>
+<li>Il fait un ping vers une IP publique, résout un nom, et ouvre une connexion TCP (couches 3, 7 et 4).</li>
+<li>Chaque vérification affiche <code>[ OK ]</code> ou <code>[FAIL]</code> avec un indice, et le script s'arrête au premier échec.</li>
+</ul>
+</div>
+<h3 id="comment-un-logiciel-parle-aux-couches">Comment un logiciel parle aux couches</h3>
+<p>Un démon, un composant d'OS de routeur ou un agent cloud ne lance pas <code>ip</code> à la main. Le programme parle au noyau par quelques interfaces :</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Ce que c'est</th>
+<th>À utiliser pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>API des sockets</strong></td>
+<td>Des appels comme <code>socket()</code>, <code>bind()</code>, <code>connect()</code> et <code>send()</code>.</td>
+<td>Envoyer et recevoir des données aux couches 4 à 7</td>
+</tr>
+<tr>
+<td><strong>Netlink</strong></td>
+<td>Un type spécial de socket (<code>AF_NETLINK</code>) pour les messages entre un programme et le noyau. La commande <code>ip</code> l'utilise.</td>
+<td>Lire et changer les interfaces, adresses, routes et voisins (couches 1 à 3)</td>
+</tr>
+<tr>
+<td><strong>rtnetlink</strong></td>
+<td>La partie de netlink pour le routage et les liens. Les noms de messages ressemblent à <code>RTM_NEWLINK</code> et <code>RTM_NEWROUTE</code>.</td>
+<td>Créer des ponts, des VLAN et des paires veth, ajouter des routes</td>
+</tr>
+<tr>
+<td><strong>Socket <code>AF_PACKET</code></strong></td>
+<td>Un socket brut qui envoie et reçoit des trames entières.</td>
+<td>Outils de capture et protocoles de couche 2 personnalisés</td>
+</tr>
+<tr>
+<td><strong>sysfs et procfs</strong></td>
+<td>Fichiers sous <code>/sys/class/net</code> et <code>/proc/sys/net</code>.</td>
+<td>Lire l'état d'un lien, lire et régler des interrupteurs comme <code>ip_forward</code></td>
+</tr>
+<tr>
+<td><strong>ioctl</strong></td>
+<td>L'ancienne façon de poser une question à un appareil, un appel à la fois.</td>
+<td>Anciens outils. Préférez netlink pour du nouveau code.</td>
+</tr>
+</tbody>
+</table>
+<p>On peut atteindre netlink de trois façons, de la plus facile à la plus difficile :</p>
+<table>
+<thead>
+<tr>
+<th>Façon</th>
+<th>Bien pour</th>
+<th>Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lancer <code>ip -j ...</code> et lire le JSON</td>
+<td>Scripts et petits outils</td>
+<td>Demande le programme <code>ip</code>. N'analysez jamais le texte simple, il change selon les versions.</td>
+</tr>
+<tr>
+<td>Une bibliothèque comme <code>pyroute2</code> (Python), <code>libmnl</code> ou <code>libnl</code> (C), ou un paquet netlink pour Go</td>
+<td>Services de longue durée</td>
+<td>La bibliothèque construit les messages et lit les réponses.</td>
+</tr>
+<tr>
+<td>Messages netlink bruts</td>
+<td>Apprentissage, très petits programmes</td>
+<td>Chaque octet est construit et lu à la main.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez la dernière version</p>
+<p>Les noms et les versions des bibliothèques changent. Consultez la <a href="https://docs.pyroute2.org/">documentation de pyroute2</a> et la <a href="https://www.netfilter.org/projects/libmnl/">page du projet libmnl</a> avant de choisir.</p>
+</div>
+<h3 id="ou-cela-apparait-dans-un-os-de-routeur-les-conteneurs-et-le-cloud">Où cela apparaît dans un OS de routeur, les conteneurs et le cloud</h3>
+<p>Les éléments de ces notes sont les briques de systèmes plus grands :</p>
+<table>
+<thead>
+<tr>
+<th>Système</th>
+<th>Ce qu'il construit à partir des couches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Un OS de routeur comme OpenWrt</strong></td>
+<td>Un démon lit les réglages dans <code>/etc/config/network</code> (UCI), utilise netlink pour régler liens, adresses et routes, et active <code>ip_forward</code>. D'autres programmes lui demandent l'état via <code>ubus</code>. Les règles du pare-feu font le travail des couches 3 et 4.</td>
+</tr>
+<tr>
+<td><strong>Réseau pont de Docker</strong></td>
+<td>Pour chaque conteneur, Docker crée un espace de noms réseau et une paire veth. Un bout va dans le conteneur et l'autre se branche sur le pont <code>docker0</code>. Des règles NAT laissent le conteneur joindre internet.</td>
+</tr>
+<tr>
+<td><strong>Kubernetes</strong></td>
+<td>Chaque pod reçoit son propre espace de noms réseau. Un plugin CNI (un programme que le runtime de conteneurs appelle) crée la paire veth, donne au pod une adresse IP et ajoute les routes. <code>kube-proxy</code> écrit les règles qui envoient le trafic d'un Service vers les pods. Certains plugins, comme Cilium, utilisent eBPF à la place des règles de pare-feu.</td>
+</tr>
+<tr>
+<td><strong>Réseaux virtuels cloud (VPC)</strong></td>
+<td>Le fournisseur enveloppe les paquets dans un autre paquet et les envoie entre les hôtes (un tunnel, comme l'idée de VXLAN dans ces notes). L'instance voit toujours une interface Ethernet normale et une table de routes.</td>
+</tr>
+<tr>
+<td><strong>Répartiteurs de charge</strong></td>
+<td>Un répartiteur de couche 4 ne regarde que les adresses IP et les ports, donc il est rapide. Un répartiteur de couche 7 lit la requête HTTP, donc il peut router selon le chemin ou un en-tête.</td>
+</tr>
+</tbody>
+</table>
+<p>Quand vous concevez avec ces éléments, gardez ces points en tête :</p>
+<ul>
+<li><strong>Utilisez la couche la plus basse qui fait le travail.</strong> Une règle de couche 4 coûte moins qu'un proxy de couche 7.</li>
+<li><strong>Planifiez le MTU.</strong> Chaque tunnel rend le paquet interne plus petit. Réglez le MTU exprès.</li>
+<li><strong>Prenez en charge IPv6 dès le début.</strong> Ne stockez pas les adresses dans un champ qui ne tient que sur 4 octets.</li>
+<li><strong>Ne mettez pas les noms en dur.</strong> <code>eth0</code> peut être <code>enp3s0</code> ou <code>lan1</code> sur une autre carte. Trouvez l'interface par son adresse MAC, son <code>ifindex</code> ou son rôle dans la configuration.</li>
+<li><strong>Prévoyez l'échelle.</strong> Les grandes tables ont des limites : la table des voisins (<code>net.ipv4.neigh.default.gc_thresh3</code>) et la table de suivi des connexions (<code>net.netfilter.nf_conntrack_max</code>).</li>
+<li><strong>Limitez les droits.</strong> Changer le réseau demande la capacité <code>CAP_NET_ADMIN</code>. Donnez-la au seul processus qui en a besoin, pas à tous.</li>
+</ul>
+<h2 id="exemple-construire-un-reseau-de-trois-hotes-et-trouver-une-couche-cassee">Exemple : construire un réseau de trois hôtes et trouver une couche cassée</h2>
+<p>Le labo construit <code>client</code>, <code>router</code> et <code>server</code> comme espaces de noms réseau sur une seule machine. Un espace de noms est une copie isolée de la pile réseau. Une paire <code>veth</code> est un câble virtuel à deux bouts. Rien ici ne touche au vrai réseau. Tapez chaque bloc dans un terminal. Il faut <code>sudo</code> et la commande <code>ip</code>. Installez <code>tcpdump</code> s'il manque.</p>
+<div class="highlight"><pre><span></span><code>client 10.0.1.2 &lt;--veth--&gt; 10.0.1.1 router 10.0.2.1 &lt;--veth--&gt; 10.0.2.2 server
+</code></pre></div>
+<h3 id="1-creer-les-hotes-et-les-cables">1. Créer les hôtes et les câbles</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>add<span class="w"> </span>server
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>vc<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>rc<span class="w">     </span><span class="c1"># cable between client and router</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span>add<span class="w"> </span>rs<span class="w"> </span><span class="nb">type</span><span class="w"> </span>veth<span class="w"> </span>peer<span class="w"> </span>name<span class="w"> </span>vs<span class="w">     </span><span class="c1"># cable between router and server</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vc<span class="w"> </span>netns<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rc<span class="w"> </span>netns<span class="w"> </span>router
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rs<span class="w"> </span>netns<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vs<span class="w"> </span>netns<span class="w"> </span>server
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.1.2/24<span class="w"> </span>dev<span class="w"> </span>vc
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.1.1/24<span class="w"> </span>dev<span class="w"> </span>rc
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.2.1/24<span class="w"> </span>dev<span class="w"> </span>rs
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">10</span>.0.2.2/24<span class="w"> </span>dev<span class="w"> </span>vs
+<span class="k">for</span><span class="w"> </span>ns<span class="w"> </span><span class="k">in</span><span class="w"> </span>client<span class="w"> </span>router<span class="w"> </span>server<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span><span class="nv">$ns</span><span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>lo<span class="w"> </span>up<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vc<span class="w"> </span>up<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rc<span class="w"> </span>up
+sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>router<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>rs<span class="w"> </span>up<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>vs<span class="w"> </span>up
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip netns add</code> crée une pile réseau vide avec ses propres interfaces, routes et pare-feu.</li>
+<li><code>ip link add ... type veth peer name ...</code> crée un câble virtuel à deux bouts.</li>
+<li><code>ip link set ... netns ...</code> déplace un bout de câble dans un espace de noms.</li>
+<li><code>ip -n NAME addr add</code> donne une adresse à une interface dans un espace de noms.</li>
+<li><code>ip -n NAME link set ... up</code> active l'interface.</li>
+</ul>
+</div>
+<h3 id="2-tester-les-couches-2-et-3-sur-un-cable">2. Tester les couches 2 et 3 sur un câble</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">10</span>.0.1.1
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 10.0.1.1 (10.0.1.1) 56(84) bytes of data.
+64 bytes from 10.0.1.1: icmp_seq=1 ttl=64 time=0.060 ms
+64 bytes from 10.0.1.1: icmp_seq=2 ttl=64 time=0.040 ms
+
+2 packets transmitted, 2 received, 0% packet loss
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>ip netns exec client</code> lance la commande qui suit dans l'espace de noms <code>client</code>.</li>
+<li><code>ping -c 2</code> envoie deux requêtes echo puis s'arrête.</li>
+</ul>
+</div>
+<p>Le client joint le routeur, donc L1, L2 et L3 fonctionnent sur ce câble. Les temps diffèrent sur chaque machine.</p>
+<h3 id="3-trouver-la-route-manquante">3. Trouver la route manquante</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>ping: connect: Network is unreachable
+</code></pre></div>
+<p><code>Network is unreachable</code> est un message de couche 3 : le client n'a pas de route vers <code>10.0.2.0/24</code>. Ajoutez une route par défaut via le routeur :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>client<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.0.1.1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>route<span class="w"> </span>get<span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.0.2.2 via 10.0.1.1 dev vc src 10.0.1.2 uid 0
+    cache
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ip route add default via 10.0.1.1</code> envoie au routeur tout ce qui n'a pas de meilleure route.</li>
+<li><code>ip route get 10.0.2.2</code> montre la route, l'interface et l'adresse source que le noyau utiliserait. Les parties <code>uid</code> et <code>cache</code> dépendent de la version du noyau.</li>
+</ul>
+</div>
+<h3 id="4-trouver-la-transmission-manquante">4. Trouver la transmission manquante</h3>
+<p>Ajoutez la route de retour sur le serveur, puis refaites un ping :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>-n<span class="w"> </span>server<span class="w"> </span>route<span class="w"> </span>add<span class="w"> </span>default<span class="w"> </span>via<span class="w"> </span><span class="m">10</span>.0.2.1
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 10.0.2.2 (10.0.2.2) 56(84) bytes of data.
+
+2 packets transmitted, 0 received, 100% packet loss
+</code></pre></div>
+<p>Maintenant la route existe, mais les paquets disparaissent encore. Le routeur ne transmet pas encore entre ses deux interfaces. Vérifiez et corrigez :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>net.ipv4.ip_forward
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span class="o">=</span><span class="m">1</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">10</span>.0.2.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>net.ipv4.ip_forward = 0
+net.ipv4.ip_forward = 1
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=63 time=0.080 ms
+64 bytes from 10.0.2.2: icmp_seq=2 ttl=63 time=0.060 ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>sysctl net.ipv4.ip_forward</code> lit l'interrupteur de transmission de l'espace de noms du routeur. Un nouvel espace de noms démarre en général à 0.</li>
+<li><code>sysctl -w ...=1</code> active la transmission, pour cet espace de noms et jusqu'à sa suppression.</li>
+<li>La réponse <code>ttl=63</code> montre que le paquet a traversé un routeur : le TTL est parti de 64 et le routeur l'a baissé de 1.</li>
+</ul>
+</div>
+<h3 id="5-voir-les-adresses-mac-changer-au-routeur">5. Voir les adresses MAC changer au routeur</h3>
+<p>Capturez des deux côtés du routeur pendant que le client fait un ping. Ouvrez un second terminal pour la capture, ou lancez le ping en arrière-plan :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">10</span>.0.2.2<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="p">&amp;</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>rc<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp
+sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>rs<span class="w"> </span>-e<span class="w"> </span>-nn<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>icmp
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>aa:aa:aa:aa:aa:01 &gt; bb:bb:bb:bb:bb:01, ethertype IPv4 (0x0800), length 98: 10.0.1.2 &gt; 10.0.2.2: ICMP echo request
+cc:cc:cc:cc:cc:01 &gt; dd:dd:dd:dd:dd:01, ethertype IPv4 (0x0800), length 98: 10.0.1.2 &gt; 10.0.2.2: ICMP echo request
+</code></pre></div>
+<p>Les adresses MAC sont différentes sur les deux câbles, mais les adresses IP sont les mêmes. Les valeurs MAC diffèrent de ces exemples. La première capture utilise l'interface <code>rc</code> du routeur, et la seconde <code>rs</code>. Les captures peuvent demander que le ping tourne encore, donc refaites le ping si <code>tcpdump</code> attend.</p>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ping ... &amp;</code> tourne en arrière-plan pour que la commande suivante puisse démarrer.</li>
+<li><code>tcpdump -i rc</code> écoute sur l'interface <code>rc</code> dans l'espace de noms du routeur.</li>
+<li><code>-e</code> affiche les adresses MAC, <code>-nn</code> affiche des nombres au lieu de noms, <code>-c 2</code> s'arrête après deux paquets, et <code>icmp</code> ne garde que les paquets de ping.</li>
+</ul>
+</div>
+<h3 id="6-verifier-que-ca-marche">6. Vérifier que ça marche</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>client<span class="w"> </span>ip<span class="w"> </span>neigh
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>10.0.1.1 dev vc lladdr bb:bb:bb:bb:bb:01 REACHABLE
+</code></pre></div>
+<p>Le client ne connaît que la MAC de sa passerelle. Il n'apprend jamais la MAC du serveur, car un routeur se trouve entre eux.</p>
+<h3 id="7-le-faire-depuis-du-code">7. Le faire depuis du code</h3>
+<p>Les étapes 2 à 6 utilisaient des commandes. Un OS de routeur ou un agent cloud fait les mêmes vérifications depuis du code. Ce court programme Python n'utilise que la bibliothèque standard. Il lance <code>ip -j</code>, qui affiche du JSON, donc le programme n'analyse jamais de texte. Enregistrez-le sous <code>layers.py</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python3</span>
+<span class="c1"># layers.py - check the three-host lab from code.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">subprocess</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ip</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run 'ip -j ...' and return the JSON as Python data."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"ip"</span><span class="p">,</span> <span class="s2">"-j"</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">check</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">stdout</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">out</span><span class="p">)</span> <span class="k">if</span> <span class="n">out</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">in_ns</span><span class="p">(</span><span class="n">ns</span><span class="p">,</span> <span class="o">*</span><span class="n">cmd</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run a command inside a namespace. Return (exit code, text)."""</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="s2">"ip"</span><span class="p">,</span> <span class="s2">"netns"</span><span class="p">,</span> <span class="s2">"exec"</span><span class="p">,</span> <span class="n">ns</span><span class="p">,</span> <span class="o">*</span><span class="n">cmd</span><span class="p">],</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">returncode</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">stdout</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="c1"># Layers 1 and 2: is every interface up, and what is its MAC address?</span>
+<span class="k">for</span> <span class="n">ns</span><span class="p">,</span> <span class="n">dev</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"client"</span><span class="p">,</span> <span class="s2">"vc"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"rc"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"rs"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"server"</span><span class="p">,</span> <span class="s2">"vs"</span><span class="p">)]:</span>
+    <span class="n">link</span> <span class="o">=</span> <span class="n">ip</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="n">ns</span><span class="p">,</span> <span class="s2">"link"</span><span class="p">,</span> <span class="s2">"show"</span><span class="p">,</span> <span class="s2">"dev"</span><span class="p">,</span> <span class="n">dev</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">state</span> <span class="o">=</span> <span class="s2">"UP"</span> <span class="k">if</span> <span class="s2">"LOWER_UP"</span> <span class="ow">in</span> <span class="n">link</span><span class="p">[</span><span class="s2">"flags"</span><span class="p">]</span> <span class="k">else</span> <span class="s2">"NO-CARRIER"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"L1/L2 </span><span class="si">{</span><span class="n">ns</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">dev</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">state</span><span class="si">}</span><span class="s2"> mac=</span><span class="si">{</span><span class="n">link</span><span class="p">[</span><span class="s1">'address'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Layer 3: which route would the client use for the server?</span>
+<span class="n">route</span> <span class="o">=</span> <span class="n">ip</span><span class="p">(</span><span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"client"</span><span class="p">,</span> <span class="s2">"route"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"10.0.2.2"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"L3 client route: next hop"</span><span class="p">,</span> <span class="n">route</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"gateway"</span><span class="p">,</span> <span class="s2">"none (direct)"</span><span class="p">),</span> <span class="s2">"on"</span><span class="p">,</span> <span class="n">route</span><span class="p">[</span><span class="s2">"dev"</span><span class="p">])</span>
+
+<span class="c1"># Layer 3: does the router forward packets?</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">fwd</span> <span class="o">=</span> <span class="n">in_ns</span><span class="p">(</span><span class="s2">"router"</span><span class="p">,</span> <span class="s2">"cat"</span><span class="p">,</span> <span class="s2">"/proc/sys/net/ipv4/ip_forward"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"L3 router forwarding:"</span><span class="p">,</span> <span class="s2">"on"</span> <span class="k">if</span> <span class="n">fwd</span> <span class="o">==</span> <span class="s2">"1"</span> <span class="k">else</span> <span class="s2">"OFF"</span><span class="p">)</span>
+
+<span class="c1"># End to end: ping from the client to the server</span>
+<span class="n">code</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">in_ns</span><span class="p">(</span><span class="s2">"client"</span><span class="p">,</span> <span class="s2">"ping"</span><span class="p">,</span> <span class="s2">"-c"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"-W"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">,</span> <span class="s2">"10.0.2.2"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ping client -&gt; server:"</span><span class="p">,</span> <span class="s2">"OK"</span> <span class="k">if</span> <span class="n">code</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"FAILED"</span><span class="p">)</span>
+</code></pre></div>
+<p>Lancez-le tant que le labo des étapes 1 à 4 existe encore :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>python3<span class="w"> </span>layers.py
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>L1/L2 client:vc UP mac=aa:aa:aa:aa:aa:01
+L1/L2 router:rc UP mac=bb:bb:bb:bb:bb:01
+L1/L2 router:rs UP mac=cc:cc:cc:cc:cc:01
+L1/L2 server:vs UP mac=dd:dd:dd:dd:dd:01
+L3 client route: next hop 10.0.1.1 on vc
+L3 router forwarding: on
+Ping client -&gt; server: OK
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li><code>ip(...)</code> lance <code>ip -j</code> et transforme la réponse JSON en listes et dictionnaires Python. <code>-n NAME</code> fait travailler <code>ip</code> dans cet espace de noms.</li>
+<li><code>in_ns(...)</code> lance une commande dans un espace de noms avec <code>ip netns exec</code>. Il renvoie le code de sortie, donc le programme peut distinguer succès et échec.</li>
+<li>La boucle lit chaque interface. <code>LOWER_UP</code> dans les drapeaux veut dire que le lien a un signal, et <code>address</code> est la MAC.</li>
+<li><code>route get</code> demande au noyau quelle route il utiliserait. Le champ <code>gateway</code> est le saut suivant.</li>
+<li>Le programme lit <code>/proc/sys/net/ipv4/ip_forward</code> dans l'espace de noms du routeur. C'est le même interrupteur qu'à l'étape 4.</li>
+<li>Les adresses MAC diffèrent. Le programme demande root, car <code>ip netns exec</code> le demande.</li>
+</ul>
+</div>
+<p>Maintenant cassez le labo et relancez le programme :</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>router<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.ipv4.ip_forward<span class="o">=</span><span class="m">0</span>
+sudo<span class="w"> </span>python3<span class="w"> </span>layers.py
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>net.ipv4.ip_forward = 0
+...
+L3 router forwarding: OFF
+Ping client -&gt; server: FAILED
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>sysctl -w net.ipv4.ip_forward=0</code> désactive la transmission dans l'espace de noms du routeur.</li>
+<li>Le programme signale maintenant <code>OFF</code> et un ping échoué. Les couches sous la couche 3 montrent encore <code>UP</code>, donc le problème est à la couche 3. C'est la même règle pratique que plus haut, maintenant dans le code.</li>
+</ul>
+</div>
+<p>Pour un service de longue durée, utilisez une bibliothèque netlink comme <code>pyroute2</code> au lieu de lancer <code>ip</code> à chaque appel. Une bibliothèque garde un socket netlink ouvert et peut attendre des événements, comme « l'interface est tombée », sans interroger en boucle.</p>
+<h3 id="8-nettoyer">8. Nettoyer</h3>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>client<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>router<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>ip<span class="w"> </span>netns<span class="w"> </span>del<span class="w"> </span>server
+ip<span class="w"> </span>netns<span class="w"> </span>list
+</code></pre></div>
+<p>Supprimer les espaces de noms supprime aussi les câbles veth. La dernière commande n'affiche rien.</p>
+<h3 id="habitudes-a-garder">Habitudes à garder</h3>
+<p>Changez une chose à la fois. Lisez d'abord le message d'erreur, car chaque message pointe vers une couche. Préférez <code>ip</code> aux anciens <code>ifconfig</code>, <code>route</code>, <code>arp</code> et <code>netstat</code>. Utilisez <code>ip -j</code> pour avoir du JSON dans les scripts, et n'analysez pas la sortie texte.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Commencer par l'application.</strong> On perd du temps à lire des journaux alors que le câble est débranché. Commencez à la couche 1, ou coupez la pile en deux avec un ping vers une adresse IP.</li>
+<li><strong>Changer plusieurs choses à la fois.</strong> On ne sait plus quel changement a réparé ou cassé. Changez une chose et notez la sortie avant et après.</li>
+<li><strong>Confondre « refused » et « timed out ».</strong> Refused veut dire que l'hôte a répondu et que rien n'écoute. Timed out veut dire que les paquets sont perdus, donc vérifiez les pare-feu et les routes.</li>
+<li><strong>Oublier le MTU des tunnels et des VLAN.</strong> Les petits pings passent et les gros transferts se bloquent. Testez avec <code>ping -M do -s SIZE</code>.</li>
+<li><strong>Lier un serveur à <code>127.0.0.1</code> et se demander pourquoi les autres ne peuvent pas se connecter.</strong> Vérifiez avec <code>ss -tlpn</code>.</li>
+<li><strong>Utiliser les anciens outils.</strong> <code>ifconfig</code>, <code>route</code>, <code>arp</code> et <code>netstat</code> sont obsolètes. Utilisez <code>ip</code>, <code>bridge</code> et <code>ss</code>.</li>
+<li><strong>Accuser le réseau trop tôt.</strong> Montrez un <code>tcpdump</code> avec des réponses correctes avant de dire « ce n'est pas le réseau ».</li>
+<li><strong>Mettre en dur les noms d'interface dans le code.</strong> <code>eth0</code> n'est pas le même sur chaque carte ou distribution. Cherchez l'interface par adresse MAC, <code>ifindex</code> ou son rôle dans la configuration.</li>
+<li><strong>Analyser la sortie texte de <code>ip</code>.</strong> Le format change selon les versions et casse le programme. Utilisez <code>ip -j</code> ou une bibliothèque netlink.</li>
+<li><strong>Ignorer les erreurs et les courses.</strong> Une interface peut disparaître entre « lister » et « changer », et une interface peut ne pas exister encore au démarrage du programme. Vérifiez chaque code de retour, et attendez les événements netlink, pas un <code>sleep</code> fixe.</li>
+<li><strong>Ne prendre en charge qu'IPv4.</strong> Les réseaux cloud et mobiles utilisent IPv6 de plus en plus chaque année. Testez les deux.</li>
+</ul>
+<h2 id="schemas">Schémas</h2>
+<h3 id="encapsulation-chaque-couche-ajoute-un-en-tete">Encapsulation : chaque couche ajoute un en-tête</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_app["Application&lt;br/&gt;données"] --&gt; n_l4["L4 ajoute&lt;br/&gt;l'en-tête TCP"]
+    n_l4 --&gt; n_l3["L3 ajoute&lt;br/&gt;l'en-tête IP"]
+    n_l3 --&gt; n_l2["L2 ajoute&lt;br/&gt;en-tête Ethernet + FCS"]
+    n_l2 --&gt; n_l1["L1 envoie&lt;br/&gt;des bits sur le fil"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Application.</strong> Le programme écrit les données dans un socket.</li>
+<li><strong>L4.</strong> TCP ajoute les ports source et destination.</li>
+<li><strong>L3.</strong> IP ajoute les adresses source et destination. La table de routage choisit le saut suivant.</li>
+<li><strong>L2.</strong> Le noyau trouve l'adresse MAC du saut suivant et ajoute l'en-tête Ethernet et la somme de contrôle.</li>
+<li><strong>L1.</strong> La carte transforme la trame en signaux. Le récepteur retire les en-têtes dans l'ordre inverse.</li>
+</ol>
+</details>
+<h3 id="arp-de-lip-du-saut-suivant-a-la-mac">ARP : de l'IP du saut suivant à la MAC</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_a as Hôte A 192.168.1.10
+    participant p_lan as Réseau local
+    participant p_b as Hôte B 192.168.1.20
+    p_a-&gt;&gt;p_lan: Requête ARP vers ff:ff:ff:ff:ff:ff, qui a 192.168.1.20 ?
+    p_lan-&gt;&gt;p_b: livrée à chaque carte du segment
+    p_b--&gt;&gt;p_a: Réponse ARP, 192.168.1.20 est à 08:00:27:be:4a:6b
+    Note over p_a: l'entrée de voisin devient REACHABLE
+    p_a-&gt;&gt;p_b: Paquet IP dans une trame adressée à cette MAC</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Requête.</strong> L'hôte A n'a pas de MAC pour le saut suivant, donc il diffuse une question à tout le segment. Les routeurs ne la transmettent pas.</li>
+<li><strong>Livraison.</strong> Chaque carte du segment reçoit la requête. Seul le propriétaire de l'adresse répond.</li>
+<li><strong>Réponse.</strong> L'hôte B répond directement à l'hôte A avec son adresse MAC.</li>
+<li><strong>Cache.</strong> L'hôte A garde la réponse. L'entrée est <code>REACHABLE</code>, puis plus tard <code>STALE</code>.</li>
+<li><strong>Envoi.</strong> Le paquet en attente part dans une trame vers cette MAC. Si personne ne répond, l'entrée est <code>FAILED</code> et ping dit « Destination Host Unreachable ».</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Les couches sont une carte. Chaque outil et chaque message d'erreur appartient à une couche.</li>
+<li>L'encapsulation ajoute un en-tête en descendant et le retire en remontant.</li>
+<li>L2 utilise des adresses MAC sur un segment. L3 utilise des adresses IP à travers les routeurs. L4 utilise des ports pour les applications.</li>
+<li>À chaque routeur, les adresses MAC changent, mais les adresses IP restent les mêmes.</li>
+<li>« Network is unreachable » est un problème de route. « Connection refused » veut dire que rien n'écoute. « Timed out » veut dire que les paquets sont perdus.</li>
+<li>Les tunnels et les étiquettes VLAN rendent les paquets plus grands, donc vérifiez le MTU.</li>
+<li>Les espaces de noms réseau et les paires veth donnent un labo sûr sur n'importe quelle machine Linux.</li>
+<li>Les programmes contrôlent les couches par les sockets, netlink, sysfs et sysctl. Utilisez <code>ip -j</code> ou une bibliothèque netlink, pas l'analyse de texte.</li>
+<li>Les OS de routeur, Docker, Kubernetes et les réseaux cloud sont construits avec les mêmes éléments : espaces de noms, paires veth, ponts, routes et règles de pare-feu.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc791">https://www.rfc-editor.org/rfc/rfc791</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8200">https://www.rfc-editor.org/rfc/rfc8200</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4291">https://www.rfc-editor.org/rfc/rfc4291</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc826">https://www.rfc-editor.org/rfc/rfc826</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4861">https://www.rfc-editor.org/rfc/rfc4861</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc792">https://www.rfc-editor.org/rfc/rfc792</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9293">https://www.rfc-editor.org/rfc/rfc9293</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc768">https://www.rfc-editor.org/rfc/rfc768</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9000">https://www.rfc-editor.org/rfc/rfc9000</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7348">https://www.rfc-editor.org/rfc/rfc7348</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1918">https://www.rfc-editor.org/rfc/rfc1918</a></li>
+<li><a href="https://1.ieee802.org/">https://1.ieee802.org/</a></li>
+<li><a href="https://docs.kernel.org/networking/bridge.html">https://docs.kernel.org/networking/bridge.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip.8.html">https://man7.org/linux/man-pages/man8/ip.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip-route.8.html">https://man7.org/linux/man-pages/man8/ip-route.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ip-neighbour.8.html">https://man7.org/linux/man-pages/man8/ip-neighbour.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/bridge.8.html">https://man7.org/linux/man-pages/man8/bridge.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ss.8.html">https://man7.org/linux/man-pages/man8/ss.8.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man8/ethtool.8.html">https://man7.org/linux/man-pages/man8/ethtool.8.html</a></li>
+<li><a href="https://www.tcpdump.org/manpages/tcpdump.1.html">https://www.tcpdump.org/manpages/tcpdump.1.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/network_namespaces.7.html">https://man7.org/linux/man-pages/man7/network_namespaces.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man4/veth.4.html">https://man7.org/linux/man-pages/man4/veth.4.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/netlink.7.html">https://man7.org/linux/man-pages/man7/netlink.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/rtnetlink.7.html">https://man7.org/linux/man-pages/man7/rtnetlink.7.html</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/namespaces.7.html">https://man7.org/linux/man-pages/man7/namespaces.7.html</a></li>
+<li><a href="https://docs.kernel.org/userspace-api/netlink/intro.html">https://docs.kernel.org/userspace-api/netlink/intro.html</a></li>
+<li><a href="https://docs.pyroute2.org/">https://docs.pyroute2.org/</a></li>
+<li><a href="https://www.netfilter.org/projects/libmnl/">https://www.netfilter.org/projects/libmnl/</a></li>
+<li><a href="https://docs.kernel.org/networking/ip-sysctl.html">https://docs.kernel.org/networking/ip-sysctl.html</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/">https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/services-networking/">https://kubernetes.io/docs/concepts/services-networking/</a></li>
+<li><a href="https://docs.docker.com/engine/network/drivers/bridge/">https://docs.docker.com/engine/network/drivers/bridge/</a></li>
+<li><a href="https://docs.cilium.io/en/stable/overview/intro/">https://docs.cilium.io/en/stable/overview/intro/</a></li>
+<li><a href="https://openwrt.org/docs/techref/ubus">https://openwrt.org/docs/techref/ubus</a></li>
+<li><a href="https://openwrt.org/docs/guide-user/base-system/uci">https://openwrt.org/docs/guide-user/base-system/uci</a></li>
+<li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html">https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1284 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>03 - اللقطات والشبكة ومراقب QEMU - وثائقي</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#03-qemu" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../../../index.html" title="وثائقي" class="md-header__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            وثائقي
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              03 - اللقطات والشبكة ومراقب QEMU
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="وثائقي" class="md-nav__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    وثائقي
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    أدوات المطورين
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    أدوات المطورين
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    صيغ البيانات والملفات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    صيغ البيانات والملفات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عمليات التطوير
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    عمليات التطوير
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الشبكات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الشبكات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الذكاء الاصطناعي
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الذكاء الاصطناعي
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الفهرس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        طبقات التراكب واللقطات
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خيارات الشبكة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        شبكة المستخدم الافتراضية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أوامر مفيدة في المراقب
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qemu-img" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        اللقطات مع qemu-img
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مثال: آلة يمكن إعادة ضبطها، مع SSH
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مثال: آلة يمكن إعادة ضبطها، مع SSH">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. أنشئ طبقة تراكب
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. شغّلها مع تحويل SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. استخدم المراقب
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. احذف التغييرات
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أخطاء شائعة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المخططات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المخططات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        طبقة تراكب فوق قرص أساسي
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH عبر المنفذ المحوَّل
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الخلاصة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="03-qemu">03 - اللقطات والشبكة ومراقب QEMU</h1>
+<p>يغطي هذا المقال ثلاث أدوات للآلة الافتراضية العاملة: طبقات التراكب (overlays) واللقطات (snapshots) للتراجع عن التغييرات، وتحويل المنافذ (port forwarding) للاتصال بالضيف، ومراقب QEMU (monitor) للتحكم بالآلة.</p>
+<h3 id="_1">طبقات التراكب واللقطات</h3>
+<table>
+<thead>
+<tr>
+<th>الأداة</th>
+<th>ماذا تفعل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>طبقة التراكب (Overlay) أو الملف الأساسي (backing file)</strong></td>
+<td>صورة جديدة تخزّن التغييرات فقط. لا تتغير الصورة الأساسية. احذف طبقة التراكب للتراجع عن كل التغييرات.</td>
+</tr>
+<tr>
+<td><strong>لقطة داخلية (Internal snapshot)</strong></td>
+<td>حالة محفوظة داخل ملف <code>qcow2</code>. يمكنك استعادتها لاحقاً.</td>
+</tr>
+<tr>
+<td><strong>الخيار <code>-snapshot</code></strong></td>
+<td>يحفظ كل الكتابات على القرص في ملف مؤقت ويحذفها عند خروج الآلة.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">خيارات الشبكة</h3>
+<table>
+<thead>
+<tr>
+<th>الوضع</th>
+<th>متى تستخدمه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>المستخدم (<code>-nic user</code>)</strong></td>
+<td>تحتاج إلى الإنترنت في الضيف بلا إعداد. لا يستطيع المضيف الاتصال بالضيف إلا إذا حوّلت منفذاً.</td>
+</tr>
+<tr>
+<td><strong>تحويل المنفذ (<code>hostfwd</code>)</strong></td>
+<td>تحتاج إلى الاتصال من المضيف بمنفذ واحد في الضيف، مثل SSH.</td>
+</tr>
+<tr>
+<td><strong>الجسر أو tap</strong></td>
+<td>يحتاج الضيف إلى عنوان IP خاص به على الشبكة. يحتاج إلى إعداد في المضيف وصلاحيات المسؤول.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">شبكة المستخدم الافتراضية</h3>
+<p>مع <code>-nic user</code> يشغّل QEMU موجّهاً افتراضياً صغيراً وخادم DHCP للضيف. هذه هي العناوين الافتراضية:</p>
+<table>
+<thead>
+<tr>
+<th>العنوان</th>
+<th>الدور</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.2.0/24</code></td>
+<td>شبكة الضيف.</td>
+</tr>
+<tr>
+<td><code>10.0.2.2</code></td>
+<td>البوابة (gateway). وهو أيضاً المضيف: يصل الضيف إلى الخدمات على جهازك بهذا العنوان.</td>
+</tr>
+<tr>
+<td><code>10.0.2.3</code></td>
+<td>خادم DNS.</td>
+</tr>
+<tr>
+<td><code>10.0.2.15</code></td>
+<td>أول عنوان يُعطى للضيف.</td>
+</tr>
+</tbody>
+</table>
+<p>يستطيع الضيف بدء اتصالات إلى الخارج، مثل جهاز خلف موجّه منزلي (NAT). لا يستطيع الخارج بدء اتصالات إلى الضيف، إلا إذا أضفت <code>hostfwd</code>.</p>
+<h3 id="_4">أوامر مفيدة في المراقب</h3>
+<table>
+<thead>
+<tr>
+<th>الأمر</th>
+<th>ماذا يفعل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>info status</code></td>
+<td>يعرض هل الآلة تعمل أم متوقفة مؤقتاً.</td>
+</tr>
+<tr>
+<td><code>info network</code></td>
+<td>يعرض أجهزة الشبكة والواجهات الخلفية (back ends).</td>
+</tr>
+<tr>
+<td><code>info block</code></td>
+<td>يعرض الأقراص.</td>
+</tr>
+<tr>
+<td><code>stop</code> و <code>cont</code></td>
+<td>يوقف الآلة مؤقتاً ويستأنفها.</td>
+</tr>
+<tr>
+<td><code>system_powerdown</code></td>
+<td>يرسل إشارة زر الطاقة. يُطفئ الضيف نفسه بشكل سليم.</td>
+</tr>
+<tr>
+<td><code>system_reset</code></td>
+<td>يعيد ضبط الآلة، مثل زر إعادة التشغيل.</td>
+</tr>
+<tr>
+<td><code>savevm NAME</code> و <code>loadvm NAME</code> و <code>delvm NAME</code></td>
+<td>يحفظ لقطة ويستعيدها ويحذفها.</td>
+</tr>
+<tr>
+<td><code>quit</code></td>
+<td>يوقف QEMU فوراً.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="qemu-img">اللقطات مع qemu-img</h3>
+<p>يمكنك أيضاً إدارة اللقطات الداخلية عندما تكون الآلة متوقفة:</p>
+<div class="highlight"><pre><span></span><code>qemu-img<span class="w"> </span>snapshot<span class="w"> </span>-c<span class="w"> </span>before-update<span class="w"> </span>disk.qcow2
+qemu-img<span class="w"> </span>snapshot<span class="w"> </span>-l<span class="w"> </span>disk.qcow2
+qemu-img<span class="w"> </span>snapshot<span class="w"> </span>-a<span class="w"> </span>before-update<span class="w"> </span>disk.qcow2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>qemu-img snapshot -c before-update disk.qcow2</code> ينشئ لقطة باسم <code>before-update</code>.</li>
+<li><code>-l</code> يعرض اللقطات الموجودة في الملف.</li>
+<li><code>-a before-update</code> يطبّق اللقطة، أي يعود القرص إلى تلك الحالة.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">لقطة أم طبقة تراكب؟</p>
+<p>استخدم طبقة التراكب عندما تريد تشغيلات اختبار كثيرة منفصلة من أساس نظيف واحد. استخدم اللقطة عندما تريد الذهاب والعودة داخل قرص واحد.</p>
+</div>
+<h2 id="ssh">مثال: آلة يمكن إعادة ضبطها، مع SSH</h2>
+<h3 id="1">1. أنشئ طبقة تراكب</h3>
+<div class="highlight"><pre><span></span><code>qemu-img<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>qcow2<span class="w"> </span>-b<span class="w"> </span>disk.qcow2<span class="w"> </span>-F<span class="w"> </span>qcow2<span class="w"> </span>test.qcow2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>-b disk.qcow2</code> يحدد الملف الأساسي. هذا هو القرص الأساسي، ويُقرأ فقط.</li>
+<li><code>-F qcow2</code> يحدد صيغة الملف الأساسي.</li>
+<li><code>test.qcow2</code> هي طبقة التراكب الجديدة. تخزّن كل التغييرات.</li>
+</ul>
+</div>
+<h3 id="2-ssh">2. شغّلها مع تحويل SSH</h3>
+<p>استخدم المسرّع الخاص بمضيفك: <code>kvm</code> أو <code>hvf</code> أو <code>whpx</code>. يستخدم المثال <code>kvm</code>.</p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-accel<span class="w"> </span>kvm<span class="w"> </span>-cpu<span class="w"> </span>host<span class="w"> </span>-smp<span class="w"> </span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>4G<span class="w"> </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>test.qcow2,if<span class="o">=</span>virtio<span class="w"> </span>-nic<span class="w"> </span>user,hostfwd<span class="o">=</span>tcp:127.0.0.1:2222-:22<span class="w"> </span>-display<span class="w"> </span>none<span class="w"> </span>-serial<span class="w"> </span>mon:stdio
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>-drive file=test.qcow2,...</code> يقلع من طبقة التراكب، فلا يتغير القرص الأساسي.</li>
+<li><code>-nic user,hostfwd=tcp:127.0.0.1:2222-:22</code> يرسل المنفذ <code>2222</code> على جهازك أنت فقط إلى منفذ الضيف <code>22</code> (SSH).</li>
+<li><code>-display none</code> لا يفتح نافذة.</li>
+<li><code>-serial mon:stdio</code> يوصل الطرفية التسلسلية للضيف والمراقب بطرفيتك.</li>
+</ul>
+</div>
+<p>افتح طرفية ثانية واتصل بالضيف:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>user@localhost
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>-p 2222</code> يتصل بمنفذ المضيف المحوَّل.</li>
+<li><code>user@localhost</code> هو اسم مستخدم الضيف والعنوان. يرسل QEMU الاتصال إلى الضيف.</li>
+<li>يأتي عميل <code>ssh</code> مع Windows 10 و 11 و macOS ومعظم أنظمة Linux.</li>
+</ul>
+</div>
+<h3 id="3">3. استخدم المراقب</h3>
+<p>في الطرفية التي فيها <code>-serial mon:stdio</code> اضغط <code>Ctrl+a</code> ثم <code>c</code> للتبديل بين طرفية الضيف والمراقب.</p>
+<div class="admonition tip">
+<p class="admonition-title">إذا لم تعمل المفاتيح (Windows)</p>
+<p>استبدل <code>-display none -serial mon:stdio</code> بـ <code>-monitor stdio</code>. يستخدم المراقب حينها طرفيتك، ويُفتح الضيف في نافذته الخاصة.</p>
+</div>
+<div class="highlight"><span class="filename">Monitor</span><pre><span></span><code>(qemu) info status
+VM status: running
+(qemu) savevm clean
+(qemu) loadvm clean
+(qemu) quit
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>info status</code> يعرض هل الآلة تعمل.</li>
+<li><code>savevm clean</code> يحفظ حالة الآلة كاملة (القرص والذاكرة والأجهزة) باسم <code>clean</code>.</li>
+<li><code>loadvm clean</code> يستعيد تلك الحالة.</li>
+<li><code>quit</code> يوقف QEMU فوراً. لا يُطفأ الضيف بشكل سليم، مثل انقطاع الكهرباء.</li>
+</ul>
+</div>
+<h3 id="4">4. احذف التغييرات</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows (PowerShell)</label><label for="__tabbed_1_2">macOS و Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">Remove-Item</span> <span class="n">test</span><span class="p">.</span><span class="n">qcow2</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>rm<span class="w"> </span>test.qcow2
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>لم يتغير <code>disk.qcow2</code>. أنشئ طبقة تراكب جديدة للاختبار التالي.</p>
+<div class="admonition warning">
+<p class="admonition-title">لا تغيّر الملف الأساسي</p>
+<p>إذا شغّلت <code>disk.qcow2</code> أو غيّرته بعد إنشاء طبقات التراكب، فقد تتلف الطبقات. تعامل مع الملف الأساسي كملف للقراءة فقط.</p>
+</div>
+<h2 id="_5">أخطاء شائعة</h2>
+<ul>
+<li><strong>التحويل إلى منفذ لا توجد عليه خدمة.</strong> يفشل الاتصال. شغّل الخدمة في الضيف أولاً، مثل <code>sshd</code>.</li>
+<li><strong>استخدام <code>quit</code> لإيقاف الضيف.</strong> لا يُطفئ الضيف بشكل سليم. استخدم <code>system_powerdown</code> في المراقب، أو أطفئ من داخل الضيف.</li>
+<li><strong>تغيير الصورة الأساسية.</strong> يُتلف طبقات التراكب التي تعتمد عليها.</li>
+<li><strong>كشف المنفذ المحوَّل.</strong> يستمع <code>hostfwd=tcp::2222-:22</code> على كل عناوين المضيف، فتستطيع أجهزة أخرى الاتصال. استخدم <code>tcp:127.0.0.1:2222-:22</code> ليتصل جهازك أنت فقط.</li>
+<li><strong>تقسيم الأمر على عدة أسطر.</strong> يختلف رمز متابعة السطر في كل صدفة. اجعل الأمر في سطر واحد.</li>
+</ul>
+<h2 id="_6">المخططات</h2>
+<h3 id="_7">طبقة تراكب فوق قرص أساسي</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_base["disk.qcow2&lt;br/&gt;أساس للقراءة فقط"] --&gt; n_ov["test.qcow2&lt;br/&gt;طبقة التغييرات"]
+    n_ov --&gt; n_vm["الآلة العاملة"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>الأساس.</strong> النظام الأصلي. يُقرأ فقط.</li>
+<li><strong>طبقة التراكب.</strong> تخزّن كل تغيير من الضيف.</li>
+<li><strong>الآلة.</strong> يرى الضيف قرصاً واحداً مكوّناً من الاثنين. احذف طبقة التراكب لإعادة الضبط.</li>
+</ol>
+</details>
+<h3 id="ssh_1">SSH عبر المنفذ المحوَّل</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_you as المطوّر
+    participant p_q as شبكة QEMU للمستخدم
+    participant p_g as sshd في الضيف
+    p_you-&gt;&gt;p_q: ssh إلى localhost المنفذ 2222
+    p_q-&gt;&gt;p_g: تحويل إلى منفذ الضيف 22
+    p_g--&gt;&gt;p_you: طلب تسجيل الدخول</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>الاتصال.</strong> تتصل بمنفذ المضيف المحدد في <code>hostfwd</code>.</li>
+<li><strong>التحويل.</strong> يرسل QEMU الحركة إلى الضيف.</li>
+<li><strong>الرد.</strong> يرد خادم SSH في الضيف عبر المسار نفسه.</li>
+</ol>
+</details>
+<h2 id="_8">الخلاصة</h2>
+<ul>
+<li>تبقي طبقة التراكب القرص الأساسي دون تغيير. لإعادة ضبط الآلة احذف ملف الطبقة.</li>
+<li>يحفظ <code>savevm</code> ويستعيد <code>loadvm</code> حالة الآلة كاملة.</li>
+<li>يعطي <code>-nic user</code> الضيف وصولاً إلى الإنترنت. ويتيح <code>hostfwd</code> للمضيف الاتصال بمنفذ واحد في الضيف.</li>
+<li>يتحكم المراقب بالآلة العاملة: الحالة واللقطات والطاقة.</li>
+<li>لا تغيّر أبداً ملفاً أساسياً تعتمد عليه طبقات التراكب.</li>
+</ul>
+<h2 id="_9">المراجع</h2>
+<ul>
+<li><a href="https://www.qemu.org/docs/master/system/images.html">https://www.qemu.org/docs/master/system/images.html</a></li>
+<li><a href="https://www.qemu.org/docs/master/system/device-emulation.html">https://www.qemu.org/docs/master/system/device-emulation.html</a></li>
+<li><a href="https://www.qemu.org/docs/master/system/monitor.html">https://www.qemu.org/docs/master/system/monitor.html</a></li>
+<li><a href="https://www.qemu.org/docs/master/system/invocation.html">https://www.qemu.org/docs/master/system/invocation.html</a></li>
+</ul>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>عد إلى الأعلى</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    هذه وثائق شخصية.
+  </span>
+  <small>
+    <a href="../../../about.html">حول الموقع</a>
+    <a href="../../../privacy.html">الخصوصية</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1378 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../fr/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>04 - اختبار شبكة باستخدام QEMU - وثائقي</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#04-qemu" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../../../index.html" title="وثائقي" class="md-header__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            وثائقي
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              04 - اختبار شبكة باستخدام QEMU
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../fr/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="وثائقي" class="md-nav__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    وثائقي
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    أدوات المطورين
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    أدوات المطورين
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    صيغ البيانات والملفات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    صيغ البيانات والملفات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عمليات التطوير
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    عمليات التطوير
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الشبكات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الشبكات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الذكاء الاصطناعي
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الذكاء الاصطناعي
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الفهرس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        لماذا نختبر الشبكات داخل آلات افتراضية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الواجهات الخلفية للشبكة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        إعداد الاختبار
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ما تحتاج إليه
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مثال: ثلاثة اختبارات للشبكة
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مثال: ثلاثة اختبارات للشبكة">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ping-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الاختبار 1: ping و TCP بين آلتين
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الاختبار 2: التقاط الحركة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الاختبار 3: الوصول إلى المضيف وحجب الشبكة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        قراءة النتائج
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أخطاء شائعة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المخططات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المخططات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مسار ping والالتقاط
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أي واجهة خلفية لأي اختبار
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الخلاصة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="04-qemu">04 - اختبار شبكة باستخدام QEMU</h1>
+<p>يستطيع QEMU بناء شبكة اختبار صغيرة على جهاز واحد. يمكنك تشغيل آلتين افتراضيتين أو أكثر، وربطها، واختبار ping ومنافذ TCP، والتقاط الحركة، واختبار شبكة محجوبة. لا تحتاج إلى موجّه (router) ولا إلى عتاد إضافي. يبني هذا المقال ثلاثة اختبارات ويشرح كيف تقرأ نتائجها.</p>
+<h3 id="_1">لماذا نختبر الشبكات داخل آلات افتراضية</h3>
+<ul>
+<li>يمكنك كسر شبكة وإصلاحها دون أي خطر على الشبكة الحقيقية.</li>
+<li>يمكنك البدء من نظام نظيف في ثوانٍ، باستخدام طبقة تراكب (overlay).</li>
+<li>كل اختبار قابل للتكرار: الأمر نفسه يعطي الإعداد نفسه.</li>
+<li>كل شيء يعمل على حاسوب محمول واحد، على Windows أو macOS أو Linux.</li>
+</ul>
+<h3 id="_2">الواجهات الخلفية للشبكة</h3>
+<p><strong>الواجهة الخلفية (back end)</strong> (<code>-netdev</code>) هي الطريقة التي يوصل بها QEMU بطاقة الشبكة الافتراضية بالخارج. أما البطاقة نفسها فهي <strong>جهاز (device)</strong> (<code>-device virtio-net-pci</code>).</p>
+<table>
+<thead>
+<tr>
+<th>الواجهة الخلفية</th>
+<th>ما تربطه</th>
+<th>تعمل على كل الأنظمة</th>
+<th>اختبار نموذجي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user</code></td>
+<td>الضيف والمضيف، عبر موجّه NAT مدمج</td>
+<td>نعم</td>
+<td>تنزيل ملف، الوصول إلى خدمة في المضيف، تحويل منفذ</td>
+</tr>
+<tr>
+<td><code>socket</code></td>
+<td>آلتان افتراضيتان أو أكثر، عبر اتصال TCP</td>
+<td>نعم</td>
+<td>اختبارات ping و TCP بين الآلات</td>
+</tr>
+<tr>
+<td><code>tap</code></td>
+<td>الضيف وواجهة شبكة حقيقية</td>
+<td>Linux غالباً</td>
+<td>يحصل الضيف على عنوان IP خاص به في شبكتك</td>
+</tr>
+<tr>
+<td><code>bridge</code></td>
+<td>الضيف وواجهة جسر</td>
+<td>Linux، و macOS (إعداد إضافي)</td>
+<td>الأمر نفسه، مع جسر في المضيف</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">لماذا تستخدم هذه الاختبارات <code>user</code> و <code>socket</code></p>
+<p>يحتاج <code>tap</code> و <code>bridge</code> إلى صلاحيات المسؤول وإلى إعداد مختلف في كل نظام. لا يحتاج <code>user</code> و <code>socket</code> إلى شيء ويعملان بالطريقة نفسها على Windows و macOS و Linux.</p>
+</div>
+<h3 id="_3">إعداد الاختبار</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_a["الآلة A&lt;br/&gt;192.168.100.1"] ---|"وصلة socket&lt;br/&gt;127.0.0.1:5000"| n_b["الآلة B&lt;br/&gt;192.168.100.2"]
+    n_a -.-&gt;|"شبكة user&lt;br/&gt;العنوان 10.0.2.2 هو المضيف"| n_h["المضيف"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>الآلتان A و B.</strong> ضيفان لكل منهما عنوان خاص.</li>
+<li><strong>وصلة socket.</strong> تستمع الآلة A إلى منفذ TCP في المضيف. وتتصل بها الآلة B. ينقل QEMU إطارات الشبكة بينهما، مثل كابل.</li>
+<li><strong>شبكة user.</strong> بطاقة ثانية تعطي ضيفاً وصولاً إلى المضيف عند <code>10.0.2.2</code>.</li>
+</ol>
+</details>
+<h2 id="_4">ما تحتاج إليه</h2>
+<ul>
+<li>QEMU مثبّت (انظر المقال 01).</li>
+<li>ملف Alpine Linux "virt" ISO لمعمارية x86-64 من <a href="https://alpinelinux.org/downloads/">صفحة تنزيلات Alpine</a>. هو صغير ويعمل من الذاكرة، فلا تحتاج إلى صورة قرص. اسم الملف أدناه <code>alpine.iso</code>.</li>
+<li>طرفيتان في المضيف للآلتين، وثالثة لأوامر المضيف.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">المسرّع</p>
+<p>لا تحدد الأوامر الخيار <code>-accel</code>، فيستخدم QEMU محاكاة TCG. هي بطيئة لكنها تعمل في كل مكان. لتسريعها أضف الخيار المناسب لمضيفك (<code>-accel kvm</code> أو <code>-accel hvf</code> أو <code>-accel whpx</code>) مع <code>-cpu host</code> أو <code>-cpu max</code>، كما في المقال 02.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">تحقق من أحدث الملفات</p>
+<p>تتغير أسماء ملفات Alpine وخطوات تسجيل الدخول بين الإصدارات. راجع <a href="https://wiki.alpinelinux.org/">وثائق Alpine</a>. يسجّل ملف ISO الحي الدخول بالمستخدم <code>root</code> بلا كلمة مرور.</p>
+</div>
+<h2 id="_5">مثال: ثلاثة اختبارات للشبكة</h2>
+<h3 id="1-ping-tcp">الاختبار 1: ping و TCP بين آلتين</h3>
+<p><strong>1. شغّل الآلة A في الطرفية 1.</strong> تستمع إلى منفذ TCP.</p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-netdev<span class="w"> </span>socket,id<span class="o">=</span>lan,listen<span class="o">=</span><span class="m">127</span>.0.0.1:5000<span class="w"> </span>-device<span class="w"> </span>virtio-net-pci,netdev<span class="o">=</span>lan,mac<span class="o">=</span><span class="m">52</span>:54:00:00:00:01
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>-machine q35 -m 1G</code> ينشئ حاسوباً بذاكرة 1 GB.</li>
+<li><code>-cdrom alpine.iso -boot d</code> يقلع ملف ISO الحي من مشغّل الأقراص.</li>
+<li><code>-netdev socket,id=lan,listen=127.0.0.1:5000</code> ينشئ واجهة خلفية باسم <code>lan</code>. تستمع إلى المنفذ <code>5000</code> في جهازك أنت.</li>
+<li><code>-device virtio-net-pci,netdev=lan,mac=52:54:00:00:00:01</code> يضيف بطاقة شبكة تستخدم الواجهة الخلفية <code>lan</code>. يحدد الخيار <code>mac</code> عنوان MAC ثابتاً. تحتاج كل آلة إلى عنوان خاص بها.</li>
+</ul>
+</div>
+<p><strong>2. شغّل الآلة B في الطرفية 2.</strong> تتصل بالآلة A. شغّل الآلة A أولاً.</p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-netdev<span class="w"> </span>socket,id<span class="o">=</span>lan,connect<span class="o">=</span><span class="m">127</span>.0.0.1:5000<span class="w"> </span>-device<span class="w"> </span>virtio-net-pci,netdev<span class="o">=</span>lan,mac<span class="o">=</span><span class="m">52</span>:54:00:00:00:02
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li>هو أمر الآلة A نفسه مع تغييرين.</li>
+<li><code>connect=127.0.0.1:5000</code> يتصل بالمنفذ الذي فتحته الآلة A، بدل الاستماع.</li>
+<li>ينتهي عنوان MAC بـ <code>02</code>، فتختلف البطاقتان.</li>
+</ul>
+</div>
+<p><strong>3. اضبط عناوين IP.</strong> سجّل الدخول بالمستخدم <code>root</code> في النافذتين. افحص اسم واجهة الشبكة، ثم اضبط عنواناً ثابتاً.</p>
+<div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link
+ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.168.100.1/24<span class="w"> </span>dev<span class="w"> </span>eth0
+ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eth0<span class="w"> </span>up
+</code></pre></div>
+<p>في الآلة B استخدم <code>192.168.100.2/24</code> في الأمر الثاني.</p>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ip link</code> يعرض واجهات الشبكة. الاسم عادة <code>eth0</code>. إذا رأيت اسماً آخر مثل <code>enp0s3</code> فاستخدمه في الأوامر التالية.</li>
+<li><code>ip addr add 192.168.100.1/24 dev eth0</code> يعطي الواجهة عنوان IP ثابتاً. <code>/24</code> هو قناع الشبكة، فتكون الآلتان في الشبكة <code>192.168.100.0/24</code>.</li>
+<li><code>ip link set eth0 up</code> يشغّل الواجهة.</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">تُنفَّذ هذه الأوامر في الضيف</p>
+<p>اكتبها في نافذة الآلة الافتراضية، لا في طرفية المضيف.</p>
+</div>
+<p><strong>4. اختبر ping.</strong> في الآلة A:</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">192</span>.168.100.2
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>PING 192.168.100.2 (192.168.100.2): 56 data bytes
+64 bytes from 192.168.100.2: seq=0 ttl=64 time=1.2 ms
+64 bytes from 192.168.100.2: seq=1 ttl=64 time=0.8 ms
+64 bytes from 192.168.100.2: seq=2 ttl=64 time=0.9 ms
+
+--- 192.168.100.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>ping</code> يرسل طلبات ICMP echo وينتظر الردود.</li>
+<li><code>-c 3</code> يتوقف بعد 3 حزم.</li>
+<li><code>192.168.100.2</code> هي الآلة B. وصول الردود يعني أن الطبقة 2 والطبقة 3 تعملان بين الآلتين.</li>
+</ul>
+</div>
+<p><strong>5. اختبر منفذ TCP.</strong> في الآلة B استمع إلى منفذ. وفي الآلة A أرسل إليه نصاً.</p>
+<div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-l<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"hello from A"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>nc<span class="w"> </span><span class="m">192</span>.168.100.2<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Output on VM B</span><pre><span></span><code>hello from A
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>nc -l -p 8080</code> (netcat) يستمع إلى منفذ TCP <code>8080</code> ويطبع ما يستقبله. نفّذه في الآلة B.</li>
+<li><code>echo "hello from A" | nc 192.168.100.2 8080</code> يرسل النص إلى الآلة B على المنفذ <code>8080</code>. نفّذه في الآلة A.</li>
+<li>إذا ظهر النص في الآلة B فإن TCP يعمل من طرف إلى طرف.</li>
+</ul>
+</div>
+<h3 id="2">الاختبار 2: التقاط الحركة</h3>
+<p>يستطيع QEMU حفظ كل إطارات بطاقة الشبكة في ملف <code>pcap</code>. تفتحه في المضيف بـ Wireshark. لا تحتاج إلى أدوات داخل الضيف.</p>
+<p>أوقف الآلة A، ثم شغّلها مرة أخرى مع خيار إضافي:</p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-netdev<span class="w"> </span>socket,id<span class="o">=</span>lan,listen<span class="o">=</span><span class="m">127</span>.0.0.1:5000<span class="w"> </span>-device<span class="w"> </span>virtio-net-pci,netdev<span class="o">=</span>lan,mac<span class="o">=</span><span class="m">52</span>:54:00:00:00:01<span class="w"> </span>-object<span class="w"> </span>filter-dump,id<span class="o">=</span>cap,netdev<span class="o">=</span>lan,file<span class="o">=</span>lan.pcap
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>-object filter-dump,id=cap,netdev=lan,file=lan.pcap</code> يضيف مرشّحاً على الواجهة الخلفية <code>lan</code>. يكتب كل إطار يمر بها في <code>lan.pcap</code>.</li>
+<li>أعد تشغيل الآلة B، واضبط العناوين من جديد، وكرّر اختباري ping و <code>nc</code>.</li>
+</ul>
+</div>
+<p>افتح <code>lan.pcap</code> في Wireshark على المضيف. يجب أن ترى هذه الحزم:</p>
+<table>
+<thead>
+<tr>
+<th>البروتوكول</th>
+<th>ما تراه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARP</td>
+<td>تسأل الآلة A: "من يملك 192.168.100.2؟" وترد الآلة B بعنوان MAC الخاص بها.</td>
+</tr>
+<tr>
+<td>ICMP</td>
+<td>طلبات echo وردودها من <code>ping</code>.</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>المصافحة الثلاثية (SYN و SYN-ACK و ACK)، ثم البيانات <code>hello from A</code>، ثم FIN.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3">الاختبار 3: الوصول إلى المضيف وحجب الشبكة</h3>
+<p>في هذا الاختبار تستخدم آلة واحدة شبكة user المدمجة. تختبر خدمة في المضيف، ثم تحجبها.</p>
+<p><strong>1. شغّل خادم ويب في المضيف.</strong> في الطرفية الثالثة، من مجلد فارغ:</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>python3 -m http.server 8000</code> يشغّل خادم ويب بسيطاً على المنفذ <code>8000</code> للمجلد الحالي.</li>
+<li>على Windows يكون الأمر غالباً <code>python -m http.server 8000</code>.</li>
+</ul>
+</div>
+<p><strong>2. شغّل آلة بشبكة user.</strong></p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-nic<span class="w"> </span>user,model<span class="o">=</span>virtio-net-pci
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الأمر</p>
+<ul>
+<li><code>-nic user,model=virtio-net-pci</code> يضيف بطاقة بشبكة user المدمجة. يعطي QEMU الضيف عنواناً عبر DHCP.</li>
+</ul>
+</div>
+<p><strong>3. احصل على عنوان واختبر المضيف.</strong> في الضيف:</p>
+<div class="highlight"><pre><span></span><code>udhcpc<span class="w"> </span>-i<span class="w"> </span>eth0
+ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>eth0
+wget<span class="w"> </span>-qO-<span class="w"> </span>http://10.0.2.2:8000
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>inet 10.0.2.15/24 ...
+&lt;!DOCTYPE HTML&gt;
+&lt;html lang="en"&gt;
+&lt;title&gt;Directory listing for /&lt;/title&gt;
+...
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>udhcpc -i eth0</code> يطلب عنواناً من خادم DHCP في QEMU. يحصل الضيف على <code>10.0.2.15</code>.</li>
+<li><code>ip addr show eth0</code> يعرض العنوان.</li>
+<li><code>wget -qO- http://10.0.2.2:8000</code> ينزّل الصفحة ويطبعها. <code>-q</code> يخفي التقدم، و <code>-O-</code> يرسل الصفحة إلى الشاشة. <code>10.0.2.2</code> هو المضيف كما يراه الضيف.</li>
+</ul>
+</div>
+<p><strong>4. احجب الشبكة.</strong> أوقف الآلة وشغّلها بالخيار <code>restrict=on</code>:</p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-nic<span class="w"> </span>user,model<span class="o">=</span>virtio-net-pci,restrict<span class="o">=</span>on
+</code></pre></div>
+<p>نفّذ <code>udhcpc -i eth0</code> وأمر <code>wget</code> مرة أخرى.</p>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>wget: can't connect to remote host (10.0.2.2): Connection refused
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا يفعل هذا الخيار</p>
+<ul>
+<li><code>restrict=on</code> يعزل الضيف. يستطيع الحصول على عنوان عبر DHCP، لكنه لا يستطيع الاتصال بالمضيف ولا بالخارج. استخدمه لاختبار سلوك برنامج بلا شبكة.</li>
+</ul>
+</div>
+<p><strong>5. افتح خدمة واحدة للمضيف.</strong> الاختبار المعاكس: شغّل الآلة مع تحويل منفذ، وشغّل خادم ويب في الضيف.</p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-nic<span class="w"> </span>user,model<span class="o">=</span>virtio-net-pci,hostfwd<span class="o">=</span>tcp:127.0.0.1:8080-:8080
+</code></pre></div>
+<p>في الضيف نفّذ <code>udhcpc -i eth0</code>، ثم:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/tmp/www
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"hello from the guest"</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/www/index.html
+httpd<span class="w"> </span>-f<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span><span class="w"> </span>-h<span class="w"> </span>/tmp/www
+</code></pre></div>
+<p>في المضيف، من طرفية أخرى:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://127.0.0.1:8080
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>hello from the guest
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>hostfwd=tcp:127.0.0.1:8080-:8080</code> يحوّل المنفذ <code>8080</code> في مضيفك إلى المنفذ <code>8080</code> في الضيف.</li>
+<li><code>mkdir -p /tmp/www</code> و <code>echo ... &gt; /tmp/www/index.html</code> ينشئان مجلداً فيه صفحة واحدة.</li>
+<li><code>httpd -f -p 8080 -h /tmp/www</code> يشغّل خادم ويب BusyBox في الواجهة الأمامية (<code>-f</code>)، على المنفذ <code>8080</code>، للمجلد (<code>-h</code>).</li>
+<li><code>curl http://127.0.0.1:8080</code> يُنفَّذ في المضيف. يصل إلى الضيف عبر QEMU.</li>
+</ul>
+</div>
+<h3 id="_6">قراءة النتائج</h3>
+<table>
+<thead>
+<tr>
+<th>النتيجة</th>
+<th>المعنى</th>
+<th>ما تفحصه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>نجح <code>ping</code></td>
+<td>الوصلة وعناوين IP صحيحة.</td>
+<td>لا شيء.</td>
+</tr>
+<tr>
+<td>فشل <code>ping</code> مع "Network is unreachable"</td>
+<td>الواجهة مطفأة أو بلا عنوان.</td>
+<td><code>ip link</code> و <code>ip addr</code>.</td>
+</tr>
+<tr>
+<td>فشل <code>ping</code> بفقد 100%</td>
+<td>الوصلة غير متصلة، أو العناوين في شبكتين مختلفتين.</td>
+<td>هل شُغّلت الآلة A أولاً؟ هل هما في <code>/24</code> نفسها؟ هل عناوين MAC مختلفة؟</td>
+</tr>
+<tr>
+<td>توقف <code>nc</code> عن الاستجابة</td>
+<td>المستمع لا يعمل، أو جدار ناري يحجب المنفذ.</td>
+<td>شغّل <code>nc -l</code> أولاً.</td>
+</tr>
+<tr>
+<td>رُفض <code>wget</code> إلى <code>10.0.2.2</code></td>
+<td><code>restrict=on</code>، أو لا توجد خدمة في المضيف.</td>
+<td>هل يعمل <code>http.server</code>؟ هل ضُبط <code>restrict</code>؟</td>
+</tr>
+<tr>
+<td>فشل <code>curl</code> إلى المنفذ المحوَّل</td>
+<td>خدمة الضيف لا تعمل، أو أرقام المنافذ مختلفة.</td>
+<td>افحص <code>hostfwd</code> ومنفذ الضيف.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_7">أخطاء شائعة</h2>
+<ul>
+<li><strong>تشغيل الآلة B قبل الآلة A.</strong> يحتاج جانب <code>connect</code> إلى أن يكون جانب <code>listen</code> قيد التشغيل أولاً. شغّل المستمع أولاً.</li>
+<li><strong>بطاقتان بعنوان MAC نفسه.</strong> تضيع الإطارات أو تختلط. اضبط <code>mac=</code> مختلفاً لكل آلة.</li>
+<li><strong>اسم واجهة خاطئ.</strong> قد يسميها الضيف <code>enp0s3</code> بدل <code>eth0</code>. افحص بـ <code>ip link</code>.</li>
+<li><strong>عناوين في شبكتين مختلفتين.</strong> لا يستطيع <code>192.168.100.1/24</code> و <code>192.168.101.2/24</code> التخاطب بلا موجّه.</li>
+<li><strong>نسيان أن ISO الحي لا يحفظ شيئاً.</strong> تضيع العناوين والملفات عند إيقاف الآلة. ضع الأوامر في سكربت صغير لتكرار الاختبار.</li>
+<li><strong>استخدام <code>tap</code> في أول اختبار.</strong> يحتاج إلى صلاحيات المسؤول وإعداد في المضيف. ابدأ بـ <code>user</code> و <code>socket</code>.</li>
+</ul>
+<h2 id="_8">المخططات</h2>
+<h3 id="ping">مسار ping والالتقاط</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_a as الآلة A
+    participant p_q as وصلة socket في QEMU
+    participant p_b as الآلة B
+    participant p_f as lan.pcap
+    p_a-&gt;&gt;p_q: ARP من يملك 192.168.100.2
+    p_q-&gt;&gt;p_f: كتابة الإطار
+    p_q-&gt;&gt;p_b: طلب ARP
+    p_b--&gt;&gt;p_a: رد ARP
+    p_a-&gt;&gt;p_b: طلب ICMP echo
+    p_b--&gt;&gt;p_a: رد ICMP echo</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>طلب ARP.</strong> تسأل الآلة A عن عنوان MAC للعنوان <code>192.168.100.2</code>.</li>
+<li><strong>الالتقاط.</strong> يحفظ الخيار <code>filter-dump</code> كل إطار في <code>lan.pcap</code>.</li>
+<li><strong>التسليم.</strong> يرسل QEMU الإطار إلى الآلة B عبر الـ socket.</li>
+<li><strong>رد ARP.</strong> ترد الآلة B بعنوان MAC الخاص بها.</li>
+<li><strong>طلب echo.</strong> ترسل الآلة A طلب ICMP إلى عنوان MAC الذي عرفته.</li>
+<li><strong>رد echo.</strong> ترد الآلة B، ويطبع <code>ping</code> الزمن.</li>
+</ol>
+</details>
+<h3 id="_9">أي واجهة خلفية لأي اختبار</h3>
+<pre class="mermaid"><code>flowchart TD
+    Q["ماذا أختبر؟"] --&gt; A{"حركة بين الآلات&lt;br/&gt;الافتراضية فقط؟"}
+    A --&gt;|نعم| B["socket"]
+    A --&gt;|لا| C{"يحتاج الضيف إلى عنوان IP&lt;br/&gt;خاص به في الشبكة؟"}
+    C --&gt;|نعم| D["tap أو bridge&lt;br/&gt;يلزم صلاحيات المسؤول"]
+    C --&gt;|لا| E["user&lt;br/&gt;مع hostfwd عند الحاجة"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>السؤال.</strong> حدد من يجب أن يتخاطب مع من.</li>
+<li><strong>الآلات فقط.</strong> استخدم <code>socket</code>. هو خاص ولا يحتاج إلى صلاحيات.</li>
+<li><strong>شبكة حقيقية.</strong> استخدم <code>tap</code> أو <code>bridge</code>. يحتاج المضيف إلى إعداد.</li>
+<li><strong>المضيف والإنترنت.</strong> استخدم <code>user</code>. أضف <code>hostfwd</code> لفتح منفذ من المضيف.</li>
+</ol>
+</details>
+<h2 id="_10">الخلاصة</h2>
+<ul>
+<li>يستطيع QEMU بناء شبكة اختبار على جهاز واحد باستخدام <code>socket</code> (من آلة إلى آلة) و <code>user</code> (من آلة إلى المضيف).</li>
+<li>أعطِ كل آلة عنوان MAC مختلفاً، وعنوان IP في الشبكة نفسها.</li>
+<li>يختبر <code>ping</code> الوصلة. ويختبر <code>nc</code> منفذ TCP من طرف إلى طرف.</li>
+<li>يحفظ <code>filter-dump</code> الحركة في ملف <code>pcap</code> تفتحه في Wireshark على المضيف.</li>
+<li>يحجب <code>restrict=on</code> شبكة الضيف، ويفتح <code>hostfwd</code> منفذاً واحداً للمضيف.</li>
+<li>كل أمر هنا يعمل على Windows و macOS و Linux، لأنه لا يحتاج إلى صلاحيات المسؤول.</li>
+</ul>
+<h2 id="_11">المراجع</h2>
+<ul>
+<li><a href="https://www.qemu.org/docs/master/system/devices/net.html">https://www.qemu.org/docs/master/system/devices/net.html</a></li>
+<li><a href="https://www.qemu.org/docs/master/system/invocation.html">https://www.qemu.org/docs/master/system/invocation.html</a></li>
+<li><a href="https://wiki.qemu.org/Documentation/Networking">https://wiki.qemu.org/Documentation/Networking</a></li>
+<li><a href="https://wiki.alpinelinux.org/">https://wiki.alpinelinux.org/</a></li>
+</ul>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>عد إلى الأعلى</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    هذه وثائق شخصية.
+  </span>
+  <small>
+    <a href="../../../about.html">حول الموقع</a>
+    <a href="../../../privacy.html">الخصوصية</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>
