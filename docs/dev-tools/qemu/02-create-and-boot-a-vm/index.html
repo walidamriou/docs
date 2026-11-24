@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../index.html" hreflang="en">
+          <link rel="alternate" href="index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../ar/index.html" hreflang="ar">
+          <link rel="alternate" href="../../../ar/dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+          <link rel="alternate" href="../../../fr/dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="en" class="md-select__link">
+            <a href="index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../ar/index.html" hreflang="ar" class="md-select__link">
+            <a href="../../../ar/dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+            <a href="../../../fr/dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Artificial Intelligence
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Artificial Intelligence
+    Web
   
 
           </label>
@@ -909,7 +909,7 @@
                   
 
 <h1 id="02-create-a-disk-and-boot-a-virtual-machine">02 - Create a disk and boot a virtual machine</h1>
-<p>A QEMU VM needs a disk image, and an installer ISO or an existing system image. This article creates a disk, installs an operating system from an ISO, and then boots it from the disk.</p>
+<p>A QEMU VM needs a disk image, and an installer ISO or an existing system image. These notes create a disk, installs an operating system from an ISO, and then boots it from the disk.</p>
 <h3 id="the-pieces-of-a-command">The pieces of a command</h3>
 <table>
 <thead>
@@ -1149,6 +1149,16 @@ disk size: 4.2 GiB
 <p class="admonition-title">Check the latest keys</p>
 <p>Key combinations and display types depend on the QEMU build and the host. See the <a href="https://www.qemu.org/docs/master/system/invocation.html">invocation manual</a>.</p>
 </div>
+<details class="tip">
+<summary>For advanced users: faster and scriptable boots</summary>
+<ul>
+<li><strong>Boot a kernel directly.</strong> Skip the disk boot loader with <code>-kernel vmlinuz -initrd initrd.img -append "console=ttyS0 root=/dev/vda1"</code>. The VM starts in about a second, which is ideal for tests.</li>
+<li><strong>Use a cloud image.</strong> Instead of an installer, download a ready-made cloud image (for example Ubuntu or Debian "cloud" images) and give it a first-boot configuration with cloud-init. You get a configured VM with no manual install.</li>
+<li><strong>Run in the terminal.</strong> <code>-nographic</code> removes the window and connects the serial console to your terminal. Add <code>console=ttyS0</code> to the kernel command line so the guest prints there.</li>
+<li><strong>Faster disk.</strong> Add <code>cache=none,aio=native</code> (Linux) or <code>discard=unmap</code> to <code>-drive</code> when you test disk-heavy work. Measure before and after.</li>
+<li><strong>Small machine type.</strong> On x86-64, <code>-machine microvm</code> starts faster than <code>q35</code>, but it supports fewer devices and needs a compatible kernel.</li>
+</ul>
+</details>
 <h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Keeping <code>-cdrom</code> after the install.</strong> The guest boots the installer again. Remove the option.</li>

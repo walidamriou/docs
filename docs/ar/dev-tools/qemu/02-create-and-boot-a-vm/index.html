@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../../index.html" hreflang="en">
+          <link rel="alternate" href="../../../../dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../index.html" hreflang="ar">
+          <link rel="alternate" href="index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../../fr/index.html" hreflang="fr">
+          <link rel="alternate" href="../../../../fr/dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+            <a href="../../../../dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="ar" class="md-select__link">
+            <a href="index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../../fr/index.html" hreflang="fr" class="md-select__link">
+            <a href="../../../../fr/dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    الذكاء الاصطناعي
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    الذكاء الاصطناعي
+    Web
   
 
           </label>
@@ -729,12 +729,12 @@
   <a href="#linux" class="md-nav__link">
     <span class="md-ellipsis">
       
-        مثال: تثبيت ضيف Linux وتشغيله
+        مثال: تثبيت نظام Linux ضيف وتشغيله
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="مثال: تثبيت ضيف Linux وتشغيله">
+    <nav class="md-nav" aria-label="مثال: تثبيت نظام Linux ضيف وتشغيله">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -752,7 +752,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اختر المسرّع
+        اختر المُسرِّع
       
     </span>
   </a>
@@ -796,7 +796,7 @@
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. افحص القرص وغيّر حجمه وحوّله
+        4. افحص القرص وغيّر حجمه وحوّل صيغته
       
     </span>
   </a>
@@ -846,7 +846,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        من قرص فارغ إلى نظام يعمل
+        من القرص الفارغ إلى النظام العامل
       
     </span>
   </a>
@@ -909,7 +909,7 @@
                   
 
 <h1 id="02-">02 - إنشاء قرص وتشغيل آلة افتراضية</h1>
-<p>تحتاج آلة QEMU الافتراضية إلى صورة قرص، وإلى ملف ISO للتثبيت أو صورة نظام جاهزة. ينشئ هذا المقال قرصاً، ويثبّت نظام تشغيل من ملف ISO، ثم يقلعه من القرص.</p>
+<p>تحتاج آلة QEMU الافتراضية إلى صورة قرص، وإلى ملف ISO للتثبيت أو صورة نظام جاهزة. في هذه الملاحظات تنشئ قرصاً، وتثبّت نظام تشغيل من ملف ISO، ثم تُقلِع النظام من القرص.</p>
 <h3 id="_1">أجزاء الأمر</h3>
 <table>
 <thead>
@@ -921,15 +921,15 @@
 <tbody>
 <tr>
 <td><code>-machine</code></td>
-<td>نوع الجهاز (<code>q35</code>, <code>virt</code>).</td>
+<td>نوع الجهاز (<code>q35</code> أو <code>virt</code>).</td>
 </tr>
 <tr>
 <td><code>-accel</code></td>
-<td>المسرّع لمعالج الضيف (<code>kvm</code> على Linux، و <code>hvf</code> على macOS، و <code>whpx</code> على Windows، و <code>tcg</code> في أي نظام).</td>
+<td>المُسرِّع الذي ينفّذ تعليمات معالج الضيف (<code>kvm</code> في Linux، و <code>hvf</code> في macOS، و <code>whpx</code> في Windows، و <code>tcg</code> في أي نظام).</td>
 </tr>
 <tr>
 <td><code>-cpu</code></td>
-<td>طراز المعالج. يستخدم <code>host</code> طراز معالج المضيف (Linux و macOS). ويفعّل <code>max</code> كل الميزات ويعمل على كل مضيف.</td>
+<td>طراز المعالج. يستعمل <code>host</code> طراز معالج المضيف (Linux و macOS). ويفعّل <code>max</code> كل الميزات ويعمل على أي مضيف.</td>
 </tr>
 <tr>
 <td><code>-smp</code></td>
@@ -937,7 +937,7 @@
 </tr>
 <tr>
 <td><code>-m</code></td>
-<td>الذاكرة، مثل <code>4G</code>.</td>
+<td>حجم الذاكرة، مثل <code>4G</code>.</td>
 </tr>
 <tr>
 <td><code>-drive</code></td>
@@ -945,7 +945,7 @@
 </tr>
 <tr>
 <td><code>-cdrom</code></td>
-<td>يربط ملف ISO كمشغّل أقراص مضغوطة.</td>
+<td>يربط ملف ISO بوصفه قرصاً مضغوطاً.</td>
 </tr>
 <tr>
 <td><code>-nic</code></td>
@@ -953,7 +953,7 @@
 </tr>
 <tr>
 <td><code>-display</code></td>
-<td>نوع العرض (<code>cocoa</code> على macOS، و <code>gtk</code> أو <code>sdl</code> على Linux و Windows، و <code>none</code> بلا نافذة). اتركه لاستخدام الافتراضي.</td>
+<td>نوع العرض (<code>cocoa</code> في macOS، و <code>gtk</code> أو <code>sdl</code> في Linux و Windows، و <code>none</code> بلا نافذة). اتركه ليُستعمل النوع الافتراضي.</td>
 </tr>
 </tbody>
 </table>
@@ -961,10 +961,10 @@
 <p class="admonition-title">تحقق من أحدث الخيارات</p>
 <p>تتغير الخيارات بين الإصدارات. راجع <a href="https://www.qemu.org/docs/master/system/index.html">دليل محاكاة النظام</a> ونفّذ <code>qemu-system-x86_64 -h</code>.</p>
 </div>
-<h2 id="linux">مثال: تثبيت ضيف Linux وتشغيله</h2>
-<p>تستخدم الأوامر التالية ضيف x86-64 وملف ISO باسم <code>linux.iso</code>. استبدل الأسماء بأسماء ملفاتك. كل أمر في سطر واحد، فيمكنك لصقه في أي صدفة (shell).</p>
+<h2 id="linux">مثال: تثبيت نظام Linux ضيف وتشغيله</h2>
+<p>تستعمل الأوامر التالية ضيفاً بمعمارية x86-64 وملف ISO اسمه <code>linux.iso</code>. استبدل الأسماء بأسماء ملفاتك. كل أمر مكتوب في سطر واحد، فيمكنك لصقه في أي طرفية.</p>
 <h3 id="_2">خطّط للآلة أولاً</h3>
-<p>حدد هذه القيم قبل أن تبدأ. القيم الخاطئة هي السبب الأكثر شيوعاً لبطء الآلة أو فشلها.</p>
+<p>حدد هذه القيم قبل البدء، فالقيم الخاطئة أكثر أسباب بطء الآلة أو فشلها شيوعاً.</p>
 <table>
 <thead>
 <tr>
@@ -975,33 +975,33 @@
 <tbody>
 <tr>
 <td><strong>المعالجات (<code>-smp</code>)</strong></td>
-<td>يكفي 2 لمعظم الاختبارات. لا تعطِ أكثر من نصف معالجات المضيف.</td>
+<td>يكفي معالجان لمعظم الاختبارات. لا تخصص أكثر من نصف معالجات المضيف.</td>
 </tr>
 <tr>
 <td><strong>الذاكرة (<code>-m</code>)</strong></td>
-<td>2 GB لخادم Linux صغير، و 4 GB لسطح مكتب. اترك ذاكرة كافية للمضيف.</td>
+<td>2 GB لخادم Linux صغير، و 4 GB لبيئة سطح مكتب. اترك ذاكرة كافية للمضيف.</td>
 </tr>
 <tr>
 <td><strong>حجم القرص</strong></td>
-<td>يكفي 20 GB لنظام Linux للاختبار. يستخدم ملف <code>qcow2</code> المساحة التي يكتبها الضيف فقط.</td>
+<td>يكفي 20 GB لنظام Linux للاختبار. لا يشغل ملف <code>qcow2</code> إلا المساحة التي يكتبها الضيف فعلاً.</td>
 </tr>
 <tr>
 <td><strong>نوع الجهاز</strong></td>
-<td><code>q35</code> لـ x86-64، و <code>virt</code> لـ ARM64.</td>
+<td><code>q35</code> لمعمارية x86-64، و <code>virt</code> لمعمارية ARM64.</td>
 </tr>
 <tr>
 <td><strong>واجهة القرص</strong></td>
-<td><code>virtio</code> لضيوف Linux. و <code>ide</code> أو <code>sata</code> للضيوف بلا تعريفات virtio.</td>
+<td><code>virtio</code> لأنظمة Linux الضيفة. و <code>ide</code> أو <code>sata</code> للأنظمة التي ليس لديها تعريفات virtio.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="_3">اختر المسرّع</h3>
-<p>يعتمد المسرّع على نظام المضيف. يبقى باقي الأمر كما هو.</p>
+<h3 id="_3">اختر المُسرِّع</h3>
+<p>يتوقف المُسرِّع على نظام المضيف، ويبقى باقي الأمر كما هو.</p>
 <table>
 <thead>
 <tr>
 <th>المضيف</th>
-<th>خيار المسرّع</th>
+<th>خيار المُسرِّع</th>
 <th>خيار المعالج</th>
 </tr>
 </thead>
@@ -1022,19 +1022,19 @@
 <td><code>-cpu max</code></td>
 </tr>
 <tr>
-<td>أي نظام (بلا مسرّع)</td>
+<td>أي نظام (بلا مُسرِّع)</td>
 <td><code>-accel tcg</code></td>
 <td><code>-cpu max</code></td>
 </tr>
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">العائلة نفسها من المعالجات فقط</p>
-<p>تعمل KVM و HVF و WHPX فقط عندما يكون للضيف والمضيف معمارية المعالج نفسها. ضيف x86-64 على جهاز Mac بمعالج Apple Silicon يجب أن يستخدم <code>-accel tcg</code>.</p>
+<p class="admonition-title">للمعمارية نفسها فقط</p>
+<p>لا تعمل KVM و HVF و WHPX إلا إذا كان للضيف والمضيف معمارية المعالج نفسها. لذلك يجب أن يستخدم ضيف x86-64 على جهاز Mac بمعالج Apple Silicon الخيار <code>-accel tcg</code>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">دع QEMU يختار</p>
-<p>يمكنك كتابة <code>-accel</code> مرتين، مثل <code>-accel whpx -accel tcg</code>. يجرّب QEMU الأول ويستخدم الثاني إذا فشل الأول.</p>
+<p>يمكنك كتابة <code>-accel</code> مرتين، مثل <code>-accel whpx -accel tcg</code>. يجرّب QEMU الأول، فإن فشل استخدم الثاني.</p>
 </div>
 <h3 id="1">1. أنشئ القرص</h3>
 <div class="highlight"><pre><span></span><code>qemu-img<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>qcow2<span class="w"> </span>disk.qcow2<span class="w"> </span>20G
@@ -1045,9 +1045,9 @@
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
 <li><code>qemu-img create</code> ينشئ صورة قرص جديدة فارغة.</li>
-<li><code>-f qcow2</code> يحدد الصيغة. تكبر <code>qcow2</code> كلما كتب الضيف، فيبدأ الملف صغيراً.</li>
-<li><code>disk.qcow2</code> هو اسم الملف.</li>
-<li><code>20G</code> هو الحجم الأقصى الذي يراه الضيف.</li>
+<li><code>-f qcow2</code> يحدد الصيغة. يكبر ملف <code>qcow2</code> كلما كتب الضيف عليه، ولذلك يبدأ صغيراً.</li>
+<li><code>disk.qcow2</code> اسم الملف.</li>
+<li><code>20G</code> أقصى حجم يراه الضيف.</li>
 </ul>
 </div>
 <h3 id="2">2. شغّل المثبّت</h3>
@@ -1070,33 +1070,33 @@
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li><code>qemu-system-x86_64</code> يبدأ آلة افتراضية x86 بـ 64 بت. اكتبه في طرفيتك أنت، لا في الضيف.</li>
-<li><code>-machine q35</code> يختار نوع جهاز حاسوب حديث.</li>
-<li><code>-accel ...</code> و <code>-cpu ...</code> من الجدول أعلاه.</li>
-<li><code>-smp 2 -m 4G</code> يعطي الضيف معالجين و 4 GB من الذاكرة.</li>
-<li><code>-drive file=disk.qcow2,if=virtio</code> يربط القرص بواجهة virtio السريعة. بعض الضيوف بلا تعريف virtio (مثل مثبّت Windows). استخدم <code>if=ide</code> لهم.</li>
-<li><code>-cdrom linux.iso -boot d</code> يربط ملف ISO ويقلع منه أولاً.</li>
-<li><code>-nic user</code> يعطي الضيف وصولاً إلى الإنترنت عبر شبكة المضيف.</li>
+<li><code>qemu-system-x86_64</code> يشغّل آلة افتراضية x86 بـ 64 بت. اكتبه في طرفية جهازك أنت، لا داخل الضيف.</li>
+<li><code>-machine q35</code> يختار نوع جهاز حاسوب حديثاً.</li>
+<li><code>-accel ...</code> و <code>-cpu ...</code> تؤخذ من الجدول السابق.</li>
+<li><code>-smp 2 -m 4G</code> يمنح الضيف معالجين وذاكرة حجمها 4 GB.</li>
+<li><code>-drive file=disk.qcow2,if=virtio</code> يربط القرص عبر واجهة virtio السريعة. بعض الأنظمة الضيفة ليس لديها تعريف virtio (مثل مثبّت Windows)، فاستعمل لها <code>if=ide</code>.</li>
+<li><code>-cdrom linux.iso -boot d</code> يربط ملف ISO ويُقلِع منه أولاً.</li>
+<li><code>-nic user</code> يمنح الضيف اتصالاً بالإنترنت عبر شبكة المضيف.</li>
 </ul>
 </div>
-<p>تُفتح نافذة. نفّذ المثبّت كما تفعل على جهاز حقيقي، وثبّت النظام على القرص.</p>
+<p>ستظهر نافذة. نفّذ خطوات المثبّت كما تفعل على جهاز حقيقي، وثبّت النظام على القرص.</p>
 <h3 id="3">3. شغّل النظام المثبّت</h3>
-<p>استخدم الأمر نفسه من الخطوة 2، <strong>بدون</strong> <code>-cdrom linux.iso -boot d</code>. مثلاً على Linux:</p>
+<p>استعمل الأمر نفسه من الخطوة 2 <strong>من غير</strong> <code>-cdrom linux.iso -boot d</code>. مثلاً في Linux:</p>
 <div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-accel<span class="w"> </span>kvm<span class="w"> </span>-cpu<span class="w"> </span>host<span class="w"> </span>-smp<span class="w"> </span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>4G<span class="w"> </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>disk.qcow2,if<span class="o">=</span>virtio<span class="w"> </span>-nic<span class="w"> </span>user
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li>هو أمر الخطوة 2 بدون ملف ISO، فيقلع الضيف من قرصه.</li>
+<li>هو أمر الخطوة 2 بعد حذف ملف ISO، فيُقلِع الضيف من قرصه.</li>
 </ul>
 </div>
-<p>يقلع الضيف الآن من <code>disk.qcow2</code>. تُخزَّن كل بيانات الضيف في هذا الملف.</p>
+<p>يُقلِع الضيف الآن من <code>disk.qcow2</code>، وتُحفظ كل بيانات الضيف في هذا الملف.</p>
 <div class="admonition tip">
 <p class="admonition-title">تشغيل ضيف ARM</p>
-<p>استخدم <code>qemu-system-aarch64 -machine virt -cpu max</code>، وأضف ملف UEFI للبرنامج الثابت بالخيار <code>-bios</code> (أو <code>-drive if=pflash</code>). جهاز ARM <code>virt</code> ليس فيه برنامج ثابت مدمج، فبدونه لا يعرض الضيف شيئاً. على مضيف ARM أضف أيضاً <code>-accel hvf</code> (macOS) أو <code>-accel kvm</code> (Linux).</p>
+<p>استعمل <code>qemu-system-aarch64 -machine virt -cpu max</code>، وأضف ملف برنامج ثابت UEFI بالخيار <code>-bios</code> (أو <code>-drive if=pflash</code>). جهاز ARM من نوع <code>virt</code> ليس فيه برنامج ثابت مدمج، فمن دونه لا يعرض الضيف شيئاً. وإذا كان المضيف نفسه بمعمارية ARM فأضف <code>-accel hvf</code> (macOS) أو <code>-accel kvm</code> (Linux).</p>
 </div>
-<h3 id="4">4. افحص القرص وغيّر حجمه وحوّله</h3>
-<p>استخدم <code>qemu-img</code> في أي وقت، عندما تكون الآلة متوقفة.</p>
+<h3 id="4">4. افحص القرص وغيّر حجمه وحوّل صيغته</h3>
+<p>يمكنك استعمال <code>qemu-img</code> في أي وقت، بشرط أن تكون الآلة متوقفة.</p>
 <div class="highlight"><pre><span></span><code>qemu-img<span class="w"> </span>info<span class="w"> </span>disk.qcow2
 qemu-img<span class="w"> </span>resize<span class="w"> </span>disk.qcow2<span class="w"> </span>+10G
 qemu-img<span class="w"> </span>convert<span class="w"> </span>-O<span class="w"> </span>raw<span class="w"> </span>disk.qcow2<span class="w"> </span>disk.raw
@@ -1109,9 +1109,9 @@ disk size: 4.2 GiB
 <div class="admonition note">
 <p class="admonition-title">ماذا تفعل هذه الأوامر</p>
 <ul>
-<li><code>qemu-img info disk.qcow2</code> يعرض الصيغة، والحجم الافتراضي (ما يراه الضيف)، وحجم القرص (ما يستخدمه الملف على المضيف).</li>
-<li><code>qemu-img resize disk.qcow2 +10G</code> يكبّر القرص الافتراضي 10 GB. بعدها يجب أن توسّع القسم ونظام الملفات داخل الضيف.</li>
-<li><code>qemu-img convert -O raw disk.qcow2 disk.raw</code> يكتب نسخة من القرص بصيغة أخرى. يحدد <code>-O</code> صيغة الإخراج.</li>
+<li><code>qemu-img info disk.qcow2</code> يعرض الصيغة، والحجم الافتراضي (ما يراه الضيف)، وحجم القرص (ما يشغله الملف فعلاً على المضيف).</li>
+<li><code>qemu-img resize disk.qcow2 +10G</code> يزيد حجم القرص الافتراضي 10 GB. بعد ذلك عليك توسيع القسم ونظام الملفات داخل الضيف.</li>
+<li><code>qemu-img convert -O raw disk.qcow2 disk.raw</code> يكتب نسخة من القرص بصيغة أخرى. يحدد <code>-O</code> صيغة الناتج.</li>
 </ul>
 </div>
 <h3 id="5">5. تحكّم في نافذة الآلة</h3>
@@ -1124,7 +1124,7 @@ disk size: 4.2 GiB
 </thead>
 <tbody>
 <tr>
-<td>تحرير الفأرة</td>
+<td>تحرير الفأرة من النافذة</td>
 <td>اضغط <code>Ctrl+Alt+G</code>.</td>
 </tr>
 <tr>
@@ -1133,11 +1133,11 @@ disk size: 4.2 GiB
 </tr>
 <tr>
 <td>التشغيل بلا نافذة</td>
-<td>أضف <code>-display none</code> واستخدم SSH أو الطرفية التسلسلية (serial console).</td>
+<td>أضف <code>-display none</code>، واستخدم SSH أو وحدة التحكم التسلسلية (serial console).</td>
 </tr>
 <tr>
 <td>إظهار قائمة الإقلاع</td>
-<td>أضف <code>-boot menu=on</code> واضغط <code>Esc</code> أو <code>F12</code> عند البدء.</td>
+<td>أضف <code>-boot menu=on</code>، ثم اضغط <code>Esc</code> أو <code>F12</code> عند البدء.</td>
 </tr>
 <tr>
 <td>إيقاف الآلة</td>
@@ -1146,32 +1146,42 @@ disk size: 4.2 GiB
 </tbody>
 </table>
 <div class="admonition note">
-<p class="admonition-title">تحقق من أحدث المفاتيح</p>
-<p>تعتمد اختصارات المفاتيح وأنواع العرض على إصدار QEMU وعلى المضيف. راجع <a href="https://www.qemu.org/docs/master/system/invocation.html">دليل الاستدعاء</a>.</p>
+<p class="admonition-title">تحقق من أحدث الاختصارات</p>
+<p>تتوقف اختصارات المفاتيح وأنواع العرض على إصدار QEMU وعلى المضيف. راجع <a href="https://www.qemu.org/docs/master/system/invocation.html">دليل الاستدعاء</a>.</p>
 </div>
+<details class="tip">
+<summary>للمستخدمين المتقدمين: إقلاع أسرع وقابل للأتمتة</summary>
+<ul>
+<li><strong>إقلاع النواة مباشرة.</strong> تجاوز محمّل الإقلاع الموجود على القرص بالخيارات <code>-kernel vmlinuz -initrd initrd.img -append "console=ttyS0 root=/dev/vda1"</code>. تبدأ الآلة في نحو ثانية، وهذا مثالي للاختبارات.</li>
+<li><strong>استخدم صورة سحابية (cloud image).</strong> بدل المثبّت نزّل صورة سحابية جاهزة (مثل صور Ubuntu أو Debian السحابية)، وزوّدها بإعدادات الإقلاع الأول عبر cloud-init. تحصل على آلة مُعدّة دون تثبيت يدوي.</li>
+<li><strong>التشغيل داخل الطرفية.</strong> يزيل <code>-nographic</code> النافذة ويوصل وحدة التحكم التسلسلية بطرفيتك. أضف <code>console=ttyS0</code> إلى سطر أوامر النواة ليطبع الضيف هناك.</li>
+<li><strong>قرص أسرع.</strong> أضف <code>cache=none,aio=native</code> (Linux) أو <code>discard=unmap</code> إلى <code>-drive</code> عند اختبار أعمال تعتمد كثيراً على القرص. قِس الأداء قبل التغيير وبعده.</li>
+<li><strong>نوع جهاز أصغر.</strong> في x86-64 يُقلِع <code>-machine microvm</code> أسرع من <code>q35</code>، لكنه يدعم أجهزة أقل ويحتاج إلى نواة متوافقة.</li>
+</ul>
+</details>
 <h2 id="_4">أخطاء شائعة</h2>
 <ul>
-<li><strong>إبقاء <code>-cdrom</code> بعد التثبيت.</strong> يقلع الضيف من المثبّت مرة أخرى. احذف الخيار.</li>
-<li><strong>عدم استخدام مسرّع.</strong> يعود QEMU إلى TCG البطيء. أضف <code>-accel</code> الخاص بمضيفك (انظر الجدول) عندما يكون للضيف المعمارية نفسها.</li>
-<li><strong>مسرّع لا يناسب المضيف.</strong> يفشل <code>-accel kvm</code> على macOS و Windows. استخدم <code>hvf</code> أو <code>whpx</code> هناك.</li>
-<li><strong>ذاكرة أو قرص قليل جداً.</strong> قد يفشل المثبّت بأخطاء غير واضحة. استخدم 2 GB من الذاكرة على الأقل وقرصاً كبيراً بما يكفي.</li>
-<li><strong>حذف ملف القرص.</strong> يحتوي الملف على نظام الضيف كله. انسخه قبل أن تجرّب.</li>
+<li><strong>ترك <code>-cdrom</code> بعد التثبيت.</strong> يُقلِع الضيف من المثبّت مرة أخرى. احذف الخيار.</li>
+<li><strong>عدم استخدام مُسرِّع.</strong> يعود QEMU إلى TCG البطيء. أضف <code>-accel</code> المناسب لمضيفك (انظر الجدول) عندما يكون للضيف المعمارية نفسها.</li>
+<li><strong>مُسرِّع لا يناسب المضيف.</strong> يفشل <code>-accel kvm</code> في macOS و Windows. استعمل <code>hvf</code> أو <code>whpx</code> هناك.</li>
+<li><strong>ذاكرة أو قرص أصغر من اللازم.</strong> قد يفشل المثبّت برسائل غير واضحة. خصص 2 GB من الذاكرة على الأقل وقرصاً بحجم كافٍ.</li>
+<li><strong>حذف ملف القرص.</strong> يحوي الملف نظام الضيف كله. انسخه قبل أن تجرّب.</li>
 </ul>
 <h2 id="_5">المخططات</h2>
-<h3 id="_6">من قرص فارغ إلى نظام يعمل</h3>
+<h3 id="_6">من القرص الفارغ إلى النظام العامل</h3>
 <pre class="mermaid"><code>flowchart LR
     n_c["qemu-img create"] --&gt; n_d["قرص فارغ"]
-    n_i["ملف ISO للتثبيت"] --&gt; n_b["الإقلاع بـ -cdrom"]
+    n_i["ملف ISO للتثبيت"] --&gt; n_b["الإقلاع بالخيار -cdrom"]
     n_d --&gt; n_b
-    n_b --&gt; n_s["قرص مثبّت عليه النظام"]
+    n_b --&gt; n_s["قرص عليه النظام"]
     n_s --&gt; n_r["الإقلاع من القرص"]</code></pre>
 <details class="note">
 <summary>notes</summary>
 <ol>
 <li><strong>الإنشاء.</strong> ينشئ <code>qemu-img</code> القرص الفارغ.</li>
-<li><strong>المثبّت.</strong> تربط ملف ISO للإقلاع الأول.</li>
+<li><strong>المثبّت.</strong> تربط ملف ISO في أول إقلاع.</li>
 <li><strong>التثبيت.</strong> يكتب المثبّت النظام على القرص.</li>
-<li><strong>الإقلاع.</strong> تستخدم عمليات الإقلاع اللاحقة القرص فقط.</li>
+<li><strong>الإقلاع.</strong> تعتمد الإقلاعات التالية على القرص وحده.</li>
 </ol>
 </details>
 <h3 id="_7">ما يراه الضيف</h3>
@@ -1185,17 +1195,17 @@ disk size: 4.2 GiB
 <ol>
 <li><strong>الأمر.</strong> كل خيار يضيف جهازاً افتراضياً واحداً.</li>
 <li><strong>المعالج والذاكرة.</strong> يحددهما <code>-smp</code> و <code>-m</code>.</li>
-<li><strong>القرص.</strong> يظهر ملف الصورة كمحرك أقراص في الضيف.</li>
+<li><strong>القرص.</strong> يظهر ملف الصورة للضيف كمحرك أقراص.</li>
 <li><strong>الشبكة والشاشة.</strong> يحددهما <code>-nic</code> و <code>-display</code>.</li>
 </ol>
 </details>
 <h2 id="_8">الخلاصة</h2>
 <ul>
-<li>تحتاج آلة QEMU الافتراضية إلى صورة قرص، وإلى ملف ISO للتثبيت أو نظام مثبّت.</li>
+<li>تحتاج آلة QEMU إلى صورة قرص، وإلى ملف ISO للتثبيت أو نظام مثبّت.</li>
 <li>ينشئ <code>qemu-img create -f qcow2</code> ملف قرص يكبر عند الحاجة.</li>
-<li>ثبّت مرة واحدة بالخيار <code>-cdrom</code>، ثم أقلع من القرص فقط.</li>
-<li>اختر المسرّع المناسب لمضيفك: <code>kvm</code> (Linux) أو <code>hvf</code> (macOS) أو <code>whpx</code> (Windows).</li>
-<li>ضيوف ARM يحتاجون إلى ملف UEFI للبرنامج الثابت.</li>
+<li>ثبّت النظام مرة واحدة بالخيار <code>-cdrom</code>، ثم أقلِع من القرص وحده.</li>
+<li>اختر المُسرِّع المناسب لمضيفك: <code>kvm</code> (Linux) أو <code>hvf</code> (macOS) أو <code>whpx</code> (Windows).</li>
+<li>أنظمة ARM الضيفة تحتاج إلى ملف برنامج ثابت UEFI.</li>
 </ul>
 <h2 id="_9">المراجع</h2>
 <ul>

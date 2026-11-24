@@ -1,0 +1,1236 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/web/how-browsers-work/03-networking-in-the-browser/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/web/how-browsers-work/03-networking-in-the-browser/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>03 - Networking in the Browser: DNS, TCP, QUIC, TLS and HTTP - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#03-networking-in-the-browser-dns-tcp-quic-tls-and-http" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              03 - Networking in the Browser: DNS, TCP, QUIC, TLS and HTTP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/web/how-browsers-work/03-networking-in-the-browser/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/web/how-browsers-work/03-networking-in-the-browser/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#the-stack-from-the-bottom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The stack from the bottom
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dns-in-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS in the browser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tcp-and-its-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP and its cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tls-in-short" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TLS in short
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#certificate-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Certificate validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http11-one-request-at-a-time-per-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP/1.1: one request at a time per connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2-many-streams-one-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP/2: many streams, one connection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http3-http-over-quic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP/3: HTTP over QUIC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connections-pools-and-proxies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connections, pools and proxies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-see-the-protocol-in-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: see the protocol in use
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example: see the protocol in use">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ask-curl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Ask curl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-look-inside-the-browser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Look inside the browser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-check-the-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Check the certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#round-trips-to-the-first-byte" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round trips to the first byte
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#head-of-line-blocking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Head-of-line blocking
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="03-networking-in-the-browser-dns-tcp-quic-tls-and-http">03 - Networking in the Browser: DNS, TCP, QUIC, TLS and HTTP</h1>
+<p>Every page, image and script arrives over the network. How fast and how safely they arrive depends on a stack of protocols: DNS to find the server, TCP or QUIC to carry the bytes, TLS to protect them and HTTP to describe the request. These notes explain each layer, what changed between HTTP/1.1, HTTP/2 and HTTP/3, and how to see the version a site really uses.</p>
+<h3 id="the-stack-from-the-bottom">The stack from the bottom</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Protocol</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name lookup</td>
+<td>DNS</td>
+<td>Host name to IP address</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>TCP, or QUIC over UDP</td>
+<td>Reliable, ordered delivery</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>TLS 1.2 or 1.3</td>
+<td>Encryption, server identity, integrity</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>HTTP/1.1, HTTP/2, HTTP/3</td>
+<td>Requests and responses</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dns-in-the-browser">DNS in the browser</h3>
+<p>A browser may use its own cache, the operating system resolver, or its own <strong>DNS over HTTPS</strong> client. The answer can hold several addresses, and the browser may try more than one (the "Happy Eyeballs" idea: try IPv6 and IPv4 almost at once and keep the first that connects). Cached entries live for the <strong>TTL</strong> the DNS server gave.</p>
+<h3 id="tcp-and-its-cost">TCP and its cost</h3>
+<p>TCP needs a <strong>three-way handshake</strong> before data flows: SYN, SYN-ACK, ACK. That is one round trip (RTT). It also starts slowly (<strong>slow start</strong>) and grows its sending speed as packets are acknowledged. One lost packet blocks all data behind it until it is resent. This is <strong>head-of-line blocking</strong> at the transport layer.</p>
+<h3 id="tls-in-short">TLS in short</h3>
+<p>TLS gives three things: <strong>encryption</strong> (nobody on the path can read the data), <strong>integrity</strong> (nobody can change it) and <strong>authentication</strong> (the server is who it claims to be).</p>
+<ul>
+<li><strong>TLS 1.3</strong> needs one extra round trip on a new connection. <strong>Resumption</strong> can reduce it, and <strong>0-RTT</strong> lets a client send data in the first flight, with a replay risk, so it is limited to safe requests.</li>
+<li><strong>SNI (Server Name Indication)</strong> tells the server which host the client wants, so one IP address can serve many certificates.</li>
+<li><strong>ALPN</strong> lets client and server agree on the HTTP version inside the handshake (<code>h2</code>, <code>http/1.1</code>, <code>h3</code>).</li>
+</ul>
+<h3 id="certificate-validation">Certificate validation</h3>
+<p>When the server sends its certificate chain, the browser checks that:</p>
+<ol>
+<li>The chain leads to a <strong>root certificate</strong> the browser trusts (the system store or the browser's own).</li>
+<li>Each certificate is signed correctly and has not expired.</li>
+<li>The host name matches the certificate's names.</li>
+<li>The certificate is not revoked (checked with mechanisms such as OCSP stapling or browser revocation lists, which vary by browser).</li>
+<li>Public certificates appear in <strong>Certificate Transparency</strong> logs, which Chrome and Safari require.</li>
+</ol>
+<p>If any check fails, the browser shows a full-page warning. It does not silently continue.</p>
+<div class="admonition note">
+<p class="admonition-title">Check the latest certificate rules</p>
+<p>Maximum certificate lifetimes, revocation methods and trust programs change often. Check the current policy of the <a href="https://www.chromium.org/Home/chromium-security/root-ca-policy/">Chrome Root Program</a> and of your own CA.</p>
+</div>
+<h3 id="http11-one-request-at-a-time-per-connection">HTTP/1.1: one request at a time per connection</h3>
+<p>HTTP/1.1 sends text requests and answers them in order on each connection. To load many files, browsers open several connections to the same host (about six). Each one pays for its own handshake. Pipelining was defined but is not used in practice.</p>
+<h3 id="http2-many-streams-one-connection">HTTP/2: many streams, one connection</h3>
+<p>HTTP/2 keeps the same meaning (methods, headers, status) but changes the wire format.</p>
+<ul>
+<li><strong>Binary framing.</strong> Requests and responses are split into frames.</li>
+<li><strong>Multiplexing.</strong> Many streams share one TCP connection, so one connection replaces six.</li>
+<li><strong>Header compression (HPACK).</strong> Repeated headers like cookies cost almost nothing after the first request.</li>
+<li><strong>Prioritization.</strong> The original priority tree was complex and unevenly used. Newer clients use the simpler <strong>Extensible Priorities</strong> (RFC 9218).</li>
+</ul>
+<p>Its weakness is TCP: one lost packet stalls every stream on that connection.</p>
+<h3 id="http3-http-over-quic">HTTP/3: HTTP over QUIC</h3>
+<p>HTTP/3 runs on <strong>QUIC</strong>, a transport built on UDP that has encryption (TLS 1.3) inside it.</p>
+<ul>
+<li><strong>Faster setup.</strong> Transport and TLS handshakes are combined, so a new connection needs one round trip, and a resumed one can need none.</li>
+<li><strong>No transport head-of-line blocking.</strong> Each stream is independent, so a lost packet only delays its own stream.</li>
+<li><strong>Connection migration.</strong> A connection keeps working when the device changes from Wi-Fi to mobile data, because QUIC identifies it by a connection ID, not by the IP address.</li>
+<li><strong>QPACK</strong> replaces HPACK for header compression.</li>
+</ul>
+<p>Browsers learn that a server supports HTTP/3 from the <code>Alt-Svc</code> response header (or HTTPS DNS records), then try QUIC on a later request, falling back to TCP if UDP is blocked.</p>
+<h3 id="connections-pools-and-proxies">Connections, pools and proxies</h3>
+<p>The browser keeps a <strong>connection pool</strong>. It reuses an open connection for later requests to the same origin, and may coalesce HTTP/2 or HTTP/3 connections for different hosts that share an IP and a certificate. A <strong>proxy</strong> sits in the middle. For HTTPS through a proxy, the browser sends <code>CONNECT host:443</code> and then does TLS end to end, so the proxy only sees the host name and the size of the traffic.</p>
+<h2 id="example-see-the-protocol-in-use">Example: see the protocol in use</h2>
+<h3 id="1-ask-curl">1. Ask curl</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sI<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'version: %{http_version}\nstatus: %{http_code}\n'</span><span class="w"> </span>https://example.com/
+curl<span class="w"> </span>-sI<span class="w"> </span>https://example.com/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s1">'alt-svc|strict-transport'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-sI</span> <span class="n">-o</span> <span class="n">NUL</span> <span class="n">-w</span> <span class="s1">'version: %{http_version}\nstatus: %{http_code}\n'</span> <span class="n">https</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">/</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-sI</span> <span class="n">https</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">/</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'alt-svc|strict-transport'</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>-sI</code> makes a quiet <code>HEAD</code> request, so only headers come back.</li>
+<li><code>-w '...'</code> prints the HTTP version curl negotiated (<code>2</code> for HTTP/2) and the status code.</li>
+<li>The second command lists headers and keeps only lines with <code>alt-svc</code> (HTTP/3 announcement) or <code>strict-transport-security</code> (HSTS). <code>grep</code> does this on macOS and Linux, and <code>Select-String</code> does it in PowerShell.</li>
+<li>On Windows, type <code>curl.exe</code>, because <code>curl</code> alone is an alias for another PowerShell command.</li>
+<li>To try HTTP/3, add <code>--http3</code> if your curl build supports it. Many builds do not.</li>
+</ul>
+</div>
+<h3 id="2-look-inside-the-browser">2. Look inside the browser</h3>
+<p>Open DevTools, go to the <strong>Network</strong> tab, right-click the column header and enable <strong>Protocol</strong>. Reload the page. Each row shows <code>h2</code>, <code>h3</code> or <code>http/1.1</code>. Click a request and open <strong>Timing</strong> to see Stalled, DNS Lookup, Initial connection, SSL, Waiting (TTFB) and Content Download.</p>
+<h3 id="3-check-the-certificate">3. Check the certificate</h3>
+<p>Click the lock icon next to the address, then open the certificate view. Compare the host name, the issuer and the validity dates with what you read above.</p>
+<p>Takeaway: the same page can arrive over HTTP/1.1, HTTP/2 or HTTP/3. The browser chooses the best one the server offers, and DevTools tells you which.</p>
+<details class="tip">
+<summary>For advanced users: look inside the encrypted traffic and the handshake</summary>
+<ul>
+<li><strong>Decrypt your own traffic.</strong> Start the browser with the environment variable <code>SSLKEYLOGFILE=/path/keys.log</code>. Load the file in Wireshark (Preferences, Protocols, TLS, "(Pre)-Master-Secret log filename") to read your own HTTPS and HTTP/3 traffic. Use it only on your own machine.</li>
+<li><strong>Test ALPN and the certificate chain.</strong> <code>openssl s_client -connect example.com:443 -servername example.com -alpn h2</code> shows the chosen protocol, the TLS version and the full chain.</li>
+<li><strong>Force a name to an address.</strong> <code>curl --resolve example.com:443:203.0.113.10 https://example.com/</code> tests a server before DNS points to it.</li>
+<li><strong>Record browser network events.</strong> <code>chrome://net-export</code> saves a log with DNS, sockets and QUIC details.</li>
+<li><strong>Congestion control.</strong> QUIC lets each implementation choose its algorithm (CUBIC, BBR). The same server can behave differently for different clients.</li>
+</ul>
+</details>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Opening many hosts "to parallelize."</strong> With HTTP/2 and HTTP/3 this adds handshakes and removes sharing. Fewer origins are better.</li>
+<li><strong>Bundling everything or splitting everything.</strong> HTTP/2 made small files cheaper, but not free. Measure before choosing.</li>
+<li><strong>Assuming HTTP/3 always wins.</strong> On a clean network the gain is small. On a lossy or mobile network it can be large. Some networks block UDP.</li>
+<li><strong>Ignoring certificate expiry.</strong> An expired certificate takes the whole site down for every browser at once.</li>
+<li><strong>Mixed content.</strong> An <code>https://</code> page that loads <code>http://</code> scripts is blocked or downgraded, because the plain request can be changed on the way.</li>
+</ul>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="round-trips-to-the-first-byte">Round trips to the first byte</h3>
+<pre class="mermaid"><code>flowchart TD
+    subgraph g_h2["HTTP/1.1 or HTTP/2 over TCP + TLS 1.3"]
+        n_a1["TCP handshake&lt;br/&gt;1 RTT"] --&gt; n_a2["TLS 1.3 handshake&lt;br/&gt;1 RTT"] --&gt; n_a3["HTTP request&lt;br/&gt;1 RTT"]
+    end
+    subgraph g_h3["HTTP/3 over QUIC"]
+        n_b1["QUIC + TLS handshake&lt;br/&gt;1 RTT"] --&gt; n_b2["HTTP request&lt;br/&gt;1 RTT"]
+    end</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>TCP path.</strong> Three separate round trips happen before the first response byte: TCP, TLS and then the request.</li>
+<li><strong>QUIC path.</strong> Transport and TLS are done together, which removes one round trip.</li>
+<li><strong>Resumed connections.</strong> Both paths can be shorter when a previous session can be resumed, down to zero extra handshake round trips with 0-RTT.</li>
+</ol>
+</details>
+<h3 id="head-of-line-blocking">Head-of-line blocking</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_c as Client
+    participant p_s as Server
+    p_s-&gt;&gt;p_c: Stream 1 data
+    p_s--xp_c: Stream 2 data (lost)
+    p_s-&gt;&gt;p_c: Stream 3 data
+    Note over p_c: TCP: streams 1 and 3 wait for stream 2 to be resent
+    Note over p_c: QUIC: only stream 2 waits</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Data flows.</strong> Three streams share one connection.</li>
+<li><strong>A packet is lost.</strong> The lost packet belongs to stream 2.</li>
+<li><strong>TCP behavior.</strong> TCP delivers bytes in order, so streams 1 and 3 wait too.</li>
+<li><strong>QUIC behavior.</strong> Each stream is ordered on its own, so only stream 2 is delayed.</li>
+</ol>
+</details>
+<h2 id="so">So ...</h2>
+<ul>
+<li>A page load uses DNS, a transport (TCP or QUIC), TLS and HTTP in that order.</li>
+<li>Round trips are the main cost, so fewer handshakes means faster loads.</li>
+<li>TLS gives encryption, integrity and authentication, and the browser validates the whole certificate chain.</li>
+<li>HTTP/2 multiplexes streams on one TCP connection. HTTP/3 does the same over QUIC without transport head-of-line blocking.</li>
+<li>Servers announce HTTP/3 with <code>Alt-Svc</code>, and browsers fall back to TCP when needed.</li>
+<li>Use DevTools (Protocol and Timing) and <code>curl -w</code> to see what really happens.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview">https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Connection_management_in_HTTP_1.x">https://developer.mozilla.org/en-US/docs/Web/HTTP/Connection_management_in_HTTP_1.x</a></li>
+<li><a href="https://web.dev/articles/performance-http2">https://web.dev/articles/performance-http2</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9114">https://datatracker.ietf.org/doc/html/rfc9114</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9000">https://datatracker.ietf.org/doc/html/rfc9000</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8446">https://datatracker.ietf.org/doc/html/rfc8446</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9218">https://datatracker.ietf.org/doc/html/rfc9218</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

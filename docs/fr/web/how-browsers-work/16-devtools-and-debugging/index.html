@@ -1,0 +1,1172 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/16-devtools-and-debugging/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/web/how-browsers-work/16-devtools-and-debugging/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>16 - Outils de développement et débogage du navigateur - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#16-outils-de-developpement-et-debogage-du-navigateur" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              16 - Outils de développement et débogage du navigateur
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/16-devtools-and-debugging/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/web/how-browsers-work/16-devtools-and-debugging/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#les-panneaux-principaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les panneaux principaux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lire-le-panneau-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire le panneau Network
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lire-un-enregistrement-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lire un enregistrement Performance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tracer-sous-les-devtools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tracer sous les DevTools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profilage-de-la-memoire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profilage de la mémoire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#debogage-a-distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Débogage à distance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-trouver-pourquoi-un-clic-est-lent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : trouver pourquoi un clic est lent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ou-va-le-temps-dans-une-requete" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Où va le temps dans une requête
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trouver-une-fuite-de-memoire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trouver une fuite de mémoire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="16-outils-de-developpement-et-debogage-du-navigateur">16 - Outils de développement et débogage du navigateur</h1>
+<p>Les outils de développement (DevTools) du navigateur vous permettent de voir ce que font la page et le navigateur : le DOM et les styles, chaque requête réseau, chaque appel de fonction, chaque octet de mémoire. Ces notes expliquent les panneaux principaux, comment lire un enregistrement Network et Performance, comment regarder plus profond avec le traçage, comment trouver des fuites de mémoire, et comment déboguer une page qui tourne sur un autre appareil. Les exemples utilisent les noms des DevTools de Chrome. Firefox et Safari ont des équivalents proches, signalés là où ils diffèrent.</p>
+<h3 id="les-panneaux-principaux">Les panneaux principaux</h3>
+<table>
+<thead>
+<tr>
+<th>Panneau (Chrome)</th>
+<th>À utiliser pour</th>
+<th>Firefox / Safari</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Elements</strong></td>
+<td>Inspecter et modifier le DOM et le CSS en direct</td>
+<td>Inspector / Elements</td>
+</tr>
+<tr>
+<td><strong>Console</strong></td>
+<td>Exécuter JavaScript, lire les journaux et les erreurs</td>
+<td>Web Console / Console</td>
+</tr>
+<tr>
+<td><strong>Sources</strong></td>
+<td>Lire la source, poser des points d'arrêt, avancer pas à pas dans le code</td>
+<td>Debugger / Sources</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>Voir chaque requête, son temps, ses en-têtes, son corps</td>
+<td>Network / Network</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Enregistrer ce que fait le fil principal au fil du temps</td>
+<td>Performance / Timelines</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>Prendre des instantanés du tas (heap snapshots), trouver les fuites</td>
+<td>Memory / Timelines (memory)</td>
+</tr>
+<tr>
+<td><strong>Application</strong></td>
+<td>Inspecter le stockage, les service workers, le manifeste</td>
+<td>Storage / Storage</td>
+</tr>
+<tr>
+<td><strong>Lighthouse</strong> et <strong>Performance insights</strong></td>
+<td>Lancer des audits, obtenir des conseils</td>
+<td>Pas équivalents, utilisez des outils externes</td>
+</tr>
+</tbody>
+</table>
+<p>Les DevTools montrent la page telle que le navigateur la voit, après que JavaScript l'a modifiée. « Afficher la source » montre le HTML d'origine. Les deux diffèrent souvent.</p>
+<h3 id="lire-le-panneau-network">Lire le panneau Network</h3>
+<p>Chaque ligne est une requête. Les colonnes clés sont :</p>
+<ul>
+<li><strong>Status</strong> et <strong>Type</strong> : le code de réponse et le genre de ressource.</li>
+<li><strong>Initiator</strong> : quel script ou quelle balise a provoqué la requête. Cela répond à « pourquoi cela a-t-il été chargé ? ».</li>
+<li><strong>Size</strong> : taille transférée (compressée) contre taille de la ressource (décompressée).</li>
+<li><strong>Waterfall</strong> : quand chaque étape s'est déroulée.</li>
+</ul>
+<p>La barre en cascade d'une requête a des phases : <strong>queued</strong> et <strong>stalled</strong> (attente d'une connexion ou d'un créneau), <strong>DNS lookup</strong>, <strong>initial connection</strong> et <strong>SSL</strong>, <strong>request sent</strong>, <strong>waiting (TTFB)</strong> pour le premier octet du serveur, et <strong>content download</strong>. Un long TTFB pointe vers le serveur. Un long téléchargement pointe vers la taille ou la bande passante. Une longue mise en file pointe vers trop de requêtes en concurrence.</p>
+<p>Commandes utiles : <strong>Disable cache</strong> (tant que DevTools est ouvert), <strong>throttling</strong> (simuler Slow 4G), et <strong>Preserve log</strong> (garder les requêtes d'une navigation à l'autre).</p>
+<h3 id="lire-un-enregistrement-performance">Lire un enregistrement Performance</h3>
+<p>Un enregistrement montre une chronologie de <strong>pistes (tracks)</strong> : images, réseau, le <strong>fil principal</strong> sous forme de diagramme en flammes (flame chart), plus le travail du compositeur et du GPU. Dans le diagramme en flammes, l'axe horizontal est le temps et l'axe vertical est la pile d'appels. Un bloc large est une fonction longue. Les blocs jaunes sont du script, les violets du style et de la mise en page, les verts du dessin. Les triangles rouges marquent les <strong>tâches longues</strong> de plus de 50 ms.</p>
+<p>Pour trouver un problème, cliquez sur une tâche longue, puis lisez l'onglet <strong>Bottom-up</strong> ou <strong>Call tree</strong> pour voir quelle fonction a utilisé le plus de <strong>temps propre (self time)</strong>.</p>
+<h3 id="tracer-sous-les-devtools">Tracer sous les DevTools</h3>
+<p>Les DevTools échantillonnent à un niveau élevé. Pour l'intérieur du navigateur, par exemple quel processus ou fil a fait quoi, Chromium propose le <strong>traçage (tracing)</strong>. La page <code>chrome://tracing</code> (et la nouvelle interface Perfetto sur ui.perfetto.dev) enregistre des événements des processus du navigateur, du GPU et du rendu. Firefox a le <strong>Firefox Profiler</strong> (profiler.firefox.com), qui enregistre aussi les piles natives et peut partager un profil par lien. L'onglet <strong>Timelines</strong> de Safari répond à un besoin semblable dans Web Inspector.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez les derniers outils</p>
+<p>Les outils évoluent souvent. Perfetto a remplacé <code>chrome://tracing</code> dans les versions récentes de Chrome pour beaucoup d'usages. Consultez <a href="https://developer.chrome.com/docs/devtools">developer.chrome.com/docs/devtools</a> pour les options actuelles.</p>
+</div>
+<h3 id="profilage-de-la-memoire">Profilage de la mémoire</h3>
+<p>Une <strong>fuite de mémoire (memory leak)</strong> dans une page signifie que des objets qui ne servent plus sont encore atteignables, donc le ramasse-miettes ne peut pas les libérer. Causes courantes : écouteurs d'événements oubliés, minuteurs, caches qui ne diminuent jamais, et nœuds DOM détachés.</p>
+<p>Marche à suivre dans le panneau <strong>Memory</strong> :</p>
+<ol>
+<li>Prenez un <strong>instantané du tas (heap snapshot)</strong> (référence).</li>
+<li>Faites l'action que vous soupçonnez (ouvrir et fermer une boîte de dialogue, 10 fois).</li>
+<li>Forcez le ramasse-miettes (l'icône de corbeille), prenez un second instantané.</li>
+<li>Choisissez la vue <strong>Comparison</strong> et triez par <strong># Delta</strong>. Les objets qui augmentent à chaque répétition sont des fuites. Consultez le panneau <strong>Retainers</strong> pour voir ce qui les garde en vie.</li>
+</ol>
+<h3 id="debogage-a-distance">Débogage à distance</h3>
+<p>Vous pouvez déboguer une page sur un téléphone ou une autre machine. Pour Chrome sur Android, activez le débogage USB, branchez l'appareil, puis ouvrez <code>chrome://inspect</code> sur l'ordinateur. Pour Safari sur iOS, activez <strong>Web Inspector</strong> dans les réglages de l'appareil et connectez-le au menu <strong>Develop</strong> de Safari sur un Mac. Firefox utilise <code>about:debugging</code>.</p>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : automatisation, marques personnalisées et protocole des DevTools</summary>
+<ul>
+<li><strong>Vos propres marques.</strong> <code>performance.mark('start')</code> et <code>performance.measure('work', 'start')</code> ajoutent des intervalles nommés qui apparaissent dans la piste <strong>Timings</strong> d'un enregistrement, donc vous voyez vos propres étapes à côté du travail du navigateur.</li>
+<li><strong>Remplacements locaux (Local overrides).</strong> Dans <strong>Sources</strong>, Overrides permet de modifier une réponse (un script, du CSS ou du HTML) et de garder le changement après rechargement, pour tester une correction sur un site réel sans déployer.</li>
+<li><strong>Aides de la console.</strong> Dans les DevTools, <code>copy(obj)</code> copie un objet sous forme de texte, <code>$0</code> est l'élément sélectionné, <code>monitorEvents($0, 'click')</code> journalise les événements, et <code>getEventListeners($0)</code> liste les écouteurs.</li>
+<li><strong>Ouvrir un port de débogage.</strong> Démarrez Chrome avec <code>--remote-debugging-port=9222</code>, puis ouvrez <code>http://localhost:9222/json</code> pour voir les pages auxquelles les outils peuvent se connecter. Faites cela seulement sur une machine de confiance, car tout ce qui peut atteindre le port peut contrôler le navigateur.</li>
+<li><strong>Le scripter.</strong> Puppeteer et Playwright utilisent ce protocole (le Chrome DevTools Protocol, et des équivalents pour d'autres navigateurs) pour enregistrer des traces, prendre des captures d'écran et vérifier la performance dans des tests. Une trace enregistrée avec <code>await browser.startTracing(page, { path: 'trace.json' })</code> peut s'ouvrir dans le panneau Performance.</li>
+<li><strong>Menu de commandes.</strong> Appuyez sur <code>Ctrl+Shift+P</code> (ou <code>Cmd+Shift+P</code> sous macOS) dans les DevTools pour chercher un réglage ou un panneau, comme « Show Rendering » ou « Capture full size screenshot ».</li>
+</ul>
+</details>
+<h2 id="exemple-trouver-pourquoi-un-clic-est-lent">Exemple : trouver pourquoi un clic est lent</h2>
+<p>Essayez ceci sur une page quelconque, et enregistrez-le dans Chrome.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">btn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"button"</span><span class="p">);</span>
+<span class="nx">btn</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Slow click"</span><span class="p">;</span>
+<span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">prepend</span><span class="p">(</span><span class="nx">btn</span><span class="p">);</span>
+<span class="nx">btn</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">300</span><span class="p">;</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">end</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w">   </span><span class="c1">// block the main thread for 300 ms</span>
+<span class="w">  </span><span class="nx">btn</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Done "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">().</span><span class="nx">toLocaleTimeString</span><span class="p">();</span>
+<span class="p">});</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li>Il crée un bouton et le place en haut de la page.</li>
+<li>Le gestionnaire de clic exécute une boucle qui ne fait rien pendant 300 ms, ce qui bloque le fil principal, comme le ferait du vrai code lourd.</li>
+<li>Il met ensuite à jour le texte du bouton.</li>
+</ul>
+</div>
+<p>Maintenant, enregistrez :</p>
+<ol>
+<li>Ouvrez <strong>Performance</strong> et cliquez sur <strong>Record</strong>.</li>
+<li>Cliquez une fois sur le bouton « Slow click », puis arrêtez l'enregistrement.</li>
+<li>Trouvez le bloc <strong>Event: click</strong> dans le fil principal. Il fait environ 300 ms de large, avec un marqueur rouge de tâche longue.</li>
+<li>Ouvrez <strong>Bottom-up</strong> et confirmez que votre fonction anonyme possède le temps.</li>
+<li>Dans la piste <strong>Interactions</strong>, voyez le même clic rapporté avec son délai et sa durée. C'est de là que vient l'<strong>INP</strong>.</li>
+</ol>
+<p>Pour poser un point d'arrêt, ouvrez <strong>Sources</strong>, trouvez l'extrait ou utilisez l'instruction <code>debugger;</code> dans votre code, et avancez avec F10 (par-dessus) et F11 (dans).</p>
+<p>À retenir : les DevTools transforment « la page semble lente » en une fonction nommée et un nombre de millisecondes.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Mesurer avec les DevTools ouverts et le cache désactivé.</strong> Les résultats diffèrent d'une vraie visite. Testez à froid et à chaud.</li>
+<li><strong>Mesurer seulement sur un portable rapide.</strong> Utilisez le ralentissement du processeur et du réseau pour refléter de vrais appareils.</li>
+<li><strong>Lire la source au lieu du DOM vivant.</strong> La page que vous déboguez est celle d'après l'exécution de JavaScript.</li>
+<li><strong>Laisser des points d'arrêt et des journaux dans le code de production.</strong> Supprimez <code>debugger;</code> et les journaux bruyants.</li>
+<li><strong>Ignorer les extensions.</strong> Les extensions du navigateur ajoutent des scripts et des requêtes. Testez dans un profil propre ou en navigation privée.</li>
+<li><strong>Faire confiance à un seul enregistrement.</strong> Les temps varient. Répétez et comparez.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="ou-va-le-temps-dans-une-requete">Où va le temps dans une requête</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_q["En file / bloquée"] --&gt; n_dns["DNS"]
+    n_dns --&gt; n_conn["Connexion + TLS"]
+    n_conn --&gt; n_send["Requête envoyée"]
+    n_send --&gt; n_wait["Attente (TTFB)"]
+    n_wait --&gt; n_dl["Téléchargement du contenu"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>En file.</strong> Le navigateur attend une connexion libre ou un créneau de moindre priorité.</li>
+<li><strong>DNS et connexion.</strong> Des coûts d'établissement que <code>preconnect</code> ou la réutilisation HTTP/2 peuvent supprimer.</li>
+<li><strong>Attente.</strong> Le serveur travaille. Une longue attente ici pointe vers le back-end.</li>
+<li><strong>Téléchargement.</strong> La taille et la bande passante décident de cette partie.</li>
+</ol>
+</details>
+<h3 id="trouver-une-fuite-de-memoire">Trouver une fuite de mémoire</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_dev as Développeur
+    participant p_page as Page
+    participant p_heap as Instantané du tas
+    p_dev-&gt;&gt;p_heap: Instantané 1 (référence)
+    p_dev-&gt;&gt;p_page: Répéter l'action 10 fois
+    p_dev-&gt;&gt;p_page: Forcer le ramasse-miettes
+    p_dev-&gt;&gt;p_heap: Instantané 2
+    p_heap--&gt;&gt;p_dev: Comparaison : objets qui ont continué de grossir
+    p_dev-&gt;&gt;p_heap: Ouvrir Retainers
+    p_heap--&gt;&gt;p_dev: Ce qui les garde en vie</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Référence.</strong> Le premier instantané est la base de comparaison.</li>
+<li><strong>Répéter et collecter.</strong> La répétition fait grossir une fuite, et la collecte forcée enlève les déchets normaux.</li>
+<li><strong>Comparer.</strong> Les objets dont le nombre monte à chaque fois sont suspects.</li>
+<li><strong>Retainers.</strong> La chaîne de références montre quel écouteur, minuteur ou variable les retient.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Les DevTools montrent la page vivante, pas la source d'origine.</li>
+<li>La cascade de Network sépare le retard du serveur (TTFB) du téléchargement et de la mise en file.</li>
+<li>Le diagramme en flammes de Performance montre les tâches longues et la fonction qui possède le temps.</li>
+<li>Le traçage et les profileurs (Perfetto, Firefox Profiler) descendent sous les DevTools, dans l'intérieur du navigateur.</li>
+<li>Trouvez les fuites en comparant des instantanés du tas et en lisant les retainers.</li>
+<li>Le débogage à distance relie les DevTools aux téléphones via <code>chrome://inspect</code>, <code>about:debugging</code> ou le menu Develop de Safari.</li>
+<li>Ralentissez le processeur et le réseau pour voir ce que voient les vrais utilisateurs.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://developer.chrome.com/docs/devtools">https://developer.chrome.com/docs/devtools</a></li>
+<li><a href="https://developer.chrome.com/docs/devtools/performance">https://developer.chrome.com/docs/devtools/performance</a></li>
+<li><a href="https://developer.chrome.com/docs/devtools/memory-problems">https://developer.chrome.com/docs/devtools/memory-problems</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools">https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools</a></li>
+<li><a href="https://firefox-source-docs.mozilla.org/devtools-user/">https://firefox-source-docs.mozilla.org/devtools-user/</a></li>
+<li><a href="https://webkit.org/web-inspector/">https://webkit.org/web-inspector/</a></li>
+<li><a href="https://ui.perfetto.dev/">https://ui.perfetto.dev/</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

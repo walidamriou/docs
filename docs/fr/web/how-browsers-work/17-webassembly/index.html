@@ -1,0 +1,2281 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/17-webassembly/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/web/how-browsers-work/17-webassembly/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>17 - WebAssembly : format binaire, exécution et frontière avec JavaScript - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#17-webassembly-format-binaire-execution-et-frontiere-avec-javascript" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              17 - WebAssembly : format binaire, exécution et frontière avec JavaScript
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/17-webassembly/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/web/how-browsers-work/17-webassembly/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-wasm-existe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi Wasm existe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#les-types-de-valeurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les types de valeurs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-format-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le format binaire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-machine-a-pile-et-le-controle-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La machine à pile et le contrôle structuré
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memoire-lineaire-et-verification-des-bornes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mémoire linéaire et vérification des bornes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables-et-appels-indirects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables et appels indirects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imports-exports-et-api-javascript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imports, exports et API JavaScript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-les-moteurs-compilent-wasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment les moteurs compilent Wasm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#passer-des-chaines-et-des-structures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passer des chaînes et des structures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#threads-simd-et-autres-fonctionnalites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threads, SIMD et autres fonctionnalités
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modele-de-securite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modèle de sécurité
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-et-quand-ne-pas-utiliser-wasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance et quand ne pas utiliser Wasm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chaines-doutils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaînes d'outils
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outils
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs-testez-vous-meme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Labs : testez vous-même
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Labs : testez vous-même">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-1-executer-un-module-fait-main-sans-outil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 1. Exécuter un module fait main sans outil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-2-decoder-chaque-octet-de-ce-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 2. Décoder chaque octet de ce module
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-3-ecrire-du-wat-et-lassembler-avec-wabt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 3. Écrire du WAT et l'assembler avec wabt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-4-importer-une-fonction-consolelog-depuis-wasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 4. Importer une fonction : console.log depuis Wasm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-5-memoire-partagee-et-chaine-modifiee-sur-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 5. Mémoire partagée et chaîne modifiée sur place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-6-pieges-et-memorygrow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 6. Pièges et memory.grow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-7-benchmark-quand-wasm-gagne-et-quand-il-perd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 7. Benchmark : quand Wasm gagne et quand il perd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-8-threads-sharedarraybuffer-atomics-et-en-tetes-disolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 8. Threads : SharedArrayBuffer, Atomics et en-têtes d'isolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-9-compiler-du-c-vers-wasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 9. Compiler du C vers Wasm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-10-rust-vers-wasm-avec-wasm-pack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 10. Rust vers Wasm avec wasm-pack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-11-reduire-un-module-avec-wasm-opt-et-twiggy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 11. Réduire un module avec wasm-opt et twiggy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-12-deboguer-wasm-dans-devtools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 12. Déboguer Wasm dans DevTools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#de-la-source-au-code-qui-sexecute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        De la source au code qui s'exécute
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-frontiere-entre-javascript-et-wasm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La frontière entre JavaScript et Wasm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifications-des-bornes-et-pages-de-garde" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifications des bornes et pages de garde
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="17-webassembly-format-binaire-execution-et-frontiere-avec-javascript">17 - WebAssembly : format binaire, exécution et frontière avec JavaScript</h1>
+<p>JavaScript n'est pas le seul code qu'un navigateur exécute. <strong>WebAssembly (Wasm)</strong> est un format binaire compact pour du code de bas niveau. Le navigateur le valide, le compile en code machine et l'exécute dans le même bac à sable (sandbox) que JavaScript. Ces notes ouvrent le format octet par octet, suivent un module du réseau jusqu'au code machine, et montrent où Wasm aide et où il n'aide pas. Vous écrirez des modules à la main, vous les casserez exprès et vous les mesurerez.</p>
+<h3 id="pourquoi-wasm-existe">Pourquoi Wasm existe</h3>
+<p>Vers 2013, Mozilla a montré qu'un sous-ensemble strict de JavaScript pouvait être rapide si le moteur (engine) connaissait les types. Ce sous-ensemble s'appelle <strong>asm.js</strong>. Une écriture comme <code>x = (a + b) | 0</code> dit au moteur : « c'est un entier de 32 bits ». Emscripten compilait C et C++ vers ce sous-ensemble, et les navigateurs ont ajouté des chemins rapides spéciaux.</p>
+<p>asm.js fonctionnait, mais avec des limites : le texte est lent à télécharger et à analyser, les entiers de 64 bits sont peu pratiques, et c'est toujours du JavaScript avec toute sa sémantique. Les éditeurs de navigateurs ont donc conçu un vrai format binaire. Wasm 1.0 (le « MVP ») est arrivé dans les quatre grands moteurs en 2017. Il est devenu une Recommandation du W3C en décembre 2019.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>asm.js</th>
+<th>WebAssembly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forme</td>
+<td>Texte JavaScript</td>
+<td>Binaire avec une forme texte définie (WAT)</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Indices comme <code>\|0</code></td>
+<td>Vrais types dans le format</td>
+</tr>
+<tr>
+<td>Démarrage</td>
+<td>Analyser le texte, puis compiler</td>
+<td>Décoder et compiler en un seul flux</td>
+</tr>
+<tr>
+<td>Entiers 64 bits</td>
+<td>Pas nativement</td>
+<td><code>i64</code> est un type de base</td>
+</tr>
+<tr>
+<td>Sécurité</td>
+<td>Règles de JavaScript</td>
+<td>Validé, avec des pièges (traps) définis</td>
+</tr>
+</tbody>
+</table>
+<h3 id="les-types-de-valeurs">Les types de valeurs</h3>
+<p>Wasm a peu de types. Toutes les instructions travaillent sur eux.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Sens</th>
+<th>Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i32</code>, <code>i64</code></td>
+<td>Entiers sans signe</td>
+<td>Le signe est dans l'instruction (<code>i32.lt_s</code>, <code>i32.lt_u</code>)</td>
+</tr>
+<tr>
+<td><code>f32</code>, <code>f64</code></td>
+<td>Flottants IEEE 754</td>
+<td>Comme <code>float</code> et <code>double</code> en C</td>
+</tr>
+<tr>
+<td><code>v128</code></td>
+<td>Vecteur de 128 bits</td>
+<td>Utilisé par les instructions SIMD</td>
+</tr>
+<tr>
+<td><code>funcref</code></td>
+<td>Référence à une fonction</td>
+<td>Vit dans les tables</td>
+</tr>
+<tr>
+<td><code>externref</code></td>
+<td>Valeur opaque de l'hôte</td>
+<td>JavaScript peut passer n'importe quelle valeur, Wasm ne peut pas l'inspecter</td>
+</tr>
+</tbody>
+</table>
+<p>Un <code>i64</code> arrive en JavaScript sous forme de <code>BigInt</code>. Un <code>i32</code> devient un <code>Number</code>.</p>
+<h3 id="le-format-binaire">Le format binaire</h3>
+<p>Un fichier <code>.wasm</code> commence par le nombre magique <code>00 61 73 6d</code> (les octets de <code>\0asm</code>) puis la version <code>01 00 00 00</code>. Viennent ensuite les <strong>sections</strong>. Chaque section est un octet d'identifiant, puis sa taille, puis son contenu. La taille permet à un décodeur de sauter une section inutile, et au moteur de décoder plusieurs sections en parallèle.</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Section</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>custom</td>
+<td>Noms, infos de débogage, tout le reste. Les moteurs ignorent les sections inconnues</td>
+</tr>
+<tr>
+<td>1</td>
+<td>type</td>
+<td>Signatures des fonctions</td>
+</tr>
+<tr>
+<td>2</td>
+<td>import</td>
+<td>Ce dont le module a besoin de la part de l'hôte</td>
+</tr>
+<tr>
+<td>3</td>
+<td>function</td>
+<td>Pour chaque fonction, l'indice de son type</td>
+</tr>
+<tr>
+<td>4</td>
+<td>table</td>
+<td>Tables de références (<code>funcref</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>memory</td>
+<td>Limites de la mémoire linéaire (linear memory)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>global</td>
+<td>Variables globales</td>
+</tr>
+<tr>
+<td>7</td>
+<td>export</td>
+<td>Ce que le module offre à l'hôte</td>
+</tr>
+<tr>
+<td>8</td>
+<td>start</td>
+<td>Une fonction exécutée à l'instanciation</td>
+</tr>
+<tr>
+<td>9</td>
+<td>element</td>
+<td>Contenu initial des tables</td>
+</tr>
+<tr>
+<td>12</td>
+<td>data count</td>
+<td>Nombre de segments de données (nécessaire à la validation)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>code</td>
+<td>Les corps des fonctions</td>
+</tr>
+<tr>
+<td>11</td>
+<td>data</td>
+<td>Contenu initial de la mémoire</td>
+</tr>
+</tbody>
+</table>
+<p>L'ordre des sections non personnalisées est fixe. Dans le fichier, data count vient avant code, bien que son id soit 12. La section function ne contient que des types, et les corps sont dans la section code. Cette séparation permet au moteur de commencer à compiler les corps dès leur arrivée.</p>
+<p>Les nombres du fichier utilisent <strong>LEB128</strong>, un codage à longueur variable. Chaque octet porte 7 bits, et le bit de poids fort dit « d'autres octets suivent ». La valeur 3 tient sur un octet. La valeur 624485 s'écrit <code>e5 8e 26</code>. Les valeurs signées (comme l'opérande de <code>i32.const</code>) utilisent LEB128 signé, où le bit 6 du dernier octet est le signe.</p>
+<div class="admonition warning">
+<p class="admonition-title">Un piège du LEB128 signé</p>
+<p>La constante 97 est <code>0x61</code>, mais le bit 6 de cet octet est à 1, donc un décodeur la lit comme négative. Les octets corrects sont <code>e1 00</code>. Les constantes de 64 à 127 demandent deux octets. Le lab 5 tombe dans ce piège exprès.</p>
+</div>
+<h3 id="la-machine-a-pile-et-le-controle-structure">La machine à pile et le contrôle structuré</h3>
+<p>Le code Wasm est une <strong>machine à pile (stack machine)</strong>. <code>i32.const 2</code>, <code>i32.const 3</code>, <code>i32.add</code> empile 2, empile 3, puis dépile les deux et empile 5. Il y a aussi des <strong>variables locales (locals)</strong> numérotées à partir de 0 (les paramètres d'abord) et des <strong>globales</strong>.</p>
+<p>Le contrôle de flux est <strong>structuré</strong>. Il n'y a pas de <code>goto</code> libre. On a <code>block</code>, <code>loop</code>, <code>if</code>/<code>else</code>, et les sauts <code>br</code>, <code>br_if</code>, <code>br_table</code>. Un saut nomme une profondeur : <code>br 0</code> veut dire « l'étiquette englobante la plus proche ». L'étiquette d'un <code>block</code> saute à sa fin, celle d'un <code>loop</code> saute à son début. Ce flux structuré rend possibles la validation en une passe et la compilation rapide.</p>
+<div class="highlight"><span class="filename">Example: WAT, the text form</span><pre><span></span><code>(module
+  (func $add (export "add") (param $a i32) (param $b i32) (result i32)
+    local.get $a
+    local.get $b
+    i32.add))
+</code></pre></div>
+<h3 id="la-validation">La validation</h3>
+<p>Avant toute exécution, le moteur <strong>valide</strong> le module. La spécification donne un algorithme en annexe. Il garde une <strong>pile de types d'opérandes</strong> et une <strong>pile de contrôle</strong>. Pour chaque instruction, il dépile les types requis, les vérifie, puis empile les types des résultats. À chaque <code>end</code>, la hauteur et les types de la pile doivent correspondre à la signature du bloc. Si une vérification échoue, vous obtenez une <code>WebAssembly.CompileError</code> et rien ne s'exécute.</p>
+<p>La validation est ce qui permet au moteur de faire confiance au code : aucun saut vers une adresse au hasard, aucune valeur utilisée avec le mauvais type, aucun dépassement de pile par le bas.</p>
+<h3 id="memoire-lineaire-et-verification-des-bornes">Mémoire linéaire et vérification des bornes</h3>
+<p>Un module peut avoir une <strong>mémoire linéaire (linear memory)</strong> : un seul tableau d'octets extensible. Une page fait 64 Kio. Une mémoire 32 bits peut atteindre 65536 pages (4 Gio). Le code Wasm la lit et l'écrit avec <code>i32.load</code>, <code>i32.store8</code> et d'autres. Une « adresse » n'est qu'un décalage <code>i32</code> dans ce tableau. Wasm n'a ni pointeur vers l'hôte ni accès à une autre mémoire.</p>
+<p>Chaque accès doit être vérifié. Une lecture après la fin doit <strong>provoquer un piège (trap)</strong>, pas lire le voisin. Les moteurs s'y prennent de deux façons :</p>
+<table>
+<thead>
+<tr>
+<th>Stratégie</th>
+<th>Fonctionnement</th>
+<th>Coût</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vérification explicite</td>
+<td>Comparer l'adresse à la taille de la mémoire avant chaque accès</td>
+<td>Quelques instructions par accès</td>
+</tr>
+<tr>
+<td>Pages de garde (guard pages) en 64 bits</td>
+<td>Réserver une immense plage d'adresses virtuelles (plusieurs Gio) et laisser la partie inutilisée non mappée. Un mauvais accès cause une faute matérielle que le moteur transforme en piège</td>
+<td>Presque gratuit sur le chemin rapide</td>
+</tr>
+</tbody>
+</table>
+<p>V8, SpiderMonkey et JavaScriptCore utilisent les pages de garde sur les systèmes 64 bits, et des vérifications explicites là où ils ne peuvent pas. Sur les appareils 32 bits, la vérification explicite est la norme.</p>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : mémoire et pièges</summary>
+<ul>
+<li><strong>Réservée, pas engagée.</strong> Le moteur réserve de l'espace d'adresses pour la taille maximale, mais le système n'alloue que les pages utilisées. <code>memory.grow</code> en engage davantage.</li>
+<li><strong>Décalages.</strong> Les instructions d'accès ont un immédiat <code>offset</code> statique et un indice d'alignement. L'adresse effective est l'<code>i32</code> dynamique plus le décalage, calculée sur 33 bits ou plus pour ne pas boucler.</li>
+<li><strong>Un piège n'est pas une exception.</strong> Un piège (hors bornes, <code>unreachable</code>, division entière par zéro, mauvais appel indirect) arrête le code Wasm et apparaît en JavaScript comme une <code>WebAssembly.RuntimeError</code>. Le code Wasm ne peut pas l'attraper. La mémoire du module reste telle quelle.</li>
+<li><strong>Détachement.</strong> <code>memory.grow</code> peut déplacer le stockage, donc le moteur détache l'ancien <code>ArrayBuffer</code>. Son <code>byteLength</code> passe à 0. Les vues créées avant la croissance sont mortes.</li>
+<li><strong>memory64.</strong> Une proposition pour des adresses de 64 bits. Vérifiez son statut avant de vous y fier.</li>
+<li><strong>Multi-mémoire (multi-memory).</strong> Un module peut avoir plus d'une mémoire, et chaque lecture ou écriture nomme la mémoire visée. Vérifiez le statut dans vos navigateurs cibles.</li>
+</ul>
+</details>
+<h3 id="tables-et-appels-indirects">Tables et appels indirects</h3>
+<p>Une <strong>table</strong> contient des références, le plus souvent <code>funcref</code>. C'est ainsi que Wasm fait des pointeurs de fonction. Un appel C via un pointeur devient <code>call_indirect</code>, qui prend un indice <code>i32</code> dans la table et un type. À l'exécution, le moteur vérifie que l'indice est dans la plage et que la signature de la fonction correspond au type. Sinon, c'est un piège. Cette vérification est l'<strong>intégrité du flux de contrôle (CFI)</strong> intégrée au format : on ne peut appeler que des fonctions que quelqu'un a mises dans la table, avec la bonne signature.</p>
+<h3 id="imports-exports-et-api-javascript">Imports, exports et API JavaScript</h3>
+<p>Un module ne peut rien faire hors de lui-même. Il ne peut appeler que les <strong>imports</strong> que l'hôte lui passe, et offrir des <strong>exports</strong> à l'hôte. Imports et exports ont un nom à deux niveaux (<code>"env"</code>, <code>"log"</code>) et un genre : fonction, table, mémoire ou globale.</p>
+<table>
+<thead>
+<tr>
+<th>Objet</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WebAssembly.Module</code></td>
+<td>Un module compilé, sans état. Peut être envoyé par <code>postMessage</code></td>
+</tr>
+<tr>
+<td><code>WebAssembly.Instance</code></td>
+<td>Un module plus sa mémoire, ses tables, ses globales. A <code>.exports</code></td>
+</tr>
+<tr>
+<td><code>WebAssembly.Memory</code></td>
+<td>Une mémoire. <code>new WebAssembly.Memory({ initial: 1, maximum: 4, shared: false })</code>. <code>.buffer</code> est un <code>ArrayBuffer</code></td>
+</tr>
+<tr>
+<td><code>WebAssembly.Table</code></td>
+<td>Une table de références de fonctions</td>
+</tr>
+<tr>
+<td><code>WebAssembly.Global</code></td>
+<td>Une globale, par exemple <code>new WebAssembly.Global({ value: "i32", mutable: true }, 0)</code></td>
+</tr>
+<tr>
+<td><code>WebAssembly.validate(bytes)</code></td>
+<td>Renvoie <code>true</code> ou <code>false</code>, sans exception</td>
+</tr>
+<tr>
+<td><code>WebAssembly.compile</code>, <code>instantiate</code></td>
+<td>À base de promesses, acceptent des octets ou un <code>Module</code></td>
+</tr>
+<tr>
+<td><code>compileStreaming</code>, <code>instantiateStreaming</code></td>
+<td>Prennent une réponse <code>fetch()</code> et compilent pendant le téléchargement</td>
+</tr>
+</tbody>
+</table>
+<p>Il y a trois classes d'erreurs : <code>CompileError</code> (octets invalides), <code>LinkError</code> (un import manque ou a le mauvais type) et <code>RuntimeError</code> (un piège).</p>
+<div class="admonition note">
+<p class="admonition-title">Le type MIME compte</p>
+<p><code>instantiateStreaming</code> exige l'en-tête de réponse <code>Content-Type: application/wasm</code>. Sans lui, l'appel échoue avec une <code>TypeError</code>. Si vous ne pouvez pas le définir, utilisez <code>fetch(...).then(r =&gt; r.arrayBuffer())</code> puis <code>WebAssembly.instantiate</code>.</p>
+</div>
+<h3 id="comment-les-moteurs-compilent-wasm">Comment les moteurs compilent Wasm</h3>
+<p>Les moteurs utilisent des paliers. Le premier compile vite et s'exécute plus lentement. Le second compile lentement et s'exécute vite. Les fonctions chaudes montent d'un palier.</p>
+<table>
+<thead>
+<tr>
+<th>Moteur</th>
+<th>Premier palier</th>
+<th>Palier optimisant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V8 (Chromium)</td>
+<td><strong>Liftoff</strong>, un compilateur de base en une passe</td>
+<td><strong>TurboFan</strong></td>
+</tr>
+<tr>
+<td>SpiderMonkey (Firefox)</td>
+<td>Compilateur de base (Baseline)</td>
+<td><strong>Ion</strong></td>
+</tr>
+<tr>
+<td>JavaScriptCore (Safari)</td>
+<td><strong>BBQ</strong></td>
+<td><strong>OMG</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Comme le format est typé et validé en une passe, Liftoff peut émettre du code pendant le décodage, sans construire de graphe. Un gros module démarre vite, et le palier optimisant termine dans des threads d'arrière-plan. Comparez avec JavaScript, où le moteur doit deviner les types, collecter des retours et être prêt à désoptimiser. Wasm n'a besoin ni de retours ni de désoptimisation liée aux types.</p>
+<p>Le code compilé peut être <strong>mis en cache</strong>. Avec <code>instantiateStreaming</code>, Chromium peut stocker le code compilé avec l'entrée du cache HTTP de l'URL, et les visites suivantes sautent la compilation. Les détails dépendent du moteur et changent : prenez-le comme un indice et mesurez.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifier les derniers noms de paliers</p>
+<p>Les moteurs renomment et ajoutent des paliers (JavaScriptCore a par exemple ajouté un interpréteur sur place). L'idée est stable, les noms ne le sont pas. Voir <a href="https://v8.dev/blog">v8.dev</a> et les blogs de Firefox et de WebKit.</p>
+</div>
+<h3 id="passer-des-chaines-et-des-structures">Passer des chaînes et des structures</h3>
+<p>Les fonctions Wasm ne prennent et ne renvoient que des nombres (et des références). Une chaîne ne passe pas directement. Le schéma habituel :</p>
+<ol>
+<li>JavaScript encode la chaîne en octets UTF-8 avec <code>TextEncoder</code>.</li>
+<li>Il demande de la place au module (un <code>malloc</code> exporté, ou un décalage fixe) et copie les octets dans la mémoire linéaire.</li>
+<li>Il appelle la fonction avec le pointeur et la longueur.</li>
+<li>Il relit le résultat en mémoire avec <code>TextDecoder</code>, puis libère la place.</li>
+</ol>
+<p>Écrire cela à la main est source d'erreurs, donc les chaînes d'outils génèrent du <strong>code de liaison (glue code)</strong> : Emscripten (<code>ccall</code>, <code>cwrap</code>, embind), <code>wasm-bindgen</code> pour Rust, et d'autres. L'encodage usuel est UTF-8 alors que les chaînes JavaScript sont en UTF-16 : chaque passage est une conversion plus une copie. Le lab 7 le mesure.</p>
+<h3 id="threads-simd-et-autres-fonctionnalites">Threads, SIMD et autres fonctionnalités</h3>
+<table>
+<thead>
+<tr>
+<th>Fonctionnalité</th>
+<th>Ce qu'elle ajoute</th>
+<th>Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threads</td>
+<td>Mémoire partagée (<code>shared: true</code>) adossée à un <code>SharedArrayBuffer</code>, et instructions atomiques</td>
+<td>Demande l'isolation inter-origines (en-têtes COOP et COEP)</td>
+</tr>
+<tr>
+<td>SIMD</td>
+<td>Instructions <code>v128</code>, vecteurs de 128 bits</td>
+<td>Largement livré. Utile pour images, audio et codecs</td>
+</tr>
+<tr>
+<td>Exceptions</td>
+<td>Exceptions que le code Wasm peut lancer et attraper</td>
+<td>Deux formes existent (ancienne et nouvelle). Vérifier le statut</td>
+</tr>
+<tr>
+<td>Appels terminaux (tail calls)</td>
+<td><code>return_call</code> qui ne fait pas grandir la pile</td>
+<td>Vérifier le statut</td>
+</tr>
+<tr>
+<td>GC</td>
+<td>Structures, tableaux et références typés gérés par le ramasse-miettes du moteur</td>
+<td>Évite à des langages comme Java, Kotlin ou Dart d'embarquer leur propre ramasse-miettes. Vérifier le statut</td>
+</tr>
+<tr>
+<td>Multi-mémoire, memory64</td>
+<td>Plus d'une mémoire, adresses de 64 bits</td>
+<td>Vérifier le statut</td>
+</tr>
+<tr>
+<td>Modèle de composants (component model), WASI</td>
+<td>Interfaces typées entre modules, et interfaces système hors du navigateur</td>
+<td>Ne fait pas partie du noyau navigateur. Vérifier le statut</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Vérifier l'état le plus récent des fonctionnalités</p>
+<p>L'ensemble livré varie selon le navigateur et la version. Consultez <a href="https://webassembly.org/features/">webassembly.org/features</a> et les tableaux de compatibilité de MDN avant de dépendre d'une fonctionnalité.</p>
+</div>
+<p><strong>Les threads demandent l'isolation.</strong> <code>SharedArrayBuffer</code> permet à deux threads de lire les mêmes octets, ce qui rend aussi possibles des minuteurs très précis, et cela a aidé les attaques Spectre. Les navigateurs ne l'exposent donc que sur une page <strong>isolée inter-origines (cross-origin isolated)</strong>, ce qui demande deux en-têtes de réponse : <code>Cross-Origin-Opener-Policy: same-origin</code> et <code>Cross-Origin-Embedder-Policy: require-corp</code>. Alors <code>crossOriginIsolated</code> vaut <code>true</code>. Le lab 8 le met en place.</p>
+<h3 id="modele-de-securite">Modèle de sécurité</h3>
+<table>
+<thead>
+<tr>
+<th>Couche</th>
+<th>Ce qu'elle fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validation</td>
+<td>Seul du code bien typé s'exécute. Pas de saut vers une adresse arbitraire</td>
+</tr>
+<tr>
+<td>Mémoire isolée</td>
+<td>Le module ne voit que sa mémoire linéaire</td>
+</tr>
+<tr>
+<td>Aucun pouvoir implicite</td>
+<td>Pas de fichiers, de réseau ni de DOM sauf si l'hôte passe un import</td>
+</tr>
+<tr>
+<td>CFI par conception</td>
+<td>Les appels indirects passent par une table typée. L'adresse de retour vit dans une pile séparée et cachée</td>
+</tr>
+<tr>
+<td>Atténuations Spectre</td>
+<td>Les moteurs masquent ou vérifient les adresses, le navigateur utilise l'isolation des sites, et la mémoire partagée exige l'isolation</td>
+</tr>
+<tr>
+<td>Bac à sable du processus</td>
+<td>Le processus de rendu (renderer process) reste dans un bac à sable du système en cas de bogue du moteur</td>
+</tr>
+</tbody>
+</table>
+<p>Wasm ne protège pas des bogues à l'intérieur du module. Un programme C avec un dépassement de tampon (buffer overflow) corrompt toujours sa propre mémoire linéaire, car le tas du module n'est que des octets. Le bac à sable l'empêche d'atteindre le navigateur, pas de se casser lui-même.</p>
+<h3 id="performance-et-quand-ne-pas-utiliser-wasm">Performance et quand ne pas utiliser Wasm</h3>
+<p>Wasm convient au calcul numérique soutenu : codecs, traitement d'images et de son, physique, cryptographie, analyseurs (parsers), et portage de bibliothèques C, C++ ou Rust existantes. Son démarrage est prévisible et il n'a pas de phase de chauffe liée aux types.</p>
+<p>Il convient mal quand :</p>
+<ul>
+<li>Le travail est surtout de l'accès au DOM, car Wasm n'a pas de DOM et chaque appel traverse la frontière.</li>
+<li>Les données sont surtout des chaînes et des objets, car chaque passage copie et convertit.</li>
+<li>La fonction est minuscule et très appelée. Le coût de la frontière peut dépasser le travail.</li>
+<li>JavaScript le fait déjà nativement, comme <code>JSON.parse</code>, les expressions régulières et le tri.</li>
+<li>La taille du téléchargement compte plus que la vitesse.</li>
+</ul>
+<p>Mesurez avec vos données. Le lab 7 montre un cas où Wasm gagne et un cas où il perd.</p>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : débogage et taille</summary>
+<ul>
+<li><strong>DWARF dans DevTools.</strong> Compilez avec les infos de débogage (<code>-g</code> dans Emscripten, clang et Rust). L'extension Chrome « C/C++ DevTools Support (DWARF) » permet de placer des points d'arrêt dans le source C ou Rust et de lire les variables locales. Sans elle, vous avancez pas à pas dans la forme texte.</li>
+<li><strong>Source maps.</strong> Emscripten peut en produire une (<code>-gsource-map</code>). Consultez la doc d'Emscripten pour l'ensemble exact d'options.</li>
+<li><strong>La section des noms (name section).</strong> Une section custom avec les noms des fonctions. <code>wasm-objdump</code> et DevTools l'utilisent. Les builds de production la retirent souvent, et les traces montrent alors <code>wasm-function[17]</code>.</li>
+<li><strong>Taille.</strong> Utilisez <code>-Oz</code> ou <code>-Os</code>, l'optimisation à l'édition de liens (LTO), <code>wasm-opt -Oz</code>, et retirez les noms. Évitez d'embarquer <code>printf</code> ou toute la bibliothèque standard si vous n'en avez pas besoin. Compressez en Brotli côté serveur.</li>
+<li><strong>Où est le poids.</strong> <code>twiggy top module.wasm</code> liste les plus grosses fonctions. <code>twiggy dominators</code> montre ce qui les garde en vie.</li>
+<li><strong>Coût de la croissance mémoire.</strong> Agrandir une grande mémoire peut copier ou remapper des pages. Choisissez une bonne taille <code>initial</code>.</li>
+<li><strong>Le streaming gagne.</strong> Servez <code>.wasm</code> avec le bon type MIME et une longue durée de cache, et utilisez <code>instantiateStreaming</code>.</li>
+</ul>
+</details>
+<h3 id="chaines-doutils">Chaînes d'outils</h3>
+<table>
+<thead>
+<tr>
+<th>Langage</th>
+<th>Chaîne d'outils</th>
+<th>Remarques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C, C++</td>
+<td><strong>Emscripten</strong> (<code>emcc</code>)</td>
+<td>Inclut une libc, du code de liaison JavaScript et un système de fichiers virtuel</td>
+</tr>
+<tr>
+<td>C, C++ (nu)</td>
+<td><code>clang --target=wasm32</code> avec <code>wasm-ld</code></td>
+<td>Pas de libc sauf si vous en ajoutez une. Vous écrivez la liaison</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td><code>rustup target add wasm32-unknown-unknown</code>, <strong>wasm-pack</strong>, <strong>wasm-bindgen</strong></td>
+<td><code>wasm-bindgen</code> génère les liaisons JavaScript et gère les chaînes</td>
+</tr>
+<tr>
+<td>AssemblyScript</td>
+<td><code>asc</code></td>
+<td>Syntaxe proche de TypeScript compilée vers Wasm</td>
+</tr>
+<tr>
+<td>Go (petit)</td>
+<td><strong>TinyGo</strong></td>
+<td>Sortie bien plus petite que Go standard</td>
+</tr>
+<tr>
+<td>Zig</td>
+<td><code>zig build-exe -target wasm32-freestanding</code></td>
+<td>Consultez la doc de Zig pour les options actuelles</td>
+</tr>
+</tbody>
+</table>
+<h2 id="outils">Outils</h2>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Ce qu'il montre</th>
+<th>Comment l'ouvrir ou l'installer</th>
+<th>OS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node</code></td>
+<td>Exécute Wasm sans navigateur, pratique pour des tests rapides</td>
+<td><a href="https://nodejs.org">https://nodejs.org</a></td>
+<td>Tous</td>
+</tr>
+<tr>
+<td>wabt : <code>wat2wasm</code>, <code>wasm2wat</code>, <code>wasm-objdump</code>, <code>wasm-validate</code></td>
+<td>Assembler, désassembler et inspecter des modules</td>
+<td><code>brew install wabt</code>, <code>sudo apt install wabt</code></td>
+<td>macOS, Linux, Windows</td>
+</tr>
+<tr>
+<td>binaryen : <code>wasm-opt</code></td>
+<td>Optimiser et réduire les modules</td>
+<td><code>brew install binaryen</code>, <code>sudo apt install binaryen</code></td>
+<td>macOS, Linux, Windows</td>
+</tr>
+<tr>
+<td><code>wasmtime</code>, <code>wasmer</code></td>
+<td>Exécuter Wasm hors du navigateur</td>
+<td><a href="https://wasmtime.dev">https://wasmtime.dev</a></td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>twiggy</code></td>
+<td>Où vont les octets dans un module</td>
+<td><code>cargo install twiggy</code></td>
+<td>Tous</td>
+</tr>
+<tr>
+<td>Emscripten, <code>rustup</code>, <code>wasm-pack</code></td>
+<td>Compiler C ou Rust vers Wasm</td>
+<td>Guides d'installation officiels</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td>Sources et Console de DevTools</td>
+<td>Avancer pas à pas dans Wasm, appeler les exports</td>
+<td><code>F12</code></td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>xxd</code> ou <code>Format-Hex</code></td>
+<td>Octets bruts du fichier</td>
+<td>Intégré sur macOS et Linux, PowerShell sur Windows</td>
+<td>Tous</td>
+</tr>
+</tbody>
+</table>
+<h2 id="labs-testez-vous-meme">Labs : testez vous-même</h2>
+<p>Lancez tous les labs sur votre propre machine. Les chiffres des sorties sont des exemples et seront différents chez vous.</p>
+<h3 id="lab-1-executer-un-module-fait-main-sans-outil">Lab 1. Exécuter un module fait main sans outil</h3>
+<p>Objectif : exécuter un vrai module Wasm à partir d'un <code>Uint8Array</code>.</p>
+<p>Enregistrez ceci dans <code>add.mjs</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">([</span>
+<span class="w">  </span><span class="mf">0</span><span class="p">,</span><span class="mf">97</span><span class="p">,</span><span class="mf">115</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">1</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">96</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">3</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">7</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">97</span><span class="p">,</span><span class="mf">100</span><span class="p">,</span><span class="mf">100</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span>
+<span class="w">  </span><span class="mf">10</span><span class="p">,</span><span class="mf">9</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">106</span><span class="p">,</span><span class="mf">11</span>
+<span class="p">]);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">validate</span><span class="p">(</span><span class="nx">bytes</span><span class="p">));</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">instance</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">instantiate</span><span class="p">(</span><span class="nx">bytes</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">instance</span><span class="p">.</span><span class="nx">exports</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">40</span><span class="p">));</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>add.mjs
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>true
+42
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que fait cette commande</p>
+<ul>
+<li><code>WebAssembly.validate(bytes)</code> exécute l'algorithme de validation et renvoie un booléen.</li>
+<li><code>WebAssembly.instantiate(bytes)</code> compile le module et renvoie <code>{ module, instance }</code>. Sans import, pas besoin de second argument.</li>
+<li><code>instance.exports.add(2, 40)</code> appelle la fonction exportée.</li>
+<li><code>node add.mjs</code> lance le fichier. L'extension <code>.mjs</code> autorise <code>await</code> au niveau supérieur.</li>
+</ul>
+</div>
+<p>À observer : changez un octet (par exemple le dernier <code>11</code> en <code>12</code>) et relancez. <code>validate</code> renvoie <code>false</code> et <code>instantiate</code> lance <code>CompileError</code>.</p>
+<p>À essayer ensuite : collez le même code dans la console d'un navigateur. Les mêmes octets s'exécutent sans changement.</p>
+<h3 id="lab-2-decoder-chaque-octet-de-ce-module">Lab 2. Décoder chaque octet de ce module</h3>
+<p>Objectif : lire un fichier <code>.wasm</code> comme une suite de sections.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>-e<span class="w"> </span><span class="s2">"require('fs').writeFileSync('add.wasm', Buffer.from([0,97,115,109,1,0,0,0,1,7,1,96,2,127,127,1,127,3,2,1,0,7,7,1,3,97,100,100,0,0,10,9,1,7,0,32,0,32,1,106,11]))"</span>
+xxd<span class="w"> </span>add.wasm
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">node</span> <span class="n">-e</span> <span class="s2">"require('fs').writeFileSync('add.wasm', Buffer.from([0,97,115,109,1,0,0,0,1,7,1,96,2,127,127,1,127,3,2,1,0,7,7,1,3,97,100,100,0,0,10,9,1,7,0,32,0,32,1,106,11]))"</span>
+<span class="nb">Format-Hex</span> <span class="n">add</span><span class="p">.</span><span class="n">wasm</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>00000000: 0061 736d 0100 0000 0107 0160 027f 7f01  .asm.......`....
+00000010: 7f03 0201 0007 0701 0361 6464 0000 0a09  .........add....
+00000020: 0107 0020 0020 016a 0b                   ... . .j.
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que font ces commandes</p>
+<ul>
+<li><code>node -e "..."</code> exécute le JavaScript entre guillemets. <code>Buffer.from([...])</code> crée les octets et <code>writeFileSync</code> les enregistre dans <code>add.wasm</code>.</li>
+<li><code>xxd add.wasm</code> (ou <code>Format-Hex</code> dans PowerShell) affiche les octets en hexadécimal avec une colonne ASCII.</li>
+</ul>
+</div>
+<p>Décodez maintenant à la main :</p>
+<table>
+<thead>
+<tr>
+<th>Octets</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00 61 73 6d</code></td>
+<td>Nombre magique : <code>\0asm</code></td>
+</tr>
+<tr>
+<td><code>01 00 00 00</code></td>
+<td>Version 1</td>
+</tr>
+<tr>
+<td><code>01 07</code></td>
+<td>Section id 1 (type), taille 7</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>Un type</td>
+</tr>
+<tr>
+<td><code>60 02 7f 7f 01 7f</code></td>
+<td>Type de fonction : 2 paramètres <code>i32 i32</code>, 1 résultat <code>i32</code> (<code>7f</code> est <code>i32</code>)</td>
+</tr>
+<tr>
+<td><code>03 02 01 00</code></td>
+<td>Section function, taille 2 : une fonction, indice de type 0</td>
+</tr>
+<tr>
+<td><code>07 07</code></td>
+<td>Section export, taille 7</td>
+</tr>
+<tr>
+<td><code>01 03 61 64 64 00 00</code></td>
+<td>Un export, nom de longueur 3 <code>add</code>, genre 0 (fonction), indice 0</td>
+</tr>
+<tr>
+<td><code>0a 09</code></td>
+<td>Section code, taille 9</td>
+</tr>
+<tr>
+<td><code>01 07</code></td>
+<td>Un corps, taille du corps 7</td>
+</tr>
+<tr>
+<td><code>00</code></td>
+<td>Aucune déclaration de variable locale</td>
+</tr>
+<tr>
+<td><code>20 00 20 01 6a 0b</code></td>
+<td><code>local.get 0</code>, <code>local.get 1</code>, <code>i32.add</code>, <code>end</code></td>
+</tr>
+</tbody>
+</table>
+<p>À observer : la taille de chaque section égale le nombre d'octets qui la suivent. C'est ainsi qu'un décodeur saute des sections.</p>
+<p>À essayer ensuite : ajoutez à la fin une section custom <code>00 04 03 66 6f 6f</code> (id 0, taille 4, nom <code>foo</code> de longueur 3) et vérifiez que le module reste valide.</p>
+<h3 id="lab-3-ecrire-du-wat-et-lassembler-avec-wabt">Lab 3. Écrire du WAT et l'assembler avec wabt</h3>
+<p>Objectif : utiliser le format texte et inspecter le résultat.</p>
+<p>Installez wabt (<code>brew install wabt</code> ou <code>sudo apt install wabt</code>). Enregistrez <code>add.wat</code> avec le WAT montré plus haut, puis :</p>
+<div class="highlight"><pre><span></span><code>wat2wasm<span class="w"> </span>add.wat<span class="w"> </span>-o<span class="w"> </span>add.wasm
+wasm-validate<span class="w"> </span>add.wasm
+wasm-objdump<span class="w"> </span>-x<span class="w"> </span>add.wasm
+wasm-objdump<span class="w"> </span>-d<span class="w"> </span>add.wasm
+wasm2wat<span class="w"> </span>add.wasm
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>add.wasm:   file format wasm 0x1
+
+Section Details:
+
+Type[1]:
+ - type[0] (i32, i32) -&gt; i32
+Function[1]:
+ - func[0] sig=0 &lt;add&gt;
+Export[1]:
+ - func[0] &lt;add&gt; -&gt; "add"
+Code[1]:
+ - func[0] size=7 &lt;add&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que font ces commandes</p>
+<ul>
+<li><code>wat2wasm add.wat -o add.wasm</code> assemble le texte en binaire.</li>
+<li><code>wasm-validate add.wasm</code> lance le validateur. Aucune sortie veut dire module valide.</li>
+<li><code>wasm-objdump -x</code> affiche le détail des sections. <code>-d</code> désassemble le code. (<code>-s</code> affiche le contenu brut des sections.)</li>
+<li><code>wasm2wat add.wasm</code> retransforme le binaire en texte.</li>
+</ul>
+</div>
+<p>À observer : la liste des sections correspond au tableau des notes, et <code>size=7</code> correspond à la taille du corps décodée au lab 2.</p>
+<p>À essayer ensuite : ajoutez <code>(memory (export "mem") 1)</code> au module et repérez la nouvelle section Memory.</p>
+<h3 id="lab-4-importer-une-fonction-consolelog-depuis-wasm">Lab 4. Importer une fonction : console.log depuis Wasm</h3>
+<p>Objectif : donner au module son premier pouvoir sur l'extérieur.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">([</span><span class="mf">0</span><span class="p">,</span><span class="mf">97</span><span class="p">,</span><span class="mf">115</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">8</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">96</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">96</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">101</span><span class="p">,</span><span class="mf">110</span><span class="p">,</span><span class="mf">118</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">108</span><span class="p">,</span><span class="mf">111</span><span class="p">,</span><span class="mf">103</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">114</span><span class="p">,</span><span class="mf">117</span><span class="p">,</span><span class="mf">110</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">10</span><span class="p">,</span><span class="mf">8</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">6</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">42</span><span class="p">,</span><span class="mf">16</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">]);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">imports</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">env</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">log</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"from wasm:"</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">instance</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">instantiate</span><span class="p">(</span><span class="nx">bytes</span><span class="p">,</span><span class="w"> </span><span class="nx">imports</span><span class="p">);</span>
+<span class="nx">instance</span><span class="p">.</span><span class="nx">exports</span><span class="p">.</span><span class="nx">run</span><span class="p">();</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">instantiate</span><span class="p">(</span><span class="nx">bytes</span><span class="p">,</span><span class="w"> </span><span class="p">{});</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="kr">constructor</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>from wasm: 42
+TypeError
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que fait ce code</p>
+<ul>
+<li>Le module importe <code>env.log</code> (type <code>i32</code> sans résultat) et exporte <code>run</code>, qui exécute <code>i32.const 42</code> puis <code>call 0</code>. L'import est la fonction d'indice 0, donc <code>run</code> a l'indice 1.</li>
+<li>L'objet <code>imports</code> doit correspondre exactement aux noms <code>env</code> et <code>log</code>.</li>
+<li>La dernière ligne ne passe aucun import. Les moteurs signalent un module d'import absent par une <code>TypeError</code>. Une fonction du mauvais type donne une <code>LinkError</code>.</li>
+</ul>
+</div>
+<p>À observer : Wasm ne peut pas afficher quoi que ce soit seul. Tout ce qu'il fait vers l'extérieur passe par des fonctions que vous lui avez données.</p>
+<p>À essayer ensuite : passez <code>{ env: { log: 5 } }</code> et lisez l'erreur.</p>
+<h3 id="lab-5-memoire-partagee-et-chaine-modifiee-sur-place">Lab 5. Mémoire partagée et chaîne modifiée sur place</h3>
+<p>Objectif : écrire une chaîne dans la mémoire linéaire depuis JavaScript, la modifier dans Wasm, la relire.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">([</span><span class="mf">0</span><span class="p">,</span><span class="mf">97</span><span class="p">,</span><span class="mf">115</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">6</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">96</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">5</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">15</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">101</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">5</span><span class="p">,</span><span class="mf">117</span><span class="p">,</span><span class="mf">112</span><span class="p">,</span><span class="mf">112</span><span class="p">,</span><span class="mf">101</span><span class="p">,</span><span class="mf">114</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">10</span><span class="p">,</span><span class="mf">68</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">66</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">64</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">64</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">79</span><span class="p">,</span><span class="mf">13</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">106</span><span class="p">,</span><span class="mf">33</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">45</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">33</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">225</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">79</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">250</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">77</span><span class="p">,</span><span class="mf">113</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">64</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">107</span><span class="p">,</span><span class="mf">58</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">106</span><span class="p">,</span><span class="mf">33</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">12</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">11</span><span class="p">]);</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">instance</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">exports</span><span class="o">:</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">instantiate</span><span class="p">(</span><span class="nx">bytes</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TextEncoder</span><span class="p">().</span><span class="nx">encode</span><span class="p">(</span><span class="s2">"hello, wasm!"</span><span class="p">);</span>
+<span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">mem</span><span class="p">.</span><span class="nx">buffer</span><span class="p">).</span><span class="nx">set</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="mf">16</span><span class="p">);</span>
+<span class="nx">e</span><span class="p">.</span><span class="nx">upper</span><span class="p">(</span><span class="mf">16</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">TextDecoder</span><span class="p">().</span><span class="nx">decode</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">mem</span><span class="p">.</span><span class="nx">buffer</span><span class="p">,</span><span class="w"> </span><span class="mf">16</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">.</span><span class="nx">length</span><span class="p">)));</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>HELLO, WASM!
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que fait ce code</p>
+<ul>
+<li>Le module a une page de mémoire, l'exporte sous le nom <code>mem</code>, et exporte <code>upper(ptr, len)</code>, qui met en majuscules les lettres de <code>a</code> à <code>z</code> sur place en soustrayant 32.</li>
+<li><code>TextEncoder</code> produit des octets UTF-8. <code>.set(data, 16)</code> les copie au décalage 16 de la mémoire.</li>
+<li><code>e.upper(16, data.length)</code> passe un pointeur et une longueur, qui ne sont que des nombres.</li>
+<li><code>TextDecoder</code> relit les octets dans une chaîne JavaScript.</li>
+</ul>
+</div>
+<p>À observer : les constantes <code>65,225,0</code> et <code>65,250,0</code> sont <code>i32.const 97</code> et <code>i32.const 122</code>. La forme à deux octets est la règle du LEB128 signé vue dans les notes. Si vous écrivez <code>65,97</code>, la valeur est décodée comme négative et la fonction ne fait rien, sans message.</p>
+<p>À essayer ensuite : passez le décalage <code>65530</code> et la longueur <code>20</code>. L'écriture dépasse la page et provoque un piège (voir le lab 6).</p>
+<h3 id="lab-6-pieges-et-memorygrow">Lab 6. Pièges et memory.grow</h3>
+<p>Objectif : voir un piège et un tampon détaché.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">([</span><span class="mf">0</span><span class="p">,</span><span class="mf">97</span><span class="p">,</span><span class="mf">115</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">9</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">96</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">96</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">5</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">5</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">35</span><span class="p">,</span><span class="mf">5</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">101</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">108</span><span class="p">,</span><span class="mf">111</span><span class="p">,</span><span class="mf">97</span><span class="p">,</span><span class="mf">100</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">98</span><span class="p">,</span><span class="mf">111</span><span class="p">,</span><span class="mf">111</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">103</span><span class="p">,</span><span class="mf">114</span><span class="p">,</span><span class="mf">111</span><span class="p">,</span><span class="mf">119</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">115</span><span class="p">,</span><span class="mf">105</span><span class="p">,</span><span class="mf">122</span><span class="p">,</span><span class="mf">101</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">10</span><span class="p">,</span><span class="mf">25</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">40</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">6</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">64</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">63</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">]);</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">instance</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">exports</span><span class="o">:</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">instantiate</span><span class="p">(</span><span class="nx">bytes</span><span class="p">);</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">load</span><span class="p">(</span><span class="mf">65536</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">x</span><span class="p">.</span><span class="kr">constructor</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">x</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">boom</span><span class="p">();</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">x</span><span class="p">.</span><span class="kr">constructor</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">x</span><span class="p">.</span><span class="nx">message</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">old</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">mem</span><span class="p">.</span><span class="nx">buffer</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"before:"</span><span class="p">,</span><span class="w"> </span><span class="nx">old</span><span class="p">.</span><span class="nx">byteLength</span><span class="p">,</span><span class="w"> </span><span class="s2">"pages:"</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">size</span><span class="p">());</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"grow returns:"</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">grow</span><span class="p">(</span><span class="mf">1</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"old buffer:"</span><span class="p">,</span><span class="w"> </span><span class="nx">old</span><span class="p">.</span><span class="nx">byteLength</span><span class="p">,</span><span class="w"> </span><span class="s2">"new buffer:"</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">mem</span><span class="p">.</span><span class="nx">buffer</span><span class="p">.</span><span class="nx">byteLength</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"grow past max:"</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">grow</span><span class="p">(</span><span class="mf">5</span><span class="p">));</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>RuntimeError: memory access out of bounds
+RuntimeError: unreachable
+before: 65536 pages: 1
+grow returns: 1
+old buffer: 0 new buffer: 131072
+grow past max: -1
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que fait ce code</p>
+<ul>
+<li>Le module a une page de mémoire avec un maximum de 3, et exporte <code>load(addr)</code>, <code>boom()</code> (une instruction <code>unreachable</code>), <code>grow(n)</code> (<code>memory.grow</code>) et <code>size()</code> (<code>memory.size</code>).</li>
+<li><code>e.load(65536)</code> lit 4 octets au premier octet après la page. Il y a un piège.</li>
+<li><code>e.boom()</code> exécute <code>unreachable</code>, qui provoque toujours un piège. Le texte du message diffère selon les moteurs.</li>
+<li><code>e.grow(1)</code> renvoie l'ancienne taille en pages (1). En cas d'échec, elle renvoie -1.</li>
+<li>Après une croissance réussie, l'ancien <code>ArrayBuffer</code> est détaché et sa longueur vaut 0. Il faut relire <code>e.mem.buffer</code>.</li>
+</ul>
+</div>
+<p>À observer : un piège est une exception JavaScript ordinaire de classe <code>WebAssembly.RuntimeError</code>. Après lui, l'instance reste utilisable.</p>
+<p>À essayer ensuite : gardez une vue <code>Uint8Array</code> créée avant la croissance et essayez <code>view[0]</code>. Elle renvoie <code>undefined</code>, car la vue est morte.</p>
+<h3 id="lab-7-benchmark-quand-wasm-gagne-et-quand-il-perd">Lab 7. Benchmark : quand Wasm gagne et quand il perd</h3>
+<p>Objectif : mesurer une boucle numérique et un aller-retour de chaîne.</p>
+<p>Enregistrez sous <code>bench.mjs</code> (le premier tableau est le module <code>fib</code>, le second le module <code>upper</code> du lab 5) :</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">fibBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">([</span><span class="mf">0</span><span class="p">,</span><span class="mf">97</span><span class="p">,</span><span class="mf">115</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">6</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">96</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">102</span><span class="p">,</span><span class="mf">105</span><span class="p">,</span><span class="mf">98</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">10</span><span class="p">,</span><span class="mf">30</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">28</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">72</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">5</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">107</span><span class="p">,</span><span class="mf">16</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">107</span><span class="p">,</span><span class="mf">16</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">106</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">11</span><span class="p">]);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">upBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">([</span><span class="mf">0</span><span class="p">,</span><span class="mf">97</span><span class="p">,</span><span class="mf">115</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">6</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">96</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">5</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">7</span><span class="p">,</span><span class="mf">15</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">101</span><span class="p">,</span><span class="mf">109</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">5</span><span class="p">,</span><span class="mf">117</span><span class="p">,</span><span class="mf">112</span><span class="p">,</span><span class="mf">112</span><span class="p">,</span><span class="mf">101</span><span class="p">,</span><span class="mf">114</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">10</span><span class="p">,</span><span class="mf">68</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">66</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">127</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">64</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">64</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">79</span><span class="p">,</span><span class="mf">13</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">106</span><span class="p">,</span><span class="mf">33</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">45</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">33</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">225</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">79</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">250</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">77</span><span class="p">,</span><span class="mf">113</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">64</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">3</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">4</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">107</span><span class="p">,</span><span class="mf">58</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">32</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">65</span><span class="p">,</span><span class="mf">1</span><span class="p">,</span><span class="mf">106</span><span class="p">,</span><span class="mf">33</span><span class="p">,</span><span class="mf">2</span><span class="p">,</span><span class="mf">12</span><span class="p">,</span><span class="mf">0</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">11</span><span class="p">,</span><span class="mf">11</span><span class="p">]);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">fib</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">instantiate</span><span class="p">(</span><span class="nx">fibBytes</span><span class="p">)).</span><span class="nx">instance</span><span class="p">.</span><span class="nx">exports</span><span class="p">.</span><span class="nx">fib</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">mem</span><span class="p">,</span><span class="w"> </span><span class="nx">upper</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">instantiate</span><span class="p">(</span><span class="nx">upBytes</span><span class="p">)).</span><span class="nx">instance</span><span class="p">.</span><span class="nx">exports</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">jsfib</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">jsfib</span><span class="p">(</span><span class="nx">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">jsfib</span><span class="p">(</span><span class="nx">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">2</span><span class="p">));</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">enc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TextEncoder</span><span class="p">(),</span><span class="w"> </span><span class="nx">dec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">TextDecoder</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hello wasm "</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">5000</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">viaWasm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">enc</span><span class="p">.</span><span class="nx">encode</span><span class="p">(</span><span class="nx">s</span><span class="p">);</span>
+<span class="w">  </span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">(</span><span class="nx">mem</span><span class="p">.</span><span class="nx">buffer</span><span class="p">).</span><span class="nx">set</span><span class="p">(</span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">upper</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">length</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">dec</span><span class="p">.</span><span class="nx">decode</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">(</span><span class="nx">mem</span><span class="p">.</span><span class="nx">buffer</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">length</span><span class="p">));</span>
+<span class="p">};</span>
+<span class="kd">function</span><span class="w"> </span><span class="nx">time</span><span class="p">(</span><span class="nx">label</span><span class="p">,</span><span class="w"> </span><span class="nx">f</span><span class="p">,</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">f</span><span class="p">();</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">n</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="nx">f</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">label</span><span class="p">,</span><span class="w"> </span><span class="p">((</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nx">n</span><span class="p">).</span><span class="nx">toFixed</span><span class="p">(</span><span class="mf">3</span><span class="p">),</span><span class="w"> </span><span class="s2">"ms"</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">time</span><span class="p">(</span><span class="s2">"js   fib(35)"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">jsfib</span><span class="p">(</span><span class="mf">35</span><span class="p">));</span>
+<span class="nx">time</span><span class="p">(</span><span class="s2">"wasm fib(35)"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">fib</span><span class="p">(</span><span class="mf">35</span><span class="p">));</span>
+<span class="nx">time</span><span class="p">(</span><span class="s2">"js   toUpperCase 55 KB"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">(),</span><span class="w"> </span><span class="mf">200</span><span class="p">);</span>
+<span class="nx">time</span><span class="p">(</span><span class="s2">"wasm upper + copies 55 KB"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">viaWasm</span><span class="p">(</span><span class="nx">s</span><span class="p">),</span><span class="w"> </span><span class="mf">200</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>bench.mjs
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>js   fib(35) 91.500 ms
+wasm fib(35) 31.200 ms
+js   toUpperCase 55 KB 0.010 ms
+wasm upper + copies 55 KB 0.100 ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que fait cette commande</p>
+<ul>
+<li><code>time(label, f, n)</code> appelle <code>f</code> une fois pour chauffer, puis chronomètre <code>n</code> exécutions et affiche la moyenne.</li>
+<li><code>fib(35)</code> est du calcul entier pur avec beaucoup d'appels. Wasm n'a aucun type à deviner, donc il est plus rapide ici (environ 3 fois dans cette exécution).</li>
+<li><code>s.toUpperCase()</code> est déjà du code natif rapide dans le moteur. Le chemin Wasm doit encoder, copier vers l'intérieur, exécuter, copier vers l'extérieur et décoder, et il perd (environ 10 fois plus lent dans cette exécution).</li>
+<li><code>node bench.mjs</code> lance les deux mesures.</li>
+</ul>
+</div>
+<p>À observer : le gagnant dépend du travail, pas de la technologie. Wasm a gagné quand le travail était dans le module. Il a perdu quand le travail était surtout de traverser la frontière.</p>
+<p>À essayer ensuite : faites garder la chaîne en mémoire côté Wasm pendant plusieurs appels, et regardez comment l'écart change.</p>
+<h3 id="lab-8-threads-sharedarraybuffer-atomics-et-en-tetes-disolation">Lab 8. Threads : SharedArrayBuffer, Atomics et en-têtes d'isolation</h3>
+<p>Objectif : voir des mises à jour perdues sans atomiques, et comprendre pourquoi les en-têtes sont nécessaires.</p>
+<p>Créez un dossier avec trois fichiers. <code>server.py</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">http.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTTPServer</span><span class="p">,</span> <span class="n">SimpleHTTPRequestHandler</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">H</span><span class="p">(</span><span class="n">SimpleHTTPRequestHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">end_headers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Cross-Origin-Opener-Policy"</span><span class="p">,</span> <span class="s2">"same-origin"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Cross-Origin-Embedder-Policy"</span><span class="p">,</span> <span class="s2">"require-corp"</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">end_headers</span><span class="p">()</span>
+<span class="n">HTTPServer</span><span class="p">((</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="mi">8765</span><span class="p">),</span> <span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
+</code></pre></div>
+<p><code>worker.js</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Int32Array</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">100000</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">Atomics</span><span class="p">.</span><span class="nx">add</span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span><span class="w"> </span><span class="nx">a</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span><span class="o">++</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">postMessage</span><span class="p">(</span><span class="s2">"done"</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>index.html</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"crossOriginIsolated:"</span><span class="p">,</span><span class="w"> </span><span class="nx">self</span><span class="p">.</span><span class="nx">crossOriginIsolated</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">self</span><span class="p">.</span><span class="nx">crossOriginIsolated</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">sab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">SharedArrayBuffer</span><span class="p">(</span><span class="mf">8</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Int32Array</span><span class="p">(</span><span class="nx">sab</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Worker</span><span class="p">(</span><span class="s2">"worker.js"</span><span class="p">);</span>
+<span class="w">      </span><span class="nx">w</span><span class="p">.</span><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">--</span><span class="nx">left</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"atomic:"</span><span class="p">,</span><span class="w"> </span><span class="nb">Atomics</span><span class="p">.</span><span class="nx">load</span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">),</span><span class="w"> </span><span class="s2">"plain:"</span><span class="p">,</span><span class="w"> </span><span class="nx">a</span><span class="p">[</span><span class="mf">1</span><span class="p">],</span><span class="w"> </span><span class="s2">"expected: 400000"</span><span class="p">);</span><span class="w"> </span><span class="p">};</span>
+<span class="w">      </span><span class="nx">w</span><span class="p">.</span><span class="nx">postMessage</span><span class="p">(</span><span class="nx">sab</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">WebAssembly</span><span class="p">.</span><span class="nx">Memory</span><span class="p">({</span><span class="w"> </span><span class="nx">initial</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">maximum</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">shared</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"wasm shared memory is SAB:"</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">buffer</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">SharedArrayBuffer</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Démarrez le serveur et ouvrez la page :</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>server.py
+</code></pre></div>
+<p>Ouvrez <a href="http://127.0.0.1:8765/index.html">http://127.0.0.1:8765/index.html</a> puis la Console.</p>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>crossOriginIsolated: true
+wasm shared memory is SAB: true
+atomic: 400000 plain: 213877 expected: 400000
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que fait cette commande</p>
+<ul>
+<li><code>server.py</code> sert le dossier et ajoute les deux en-têtes d'isolation à chaque réponse.</li>
+<li><code>python3 server.py</code> le lance sur le port 8765. Utilisez <code>python</code> sous Windows. Arrêtez-le avec Ctrl+C.</li>
+<li><code>Atomics.add</code> est une lecture-modification-écriture indivisible, donc aucune mise à jour n'est perdue. <code>a[1]++</code> fait lecture, addition, écriture en trois étapes, donc les threads s'écrasent.</li>
+<li><code>new WebAssembly.Memory({ shared: true })</code> exige <code>maximum</code>, et son <code>.buffer</code> est un <code>SharedArrayBuffer</code>.</li>
+</ul>
+</div>
+<p>À observer : le nombre « plain » est inférieur à 400000 et change à chaque exécution. C'est une course aux données (data race).</p>
+<p>À essayer ensuite : retirez les deux en-têtes de <code>server.py</code>, redémarrez, rechargez. <code>crossOriginIsolated</code> devient <code>false</code> et aucun worker ne démarre.</p>
+<h3 id="lab-9-compiler-du-c-vers-wasm">Lab 9. Compiler du C vers Wasm</h3>
+<p>Objectif : transformer du C en module et l'appeler. Ce lab demande une chaîne d'outils que ces notes n'ont pas testée sur tous les OS : consultez la doc d'Emscripten si une option est refusée.</p>
+<p>Installez Emscripten depuis le guide officiel (<a href="https://emscripten.org/docs/getting_started/downloads.html">https://emscripten.org/docs/getting_started/downloads.html</a>). Enregistrez <code>add.c</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;emscripten.h&gt;</span>
+<span class="n">EMSCRIPTEN_KEEPALIVE</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>emcc<span class="w"> </span>add.c<span class="w"> </span>-O2<span class="w"> </span>-o<span class="w"> </span>add.js<span class="w"> </span>-sEXPORTED_RUNTIME_METHODS<span class="o">=</span>ccall
+node<span class="w"> </span>-e<span class="w"> </span><span class="s2">"const m=require('./add.js'); m.onRuntimeInitialized=()=&gt;console.log(m.ccall('add','number',['number','number'],[2,40]))"</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>42
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que font ces commandes</p>
+<ul>
+<li><code>EMSCRIPTEN_KEEPALIVE</code> empêche l'éditeur de liens de supprimer <code>add</code> et l'exporte.</li>
+<li><code>emcc add.c -O2 -o add.js</code> compile avec optimisation et écrit <code>add.js</code> (la liaison) plus <code>add.wasm</code>.</li>
+<li><code>-sEXPORTED_RUNTIME_METHODS=ccall</code> garde l'aide qui appelle des fonctions C par leur nom.</li>
+<li>La ligne <code>node -e</code> charge la liaison, attend l'environnement d'exécution et appelle <code>add</code>.</li>
+</ul>
+</div>
+<p>Inspectez ensuite : <code>wasm-objdump -x add.wasm</code> montre les imports dont l'exécution C a besoin et la liste des exports.</p>
+<p>À essayer ensuite : avec un clang de LLVM qui inclut <code>wasm-ld</code> (le clang fourni par Apple ne l'inclut pas), vous pouvez compiler sans environnement d'exécution : <code>clang --target=wasm32 -nostdlib -O2 -Wl,--no-entry -Wl,--export=add -o add.wasm add.c</code>. Alors <code>add</code> est un export propre et vous instanciez le module comme au lab 1.</p>
+<h3 id="lab-10-rust-vers-wasm-avec-wasm-pack">Lab 10. Rust vers Wasm avec wasm-pack</h3>
+<p>Objectif : compiler une fonction Rust et la charger depuis une page.</p>
+<div class="highlight"><pre><span></span><code>rustup<span class="w"> </span>target<span class="w"> </span>add<span class="w"> </span>wasm32-unknown-unknown
+cargo<span class="w"> </span>install<span class="w"> </span>wasm-pack
+cargo<span class="w"> </span>new<span class="w"> </span>--lib<span class="w"> </span>hello-wasm
+<span class="nb">cd</span><span class="w"> </span>hello-wasm
+cargo<span class="w"> </span>add<span class="w"> </span>wasm-bindgen
+</code></pre></div>
+<p>Modifiez <code>Cargo.toml</code> pour ajouter :</p>
+<div class="highlight"><pre><span></span><code><span class="k">[lib]</span>
+<span class="n">crate-type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"cdylib"</span><span class="p">]</span>
+</code></pre></div>
+<p>Remplacez <code>src/lib.rs</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">wasm_bindgen</span><span class="p">::</span><span class="n">prelude</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+
+<span class="cp">#[wasm_bindgen]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">shout</span><span class="p">(</span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">to_uppercase</span><span class="p">()</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>wasm-pack<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>web
+ls<span class="w"> </span>pkg
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>hello_wasm.js  hello_wasm_bg.wasm  hello_wasm.d.ts  package.json
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que font ces commandes</p>
+<ul>
+<li><code>rustup target add wasm32-unknown-unknown</code> installe la cible du compilateur pour le navigateur.</li>
+<li><code>cargo install wasm-pack</code> installe l'outil de build. <code>cargo new --lib</code> et <code>cargo add wasm-bindgen</code> créent le crate et ajoutent la bibliothèque de liaison.</li>
+<li><code>crate-type = ["cdylib"]</code> demande à Rust de produire une bibliothèque dynamique, qui devient le fichier <code>.wasm</code>.</li>
+<li><code>#[wasm_bindgen]</code> fait générer par <code>wasm-bindgen</code> du code de liaison qui copie la chaîne vers l'intérieur et l'extérieur (le lab 7 a montré ce coût).</li>
+<li><code>wasm-pack build --target web</code> compile et écrit la liaison en modules ES dans <code>pkg</code>.</li>
+</ul>
+</div>
+<p>Chargez-le depuis une page servie en HTTP : <code>import init, { shout } from "./pkg/hello_wasm.js"; await init(); console.log(shout("hello"));</code>.</p>
+<p>À observer : le fichier <code>.js</code> est la liaison. Ouvrez-le et cherchez <code>TextEncoder</code> et la copie mémoire.</p>
+<p>À essayer ensuite : lancez <code>wasm-objdump -x pkg/hello_wasm_bg.wasm</code> et cherchez l'export <code>memory</code> et les fonctions de l'allocateur.</p>
+<h3 id="lab-11-reduire-un-module-avec-wasm-opt-et-twiggy">Lab 11. Réduire un module avec wasm-opt et twiggy</h3>
+<p>Objectif : mesurer l'effet de l'optimisation.</p>
+<div class="highlight"><pre><span></span><code>wc<span class="w"> </span>-c<span class="w"> </span>hello_wasm_bg.wasm
+wasm-opt<span class="w"> </span>-Oz<span class="w"> </span>hello_wasm_bg.wasm<span class="w"> </span>-o<span class="w"> </span>small.wasm
+wc<span class="w"> </span>-c<span class="w"> </span>small.wasm
+twiggy<span class="w"> </span>top<span class="w"> </span>small.wasm
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>  21043 hello_wasm_bg.wasm
+  17510 small.wasm
+ Shallow Bytes │ Shallow % │ Item
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Que font ces commandes</p>
+<ul>
+<li><code>wc -c</code> compte les octets de chaque fichier. Sous Windows, utilisez <code>(Get-Item file).Length</code>.</li>
+<li><code>wasm-opt -Oz in -o out</code> lance les optimisations de Binaryen orientées taille. Utilisez <code>-O3</code> pour la vitesse.</li>
+<li><code>twiggy top</code> liste les éléments qui prennent le plus de place.</li>
+</ul>
+</div>
+<p>À observer : la section code est en général la plus grosse. Un seul usage de <code>format!</code> ou <code>println!</code> peut ajouter beaucoup de kilo-octets.</p>
+<p>À essayer ensuite : servez les deux fichiers en gzip ou Brotli et comparez la taille transférée, pas seulement celle du fichier.</p>
+<h3 id="lab-12-deboguer-wasm-dans-devtools">Lab 12. Déboguer Wasm dans DevTools</h3>
+<p>Objectif : avancer pas à pas dans Wasm dans le panneau Sources.</p>
+<ol>
+<li>Servez le module du lab 4 depuis une page, ou utilisez la page du lab 8 avec <code>WebAssembly.instantiateStreaming(fetch("add.wasm"))</code> (avec le fichier du lab 2).</li>
+<li>Ouvrez DevTools puis <strong>Sources</strong>. Sous la page, trouvez l'entrée <code>wasm</code> du module.</li>
+<li>Cliquez sur une ligne du désassemblage pour poser un point d'arrêt, appelez l'export depuis la Console, et utilisez <strong>Scope</strong> pour lire les variables locales et la pile.</li>
+<li>Pour voir le source C ou Rust, compilez avec les infos de débogage et installez l'extension « C/C++ DevTools Support (DWARF) », puis rechargez.</li>
+</ol>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>Paused on breakpoint
+Scope &gt; Local: $a: 2, $b: 40
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Quoi faire et pourquoi</p>
+<ul>
+<li>Le panneau Sources montre le module sous forme texte, générée à partir du binaire.</li>
+<li>Un point d'arrêt stoppe l'exécution dans Wasm, et le panneau montre les variables locales et la pile de valeurs.</li>
+<li>DWARF relie les instructions machine aux lignes de source et aux noms de variables.</li>
+</ul>
+</div>
+<p>À observer : sans noms, les cadres apparaissent comme <code>wasm-function[0]</code>. Avec la section des noms, ils apparaissent comme <code>$add</code>.</p>
+<p>À essayer ensuite : dans le panneau Performance, enregistrez une exécution de <code>fib(35)</code> et repérez les cadres Wasm.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Croire que Wasm est toujours plus rapide.</strong> Traverser la frontière avec des chaînes et des objets coûte du temps. Mesurez avec des données réelles.</li>
+<li><strong>Servir <code>.wasm</code> avec le mauvais type MIME.</strong> <code>instantiateStreaming</code> refuse tout sauf <code>application/wasm</code>.</li>
+<li><strong>Garder un ancien <code>buffer</code> après <code>memory.grow</code>.</strong> L'ancien <code>ArrayBuffer</code> est détaché. Créez une nouvelle vue après tout appel qui peut agrandir la mémoire.</li>
+<li><strong>Écrire 64 à 127 sur un octet en LEB128 signé.</strong> Utilisez deux octets (<code>e1 00</code> pour 97), sinon la valeur devient négative.</li>
+<li><strong>Utiliser <code>SharedArrayBuffer</code> sans COOP et COEP.</strong> Il n'est pas disponible. Vérifiez <code>crossOriginIsolated</code>.</li>
+<li><strong>Compter sur Wasm pour empêcher les bogues mémoire.</strong> Le bac à sable protège le navigateur, mais un bogue C peut toujours corrompre la mémoire du module lui-même.</li>
+<li><strong>Livrer un build de débogage.</strong> Retirez les noms et les infos de débogage, lancez <code>wasm-opt</code> et compressez.</li>
+<li><strong>Oublier que <code>i64</code> est un <code>BigInt</code> en JavaScript.</strong> Le mélanger avec un <code>Number</code> lance une <code>TypeError</code>.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="de-la-source-au-code-qui-sexecute">De la source au code qui s'exécute</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_src["C, C++, Rust&lt;br/&gt;source"] --&gt; n_tool["Toolchain&lt;br/&gt;(LLVM, wasm-opt)"]
+    n_tool --&gt; n_file[".wasm file"]
+    n_file --&gt; n_fetch["fetch() stream"]
+    n_fetch --&gt; n_val["Decode and&lt;br/&gt;validate"]
+    n_val --&gt; n_base["Baseline tier&lt;br/&gt;(Liftoff, BBQ)"]
+    n_base --&gt; n_opt["Optimizing tier&lt;br/&gt;(TurboFan, OMG)"]
+    n_val --&gt; n_inst["Instance:&lt;br/&gt;memory, tables, exports"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Source.</strong> Vous écrivez du C, du C++, du Rust ou un autre langage.</li>
+<li><strong>Chaîne d'outils.</strong> Le compilateur émet du Wasm, et <code>wasm-opt</code> peut le réduire.</li>
+<li><strong>Fichier.</strong> Le résultat est un binaire fait de sections.</li>
+<li><strong>Flux.</strong> <code>instantiateStreaming</code> compile pendant l'arrivée des octets.</li>
+<li><strong>Validation.</strong> Le moteur vérifie les types et le flux de contrôle. Les mauvais modules s'arrêtent ici.</li>
+<li><strong>Palier de base.</strong> Un compilateur rapide produit du code tout de suite, donc le module démarre vite.</li>
+<li><strong>Optimisation.</strong> Les fonctions chaudes sont recompilées en arrière-plan.</li>
+<li><strong>Instance.</strong> La mémoire, les tables et les exports sont créés. JavaScript peut l'appeler.</li>
+</ol>
+</details>
+<h3 id="la-frontiere-entre-javascript-et-wasm">La frontière entre JavaScript et Wasm</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_js as JavaScript
+    participant p_mem as Linear memory
+    participant p_wasm as Wasm module
+    participant p_host as Imported function
+    p_js-&gt;&gt;p_mem: Encode string to UTF-8 and copy in
+    p_js-&gt;&gt;p_wasm: Call upper(ptr, len)
+    p_wasm-&gt;&gt;p_mem: Read and write bytes
+    p_wasm-&gt;&gt;p_host: Call env.log(value)
+    p_host--&gt;&gt;p_wasm: Return
+    p_wasm--&gt;&gt;p_js: Return result or trap
+    p_js-&gt;&gt;p_mem: Read bytes and decode</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Copie vers l'intérieur.</strong> Seuls des nombres traversent la frontière, donc le texte est d'abord écrit en mémoire.</li>
+<li><strong>Appel.</strong> JavaScript passe un pointeur et une longueur.</li>
+<li><strong>Travail.</strong> Wasm lit et écrit les octets avec des instructions load et store.</li>
+<li><strong>Import.</strong> Wasm n'atteint l'extérieur que par les fonctions que vous avez passées.</li>
+<li><strong>Retour.</strong> Un résultat revient, ou un piège devient une <code>RuntimeError</code>.</li>
+<li><strong>Copie vers l'extérieur.</strong> JavaScript lit la mémoire et décode le résultat.</li>
+</ol>
+</details>
+<h3 id="verifications-des-bornes-et-pages-de-garde">Vérifications des bornes et pages de garde</h3>
+<pre class="mermaid"><code>flowchart TD
+    n_acc["load or store&lt;br/&gt;address + offset"] --&gt; n_q{"Engine strategy"}
+    n_q --&gt;|"Explicit check"| n_cmp["Compare with&lt;br/&gt;memory size"]
+    n_q --&gt;|"Guard pages (64-bit)"| n_map["Access the reserved&lt;br/&gt;address range"]
+    n_cmp --&gt;|"in range"| n_ok["Access succeeds"]
+    n_cmp --&gt;|"out of range"| n_trap["Trap"]
+    n_map --&gt;|"mapped page"| n_ok
+    n_map --&gt;|"unmapped guard page"| n_fault["Hardware fault"]
+    n_fault --&gt; n_trap</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Accès.</strong> Chaque lecture ou écriture a une adresse dynamique plus un décalage statique.</li>
+<li><strong>Stratégie.</strong> Le moteur choisit la vérification explicite ou les pages de garde selon la plateforme.</li>
+<li><strong>Vérification explicite.</strong> Une comparaison et un branchement avant l'accès. Simple et portable.</li>
+<li><strong>Pages de garde.</strong> Le moteur réserve une grande plage et ne mappe que les pages utilisées.</li>
+<li><strong>Faute.</strong> Un mauvais accès touche une page non mappée, et le gestionnaire de faute la transforme en piège.</li>
+<li><strong>Résultat.</strong> Dans les deux cas, la page voit une <code>RuntimeError</code>, jamais une lecture parasite.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Wasm est un format binaire typé et validé, né d'asm.js. Il s'exécute dans le même bac à sable que JavaScript.</li>
+<li>Un module est une liste de sections. Son code est une machine à pile à contrôle structuré, et ses nombres sont en LEB128.</li>
+<li>La seule mémoire que voit un module est sa mémoire linéaire. Vérifications de bornes et pages de garde transforment tout mauvais accès en piège.</li>
+<li>Tout ce qui est hors du module passe par les imports. Tout ce que vous pouvez appeler passe par les exports.</li>
+<li>Les moteurs compilent par paliers (Liftoff et TurboFan, Baseline et Ion, BBQ et OMG), donc les gros modules démarrent vite.</li>
+<li>Les chaînes et les objets coûtent des copies. Wasm gagne sur le calcul numérique soutenu et perd sur les petits appels très traversants.</li>
+<li>Les threads demandent <code>SharedArrayBuffer</code> et l'isolation inter-origines. Les fonctionnalités récentes demandent une vérification de statut.</li>
+<li>La taille et le débogage demandent des outils : <code>wasm-opt</code>, <code>twiggy</code>, <code>wasm-objdump</code> et DWARF dans DevTools.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://webassembly.org/">https://webassembly.org/</a></li>
+<li><a href="https://webassembly.github.io/spec/core/">https://webassembly.github.io/spec/core/</a></li>
+<li><a href="https://webassembly.org/features/">https://webassembly.org/features/</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/WebAssembly">https://developer.mozilla.org/en-US/docs/WebAssembly</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface">https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface</a></li>
+<li><a href="https://v8.dev/blog/liftoff">https://v8.dev/blog/liftoff</a></li>
+<li><a href="https://emscripten.org/docs/getting_started/downloads.html">https://emscripten.org/docs/getting_started/downloads.html</a></li>
+<li><a href="https://rustwasm.github.io/docs/wasm-bindgen/">https://rustwasm.github.io/docs/wasm-bindgen/</a></li>
+<li><a href="https://github.com/WebAssembly/wabt">https://github.com/WebAssembly/wabt</a></li>
+<li><a href="https://github.com/WebAssembly/binaryen">https://github.com/WebAssembly/binaryen</a></li>
+<li><a href="https://wasi.dev/">https://wasi.dev/</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

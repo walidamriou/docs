@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../../index.html" hreflang="en">
+          <link rel="alternate" href="../../../../dev-tools/qemu/04-test-networks-with-qemu/index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../index.html" hreflang="ar">
+          <link rel="alternate" href="index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../../fr/index.html" hreflang="fr">
+          <link rel="alternate" href="../../../../fr/dev-tools/qemu/04-test-networks-with-qemu/index.html" hreflang="fr">
         
       
       
@@ -34,7 +34,7 @@
     
     
       
-        <title>04 - اختبار شبكة باستخدام QEMU - وثائقي</title>
+        <title>04 - اختبار الشبكات باستخدام QEMU - وثائقي</title>
       
     
     
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              04 - اختبار شبكة باستخدام QEMU
+              04 - اختبار الشبكات باستخدام QEMU
             
           </span>
         </div>
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+            <a href="../../../../dev-tools/qemu/04-test-networks-with-qemu/index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="ar" class="md-select__link">
+            <a href="index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../../fr/index.html" hreflang="fr" class="md-select__link">
+            <a href="../../../../fr/dev-tools/qemu/04-test-networks-with-qemu/index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    الذكاء الاصطناعي
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    الذكاء الاصطناعي
+    Web
   
 
           </label>
@@ -718,7 +718,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        لماذا نختبر الشبكات داخل آلات افتراضية
+        لماذا نختبر الشبكات في آلات افتراضية
       
     </span>
   </a>
@@ -740,7 +740,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        إعداد الاختبار
+        مخطط الاختبار
       
     </span>
   </a>
@@ -785,7 +785,7 @@
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        الاختبار 2: التقاط الحركة
+        الاختبار 2: التقاط حركة الشبكة
       
     </span>
   </a>
@@ -857,7 +857,7 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        أي واجهة خلفية لأي اختبار
+        أي واجهة خلفية تناسب أي اختبار
       
     </span>
   </a>
@@ -908,23 +908,23 @@
                 
                   
 
-<h1 id="04-qemu">04 - اختبار شبكة باستخدام QEMU</h1>
-<p>يستطيع QEMU بناء شبكة اختبار صغيرة على جهاز واحد. يمكنك تشغيل آلتين افتراضيتين أو أكثر، وربطها، واختبار ping ومنافذ TCP، والتقاط الحركة، واختبار شبكة محجوبة. لا تحتاج إلى موجّه (router) ولا إلى عتاد إضافي. يبني هذا المقال ثلاثة اختبارات ويشرح كيف تقرأ نتائجها.</p>
-<h3 id="_1">لماذا نختبر الشبكات داخل آلات افتراضية</h3>
+<h1 id="04-qemu">04 - اختبار الشبكات باستخدام QEMU</h1>
+<p>يستطيع QEMU بناء شبكة اختبار صغيرة على جهاز واحد. تشغّل آلتين افتراضيتين أو أكثر، وتصل بينهما، ثم تختبر ping ومنافذ TCP، وتلتقط حركة الشبكة، وتجرّب شبكة محجوبة. لا تحتاج إلى موجّه (router) ولا إلى أي عتاد إضافي. في هذه الملاحظات ثلاثة اختبارات مع شرح لكيفية قراءة نتائجها.</p>
+<h3 id="_1">لماذا نختبر الشبكات في آلات افتراضية</h3>
 <ul>
-<li>يمكنك كسر شبكة وإصلاحها دون أي خطر على الشبكة الحقيقية.</li>
-<li>يمكنك البدء من نظام نظيف في ثوانٍ، باستخدام طبقة تراكب (overlay).</li>
-<li>كل اختبار قابل للتكرار: الأمر نفسه يعطي الإعداد نفسه.</li>
-<li>كل شيء يعمل على حاسوب محمول واحد، على Windows أو macOS أو Linux.</li>
+<li>تستطيع إفساد الشبكة وإصلاحها دون أي خطر على شبكتك الحقيقية.</li>
+<li>تبدأ من نظام نظيف خلال ثوانٍ باستخدام طبقة التغييرات (overlay).</li>
+<li>كل اختبار قابل للتكرار: الأمر نفسه ينتج الإعداد نفسه.</li>
+<li>كل شيء يعمل على حاسوب محمول واحد، سواء كان Windows أو macOS أو Linux.</li>
 </ul>
 <h3 id="_2">الواجهات الخلفية للشبكة</h3>
-<p><strong>الواجهة الخلفية (back end)</strong> (<code>-netdev</code>) هي الطريقة التي يوصل بها QEMU بطاقة الشبكة الافتراضية بالخارج. أما البطاقة نفسها فهي <strong>جهاز (device)</strong> (<code>-device virtio-net-pci</code>).</p>
+<p><strong>الواجهة الخلفية (back end)</strong> (<code>-netdev</code>) هي الطريقة التي يربط بها QEMU بطاقة الشبكة الافتراضية بالعالم الخارجي. أما البطاقة نفسها فهي <strong>جهاز (device)</strong> (<code>-device virtio-net-pci</code>).</p>
 <table>
 <thead>
 <tr>
 <th>الواجهة الخلفية</th>
 <th>ما تربطه</th>
-<th>تعمل على كل الأنظمة</th>
+<th>تعمل في كل الأنظمة</th>
 <th>اختبار نموذجي</th>
 </tr>
 </thead>
@@ -933,33 +933,33 @@
 <td><code>user</code></td>
 <td>الضيف والمضيف، عبر موجّه NAT مدمج</td>
 <td>نعم</td>
-<td>تنزيل ملف، الوصول إلى خدمة في المضيف، تحويل منفذ</td>
+<td>تنزيل ملف، أو الوصول إلى خدمة في المضيف، أو توجيه منفذ</td>
 </tr>
 <tr>
 <td><code>socket</code></td>
-<td>آلتان افتراضيتان أو أكثر، عبر اتصال TCP</td>
+<td>آلتين افتراضيتين أو أكثر، عبر اتصال TCP</td>
 <td>نعم</td>
 <td>اختبارات ping و TCP بين الآلات</td>
 </tr>
 <tr>
 <td><code>tap</code></td>
 <td>الضيف وواجهة شبكة حقيقية</td>
-<td>Linux غالباً</td>
+<td>Linux في الغالب</td>
 <td>يحصل الضيف على عنوان IP خاص به في شبكتك</td>
 </tr>
 <tr>
 <td><code>bridge</code></td>
 <td>الضيف وواجهة جسر</td>
-<td>Linux، و macOS (إعداد إضافي)</td>
-<td>الأمر نفسه، مع جسر في المضيف</td>
+<td>Linux، و macOS (مع إعداد إضافي)</td>
+<td>الاختبار نفسه، مع جسر في المضيف</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">لماذا تستخدم هذه الاختبارات <code>user</code> و <code>socket</code></p>
-<p>يحتاج <code>tap</code> و <code>bridge</code> إلى صلاحيات المسؤول وإلى إعداد مختلف في كل نظام. لا يحتاج <code>user</code> و <code>socket</code> إلى شيء ويعملان بالطريقة نفسها على Windows و macOS و Linux.</p>
+<p>يتطلب <code>tap</code> و <code>bridge</code> صلاحيات المسؤول وإعداداً يختلف من نظام إلى آخر. أما <code>user</code> و <code>socket</code> فلا يحتاجان إلى شيء، ويعملان بالطريقة نفسها في Windows و macOS و Linux.</p>
 </div>
-<h3 id="_3">إعداد الاختبار</h3>
+<h3 id="_3">مخطط الاختبار</h3>
 <pre class="mermaid"><code>flowchart LR
     n_a["الآلة A&lt;br/&gt;192.168.100.1"] ---|"وصلة socket&lt;br/&gt;127.0.0.1:5000"| n_b["الآلة B&lt;br/&gt;192.168.100.2"]
     n_a -.-&gt;|"شبكة user&lt;br/&gt;العنوان 10.0.2.2 هو المضيف"| n_h["المضيف"]</code></pre>
@@ -967,65 +967,65 @@
 <summary>notes</summary>
 <ol>
 <li><strong>الآلتان A و B.</strong> ضيفان لكل منهما عنوان خاص.</li>
-<li><strong>وصلة socket.</strong> تستمع الآلة A إلى منفذ TCP في المضيف. وتتصل بها الآلة B. ينقل QEMU إطارات الشبكة بينهما، مثل كابل.</li>
-<li><strong>شبكة user.</strong> بطاقة ثانية تعطي ضيفاً وصولاً إلى المضيف عند <code>10.0.2.2</code>.</li>
+<li><strong>وصلة socket.</strong> تستمع الآلة A إلى منفذ TCP في المضيف، وتتصل بها الآلة B. ينقل QEMU إطارات الشبكة بينهما كأنه كابل.</li>
+<li><strong>شبكة user.</strong> بطاقة ثانية تتيح لأحد الضيفين الوصول إلى المضيف عبر العنوان <code>10.0.2.2</code>.</li>
 </ol>
 </details>
 <h2 id="_4">ما تحتاج إليه</h2>
 <ul>
-<li>QEMU مثبّت (انظر المقال 01).</li>
-<li>ملف Alpine Linux "virt" ISO لمعمارية x86-64 من <a href="https://alpinelinux.org/downloads/">صفحة تنزيلات Alpine</a>. هو صغير ويعمل من الذاكرة، فلا تحتاج إلى صورة قرص. اسم الملف أدناه <code>alpine.iso</code>.</li>
-<li>طرفيتان في المضيف للآلتين، وثالثة لأوامر المضيف.</li>
+<li>QEMU مثبّت (انظر الملاحظات 01).</li>
+<li>صورة ISO من Alpine Linux بنسخة "virt" لمعمارية x86-64، من <a href="https://alpinelinux.org/downloads/">صفحة تنزيلات Alpine</a>. حجمها صغير وتعمل من الذاكرة، فلا تحتاج إلى صورة قرص. نسمّي الملف هنا <code>alpine.iso</code>.</li>
+<li>طرفيتان على المضيف للآلتين، وثالثة لأوامر المضيف.</li>
 </ul>
 <div class="admonition tip">
-<p class="admonition-title">المسرّع</p>
-<p>لا تحدد الأوامر الخيار <code>-accel</code>، فيستخدم QEMU محاكاة TCG. هي بطيئة لكنها تعمل في كل مكان. لتسريعها أضف الخيار المناسب لمضيفك (<code>-accel kvm</code> أو <code>-accel hvf</code> أو <code>-accel whpx</code>) مع <code>-cpu host</code> أو <code>-cpu max</code>، كما في المقال 02.</p>
+<p class="admonition-title">المُسرِّع</p>
+<p>لا تحدد الأوامر الخيار <code>-accel</code>، فيستعمل QEMU المحاكاة TCG. هي بطيئة لكنها تعمل في كل مكان. لتسريعها أضف الخيار المناسب لمضيفك (<code>-accel kvm</code> أو <code>-accel hvf</code> أو <code>-accel whpx</code>) مع <code>-cpu host</code> أو <code>-cpu max</code>، كما في الملاحظات 02.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">تحقق من أحدث الملفات</p>
-<p>تتغير أسماء ملفات Alpine وخطوات تسجيل الدخول بين الإصدارات. راجع <a href="https://wiki.alpinelinux.org/">وثائق Alpine</a>. يسجّل ملف ISO الحي الدخول بالمستخدم <code>root</code> بلا كلمة مرور.</p>
+<p>تتغير أسماء ملفات Alpine وخطوات الدخول بين الإصدارات. راجع <a href="https://wiki.alpinelinux.org/">وثائق Alpine</a>. تسمح صورة ISO الحية بالدخول بالمستخدم <code>root</code> من دون كلمة مرور.</p>
 </div>
 <h2 id="_5">مثال: ثلاثة اختبارات للشبكة</h2>
 <h3 id="1-ping-tcp">الاختبار 1: ping و TCP بين آلتين</h3>
-<p><strong>1. شغّل الآلة A في الطرفية 1.</strong> تستمع إلى منفذ TCP.</p>
+<p><strong>1. شغّل الآلة A في الطرفية 1.</strong> ستستمع إلى منفذ TCP.</p>
 <div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-netdev<span class="w"> </span>socket,id<span class="o">=</span>lan,listen<span class="o">=</span><span class="m">127</span>.0.0.1:5000<span class="w"> </span>-device<span class="w"> </span>virtio-net-pci,netdev<span class="o">=</span>lan,mac<span class="o">=</span><span class="m">52</span>:54:00:00:00:01
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
 <li><code>-machine q35 -m 1G</code> ينشئ حاسوباً بذاكرة 1 GB.</li>
-<li><code>-cdrom alpine.iso -boot d</code> يقلع ملف ISO الحي من مشغّل الأقراص.</li>
-<li><code>-netdev socket,id=lan,listen=127.0.0.1:5000</code> ينشئ واجهة خلفية باسم <code>lan</code>. تستمع إلى المنفذ <code>5000</code> في جهازك أنت.</li>
-<li><code>-device virtio-net-pci,netdev=lan,mac=52:54:00:00:00:01</code> يضيف بطاقة شبكة تستخدم الواجهة الخلفية <code>lan</code>. يحدد الخيار <code>mac</code> عنوان MAC ثابتاً. تحتاج كل آلة إلى عنوان خاص بها.</li>
+<li><code>-cdrom alpine.iso -boot d</code> يُقلِع صورة ISO الحية من مشغّل الأقراص المضغوطة.</li>
+<li><code>-netdev socket,id=lan,listen=127.0.0.1:5000</code> ينشئ واجهة خلفية اسمها <code>lan</code>، وتستمع إلى المنفذ <code>5000</code> في جهازك أنت.</li>
+<li><code>-device virtio-net-pci,netdev=lan,mac=52:54:00:00:00:01</code> يضيف بطاقة شبكة تستخدم الواجهة <code>lan</code>. يحدد الخيار <code>mac</code> عنوان MAC ثابتاً، ولا بد أن يكون لكل آلة عنوانها الخاص.</li>
 </ul>
 </div>
-<p><strong>2. شغّل الآلة B في الطرفية 2.</strong> تتصل بالآلة A. شغّل الآلة A أولاً.</p>
+<p><strong>2. شغّل الآلة B في الطرفية 2.</strong> ستتصل بالآلة A، فشغّل A أولاً.</p>
 <div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-netdev<span class="w"> </span>socket,id<span class="o">=</span>lan,connect<span class="o">=</span><span class="m">127</span>.0.0.1:5000<span class="w"> </span>-device<span class="w"> </span>virtio-net-pci,netdev<span class="o">=</span>lan,mac<span class="o">=</span><span class="m">52</span>:54:00:00:00:02
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
 <li>هو أمر الآلة A نفسه مع تغييرين.</li>
-<li><code>connect=127.0.0.1:5000</code> يتصل بالمنفذ الذي فتحته الآلة A، بدل الاستماع.</li>
-<li>ينتهي عنوان MAC بـ <code>02</code>، فتختلف البطاقتان.</li>
+<li><code>connect=127.0.0.1:5000</code> يتصل بالمنفذ الذي فتحته الآلة A بدلاً من الاستماع.</li>
+<li>ينتهي عنوان MAC بالرقم <code>02</code>، فتختلف البطاقتان.</li>
 </ul>
 </div>
-<p><strong>3. اضبط عناوين IP.</strong> سجّل الدخول بالمستخدم <code>root</code> في النافذتين. افحص اسم واجهة الشبكة، ثم اضبط عنواناً ثابتاً.</p>
+<p><strong>3. اضبط عناوين IP.</strong> سجّل الدخول بالمستخدم <code>root</code> في النافذتين. اعرف اسم واجهة الشبكة، ثم عيّن لها عنواناً ثابتاً.</p>
 <div class="highlight"><pre><span></span><code>ip<span class="w"> </span>link
 ip<span class="w"> </span>addr<span class="w"> </span>add<span class="w"> </span><span class="m">192</span>.168.100.1/24<span class="w"> </span>dev<span class="w"> </span>eth0
 ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>eth0<span class="w"> </span>up
 </code></pre></div>
-<p>في الآلة B استخدم <code>192.168.100.2/24</code> في الأمر الثاني.</p>
+<p>في الآلة B استعمل <code>192.168.100.2/24</code> في الأمر الثاني.</p>
 <div class="admonition note">
 <p class="admonition-title">ماذا تفعل هذه الأوامر</p>
 <ul>
-<li><code>ip link</code> يعرض واجهات الشبكة. الاسم عادة <code>eth0</code>. إذا رأيت اسماً آخر مثل <code>enp0s3</code> فاستخدمه في الأوامر التالية.</li>
-<li><code>ip addr add 192.168.100.1/24 dev eth0</code> يعطي الواجهة عنوان IP ثابتاً. <code>/24</code> هو قناع الشبكة، فتكون الآلتان في الشبكة <code>192.168.100.0/24</code>.</li>
+<li><code>ip link</code> يعرض واجهات الشبكة. الاسم المعتاد <code>eth0</code>. إذا ظهر اسم آخر مثل <code>enp0s3</code> فاستعمله في الأمرين التاليين.</li>
+<li><code>ip addr add 192.168.100.1/24 dev eth0</code> يعطي الواجهة عنوان IP ثابتاً. القيمة <code>/24</code> قناع الشبكة، فتقع الآلتان في الشبكة <code>192.168.100.0/24</code>.</li>
 <li><code>ip link set eth0 up</code> يشغّل الواجهة.</li>
 </ul>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">تُنفَّذ هذه الأوامر في الضيف</p>
+<p class="admonition-title">تُنفَّذ هذه الأوامر داخل الضيف</p>
 <p>اكتبها في نافذة الآلة الافتراضية، لا في طرفية المضيف.</p>
 </div>
 <p><strong>4. اختبر ping.</strong> في الآلة A:</p>
@@ -1043,11 +1043,11 @@ ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
 <li><code>ping</code> يرسل طلبات ICMP echo وينتظر الردود.</li>
-<li><code>-c 3</code> يتوقف بعد 3 حزم.</li>
-<li><code>192.168.100.2</code> هي الآلة B. وصول الردود يعني أن الطبقة 2 والطبقة 3 تعملان بين الآلتين.</li>
+<li><code>-c 3</code> يتوقف بعد ثلاث حزم.</li>
+<li><code>192.168.100.2</code> هو عنوان الآلة B. وصول الردود يعني أن الطبقتين الثانية والثالثة تعملان بين الآلتين.</li>
 </ul>
 </div>
-<p><strong>5. اختبر منفذ TCP.</strong> في الآلة B استمع إلى منفذ. وفي الآلة A أرسل إليه نصاً.</p>
+<p><strong>5. اختبر منفذ TCP.</strong> في الآلة B استمع إلى منفذ، ثم أرسل إليه نصاً من الآلة A.</p>
 <div class="highlight"><pre><span></span><code>nc<span class="w"> </span>-l<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"hello from A"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>nc<span class="w"> </span><span class="m">192</span>.168.100.2<span class="w"> </span><span class="m">8080</span>
@@ -1057,24 +1057,24 @@ ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span
 <div class="admonition note">
 <p class="admonition-title">ماذا تفعل هذه الأوامر</p>
 <ul>
-<li><code>nc -l -p 8080</code> (netcat) يستمع إلى منفذ TCP <code>8080</code> ويطبع ما يستقبله. نفّذه في الآلة B.</li>
-<li><code>echo "hello from A" | nc 192.168.100.2 8080</code> يرسل النص إلى الآلة B على المنفذ <code>8080</code>. نفّذه في الآلة A.</li>
+<li><code>nc -l -p 8080</code> (أداة netcat) يستمع إلى منفذ TCP رقم <code>8080</code> ويطبع ما يصله. نفّذه في الآلة B.</li>
+<li><code>echo "hello from A" | nc 192.168.100.2 8080</code> يرسل النص إلى الآلة B عبر المنفذ <code>8080</code>. نفّذه في الآلة A.</li>
 <li>إذا ظهر النص في الآلة B فإن TCP يعمل من طرف إلى طرف.</li>
 </ul>
 </div>
-<h3 id="2">الاختبار 2: التقاط الحركة</h3>
-<p>يستطيع QEMU حفظ كل إطارات بطاقة الشبكة في ملف <code>pcap</code>. تفتحه في المضيف بـ Wireshark. لا تحتاج إلى أدوات داخل الضيف.</p>
+<h3 id="2">الاختبار 2: التقاط حركة الشبكة</h3>
+<p>يستطيع QEMU حفظ كل إطارات بطاقة الشبكة في ملف <code>pcap</code>، وتفتحه على المضيف ببرنامج Wireshark. لا تحتاج إلى أي أداة داخل الضيف.</p>
 <p>أوقف الآلة A، ثم شغّلها مرة أخرى مع خيار إضافي:</p>
 <div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-netdev<span class="w"> </span>socket,id<span class="o">=</span>lan,listen<span class="o">=</span><span class="m">127</span>.0.0.1:5000<span class="w"> </span>-device<span class="w"> </span>virtio-net-pci,netdev<span class="o">=</span>lan,mac<span class="o">=</span><span class="m">52</span>:54:00:00:00:01<span class="w"> </span>-object<span class="w"> </span>filter-dump,id<span class="o">=</span>cap,netdev<span class="o">=</span>lan,file<span class="o">=</span>lan.pcap
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li><code>-object filter-dump,id=cap,netdev=lan,file=lan.pcap</code> يضيف مرشّحاً على الواجهة الخلفية <code>lan</code>. يكتب كل إطار يمر بها في <code>lan.pcap</code>.</li>
-<li>أعد تشغيل الآلة B، واضبط العناوين من جديد، وكرّر اختباري ping و <code>nc</code>.</li>
+<li><code>-object filter-dump,id=cap,netdev=lan,file=lan.pcap</code> يضيف مرشّحاً على الواجهة <code>lan</code>، فيكتب كل إطار يمر بها في الملف <code>lan.pcap</code>.</li>
+<li>أعد تشغيل الآلة B، وعيّن العناوين من جديد، وكرّر اختبار ping و <code>nc</code>.</li>
 </ul>
 </div>
-<p>افتح <code>lan.pcap</code> في Wireshark على المضيف. يجب أن ترى هذه الحزم:</p>
+<p>افتح <code>lan.pcap</code> في Wireshark على المضيف. ينبغي أن ترى هذه الحزم:</p>
 <table>
 <thead>
 <tr>
@@ -1085,28 +1085,28 @@ ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span
 <tbody>
 <tr>
 <td>ARP</td>
-<td>تسأل الآلة A: "من يملك 192.168.100.2؟" وترد الآلة B بعنوان MAC الخاص بها.</td>
+<td>تسأل الآلة A: "من يملك العنوان 192.168.100.2؟"، فترد الآلة B بعنوان MAC الخاص بها.</td>
 </tr>
 <tr>
 <td>ICMP</td>
-<td>طلبات echo وردودها من <code>ping</code>.</td>
+<td>طلبات echo والردود الصادرة عن <code>ping</code>.</td>
 </tr>
 <tr>
 <td>TCP</td>
-<td>المصافحة الثلاثية (SYN و SYN-ACK و ACK)، ثم البيانات <code>hello from A</code>، ثم FIN.</td>
+<td>المصافحة الثلاثية (SYN ثم SYN-ACK ثم ACK)، ثم البيانات <code>hello from A</code>، ثم FIN.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="3">الاختبار 3: الوصول إلى المضيف وحجب الشبكة</h3>
-<p>في هذا الاختبار تستخدم آلة واحدة شبكة user المدمجة. تختبر خدمة في المضيف، ثم تحجبها.</p>
-<p><strong>1. شغّل خادم ويب في المضيف.</strong> في الطرفية الثالثة، من مجلد فارغ:</p>
+<p>في هذا الاختبار تستعمل آلة واحدة شبكة user المدمجة. تجرّب أولاً الوصول إلى خدمة على المضيف، ثم تحجب الشبكة.</p>
+<p><strong>1. شغّل خادم ويب على المضيف.</strong> في الطرفية الثالثة، ومن مجلد فارغ:</p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8000</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li><code>python3 -m http.server 8000</code> يشغّل خادم ويب بسيطاً على المنفذ <code>8000</code> للمجلد الحالي.</li>
-<li>على Windows يكون الأمر غالباً <code>python -m http.server 8000</code>.</li>
+<li><code>python3 -m http.server 8000</code> يشغّل خادم ويب بسيطاً على المنفذ <code>8000</code> يعرض محتويات المجلد الحالي.</li>
+<li>في Windows يكون الأمر غالباً <code>python -m http.server 8000</code>.</li>
 </ul>
 </div>
 <p><strong>2. شغّل آلة بشبكة user.</strong></p>
@@ -1115,10 +1115,10 @@ ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li><code>-nic user,model=virtio-net-pci</code> يضيف بطاقة بشبكة user المدمجة. يعطي QEMU الضيف عنواناً عبر DHCP.</li>
+<li><code>-nic user,model=virtio-net-pci</code> يضيف بطاقة تستعمل شبكة user المدمجة. يمنح QEMU الضيف عنواناً عبر DHCP.</li>
 </ul>
 </div>
-<p><strong>3. احصل على عنوان واختبر المضيف.</strong> في الضيف:</p>
+<p><strong>3. احصل على عنوان وجرّب الوصول إلى المضيف.</strong> في الضيف:</p>
 <div class="highlight"><pre><span></span><code>udhcpc<span class="w"> </span>-i<span class="w"> </span>eth0
 ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>eth0
 wget<span class="w"> </span>-qO-<span class="w"> </span>http://10.0.2.2:8000
@@ -1132,12 +1132,12 @@ wget<span class="w"> </span>-qO-<span class="w"> </span>http://10.0.2.2:8000
 <div class="admonition note">
 <p class="admonition-title">ماذا تفعل هذه الأوامر</p>
 <ul>
-<li><code>udhcpc -i eth0</code> يطلب عنواناً من خادم DHCP في QEMU. يحصل الضيف على <code>10.0.2.15</code>.</li>
+<li><code>udhcpc -i eth0</code> يطلب عنواناً من خادم DHCP في QEMU، فيحصل الضيف على <code>10.0.2.15</code>.</li>
 <li><code>ip addr show eth0</code> يعرض العنوان.</li>
-<li><code>wget -qO- http://10.0.2.2:8000</code> ينزّل الصفحة ويطبعها. <code>-q</code> يخفي التقدم، و <code>-O-</code> يرسل الصفحة إلى الشاشة. <code>10.0.2.2</code> هو المضيف كما يراه الضيف.</li>
+<li><code>wget -qO- http://10.0.2.2:8000</code> ينزّل الصفحة ويطبعها. الخيار <code>-q</code> يخفي شريط التقدم، و <code>-O-</code> يوجّه الصفحة إلى الشاشة. والعنوان <code>10.0.2.2</code> هو المضيف كما يراه الضيف.</li>
 </ul>
 </div>
-<p><strong>4. احجب الشبكة.</strong> أوقف الآلة وشغّلها بالخيار <code>restrict=on</code>:</p>
+<p><strong>4. احجب الشبكة.</strong> أوقف الآلة وأعد تشغيلها بالخيار <code>restrict=on</code>:</p>
 <div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-nic<span class="w"> </span>user,model<span class="o">=</span>virtio-net-pci,restrict<span class="o">=</span>on
 </code></pre></div>
 <p>نفّذ <code>udhcpc -i eth0</code> وأمر <code>wget</code> مرة أخرى.</p>
@@ -1146,10 +1146,10 @@ wget<span class="w"> </span>-qO-<span class="w"> </span>http://10.0.2.2:8000
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الخيار</p>
 <ul>
-<li><code>restrict=on</code> يعزل الضيف. يستطيع الحصول على عنوان عبر DHCP، لكنه لا يستطيع الاتصال بالمضيف ولا بالخارج. استخدمه لاختبار سلوك برنامج بلا شبكة.</li>
+<li><code>restrict=on</code> يعزل الضيف. يظل قادراً على الحصول على عنوان عبر DHCP، لكنه لا يستطيع الاتصال بالمضيف ولا بالخارج. استخدمه لاختبار سلوك برنامج في غياب الشبكة.</li>
 </ul>
 </div>
-<p><strong>5. افتح خدمة واحدة للمضيف.</strong> الاختبار المعاكس: شغّل الآلة مع تحويل منفذ، وشغّل خادم ويب في الضيف.</p>
+<p><strong>5. افتح خدمة واحدة للمضيف.</strong> وهذا الاختبار المعاكس: شغّل الآلة مع إعادة توجيه منفذ، وشغّل خادم ويب داخل الضيف.</p>
 <div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-m<span class="w"> </span>1G<span class="w"> </span>-cdrom<span class="w"> </span>alpine.iso<span class="w"> </span>-boot<span class="w"> </span>d<span class="w"> </span>-nic<span class="w"> </span>user,model<span class="o">=</span>virtio-net-pci,hostfwd<span class="o">=</span>tcp:127.0.0.1:8080-:8080
 </code></pre></div>
 <p>في الضيف نفّذ <code>udhcpc -i eth0</code>، ثم:</p>
@@ -1157,7 +1157,7 @@ wget<span class="w"> </span>-qO-<span class="w"> </span>http://10.0.2.2:8000
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"hello from the guest"</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/www/index.html
 httpd<span class="w"> </span>-f<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span><span class="w"> </span>-h<span class="w"> </span>/tmp/www
 </code></pre></div>
-<p>في المضيف، من طرفية أخرى:</p>
+<p>على المضيف، في طرفية أخرى:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://127.0.0.1:8080
 </code></pre></div>
 <div class="highlight"><span class="filename">Output</span><pre><span></span><code>hello from the guest
@@ -1165,10 +1165,10 @@ httpd<span class="w"> </span>-f<span class="w"> </span>-p<span class="w"> </span
 <div class="admonition note">
 <p class="admonition-title">ماذا تفعل هذه الأوامر</p>
 <ul>
-<li><code>hostfwd=tcp:127.0.0.1:8080-:8080</code> يحوّل المنفذ <code>8080</code> في مضيفك إلى المنفذ <code>8080</code> في الضيف.</li>
+<li><code>hostfwd=tcp:127.0.0.1:8080-:8080</code> يوجّه المنفذ <code>8080</code> في مضيفك إلى المنفذ <code>8080</code> في الضيف.</li>
 <li><code>mkdir -p /tmp/www</code> و <code>echo ... &gt; /tmp/www/index.html</code> ينشئان مجلداً فيه صفحة واحدة.</li>
-<li><code>httpd -f -p 8080 -h /tmp/www</code> يشغّل خادم ويب BusyBox في الواجهة الأمامية (<code>-f</code>)، على المنفذ <code>8080</code>، للمجلد (<code>-h</code>).</li>
-<li><code>curl http://127.0.0.1:8080</code> يُنفَّذ في المضيف. يصل إلى الضيف عبر QEMU.</li>
+<li><code>httpd -f -p 8080 -h /tmp/www</code> يشغّل خادم الويب BusyBox في المقدمة (<code>-f</code>) على المنفذ <code>8080</code> ويخدم المجلد المحدد بالخيار <code>-h</code>.</li>
+<li><code>curl http://127.0.0.1:8080</code> يُنفَّذ على المضيف، ويصل إلى الضيف عبر QEMU.</li>
 </ul>
 </div>
 <h3 id="_6">قراءة النتائج</h3>
@@ -1176,25 +1176,25 @@ httpd<span class="w"> </span>-f<span class="w"> </span>-p<span class="w"> </span
 <thead>
 <tr>
 <th>النتيجة</th>
-<th>المعنى</th>
-<th>ما تفحصه</th>
+<th>معناها</th>
+<th>ما الذي تفحصه</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>نجح <code>ping</code></td>
-<td>الوصلة وعناوين IP صحيحة.</td>
+<td>الوصلة وعناوين IP سليمة.</td>
 <td>لا شيء.</td>
 </tr>
 <tr>
-<td>فشل <code>ping</code> مع "Network is unreachable"</td>
+<td>فشل <code>ping</code> مع الرسالة "Network is unreachable"</td>
 <td>الواجهة مطفأة أو بلا عنوان.</td>
 <td><code>ip link</code> و <code>ip addr</code>.</td>
 </tr>
 <tr>
-<td>فشل <code>ping</code> بفقد 100%</td>
-<td>الوصلة غير متصلة، أو العناوين في شبكتين مختلفتين.</td>
-<td>هل شُغّلت الآلة A أولاً؟ هل هما في <code>/24</code> نفسها؟ هل عناوين MAC مختلفة؟</td>
+<td>فشل <code>ping</code> مع فقد 100%</td>
+<td>الوصلة غير متصلة، أو العنوانان في شبكتين مختلفتين.</td>
+<td>هل شُغّلت الآلة A أولاً؟ هل الشبكة <code>/24</code> واحدة؟ هل عنوانا MAC مختلفان؟</td>
 </tr>
 <tr>
 <td>توقف <code>nc</code> عن الاستجابة</td>
@@ -1202,25 +1202,34 @@ httpd<span class="w"> </span>-f<span class="w"> </span>-p<span class="w"> </span
 <td>شغّل <code>nc -l</code> أولاً.</td>
 </tr>
 <tr>
-<td>رُفض <code>wget</code> إلى <code>10.0.2.2</code></td>
-<td><code>restrict=on</code>، أو لا توجد خدمة في المضيف.</td>
+<td>رُفض <code>wget</code> نحو <code>10.0.2.2</code></td>
+<td>الخيار <code>restrict=on</code> مفعّل، أو لا توجد خدمة على المضيف.</td>
 <td>هل يعمل <code>http.server</code>؟ هل ضُبط <code>restrict</code>؟</td>
 </tr>
 <tr>
-<td>فشل <code>curl</code> إلى المنفذ المحوَّل</td>
-<td>خدمة الضيف لا تعمل، أو أرقام المنافذ مختلفة.</td>
+<td>فشل <code>curl</code> نحو المنفذ الموجَّه</td>
+<td>خدمة الضيف لا تعمل، أو رقما المنفذين مختلفان.</td>
 <td>افحص <code>hostfwd</code> ومنفذ الضيف.</td>
 </tr>
 </tbody>
 </table>
+<details class="tip">
+<summary>للمستخدمين المتقدمين: محاكاة شبكة سيئة</summary>
+<ul>
+<li><strong>التأخير والفقد.</strong> داخل ضيف Linux ثُبّتت فيه أداة <code>tc</code>، نفّذ <code>tc qdisc add dev eth0 root netem delay 100ms loss 5%</code>. تتأخر كل حزمة تغادر <code>eth0</code> مئة ملّي ثانية، ويُفقد 5% من الحزم. أزل الإعداد بالأمر <code>tc qdisc del dev eth0 root</code>. بهذا تختبر مهلات الانتظار وإعادة المحاولة دون المساس بالشبكة الحقيقية.</li>
+<li><strong>أكثر من آلتين.</strong> تربط الواجهة <code>socket</code> بين آلتين فقط. لثلاث آلات أو أكثر استعمل <code>-netdev socket,id=lan,mcast=230.0.0.1:5000</code> في كل آلة، أو ضع مبدّلاً برمجياً (مثل Open vSwitch) على جهاز <code>tap</code>.</li>
+<li><strong>نطاق عناوين خاص.</strong> غيّر شبكة user بالخيار <code>-nic user,net=192.168.50.0/24,dhcpstart=192.168.50.20</code> لتتجنب التعارض مع نطاق يتوقعه برنامجك.</li>
+<li><strong>اختبار العزل.</strong> يتيح <code>restrict=on</code> مع <code>guestfwd</code> السماح بخدمة خارجية واحدة فقط وحجب ما عداها.</li>
+</ul>
+</details>
 <h2 id="_7">أخطاء شائعة</h2>
 <ul>
-<li><strong>تشغيل الآلة B قبل الآلة A.</strong> يحتاج جانب <code>connect</code> إلى أن يكون جانب <code>listen</code> قيد التشغيل أولاً. شغّل المستمع أولاً.</li>
-<li><strong>بطاقتان بعنوان MAC نفسه.</strong> تضيع الإطارات أو تختلط. اضبط <code>mac=</code> مختلفاً لكل آلة.</li>
-<li><strong>اسم واجهة خاطئ.</strong> قد يسميها الضيف <code>enp0s3</code> بدل <code>eth0</code>. افحص بـ <code>ip link</code>.</li>
-<li><strong>عناوين في شبكتين مختلفتين.</strong> لا يستطيع <code>192.168.100.1/24</code> و <code>192.168.101.2/24</code> التخاطب بلا موجّه.</li>
-<li><strong>نسيان أن ISO الحي لا يحفظ شيئاً.</strong> تضيع العناوين والملفات عند إيقاف الآلة. ضع الأوامر في سكربت صغير لتكرار الاختبار.</li>
-<li><strong>استخدام <code>tap</code> في أول اختبار.</strong> يحتاج إلى صلاحيات المسؤول وإعداد في المضيف. ابدأ بـ <code>user</code> و <code>socket</code>.</li>
+<li><strong>تشغيل الآلة B قبل A.</strong> يحتاج طرف <code>connect</code> إلى أن يكون طرف <code>listen</code> قد بدأ. شغّل المستمع أولاً.</li>
+<li><strong>بطاقتان بعنوان MAC واحد.</strong> تضيع الإطارات أو تختلط. اضبط <code>mac=</code> مختلفاً لكل آلة.</li>
+<li><strong>اسم واجهة خاطئ.</strong> قد يسمّيها الضيف <code>enp0s3</code> بدلاً من <code>eth0</code>. افحصها بالأمر <code>ip link</code>.</li>
+<li><strong>عنوانان في شبكتين مختلفتين.</strong> لا يستطيع <code>192.168.100.1/24</code> و <code>192.168.101.2/24</code> التخاطب من دون موجّه.</li>
+<li><strong>نسيان أن ISO الحي لا يحفظ شيئاً.</strong> تضيع العناوين والملفات عند إيقاف الآلة. ضع الأوامر في سكربت صغير لتعيد الاختبار بسهولة.</li>
+<li><strong>البدء بـ <code>tap</code> في أول اختبار.</strong> يحتاج إلى صلاحيات المسؤول وإعداد في المضيف. ابدأ بـ <code>user</code> و <code>socket</code>.</li>
 </ul>
 <h2 id="_8">المخططات</h2>
 <h3 id="ping">مسار ping والالتقاط</h3>
@@ -1239,38 +1248,38 @@ sequenceDiagram
 <details class="note">
 <summary>notes</summary>
 <ol>
-<li><strong>طلب ARP.</strong> تسأل الآلة A عن عنوان MAC للعنوان <code>192.168.100.2</code>.</li>
+<li><strong>طلب ARP.</strong> تسأل الآلة A عن عنوان MAC الخاص بالعنوان <code>192.168.100.2</code>.</li>
 <li><strong>الالتقاط.</strong> يحفظ الخيار <code>filter-dump</code> كل إطار في <code>lan.pcap</code>.</li>
 <li><strong>التسليم.</strong> يرسل QEMU الإطار إلى الآلة B عبر الـ socket.</li>
 <li><strong>رد ARP.</strong> ترد الآلة B بعنوان MAC الخاص بها.</li>
 <li><strong>طلب echo.</strong> ترسل الآلة A طلب ICMP إلى عنوان MAC الذي عرفته.</li>
-<li><strong>رد echo.</strong> ترد الآلة B، ويطبع <code>ping</code> الزمن.</li>
+<li><strong>رد echo.</strong> ترد الآلة B، ويطبع <code>ping</code> زمن الاستجابة.</li>
 </ol>
 </details>
-<h3 id="_9">أي واجهة خلفية لأي اختبار</h3>
+<h3 id="_9">أي واجهة خلفية تناسب أي اختبار</h3>
 <pre class="mermaid"><code>flowchart TD
-    Q["ماذا أختبر؟"] --&gt; A{"حركة بين الآلات&lt;br/&gt;الافتراضية فقط؟"}
+    Q["ماذا أريد أن أختبر؟"] --&gt; A{"حركة بين الآلات&lt;br/&gt;الافتراضية فقط؟"}
     A --&gt;|نعم| B["socket"]
-    A --&gt;|لا| C{"يحتاج الضيف إلى عنوان IP&lt;br/&gt;خاص به في الشبكة؟"}
+    A --&gt;|لا| C{"هل يحتاج الضيف إلى عنوان IP&lt;br/&gt;خاص به في الشبكة؟"}
     C --&gt;|نعم| D["tap أو bridge&lt;br/&gt;يلزم صلاحيات المسؤول"]
     C --&gt;|لا| E["user&lt;br/&gt;مع hostfwd عند الحاجة"]</code></pre>
 <details class="note">
 <summary>notes</summary>
 <ol>
 <li><strong>السؤال.</strong> حدد من يجب أن يتخاطب مع من.</li>
-<li><strong>الآلات فقط.</strong> استخدم <code>socket</code>. هو خاص ولا يحتاج إلى صلاحيات.</li>
-<li><strong>شبكة حقيقية.</strong> استخدم <code>tap</code> أو <code>bridge</code>. يحتاج المضيف إلى إعداد.</li>
-<li><strong>المضيف والإنترنت.</strong> استخدم <code>user</code>. أضف <code>hostfwd</code> لفتح منفذ من المضيف.</li>
+<li><strong>بين الآلات فقط.</strong> استعمل <code>socket</code>، فهو خاص ولا يحتاج إلى صلاحيات.</li>
+<li><strong>شبكة حقيقية.</strong> استعمل <code>tap</code> أو <code>bridge</code>، ويحتاج المضيف إلى إعداد.</li>
+<li><strong>المضيف والإنترنت.</strong> استعمل <code>user</code>، وأضف <code>hostfwd</code> لفتح منفذ للمضيف.</li>
 </ol>
 </details>
 <h2 id="_10">الخلاصة</h2>
 <ul>
 <li>يستطيع QEMU بناء شبكة اختبار على جهاز واحد باستخدام <code>socket</code> (من آلة إلى آلة) و <code>user</code> (من آلة إلى المضيف).</li>
-<li>أعطِ كل آلة عنوان MAC مختلفاً، وعنوان IP في الشبكة نفسها.</li>
-<li>يختبر <code>ping</code> الوصلة. ويختبر <code>nc</code> منفذ TCP من طرف إلى طرف.</li>
-<li>يحفظ <code>filter-dump</code> الحركة في ملف <code>pcap</code> تفتحه في Wireshark على المضيف.</li>
+<li>أعطِ كل آلة عنوان MAC مختلفاً وعنوان IP من الشبكة نفسها.</li>
+<li>يختبر <code>ping</code> الوصلة، ويختبر <code>nc</code> منفذ TCP من طرف إلى طرف.</li>
+<li>يحفظ <code>filter-dump</code> الحركة في ملف <code>pcap</code> تفتحه ببرنامج Wireshark على المضيف.</li>
 <li>يحجب <code>restrict=on</code> شبكة الضيف، ويفتح <code>hostfwd</code> منفذاً واحداً للمضيف.</li>
-<li>كل أمر هنا يعمل على Windows و macOS و Linux، لأنه لا يحتاج إلى صلاحيات المسؤول.</li>
+<li>كل أمر هنا يعمل في Windows و macOS و Linux لأنه لا يتطلب صلاحيات المسؤول.</li>
 </ul>
 <h2 id="_11">المراجع</h2>
 <ul>

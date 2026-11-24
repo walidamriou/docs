@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../../index.html" hreflang="en">
+          <link rel="alternate" href="../../../../dev-tools/qemu/04-test-networks-with-qemu/index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+          <link rel="alternate" href="../../../../ar/dev-tools/qemu/04-test-networks-with-qemu/index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../index.html" hreflang="fr">
+          <link rel="alternate" href="index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+            <a href="../../../../dev-tools/qemu/04-test-networks-with-qemu/index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+            <a href="../../../../ar/dev-tools/qemu/04-test-networks-with-qemu/index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+            <a href="index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Intelligence artificielle
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Intelligence artificielle
+    Web
   
 
           </label>
@@ -909,7 +909,7 @@
                   
 
 <h1 id="04-tester-un-reseau-avec-qemu">04 - Tester un réseau avec QEMU</h1>
-<p>QEMU peut construire un petit réseau de test sur une seule machine. Vous pouvez démarrer deux VM ou plus, les relier, et tester le ping, les ports TCP, capturer le trafic, et tester un réseau bloqué. Vous n'avez besoin ni de routeur ni de matériel supplémentaire. Cet article construit trois tests et explique comment lire les résultats.</p>
+<p>QEMU peut construire un petit réseau de test sur une seule machine. Vous pouvez démarrer deux VM ou plus, les relier, et tester le ping, les ports TCP, capturer le trafic, et tester un réseau bloqué. Vous n'avez besoin ni de routeur ni de matériel supplémentaire. Ces notes construisent trois tests et explique comment lire les résultats.</p>
 <h3 id="pourquoi-tester-des-reseaux-dans-des-vm">Pourquoi tester des réseaux dans des VM</h3>
 <ul>
 <li>Vous pouvez casser un réseau et le réparer sans risque pour le vrai.</li>
@@ -973,13 +973,13 @@
 </details>
 <h2 id="ce-quil-vous-faut">Ce qu'il vous faut</h2>
 <ul>
-<li>QEMU installé (voir l'article 01).</li>
+<li>QEMU installé (voir les notes 01).</li>
 <li>Un ISO Alpine Linux « virt » pour x86-64, depuis la <a href="https://alpinelinux.org/downloads/">page de téléchargement d'Alpine</a>. Il est petit et tourne en mémoire, donc vous n'avez pas besoin d'image disque. Le nom de l'ISO ci-dessous est <code>alpine.iso</code>.</li>
 <li>Deux terminaux sur l'hôte pour les deux VM, et un troisième pour les commandes de l'hôte.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title">Accélérateur</p>
-<p>Les commandes ne définissent pas <code>-accel</code>, donc QEMU utilise TCG. C'est lent mais cela marche partout. Pour aller plus vite, ajoutez l'option de votre hôte (<code>-accel kvm</code>, <code>-accel hvf</code> ou <code>-accel whpx</code>) et <code>-cpu host</code> ou <code>-cpu max</code>, comme dans l'article 02.</p>
+<p>Les commandes ne définissent pas <code>-accel</code>, donc QEMU utilise TCG. C'est lent mais cela marche partout. Pour aller plus vite, ajoutez l'option de votre hôte (<code>-accel kvm</code>, <code>-accel hvf</code> ou <code>-accel whpx</code>) et <code>-cpu host</code> ou <code>-cpu max</code>, comme dans les notes 02.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Vérifiez les derniers fichiers</p>
@@ -1213,6 +1213,15 @@ httpd<span class="w"> </span>-f<span class="w"> </span>-p<span class="w"> </span
 </tr>
 </tbody>
 </table>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : simuler un mauvais réseau</summary>
+<ul>
+<li><strong>Délai et pertes.</strong> Dans un invité Linux où <code>tc</code> est installé, lancez <code>tc qdisc add dev eth0 root netem delay 100ms loss 5%</code>. Chaque paquet qui sort de <code>eth0</code> subit alors 100 ms de délai et 5 % de perte. Retirez la règle avec <code>tc qdisc del dev eth0 root</code>. Cela teste les délais d'attente et les nouvelles tentatives sans toucher au vrai réseau.</li>
+<li><strong>Plus de deux VM.</strong> Le back end <code>socket</code> relie deux VM. Pour trois ou plus, utilisez <code>-netdev socket,id=lan,mcast=230.0.0.1:5000</code> sur chaque VM, ou placez un commutateur logiciel (par exemple Open vSwitch) sur un périphérique <code>tap</code>.</li>
+<li><strong>Plage d'adresses propre.</strong> Changez le réseau user avec <code>-nic user,net=192.168.50.0/24,dhcpstart=192.168.50.20</code> pour éviter un conflit avec une plage attendue par votre programme.</li>
+<li><strong>Test d'isolation.</strong> <code>restrict=on</code> avec <code>guestfwd</code> permet d'autoriser un seul service extérieur et de bloquer tout le reste.</li>
+</ul>
+</details>
 <h2 id="erreurs-courantes">Erreurs courantes</h2>
 <ul>
 <li><strong>Démarrer la VM B avant la VM A.</strong> Le côté <code>connect</code> demande que le côté <code>listen</code> tourne déjà. Démarrez d'abord l'écoute.</li>

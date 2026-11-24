@@ -1,0 +1,1489 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>05 - Utiliser QEMU dans les pipelines CI/CD - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#05-utiliser-qemu-dans-les-pipelines-cicd" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              05 - Utiliser QEMU dans les pipelines CI/CD
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../web/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#quand-qemu-vaut-la-peine-dans-un-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand QEMU vaut la peine dans un pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-quun-pipeline-attend-dune-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qu'un pipeline attend d'une VM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifier-dabord-la-presence-de-kvm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vérifier d'abord la présence de KVM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-quatre-modeles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : quatre modèles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : quatre modèles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modele-1-test-de-demarrage-avec-un-journal-serie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modèle 1 : test de démarrage avec un journal série
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modele-2-executer-une-commande-dans-une-vm-par-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modèle 2 : exécuter une commande dans une VM par SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modele-3-tester-sur-une-autre-architecture-de-processeur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modèle 3 : tester sur une autre architecture de processeur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#modele-4-test-dun-noyau-ou-dun-programme-sans-systeme-avec-un-code-de-sortie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modèle 4 : test d'un noyau ou d'un programme sans système, avec un code de sortie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mettre-les-tests-dans-un-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mettre les tests dans un pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mettre les tests dans un pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gitlab-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitLab CI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rendre-les-tests-rapides-et-stables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rendre les tests rapides et stables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-place-de-qemu-dans-un-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La place de QEMU dans un pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#un-test-de-demarrage-etape-par-etape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un test de démarrage, étape par étape
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="05-utiliser-qemu-dans-les-pipelines-cicd">05 - Utiliser QEMU dans les pipelines CI/CD</h1>
+<p>Un pipeline CI/CD construit et teste votre code sur un serveur, sans personne devant le clavier. QEMU permet à ce pipeline de tester ce qu'un runner ordinaire ne peut pas tester : une autre architecture de processeur, un système d'exploitation complet, un noyau, un installateur ou un réseau. Ces notes présentent les modèles principaux, des scripts prêts à copier, et les règles qui rendent ces tests rapides et fiables.</p>
+<h3 id="quand-qemu-vaut-la-peine-dans-un-pipeline">Quand QEMU vaut la peine dans un pipeline</h3>
+<table>
+<thead>
+<tr>
+<th>Vous voulez tester...</th>
+<th>Utilisez</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un programme sur ARM, RISC-V ou un autre processeur</td>
+<td>Le mode utilisateur de QEMU, ou une image Docker avec <code>--platform</code></td>
+<td>Vous n'avez pas de matériel réel pour ce processeur.</td>
+</tr>
+<tr>
+<td>Qu'une image système ou un noyau démarre</td>
+<td>Une VM système avec un journal série (serial log)</td>
+<td>Un échec de démarrage n'apparaît que dans un vrai démarrage.</td>
+</tr>
+<tr>
+<td>Un installateur, une mise à jour ou un paquet sur un système propre</td>
+<td>Une VM sur un overlay de disque</td>
+<td>Chaque exécution part du même état propre.</td>
+</tr>
+<tr>
+<td>Du code réseau, des règles de pare-feu ou la gestion des pannes</td>
+<td>Deux VM ou plus, comme dans les notes 04</td>
+<td>Vous contrôlez le réseau et vous pouvez le casser.</td>
+</tr>
+<tr>
+<td>Un micrologiciel (firmware) ou un logiciel embarqué</td>
+<td>Une VM système pour cette carte</td>
+<td>Vous testez sans la carte.</td>
+</tr>
+</tbody>
+</table>
+<p>Si un conteneur suffit, utilisez un conteneur : il est plus rapide. Utilisez QEMU quand il vous faut un autre processeur, un autre noyau ou un système complet.</p>
+<h3 id="ce-quun-pipeline-attend-dune-vm">Ce qu'un pipeline attend d'une VM</h3>
+<p>Une personne peut réparer une VM bloquée. Un pipeline ne le peut pas. Chaque test QEMU d'un pipeline suit donc ces règles :</p>
+<table>
+<thead>
+<tr>
+<th>Règle</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pas de fenêtre ni de clavier</strong></td>
+<td><code>-display none</code> ou <code>-nographic</code>.</td>
+</tr>
+<tr>
+<td><strong>Une limite de temps</strong></td>
+<td>Entourez l'exécution de <code>timeout</code>, ou utilisez une boucle d'attente avec un maximum.</td>
+</tr>
+<tr>
+<td><strong>Un résultat réussi ou échoué</strong></td>
+<td>Lisez le journal série, le résultat d'une commande SSH, ou le code de sortie de QEMU.</td>
+</tr>
+<tr>
+<td><strong>Un journal conservé</strong></td>
+<td>Écrivez la console dans un fichier avec <code>-serial file:serial.log</code>, et publiez-le comme artifact.</td>
+</tr>
+<tr>
+<td><strong>Un état propre à chaque fois</strong></td>
+<td>Utilisez <code>-snapshot</code> ou un nouvel overlay. Ne réutilisez jamais un disque modifié.</td>
+</tr>
+<tr>
+<td><strong>Pas de boucle de redémarrage</strong></td>
+<td>Ajoutez <code>-no-reboot</code> pour que QEMU s'arrête quand l'invité redémarre.</td>
+</tr>
+<tr>
+<td><strong>Le même résultat à chaque exécution</strong></td>
+<td>Figez la version de QEMU et celle de l'image.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verifier-dabord-la-presence-de-kvm">Vérifier d'abord la présence de KVM</h3>
+<p>KVM rend une VM beaucoup plus rapide. Beaucoup de runners CI ne le proposent pas. Écrivez la liste des accélérateurs pour que le test marche aussi sans KVM :</p>
+<div class="highlight"><pre><span></span><code>-accel kvm -accel tcg
+</code></pre></div>
+<p>QEMU essaie KVM d'abord, et utilise TCG si KVM n'est pas disponible. Le test est alors plus lent, mais toujours correct. Augmentez la limite de temps si vous vous attendez à TCG.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez votre fournisseur CI</p>
+<p>La prise en charge de KVM dépend du fournisseur, du type de runner et de son image. Cherchez « nested virtualization » ou « KVM » dans la documentation du fournisseur. Sur les runners macOS qui sont eux-mêmes des VM, l'accélérateur HVF peut être indisponible.</p>
+</div>
+<h2 id="exemple-quatre-modeles">Exemple : quatre modèles</h2>
+<h3 id="modele-1-test-de-demarrage-avec-un-journal-serie">Modèle 1 : test de démarrage avec un journal série</h3>
+<p>Ce test réussit quand l'invité affiche un texte connu, comme une invite de connexion, avant la limite de temps.</p>
+<p><strong><code>tests/boot-test.sh</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+
+<span class="nv">IMAGE</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">1</span><span class="k">:-</span><span class="nv">disk</span><span class="p">.qcow2</span><span class="si">}</span><span class="s2">"</span>
+<span class="nv">LIMIT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">2</span><span class="k">:-</span><span class="nv">300</span><span class="si">}</span><span class="s2">"</span><span class="w">          </span><span class="c1"># seconds</span>
+rm<span class="w"> </span>-f<span class="w"> </span>serial.log
+
+qemu-system-x86_64<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-machine<span class="w"> </span>q35<span class="w"> </span>-cpu<span class="w"> </span>max<span class="w"> </span>-smp<span class="w"> </span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>2G<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-accel<span class="w"> </span>kvm<span class="w"> </span>-accel<span class="w"> </span>tcg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span><span class="s2">"</span><span class="nv">$IMAGE</span><span class="s2">"</span>,if<span class="o">=</span>virtio,format<span class="o">=</span>qcow2<span class="w"> </span>-snapshot<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-nic<span class="w"> </span>user<span class="w"> </span>-display<span class="w"> </span>none<span class="w"> </span>-no-reboot<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-serial<span class="w"> </span>file:serial.log<span class="w"> </span><span class="p">&amp;</span>
+<span class="nv">QPID</span><span class="o">=</span><span class="nv">$!</span>
+
+<span class="k">for</span><span class="w"> </span>_<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="k">$((</span><span class="nv">LIMIT</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="k">)))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span>grep<span class="w"> </span>-q<span class="w"> </span><span class="s2">"login:"</span><span class="w"> </span>serial.log<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"PASS: guest reached the login prompt"</span>
+<span class="w">    </span><span class="nb">kill</span><span class="w"> </span><span class="s2">"</span><span class="nv">$QPID</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span><span class="nb">kill</span><span class="w"> </span>-0<span class="w"> </span><span class="s2">"</span><span class="nv">$QPID</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"FAIL: QEMU exited early"</span><span class="p">;</span><span class="w"> </span>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w"> </span>serial.log<span class="p">;</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="w">  </span>sleep<span class="w"> </span><span class="m">2</span>
+<span class="k">done</span>
+
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"FAIL: no login prompt after </span><span class="si">${</span><span class="nv">LIMIT</span><span class="si">}</span><span class="s2">s"</span>
+tail<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w"> </span>serial.log
+<span class="nb">kill</span><span class="w"> </span><span class="s2">"</span><span class="nv">$QPID</span><span class="s2">"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce script</p>
+<ul>
+<li><code>set -euo pipefail</code> arrête le script à la première erreur, variable non définie ou échec dans un tube (pipe).</li>
+<li><code>IMAGE</code> et <code>LIMIT</code> sont des arguments avec des valeurs par défaut : le fichier disque et la limite de temps.</li>
+<li><code>qemu-system-x86_64 ... &amp;</code> démarre QEMU en arrière-plan. <code>&amp;</code> rend la main au script.</li>
+<li><code>-accel kvm -accel tcg</code> utilise KVM s'il est disponible, sinon TCG.</li>
+<li><code>-snapshot</code> garde toutes les écritures disque dans un fichier temporaire, donc l'image ne change pas.</li>
+<li><code>-display none -no-reboot</code> supprime la fenêtre et fait quitter QEMU si l'invité redémarre.</li>
+<li><code>-serial file:serial.log</code> écrit la console de l'invité dans <code>serial.log</code>.</li>
+<li><code>QPID=$!</code> garde le numéro de processus de QEMU, pour que le script puisse l'arrêter.</li>
+<li>La boucle lit le journal toutes les 2 secondes. Elle réussit quand <code>login:</code> apparaît, et échoue si QEMU s'arrête trop tôt ou si le temps est écoulé.</li>
+<li><code>kill</code> arrête la VM à la fin. Le journal reste pour l'artifact CI.</li>
+</ul>
+</div>
+<h3 id="modele-2-executer-une-commande-dans-une-vm-par-ssh">Modèle 2 : exécuter une commande dans une VM par SSH</h3>
+<p>Ce modèle démarre une VM, attend SSH, exécute votre test à l'intérieur et lit le résultat. L'image a besoin d'un serveur SSH et d'un utilisateur qui possède votre clé publique. Une image cloud avec cloud-init rend cela facile.</p>
+<p><strong><code>tests/ssh-test.sh</code></strong></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env bash</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+
+<span class="nv">PORT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SSH_PORT</span><span class="k">:-</span><span class="nv">2222</span><span class="si">}</span><span class="s2">"</span>
+<span class="nv">KEY</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SSH_KEY</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.ssh/ci_key</span><span class="si">}</span><span class="s2">"</span>
+<span class="nv">SSH</span><span class="o">=</span><span class="s2">"ssh -i </span><span class="nv">$KEY</span><span class="s2"> -p </span><span class="nv">$PORT</span><span class="s2"> -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=3 ci@127.0.0.1"</span>
+
+qemu-system-x86_64<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-machine<span class="w"> </span>q35<span class="w"> </span>-cpu<span class="w"> </span>max<span class="w"> </span>-smp<span class="w"> </span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>2G<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-accel<span class="w"> </span>kvm<span class="w"> </span>-accel<span class="w"> </span>tcg<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>base.qcow2,if<span class="o">=</span>virtio,format<span class="o">=</span>qcow2<span class="w"> </span>-snapshot<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-nic<span class="w"> </span>user,hostfwd<span class="o">=</span>tcp:127.0.0.1:<span class="si">${</span><span class="nv">PORT</span><span class="si">}</span>-:22<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-display<span class="w"> </span>none<span class="w"> </span>-no-reboot<span class="w"> </span>-serial<span class="w"> </span>file:serial.log<span class="w"> </span><span class="p">&amp;</span>
+<span class="nv">QPID</span><span class="o">=</span><span class="nv">$!</span>
+<span class="nb">trap</span><span class="w"> </span><span class="s1">'kill $QPID 2&gt;/dev/null || true'</span><span class="w"> </span>EXIT
+
+<span class="k">for</span><span class="w"> </span>_<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">90</span><span class="k">)</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="nv">$SSH</span><span class="w"> </span><span class="nb">true</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">break</span>
+<span class="w">  </span>sleep<span class="w"> </span><span class="m">2</span>
+<span class="k">done</span>
+<span class="nv">$SSH</span><span class="w"> </span><span class="nb">true</span><span class="w">   </span><span class="c1"># fails the script if SSH never came up</span>
+
+scp<span class="w"> </span>-i<span class="w"> </span><span class="s2">"</span><span class="nv">$KEY</span><span class="s2">"</span><span class="w"> </span>-P<span class="w"> </span><span class="s2">"</span><span class="nv">$PORT</span><span class="s2">"</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">StrictHostKeyChecking</span><span class="o">=</span>no<span class="w"> </span>-o<span class="w"> </span><span class="nv">UserKnownHostsFile</span><span class="o">=</span>/dev/null<span class="w"> </span>./build/app<span class="w"> </span>ci@127.0.0.1:/tmp/app
+<span class="nv">$SSH</span><span class="w"> </span><span class="s1">'/tmp/app --self-test'</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"PASS"</span>
+<span class="nv">$SSH</span><span class="w"> </span><span class="s1">'sudo poweroff'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce script</p>
+<ul>
+<li><code>PORT</code> et <code>KEY</code> viennent de variables d'environnement, donc des tâches en parallèle peuvent utiliser des ports différents.</li>
+<li><code>SSH</code> contient la commande <code>ssh</code> complète. <code>StrictHostKeyChecking=no</code> et <code>UserKnownHostsFile=/dev/null</code> sont acceptables ici parce que la VM est neuve à chaque exécution et accessible seulement depuis <code>127.0.0.1</code>.</li>
+<li><code>hostfwd=tcp:127.0.0.1:${PORT}-:22</code> ouvre le port SSH de l'invité sur la boucle locale (loopback) de l'hôte seulement.</li>
+<li><code>trap '...' EXIT</code> arrête toujours QEMU à la fin du script, même après une erreur.</li>
+<li>La boucle attend jusqu'à 3 minutes que SSH réponde. Elle n'utilise jamais un <code>sleep</code> fixe.</li>
+<li><code>scp</code> copie le build dans la VM, et <code>$SSH '/tmp/app --self-test'</code> lance le test. Un code de sortie non nul fait échouer le script, donc la tâche.</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Les clés en CI</p>
+<p>Utilisez une clé créée seulement pour la CI, stockée comme secret CI, sans accès à autre chose. Ne réutilisez jamais une clé personnelle.</p>
+</div>
+<h3 id="modele-3-tester-sur-une-autre-architecture-de-processeur">Modèle 3 : tester sur une autre architecture de processeur</h3>
+<p>Vous n'avez pas toujours besoin d'une VM complète. Pour un programme Linux ou un conteneur, le mode utilisateur de QEMU est plus rapide.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>qemu-user<span class="w"> </span>qemu-user-static<span class="w"> </span>gcc-aarch64-linux-gnu
+aarch64-linux-gnu-gcc<span class="w"> </span>-static<span class="w"> </span>-o<span class="w"> </span>hello-arm<span class="w"> </span>hello.c
+qemu-aarch64<span class="w"> </span>./hello-arm
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>apt-get install ...</code> installe le mode utilisateur de QEMU et un compilateur croisé (cross compiler) pour ARM 64 bits.</li>
+<li><code>aarch64-linux-gnu-gcc -static -o hello-arm hello.c</code> compile un programme ARM sur votre machine x86. <code>-static</code> évite d'avoir besoin des bibliothèques ARM.</li>
+<li><code>qemu-aarch64 ./hello-arm</code> exécute le programme ARM sur x86. Le code de sortie du programme est celui de la commande.</li>
+</ul>
+</div>
+<p>Pour les conteneurs et les images multi-architectures :</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--privileged<span class="w"> </span>--rm<span class="w"> </span>tonistiigi/binfmt<span class="w"> </span>--install<span class="w"> </span>arm64
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--platform<span class="w"> </span>linux/arm64<span class="w"> </span>alpine<span class="w"> </span>uname<span class="w"> </span>-m
+docker<span class="w"> </span>buildx<span class="w"> </span>build<span class="w"> </span>--platform<span class="w"> </span>linux/amd64,linux/arm64<span class="w"> </span>-t<span class="w"> </span>myapp:test<span class="w"> </span>.
+</code></pre></div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>aarch64
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>docker run --privileged --rm tonistiigi/binfmt --install arm64</code> enregistre QEMU auprès du noyau, pour que Linux exécute seul les programmes ARM. Il faut les droits root.</li>
+<li><code>docker run --rm --platform linux/arm64 alpine uname -m</code> démarre un conteneur ARM. La sortie <code>aarch64</code> montre qu'il s'exécute en ARM.</li>
+<li><code>docker buildx build --platform linux/amd64,linux/arm64 ...</code> construit l'image pour les deux architectures en une seule commande.</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Attendez-vous à des builds lents</p>
+<p>Les builds ARM émulés peuvent être de 5 à 20 fois plus lents que les builds natifs. Pour les gros builds, utilisez un runner ARM natif et gardez QEMU pour les tests.</p>
+</div>
+<h3 id="modele-4-test-dun-noyau-ou-dun-programme-sans-systeme-avec-un-code-de-sortie">Modèle 4 : test d'un noyau ou d'un programme sans système, avec un code de sortie</h3>
+<p>Un noyau ou un petit programme n'a pas de SSH. Donnez-lui un moyen d'indiquer le résultat à QEMU. Sur x86, le périphérique <code>isa-debug-exit</code> le permet.</p>
+<div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-display<span class="w"> </span>none<span class="w"> </span>-serial<span class="w"> </span>stdio<span class="w"> </span>-no-reboot<span class="w"> </span>-device<span class="w"> </span>isa-debug-exit,iobase<span class="o">=</span>0xf4,iosize<span class="o">=</span>0x04<span class="w"> </span>-kernel<span class="w"> </span>kernel.elf
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"QEMU exit code: </span><span class="nv">$?</span><span class="s2">"</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>-kernel kernel.elf</code> charge directement votre noyau ou votre programme de test, sans disque.</li>
+<li><code>-serial stdio</code> affiche la sortie série de l'invité dans le journal CI.</li>
+<li><code>-device isa-debug-exit,iobase=0xf4,iosize=0x04</code> ajoute un périphérique. Quand l'invité écrit une valeur <code>v</code> sur le port <code>0xf4</code>, QEMU se termine avec le code <code>(v &lt;&lt; 1) | 1</code>.</li>
+<li>L'invité écrit donc <code>0x10</code> pour signaler le succès, et QEMU se termine avec le code <code>33</code>. Le script CI traite <code>33</code> comme une réussite et tout autre code comme un échec.</li>
+</ul>
+</div>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : ARM et RISC-V</summary>
+<p>Le périphérique <code>isa-debug-exit</code> n'existe que sur x86. Sur ARM et RISC-V, utilisez le semihosting : ajoutez <code>-semihosting</code> et appelez l'opération <code>SYS_EXIT</code> du semihosting depuis l'invité. QEMU se termine avec le code que vous passez.</p>
+</details>
+<h2 id="mettre-les-tests-dans-un-pipeline">Mettre les tests dans un pipeline</h2>
+<h3 id="github-actions">GitHub Actions</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vm-tests</span>
+<span class="nt">on</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">push</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">pull_request</span><span class="p p-Indicator">]</span>
+
+<span class="nt">jobs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">boot-test</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-latest</span>
+<span class="w">    </span><span class="nt">timeout-minutes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
+<span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Install QEMU</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sudo apt-get update &amp;&amp; sudo apt-get install -y qemu-system-x86 qemu-utils</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Allow KVM for all users</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">          </span><span class="no">echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules</span>
+<span class="w">          </span><span class="no">sudo udevadm control --reload-rules</span>
+<span class="w">          </span><span class="no">sudo udevadm trigger --name-match=kvm || true</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cache the base image</span>
+<span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/cache@v4</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base.qcow2</span>
+<span class="w">          </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base-image-v1</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Download the base image if the cache is empty</span>
+<span class="w">        </span><span class="nt">env</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">BASE_IMAGE_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ vars.BASE_IMAGE_URL }}</span>
+<span class="w">          </span><span class="nt">BASE_IMAGE_SHA256</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ vars.BASE_IMAGE_SHA256 }}</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">          </span><span class="no">[ -f base.qcow2 ] || curl -fL -o base.qcow2 "$BASE_IMAGE_URL"</span>
+<span class="w">          </span><span class="no">echo "$BASE_IMAGE_SHA256  base.qcow2" | sha256sum -c -</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Boot test</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./tests/boot-test.sh base.qcow2 300</span>
+
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Upload the serial log</span>
+<span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always()</span>
+<span class="w">        </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/upload-artifact@v4</span>
+<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serial-log</span>
+<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serial.log</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce workflow</p>
+<ul>
+<li><code>runs-on: ubuntu-latest</code> utilise un runner Linux. <code>timeout-minutes: 20</code> arrête une tâche bloquée.</li>
+<li>La première étape installe QEMU depuis les paquets Ubuntu.</li>
+<li>L'étape KVM autorise tous les utilisateurs à ouvrir <code>/dev/kvm</code>. Si le runner n'a pas KVM, cette étape ne sert à rien, et le test retombe sur TCG.</li>
+<li><code>actions/cache</code> garde <code>base.qcow2</code> entre les exécutions. L'étape de téléchargement ne s'exécute que si le cache est vide (<code>[ -f base.qcow2 ] ||</code>), et elle vérifie la somme de contrôle SHA-256. Définissez <code>BASE_IMAGE_URL</code> et <code>BASE_IMAGE_SHA256</code> comme variables du dépôt.</li>
+<li><code>if: always()</code> publie le journal même quand le test a échoué. C'est le journal dont vous avez besoin pour comprendre un échec.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez les dernières versions</p>
+<p>Les versions des actions et les fonctions des runners changent. Consultez la <a href="https://docs.github.com/en/actions">documentation de GitHub Actions</a>.</p>
+</div>
+<h3 id="gitlab-ci">GitLab CI</h3>
+<div class="highlight"><pre><span></span><code><span class="nt">vm-boot-test</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu:24.04</span>
+<span class="w">  </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20m</span>
+<span class="w">  </span><span class="nt">before_script</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apt-get update &amp;&amp; apt-get install -y qemu-system-x86 qemu-utils</span>
+<span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./tests/boot-test.sh base.qcow2 600</span>
+<span class="w">  </span><span class="nt">artifacts</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always</span>
+<span class="w">    </span><span class="nt">paths</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serial.log</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette tâche</p>
+<ul>
+<li><code>image: ubuntu:24.04</code> exécute la tâche dans un conteneur.</li>
+<li><code>before_script</code> installe QEMU.</li>
+<li><code>script</code> lance le même script de test. La limite de temps est plus grande (600), car les runners partagés n'ont souvent pas KVM, donc QEMU utilise TCG.</li>
+<li><code>artifacts: when: always</code> garde <code>serial.log</code> même pour les tâches en échec.</li>
+</ul>
+</div>
+<h2 id="rendre-les-tests-rapides-et-stables">Rendre les tests rapides et stables</h2>
+<table>
+<thead>
+<tr>
+<th>Objectif</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Démarrages rapides</strong></td>
+<td>Utilisez KVM. Utilisez une petite image (Alpine, Debian minimal). Démarrez un noyau directement. Donnez 1 à 2 processeurs et le minimum de mémoire qui suffit.</td>
+</tr>
+<tr>
+<td><strong>Pas de téléchargements répétés</strong></td>
+<td>Mettez l'image de base en cache entre les exécutions. Téléchargez-la depuis une URL fixe avec une somme de contrôle.</td>
+</tr>
+<tr>
+<td><strong>Exécutions propres</strong></td>
+<td>Utilisez <code>-snapshot</code> ou un nouvel overlay par tâche.</td>
+</tr>
+<tr>
+<td><strong>Pas d'attente fixe</strong></td>
+<td>Attendez une condition (une ligne de journal, un port ouvert) avec un temps maximal.</td>
+</tr>
+<tr>
+<td><strong>Tâches en parallèle</strong></td>
+<td>Donnez à chaque tâche son propre port SSH et son propre fichier overlay. Prenez le port dans une variable d'environnement.</td>
+</tr>
+<tr>
+<td><strong>Débogage facile</strong></td>
+<td>Publiez toujours <code>serial.log</code>. Pour les tests SSH, gardez aussi les journaux de l'invité.</td>
+</tr>
+<tr>
+<td><strong>Même résultat partout</strong></td>
+<td>Figez la version de QEMU et la somme de contrôle de l'image. Utilisez le même script sur votre machine et en CI.</td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : exécutions reproductibles et mesurables</summary>
+<ul>
+<li><strong>Temps reproductible.</strong> Utilisez <code>-rtc clock=vm</code> et <code>-icount shift=auto</code> (TCG seulement) quand un test dépend du temps, pour que l'horloge de l'invité suive le travail effectué et non l'horloge de l'hôte.</li>
+<li><strong>Vérifier la somme de contrôle.</strong> Après le téléchargement, lancez <code>sha256sum -c</code>. Une image modifiée est un test modifié.</li>
+<li><strong>Enregistrer la configuration.</strong> Affichez <code>qemu-system-x86_64 --version</code> et la commande QEMU complète au début de chaque tâche.</li>
+<li><strong>Utiliser un conteneur QEMU.</strong> Exécutez les tests dans une image de conteneur fixe qui contient la version de QEMU que vous avez testée.</li>
+<li><strong>Mesurer.</strong> Affichez le temps de démarrage (jusqu'à l'invite de connexion) et faites échouer la tâche s'il devient bien plus lent qu'avant. Cela détecte les régressions lentes.</li>
+</ul>
+</details>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Pas de limite de temps.</strong> Une VM bloquée immobilise le runner pendant des heures. Définissez toujours <code>timeout</code> et la limite de temps de la tâche CI.</li>
+<li><strong>Écrire <code>sleep 60</code> et espérer.</strong> Le test est lent quand la VM est rapide, et échoue quand la VM est lente. Attendez une condition.</li>
+<li><strong>Réutiliser un disque modifié.</strong> Une exécution précédente laisse des fichiers, et le test réussit ou échoue pour la mauvaise raison. Utilisez <code>-snapshot</code> ou un nouvel overlay.</li>
+<li><strong>Oublier le journal.</strong> Une tâche rouge sans journal série est presque impossible à déboguer. Publiez le journal avec <code>if: always()</code>.</li>
+<li><strong>Supposer que KVM est là.</strong> La tâche marche sur votre machine et prend 20 fois plus de temps en CI. Définissez <code>-accel kvm -accel tcg</code> et une limite de temps réaliste.</li>
+<li><strong>Ports fixes dans des tâches parallèles.</strong> Deux tâches ne peuvent pas écouter toutes deux sur <code>2222</code>. Prenez le port dans une variable.</li>
+<li><strong>Mettre une clé SSH personnelle en CI.</strong> Utilisez une clé séparée, stockée comme secret.</li>
+<li><strong>Exécuter du code non fiable avec des privilèges.</strong> N'exécutez pas les pull requests d'inconnus sur vos propres runners. Une VM est un bon mur, mais un runner mal configuré ne l'est pas.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="la-place-de-qemu-dans-un-pipeline">La place de QEMU dans un pipeline</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_c["Push ou&lt;br/&gt;pull request"] --&gt; n_b["Build"]
+    n_b --&gt; n_u["Tests unitaires&lt;br/&gt;dans des conteneurs"]
+    n_u --&gt; n_q["Tests QEMU&lt;br/&gt;démarrage, SSH, réseau, autre processeur"]
+    n_q --&gt; n_a["Publier les journaux&lt;br/&gt;et les résultats"]
+    n_a --&gt; n_r{"Réussite ?"}
+    n_r --&gt;|oui| n_d["Release ou déploiement"]
+    n_r --&gt;|non| n_f["La tâche échoue"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Déclencheur.</strong> Un push ou une pull request lance le pipeline.</li>
+<li><strong>Build.</strong> Le code et les images sont construits.</li>
+<li><strong>Tests unitaires.</strong> Les tests rapides s'exécutent d'abord, dans des conteneurs.</li>
+<li><strong>Tests QEMU.</strong> Les tests plus lents, qui demandent un vrai système, un autre processeur ou un réseau, viennent ensuite.</li>
+<li><strong>Journaux.</strong> Le journal série et les résultats des tests sont publiés, même quand la tâche échoue.</li>
+<li><strong>Décision.</strong> Tous les tests réussissent, ou la tâche échoue.</li>
+<li><strong>Release.</strong> Seul un pipeline réussi continue.</li>
+</ol>
+</details>
+<h3 id="un-test-de-demarrage-etape-par-etape">Un test de démarrage, étape par étape</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_ci as Script CI
+    participant p_q as QEMU
+    participant p_g as Système invité
+    participant p_l as serial.log
+    p_ci-&gt;&gt;p_q: Démarrer avec snapshot, sans affichage
+    p_q-&gt;&gt;p_g: Démarrage
+    p_g-&gt;&gt;p_l: Écrire les messages de démarrage
+    p_ci-&gt;&gt;p_l: Chercher l'invite de connexion toutes les 2 s
+    p_l--&gt;&gt;p_ci: Trouvée
+    p_ci-&gt;&gt;p_q: Arrêter la VM
+    p_ci--&gt;&gt;p_ci: Sortie 0 (réussite)</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Démarrage.</strong> Le script lance QEMU en arrière-plan, sans fenêtre et sans modification du disque.</li>
+<li><strong>Boot.</strong> L'invité démarre, avec KVM s'il est présent.</li>
+<li><strong>Journal.</strong> L'invité écrit sa sortie console dans le fichier.</li>
+<li><strong>Lecture.</strong> Le script relit le fichier encore et encore, jusqu'à la limite de temps.</li>
+<li><strong>Trouvée.</strong> Le texte attendu apparaît.</li>
+<li><strong>Arrêt.</strong> Le script termine la VM.</li>
+<li><strong>Résultat.</strong> Le code de sortie 0 fait réussir la tâche CI. Un délai dépassé sort avec 1.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Utilisez QEMU dans un pipeline pour ce que les conteneurs ne peuvent pas faire : d'autres processeurs, de vrais noyaux, des systèmes complets et des réseaux.</li>
+<li>Un test CI demande l'absence de fenêtre, une limite de temps, un fichier journal et un disque propre à chaque exécution.</li>
+<li>Utilisez <code>-accel kvm -accel tcg</code> pour que le test marche avec ou sans KVM.</li>
+<li>Lisez le résultat depuis un texte du journal série, une commande SSH ou un code de sortie (<code>isa-debug-exit</code> ou semihosting).</li>
+<li>Utilisez le mode utilisateur de QEMU et <code>docker buildx</code> pour des tests rapides sur ARM et d'autres architectures.</li>
+<li>Publiez le journal série à chaque exécution, et attendez des conditions, pas des durées fixes.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://www.qemu.org/docs/master/system/invocation.html">https://www.qemu.org/docs/master/system/invocation.html</a></li>
+<li><a href="https://www.qemu.org/docs/master/user/main.html">https://www.qemu.org/docs/master/user/main.html</a></li>
+<li><a href="https://docs.docker.com/build/building/multi-platform/">https://docs.docker.com/build/building/multi-platform/</a></li>
+<li><a href="https://docs.github.com/en/actions">https://docs.github.com/en/actions</a></li>
+<li><a href="https://docs.gitlab.com/ee/ci/">https://docs.gitlab.com/ee/ci/</a></li>
+<li><a href="https://cloudinit.readthedocs.io/">https://cloudinit.readthedocs.io/</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

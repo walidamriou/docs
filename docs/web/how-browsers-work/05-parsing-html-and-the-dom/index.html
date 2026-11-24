@@ -1,0 +1,1876 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>05 - Parsing HTML and Building the DOM - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#05-parsing-html-and-building-the-dom" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              05 - Parsing HTML and Building the DOM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#from-bytes-to-the-dom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From bytes to the DOM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encoding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tokenizer-a-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The tokenizer: a state machine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tree-construction-insertion-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tree construction: insertion modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-dom-is-a-tree-of-objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The DOM is a tree of objects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripts-and-the-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts and the parser
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#speculative-parsing-and-the-preload-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Speculative parsing and the preload scanner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#page-lifecycle-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Page lifecycle events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs-test-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Labs: test it yourself
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Labs: test it yourself">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-1-compare-view-source-with-the-elements-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 1. Compare view-source with the Elements panel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-2-print-the-tree-with-a-spec-parser-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 2. Print the tree with a spec parser (Node)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-3-parse-a-string-in-the-console-with-domparser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 3. Parse a string in the console with DOMParser
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-4-script-blocking-defer-and-async-with-a-slow-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 4. Script blocking, defer and async with a slow server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-5-prove-the-preload-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 5. Prove the preload scanner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-6-a-readystate-and-navigation-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 6. A readyState and navigation timeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-7-watch-dom-changes-with-mutationobserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 7. Watch DOM changes with MutationObserver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-8-see-parse-html-in-a-performance-recording" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 8. See "Parse HTML" in a Performance recording
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-bytes-to-the-dom_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From bytes to the DOM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-blocking-script-and-the-preload-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A blocking script and the preload scanner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tree-construction-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tree construction state
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="05-parsing-html-and-building-the-dom">05 - Parsing HTML and Building the DOM</h1>
+<p>HTML arrives as bytes. The browser turns those bytes into a tree of objects, the <strong>DOM</strong> (Document Object Model), which scripts and styles then work on. The HTML standard defines every step, including what to do with broken input, so any input produces a tree. These notes follow the path from bytes to nodes, show how scripts block the parser, and explain how engines look ahead to avoid waiting. Each claim comes with a lab you can run.</p>
+<h3 id="from-bytes-to-the-dom">From bytes to the DOM</h3>
+<div class="highlight"><pre><span></span><code>bytes -&gt; characters -&gt; tokens -&gt; nodes -&gt; DOM tree
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bytes</strong></td>
+<td>The network delivers raw data in chunks</td>
+</tr>
+<tr>
+<td><strong>Characters</strong></td>
+<td>The browser decodes bytes using a character encoding</td>
+</tr>
+<tr>
+<td><strong>Tokens</strong></td>
+<td>The tokenizer cuts text into DOCTYPE, start tag, end tag, comment, character and end-of-file tokens</td>
+</tr>
+<tr>
+<td><strong>Nodes</strong></td>
+<td>The tree builder turns tokens into node objects</td>
+</tr>
+<tr>
+<td><strong>DOM tree</strong></td>
+<td>The builder links the nodes into parents and children</td>
+</tr>
+</tbody>
+</table>
+<p>All of this runs <strong>incrementally</strong>. The parser works on the first chunks while the rest of the page is still downloading. It is also <strong>re-entrant</strong>: a script can write more input (<code>document.write</code>) while the parser is paused.</p>
+<h3 id="encoding">Encoding</h3>
+<p>The browser must know the encoding before it can read characters. The standard's <em>encoding sniffing algorithm</em> tries, in order: a byte order mark, the <code>charset</code> in the <code>Content-Type</code> header, a <code>&lt;meta charset&gt;</code> found in the first 1024 bytes (the "prescan"), then a guess. If it learns a different encoding late, it may restart the parse. Always send <code>Content-Type: text/html; charset=utf-8</code> and put <code>&lt;meta charset="utf-8"&gt;</code> first in <code>&lt;head&gt;</code>.</p>
+<h3 id="the-tokenizer-a-state-machine">The tokenizer: a state machine</h3>
+<p>The tokenizer reads one code point at a time and moves between <strong>states</strong>. The standard names about 80 of them, for example <em>Data</em>, <em>Tag open</em>, <em>Tag name</em>, <em>Attribute name</em>, <em>Attribute value (double-quoted)</em>, <em>Comment</em>, <em>RCDATA</em>, <em>RAWTEXT</em>, <em>Script data</em> and <em>PLAINTEXT</em>. Each state has a rule for each next character. A rule can emit a token, append to the current token, switch state or report a parse error.</p>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Example input</th>
+<th>Token data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DOCTYPE</td>
+<td><code>&lt;!doctype html&gt;</code></td>
+<td>name <code>html</code></td>
+</tr>
+<tr>
+<td>Start tag</td>
+<td><code>&lt;div class=box&gt;</code></td>
+<td>name <code>div</code>, attributes <code>class=box</code>, self-closing flag</td>
+</tr>
+<tr>
+<td>End tag</td>
+<td><code>&lt;/div&gt;</code></td>
+<td>name <code>div</code></td>
+</tr>
+<tr>
+<td>Comment</td>
+<td><code>&lt;!-- hi --&gt;</code></td>
+<td>data <code>hi</code></td>
+</tr>
+<tr>
+<td>Character</td>
+<td><code>Hello</code></td>
+<td>one token per code point (engines batch them)</td>
+</tr>
+<tr>
+<td>End of file</td>
+<td>end of input</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Some states change how text is read. Inside <code>&lt;script&gt;</code> and <code>&lt;style&gt;</code> the tokenizer switches to <em>Script data</em> or <em>RAWTEXT</em>, so <code>&lt;b&gt;</code> there is text, not a tag. Inside <code>&lt;textarea&gt;</code> and <code>&lt;title&gt;</code> it uses <em>RCDATA</em>, where character references such as <code>&amp;amp;</code> still work. Character references are decoded in the tokenizer, from a table of about 2,000 names.</p>
+<h3 id="tree-construction-insertion-modes">Tree construction: insertion modes</h3>
+<p>A second state machine receives tokens from the tokenizer. Its state is the <strong>insertion mode</strong>: <em>initial</em>, <em>before html</em>, <em>before head</em>, <em>in head</em>, <em>after head</em>, <em>in body</em>, <em>text</em>, <em>in table</em>, <em>in row</em>, <em>in cell</em>, <em>in select</em>, <em>in template</em>, <em>after body</em> and others. The same token does different things in different modes. A <code>&lt;td&gt;</code> start tag is valid in <em>in row</em> and is a parse error in <em>in body</em>.</p>
+<p>The builder keeps two lists:</p>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stack of open elements</strong></td>
+<td>A start tag pushes a node, a matching end tag pops it. The top is the "current node", where new children go</td>
+</tr>
+<tr>
+<td><strong>List of active formatting elements</strong></td>
+<td>Remembers <code>b</code>, <code>i</code>, <code>a</code>, <code>font</code> and similar, so formatting can be re-opened after a block closes (this is what makes <code>&lt;b&gt;&lt;p&gt;x&lt;/p&gt;y</code> keep <code>y</code> bold)</td>
+</tr>
+</tbody>
+</table>
+<p>The document starts with a <code>Document</code> node. <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code> are created even if the source never wrote them. The <code>&lt;!doctype&gt;</code> also picks the <strong>compatibility mode</strong>: <em>no-quirks</em>, <em>limited-quirks</em> or <em>quirks</em>. Quirks mode changes some layout rules, so a missing doctype can change how a page looks.</p>
+<h3 id="error-recovery">Error recovery</h3>
+<p>The standard says exactly how to recover from each error, so all engines build the same tree from the same broken HTML.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;p&gt;one&lt;p&gt;two</code></td>
+<td>Two paragraphs. A new <code>&lt;p&gt;</code> closes the open one</td>
+</tr>
+<tr>
+<td><code>&lt;b&gt;&lt;i&gt;text&lt;/b&gt;&lt;/i&gt;</code></td>
+<td>The <strong>adoption agency algorithm</strong> rebuilds the tree so the elements nest correctly</td>
+</tr>
+<tr>
+<td>Text directly inside <code>&lt;table&gt;</code></td>
+<td>Moved before the table (<strong>foster parenting</strong>)</td>
+</tr>
+<tr>
+<td>Missing <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code></td>
+<td>Created automatically</td>
+</tr>
+<tr>
+<td><code>&lt;div</code> with no <code>&gt;</code> at the end</td>
+<td>The unfinished tag is dropped (parse error, end of file in tag)</td>
+</tr>
+<tr>
+<td><code>&lt;table&gt;&lt;div&gt;</code></td>
+<td>The <code>&lt;div&gt;</code> is foster-parented before the table</td>
+</tr>
+</tbody>
+</table>
+<p>Because of this, "view source" and the DOM in DevTools can differ. The source is what was sent. The DOM is what the parser made, plus anything scripts changed.</p>
+<h3 id="the-dom-is-a-tree-of-objects">The DOM is a tree of objects</h3>
+<p>Every node has a type: <strong>element</strong>, <strong>text</strong>, <strong>comment</strong>, <strong>document</strong>, <strong>document fragment</strong> and others. Each exposes properties and methods through the DOM API.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'h1'</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">;</span>
+</code></pre></div>
+<p>The DOM is not HTML. It is a live tree in memory. Changing it does not change the file on the server, and changing a node can trigger style recalculation, layout and paint.</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Spec name</th>
+<th>Engine notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base type for all nodes</td>
+<td><code>Node</code></td>
+<td>Blink: <code>Node</code>, then <code>ContainerNode</code>, then <code>Element</code> and <code>Document</code> (in <code>third_party/blink/renderer/core/dom/</code>)</td>
+</tr>
+<tr>
+<td>Elements with a tag</td>
+<td><code>Element</code></td>
+<td>Each tag has a C++ class, such as <code>HTMLDivElement</code> (in <code>core/html/</code>)</td>
+</tr>
+<tr>
+<td>Text</td>
+<td><code>Text</code>, <code>CharacterData</code></td>
+<td>Text nodes hold the string, not the layout</td>
+</tr>
+<tr>
+<td>Tree links</td>
+<td>parent, first child, last child, previous and next sibling</td>
+<td>Stored as pointers on each node, so insert and remove are O(1)</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td></td>
+<td>Blink uses Oilpan, a garbage collector for DOM objects. Gecko uses reference counting with a cycle collector</td>
+</tr>
+</tbody>
+</table>
+<p>A node list returned by <code>childNodes</code> or <code>getElementsByTagName</code> is <strong>live</strong>: it reads the tree when you ask. <code>querySelectorAll</code> returns a <strong>static</strong> snapshot. A live collection over a big tree can be slow, and engines cache the result and invalidate the cache when the tree changes.</p>
+<h3 id="scripts-and-the-parser">Scripts and the parser</h3>
+<p>A plain <code>&lt;script&gt;</code> is <strong>parser-blocking</strong>. The parser must stop, download the script if it is external, run it, and only then continue, because the script may call <code>document.write()</code> or read the DOM so far. A script also waits for any stylesheet that came before it, because it might read styles.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Download</th>
+<th>Runs</th>
+<th>Blocks parser?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>Immediately, blocking</td>
+<td>Immediately</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>async</code></td>
+<td>In parallel</td>
+<td>As soon as downloaded, in any order</td>
+<td>Only while running</td>
+</tr>
+<tr>
+<td><code>defer</code></td>
+<td>In parallel</td>
+<td>After parsing finishes, in order, before <code>DOMContentLoaded</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>type="module"</code></td>
+<td>In parallel</td>
+<td>Deferred by default, in order</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>type="module"</code> with <code>async</code></td>
+<td>In parallel</td>
+<td>As soon as the module and its imports are ready</td>
+<td>Only while running</td>
+</tr>
+</tbody>
+</table>
+<p>Rules of thumb: use <code>defer</code> for scripts that need the DOM or each other. Use <code>async</code> for independent scripts such as analytics. <code>defer</code> has no effect on inline scripts. <code>async</code> and <code>defer</code> have no effect on a script that has no <code>src</code>, except <code>async</code> on inline modules.</p>
+<h3 id="speculative-parsing-and-the-preload-scanner">Speculative parsing and the preload scanner</h3>
+<p>When the main parser is blocked by a script, the engine does not sit idle. It reads ahead in the raw HTML, finds resource URLs such as images, scripts and stylesheets, and starts those downloads early. Each engine does this differently:</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blink</strong></td>
+<td>A <em>preload scanner</em> (<code>HTMLPreloadScanner</code>, in <code>third_party/blink/renderer/core/html/parser/</code>) tokenizes the pending text and sends fetch requests. Blink can also tokenize on a background thread</td>
+</tr>
+<tr>
+<td><strong>Gecko</strong></td>
+<td>The HTML5 parser (<code>nsHtml5</code> classes, in <code>parser/html/</code>) runs on its own thread. While a script blocks, it keeps tokenizing and builds a <em>speculative</em> tree operation list. If the script changes the input (for example with <code>document.write</code>), the work is discarded and redone</td>
+</tr>
+<tr>
+<td><strong>WebKit</strong></td>
+<td><code>HTMLPreloadScanner</code> in <code>Source/WebCore/html/parser/</code></td>
+</tr>
+</tbody>
+</table>
+<p>The scanner does not run JavaScript and does not build a DOM. So it only finds resources that are written in the HTML. It cannot see an <code>&lt;img&gt;</code> that a script adds, or a CSS <code>background-image</code>. Those load later. The scanner also reads <code>&lt;link rel="preload"&gt;</code>, <code>srcset</code>, <code>imagesrcset</code>, <code>loading="lazy"</code> (it skips lazy images) and <code>fetchpriority</code>.</p>
+<h3 id="page-lifecycle-events">Page lifecycle events</h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Fires when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DOMContentLoaded</code></td>
+<td>The HTML is fully parsed and deferred scripts have run. Images and styles may still load</td>
+</tr>
+<tr>
+<td><code>load</code></td>
+<td>The page and its subresources (images, styles, frames) have finished</td>
+</tr>
+<tr>
+<td><code>readystatechange</code></td>
+<td><code>document.readyState</code> moves between <code>loading</code>, <code>interactive</code> and <code>complete</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>interactive</code> is set when parsing ends, before deferred scripts run. <code>DOMContentLoaded</code> fires after them. <code>complete</code> is set just before <code>load</code>. The <code>performance.getEntriesByType('navigation')[0]</code> entry holds the numbers: <code>domInteractive</code>, <code>domContentLoadedEventStart</code>, <code>domContentLoadedEventEnd</code> and <code>loadEventStart</code>.</p>
+<details class="tip">
+<summary>For advanced users: parser internals and loading hints</summary>
+<ul>
+<li><strong>Streaming.</strong> The parser does not wait for the end of the response. Servers that flush the HTML in chunks (chunked transfer, or HTTP/2 frames) let the browser start work earlier. Flush the <code>&lt;head&gt;</code> first.</li>
+<li><strong>Yielding.</strong> Engines parse in time slices and yield to the event loop, so a huge document does not freeze input. Look for "Parse HTML" slices in a trace; a long page has many.</li>
+<li><strong>Tree storage cost.</strong> Each element is a heap object with its attributes, a pointer set for the tree links and a style pointer. Tens of thousands of nodes cost memory, style recalculation and layout time. Lighthouse warns at several thousand elements.</li>
+<li><strong>Priority hints.</strong> <code>&lt;img fetchpriority="high"&gt;</code> raises the priority of the main image. <code>fetchpriority="low"</code> lowers it.</li>
+<li><strong><code>blocking="render"</code>.</strong> On a <code>&lt;script&gt;</code> or <code>&lt;link&gt;</code> in the head, this attribute makes a resource render-blocking on purpose.</li>
+<li><strong>Module preload.</strong> <code>&lt;link rel="modulepreload" href="app.js"&gt;</code> downloads and parses a module early, together with its imports.</li>
+<li><strong>Inert content.</strong> The contents of a <code>&lt;template&gt;</code> element are parsed into a separate document fragment, so they cost no layout until you clone them.</li>
+<li><strong><code>innerHTML</code> and fragments.</strong> <code>innerHTML</code> runs the <em>fragment parsing algorithm</em> with the element as context, so <code>tr.innerHTML = '&lt;td&gt;x&lt;/td&gt;'</code> works but the same string set on a <code>div</code> loses the <code>td</code>.</li>
+<li><strong>Declarative Shadow DOM.</strong> <code>&lt;template shadowrootmode="open"&gt;</code> is parsed into a shadow root. <code>setHTMLUnsafe()</code> and <code>DOMParser</code> with options can parse it. Check support.</li>
+<li><strong>Other engines.</strong> Servo and Ladybird follow the same standard. Servo uses the <code>html5ever</code> crate. <code>parse5</code> (JavaScript) is a spec-compliant parser you can run in Node.</li>
+</ul>
+</details>
+<div class="admonition note">
+<p class="admonition-title">Check the latest</p>
+<p>Streaming and declarative APIs such as <code>setHTMLUnsafe()</code> and <code>parseHTMLUnsafe()</code> are new. Check <a href="https://developer.mozilla.org/">MDN</a> and the compatibility tables before using them.</p>
+</div>
+<h2 id="tools">Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it shows</th>
+<th>How to open or install</th>
+<th>OS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DevTools <strong>Elements</strong> panel</td>
+<td>The live DOM tree (after parsing and scripts)</td>
+<td><code>F12</code>, or <code>Cmd+Option+I</code> on macOS</td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>view-source:</code> URL prefix</td>
+<td>The raw bytes as sent by the server</td>
+<td>Type <code>view-source:https://example.com</code> in the address bar</td>
+<td>All</td>
+</tr>
+<tr>
+<td>DevTools <strong>Network</strong> panel</td>
+<td>Request order, priority, initiator and waterfall</td>
+<td><code>F12</code>, then <strong>Network</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td>DevTools <strong>Performance</strong> panel</td>
+<td>"Parse HTML", "Evaluate Script" and "Layout" slices on the main thread</td>
+<td><code>F12</code>, then <strong>Performance</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>DOMParser</code> and <code>document.readyState</code></td>
+<td>The standard parser from JavaScript, and the lifecycle state</td>
+<td>Browser console</td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>MutationObserver</code></td>
+<td>A batched log of DOM changes</td>
+<td>Browser console</td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>parse5</code></td>
+<td>A spec-compliant parser in Node, to print the tree</td>
+<td><code>npm install parse5</code></td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>node</code></td>
+<td>A small local server with delayed responses</td>
+<td><a href="https://nodejs.org/">nodejs.org</a></td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>chrome://tracing</code> or <a href="https://ui.perfetto.dev">ui.perfetto.dev</a></td>
+<td>Raw trace events, including parser events</td>
+<td>Open the page in Chrome. Perfetto opens <code>.json</code> traces</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Firefox Profiler</td>
+<td>Parser and layout markers in a sampled profile</td>
+<td><a href="https://profiler.firefox.com">profiler.firefox.com</a></td>
+<td>All</td>
+</tr>
+</tbody>
+</table>
+<h2 id="labs-test-it-yourself">Labs: test it yourself</h2>
+<p>All labs run on your own machine and on test pages you create. The local server listens on <code>localhost</code> only.</p>
+<h3 id="lab-1-compare-view-source-with-the-elements-panel">Lab 1. Compare view-source with the Elements panel</h3>
+<p>Goal: see error recovery and the difference between the source and the DOM.</p>
+<p>Create <code>broken.html</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Test<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>one
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>two
+<span class="p">&lt;</span><span class="nt">b</span><span class="p">&gt;&lt;</span><span class="nt">i</span><span class="p">&gt;</span>bold italic<span class="p">&lt;/</span><span class="nt">b</span><span class="p">&gt;</span> only italic<span class="p">&lt;/</span><span class="nt">i</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>stray text<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>cell<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Open it in the browser (double-click the file). Then press <code>Ctrl+U</code> (or <code>Cmd+Option+U</code> on macOS) to see the source, and open DevTools <strong>Elements</strong> to see the DOM.</p>
+<div class="admonition note">
+<p class="admonition-title">What this page shows</p>
+<ul>
+<li>The two <code>&lt;p&gt;</code> tags become two closed paragraphs.</li>
+<li>The crossed <code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> are repaired into nested elements.</li>
+<li>"stray text" is moved out of the table, before it.</li>
+<li><code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> and <code>&lt;tbody&gt;</code> appear although the file never wrote them.</li>
+</ul>
+</div>
+<p>What to look for: the source has no <code>&lt;tbody&gt;</code>, but the DOM does. The <code>i</code> element appears twice.</p>
+<p>Try this next: remove <code>&lt;!doctype html&gt;</code>, reload, and run <code>document.compatMode</code> in the console. It prints <code>BackCompat</code> (quirks mode) instead of <code>CSS1Compat</code>.</p>
+<h3 id="lab-2-print-the-tree-with-a-spec-parser-node">Lab 2. Print the tree with a spec parser (Node)</h3>
+<p>Goal: run a real HTML5 parser outside the browser and read its tree.</p>
+<div class="highlight"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>parse5
+</code></pre></div>
+<p>Create <code>p.mjs</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">parse</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'parse5'</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">parse</span><span class="p">(</span><span class="s1">'&lt;p&gt;one&lt;p&gt;two&lt;b&gt;&lt;i&gt;bold italic&lt;/b&gt; only italic&lt;/i&gt;&lt;table&gt;stray&lt;tr&gt;&lt;td&gt;cell&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;'</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">walk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">n</span><span class="p">,</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">nodeName</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'#text'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">value</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">nodeName</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'  '</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="nx">d</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">label</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">childNodes</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">[])</span><span class="w"> </span><span class="nx">walk</span><span class="p">(</span><span class="nx">c</span><span class="p">,</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="p">};</span>
+<span class="nx">walk</span><span class="p">(</span><span class="nx">doc</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>p.mjs
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>#document
+  html
+    head
+    body
+      p
+        "one"
+      p
+        "two"
+        b
+          i
+            "bold italic"
+        i
+          " only italic"
+        "stray"
+        table
+          tbody
+            tr
+              td
+                "cell"
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>npm install parse5</code> downloads <code>parse5</code>, a JavaScript parser that follows the HTML standard.</li>
+<li><code>parse(...)</code> runs the tokenizer and the tree builder on the string and returns a document node.</li>
+<li><code>walk</code> prints each node name, indented by depth. Text nodes are printed as quoted strings.</li>
+<li><code>node p.mjs</code> runs the file. The <code>.mjs</code> extension lets Node accept <code>import</code>.</li>
+</ul>
+</div>
+<p>What to look for: the adoption agency algorithm created a second <code>i</code> after the <code>b</code>, and "stray" was foster-parented before the <code>table</code>.</p>
+<p>Try this next: parse <code>&lt;table&gt;&lt;div&gt;x&lt;/div&gt;&lt;/table&gt;</code> and see where the <code>div</code> lands.</p>
+<h3 id="lab-3-parse-a-string-in-the-console-with-domparser">Lab 3. Parse a string in the console with DOMParser</h3>
+<p>Goal: use the browser's own parser on a string, without touching the page.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">doc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">DOMParser</span><span class="p">().</span><span class="nx">parseFromString</span><span class="p">(</span><span class="s1">'&lt;!doctype html&gt;&lt;p&gt;one&lt;p&gt;two&lt;table&gt;x'</span><span class="p">,</span><span class="w"> </span><span class="s1">'text/html'</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">doc</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">innerHTML</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">doc</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">children</span><span class="p">.</span><span class="nx">length</span><span class="p">,</span><span class="w"> </span><span class="nx">doc</span><span class="p">.</span><span class="nx">compatMode</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">tr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">'tr'</span><span class="p">);</span>
+<span class="nx">tr</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'&lt;td&gt;cell&lt;/td&gt;'</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">tr</span><span class="p">.</span><span class="nx">outerHTML</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">div</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">'div'</span><span class="p">);</span>
+<span class="nx">div</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'&lt;td&gt;cell&lt;/td&gt;'</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">div</span><span class="p">.</span><span class="nx">outerHTML</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>&lt;p&gt;one&lt;/p&gt;&lt;p&gt;two&lt;/p&gt;x&lt;table&gt;&lt;/table&gt;
+3 CSS1Compat
+&lt;tr&gt;&lt;td&gt;cell&lt;/td&gt;&lt;/tr&gt;
+&lt;div&gt;cell&lt;/div&gt;
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>new DOMParser().parseFromString(html, 'text/html')</code> parses the string into a separate document. It does not run scripts.</li>
+<li><code>doc.body.innerHTML</code> serializes the repaired tree back to text.</li>
+<li><code>doc.compatMode</code> shows <code>CSS1Compat</code> (standards mode) because the string has a doctype. Without it you would get <code>BackCompat</code>, and the table would stay inside the second paragraph.</li>
+<li>Setting <code>innerHTML</code> on a <code>tr</code> and on a <code>div</code> uses the fragment parsing algorithm with different context elements. The <code>td</code> is kept in the <code>tr</code> and dropped in the <code>div</code>.</li>
+</ul>
+</div>
+<p>What to look for: the stray <code>x</code> was moved before the <code>table</code>, and the <code>td</code> tag vanished in the <code>div</code>.</p>
+<p>Try this next: remove the doctype from the string and compare <code>doc.body.innerHTML</code>. In quirks mode a <code>&lt;table&gt;</code> does not close an open <code>&lt;p&gt;</code>.</p>
+<h3 id="lab-4-script-blocking-defer-and-async-with-a-slow-server">Lab 4. Script blocking, <code>defer</code> and <code>async</code> with a slow server</h3>
+<p>Goal: measure how each script type affects parsing and timing.</p>
+<p>Create a folder with this <code>server.mjs</code>. It serves files from the current folder, waits <code>ms</code> milliseconds when the URL has <code>?ms=</code>, and invents small <code>.js</code>, <code>.css</code> and <code>.svg</code> files when none exists.</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">http</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'node:http'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">existsSync</span><span class="p">,</span><span class="w"> </span><span class="nx">readFileSync</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'node:fs'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">extname</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'node:path'</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">types</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'.html'</span><span class="o">:</span><span class="w"> </span><span class="s1">'text/html; charset=utf-8'</span><span class="p">,</span><span class="w"> </span><span class="s1">'.js'</span><span class="o">:</span><span class="w"> </span><span class="s1">'text/javascript'</span><span class="p">,</span><span class="w"> </span><span class="s1">'.css'</span><span class="o">:</span><span class="w"> </span><span class="s1">'text/css'</span><span class="p">,</span><span class="w"> </span><span class="s1">'.svg'</span><span class="o">:</span><span class="w"> </span><span class="s1">'image/svg+xml'</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">t0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">msg</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">String</span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">t0</span><span class="p">).</span><span class="nx">padStart</span><span class="p">(</span><span class="mf">6</span><span class="p">),</span><span class="w"> </span><span class="s1">'ms'</span><span class="p">,</span><span class="w"> </span><span class="nx">msg</span><span class="p">);</span>
+
+<span class="nx">http</span><span class="p">.</span><span class="nx">createServer</span><span class="p">((</span><span class="nx">req</span><span class="p">,</span><span class="w"> </span><span class="nx">res</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="s1">'http://localhost'</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">delay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Number</span><span class="p">(</span><span class="nx">url</span><span class="p">.</span><span class="nx">searchParams</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">'ms'</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'.'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'/'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'/index.html'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">log</span><span class="p">(</span><span class="s1">'request  '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">url</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">ext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">extname</span><span class="p">(</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">body</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">existsSync</span><span class="p">(</span><span class="nx">file</span><span class="p">))</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">readFileSync</span><span class="p">(</span><span class="nx">file</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ext</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'.js'</span><span class="p">)</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`console.log('</span><span class="si">${</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="si">}</span><span class="sb"> ran at', Math.round(performance.now()), 'ms');`</span><span class="p">;</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ext</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'.css'</span><span class="p">)</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'body { font-family: sans-serif; }'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ext</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'.svg'</span><span class="p">)</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"&gt;&lt;rect width="200" height="100" fill="tomato"/&gt;&lt;/svg&gt;'</span><span class="p">;</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">statusCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">404</span><span class="p">;</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">end</span><span class="p">(</span><span class="s1">'not found'</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">log</span><span class="p">(</span><span class="s1">'404       '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">url</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nx">res</span><span class="p">.</span><span class="nx">setHeader</span><span class="p">(</span><span class="s1">'Content-Type'</span><span class="p">,</span><span class="w"> </span><span class="nx">types</span><span class="p">[</span><span class="nx">ext</span><span class="p">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'application/octet-stream'</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">res</span><span class="p">.</span><span class="nx">end</span><span class="p">(</span><span class="nx">body</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">log</span><span class="p">(</span><span class="s1">'responded '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">url</span><span class="p">);</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="nx">delay</span><span class="p">);</span>
+<span class="p">}).</span><span class="nx">listen</span><span class="p">(</span><span class="mf">8000</span><span class="p">,</span><span class="w"> </span><span class="s1">'localhost'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">log</span><span class="p">(</span><span class="s1">'listening on http://localhost:8000'</span><span class="p">));</span>
+</code></pre></div>
+<p>Create <code>scripts.html</code> in the same folder:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Script timing<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>start<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"/plain.js?ms=1000"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>after plain<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">async</span> <span class="na">src</span><span class="o">=</span><span class="s">"/async.js?ms=500"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span> <span class="na">src</span><span class="o">=</span><span class="s">"/defer.js?ms=100"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">"module"</span> <span class="na">src</span><span class="o">=</span><span class="s">"/module.js?ms=100"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>end<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'DOMContentLoaded'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'DOMContentLoaded at'</span><span class="p">,</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()),</span><span class="w"> </span><span class="s1">'ms'</span><span class="p">));</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'inline end script at'</span><span class="p">,</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()),</span><span class="w"> </span><span class="s1">'ms'</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>server.mjs
+</code></pre></div>
+<p>Open <code>http://localhost:8000/scripts.html</code> with the Console and Network panels open.</p>
+<div class="highlight"><span class="filename">Example output (console)</span><pre><span></span><code>/async.js ran at 531 ms
+/plain.js ran at 1043 ms
+inline end script at 1060 ms
+/defer.js ran at 1071 ms
+/module.js ran at 1072 ms
+DOMContentLoaded at 1075 ms
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>node server.mjs</code> starts the delay server on port 8000. Its terminal prints each request with a time stamp.</li>
+<li><code>?ms=1000</code> in a URL makes the server wait that many milliseconds before it answers.</li>
+<li><code>async</code> logs when it arrives. <code>defer</code> and <code>module</code> wait for the end of parsing and for each other, in document order.</li>
+<li><code>performance.now()</code> is milliseconds since the page started loading.</li>
+</ul>
+</div>
+<p>What to look for: "after plain" does not appear on screen until <code>plain.js</code> runs (about 1 second). The async script was found by the preload scanner, so it was requested at once. It usually runs as soon as it arrives, even while the parser is still waiting for <code>plain.js</code>. <code>defer.js</code> and <code>module.js</code> ran after parsing ended and before <code>DOMContentLoaded</code>.</p>
+<p>Try this next: move <code>async.js</code> to the top of the file, and set its <code>ms</code> to 5000. Watch it run late, after <code>DOMContentLoaded</code>, without blocking it.</p>
+<h3 id="lab-5-prove-the-preload-scanner">Lab 5. Prove the preload scanner</h3>
+<p>Goal: see an image download start while a blocking script is still loading.</p>
+<p>Create <code>index.html</code> in the lab folder (the server from Lab 4 serves it at <code>/</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Preload scanner test<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Start<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">"/slow.js?ms=2000"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"/hero.svg?ms=300"</span> <span class="na">width</span><span class="o">=</span><span class="s">"200"</span> <span class="na">height</span><span class="o">=</span><span class="s">"100"</span> <span class="na">alt</span><span class="o">=</span><span class="s">""</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>End<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Restart the server, open <code>http://localhost:8000/</code> and look at the server terminal and the <strong>Network</strong> waterfall.</p>
+<div class="highlight"><span class="filename">Example output (server terminal)</span><pre><span></span><code>   812 ms request  /
+   830 ms request  /slow.js?ms=2000
+   838 ms request  /hero.svg?ms=300
+  1140 ms responded /hero.svg?ms=300
+  2832 ms responded /slow.js?ms=2000
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this output shows</p>
+<ul>
+<li><code>/hero.svg</code> was requested 8 ms after <code>/slow.js</code>, while the script was still waiting for its reply.</li>
+<li>The parser itself was paused on <code>slow.js</code>. Only the preload scanner could have found the image.</li>
+</ul>
+</div>
+<p>What to look for: in the Network panel, both bars start almost together. The <strong>Initiator</strong> column for <code>hero.svg</code> shows the parser.</p>
+<p>Try this next: replace the <code>&lt;img&gt;</code> with <code>&lt;script&gt;document.write('&lt;img src="/hero.svg?ms=300"&gt;')&lt;/script&gt;</code>. The image request now starts after <code>slow.js</code> finishes. The scanner cannot see it.</p>
+<h3 id="lab-6-a-readystate-and-navigation-timeline">Lab 6. A <code>readyState</code> and navigation timeline</h3>
+<p>Goal: see the exact order of lifecycle events and the numbers the browser records.</p>
+<p>Create <code>timeline.html</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Timeline<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nb">String</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">())).</span><span class="nx">padStart</span><span class="p">(</span><span class="mf">5</span><span class="p">),</span><span class="w"> </span><span class="nx">m</span><span class="p">,</span><span class="w"> </span><span class="s1">'| readyState ='</span><span class="p">,</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">readyState</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">t</span><span class="p">(</span><span class="s1">'inline script in head'</span><span class="p">);</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'readystatechange'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">t</span><span class="p">(</span><span class="s1">'readystatechange'</span><span class="p">));</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'DOMContentLoaded'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">t</span><span class="p">(</span><span class="s1">'DOMContentLoaded'</span><span class="p">));</span>
+<span class="w">  </span><span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'load'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">t</span><span class="p">(</span><span class="s1">'load'</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">getEntriesByType</span><span class="p">(</span><span class="s1">'navigation'</span><span class="p">)[</span><span class="mf">0</span><span class="p">];</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">table</span><span class="p">({</span><span class="w"> </span><span class="nx">domInteractive</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">domInteractive</span><span class="p">,</span><span class="w"> </span><span class="nx">dclStart</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">domContentLoadedEventStart</span><span class="p">,</span><span class="w"> </span><span class="nx">dclEnd</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">domContentLoadedEventEnd</span><span class="p">,</span><span class="w"> </span><span class="nx">loadStart</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">loadEventStart</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span> <span class="na">src</span><span class="o">=</span><span class="s">"/d.js?ms=200"</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">"/hero.svg?ms=800"</span> <span class="na">width</span><span class="o">=</span><span class="s">"200"</span> <span class="na">height</span><span class="o">=</span><span class="s">"100"</span> <span class="na">alt</span><span class="o">=</span><span class="s">""</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>server.mjs
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>   45 inline script in head | readyState = loading
+  260 readystatechange | readyState = interactive
+  262 DOMContentLoaded | readyState = interactive
+  850 readystatechange | readyState = complete
+  851 load | readyState = complete
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>t(...)</code> prints a time stamp, a label and the current <code>document.readyState</code>.</li>
+<li><code>readystatechange</code> fires on <code>interactive</code> and on <code>complete</code>.</li>
+<li><code>performance.getEntriesByType('navigation')[0]</code> returns the page's navigation timing entry. <code>console.table</code> prints the fields as a table.</li>
+<li>The 800 ms image delays <code>load</code> but not <code>DOMContentLoaded</code>.</li>
+</ul>
+</div>
+<p>What to look for: <code>DOMContentLoaded</code> comes after the deferred script, and <code>load</code> comes after the image.</p>
+<p>Try this next: raise the image delay to <code>ms=3000</code>. <code>load</code> moves to about 3 seconds, and <code>DOMContentLoaded</code> does not move.</p>
+<h3 id="lab-7-watch-dom-changes-with-mutationobserver">Lab 7. Watch DOM changes with <code>MutationObserver</code></h3>
+<p>Goal: see that changes arrive in batches, as microtasks.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">mo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">MutationObserver</span><span class="p">((</span><span class="nx">records</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">log</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="sb">`callback with </span><span class="si">${</span><span class="nx">records</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb"> records`</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">log</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">),</span><span class="w"> </span><span class="nx">records</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">type</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">':'</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="nx">r</span><span class="p">.</span><span class="nx">addedNodes</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="o">?</span><span class="p">.</span><span class="nx">nodeName</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">attributeName</span><span class="p">)));</span>
+<span class="p">});</span>
+<span class="nx">mo</span><span class="p">.</span><span class="nx">observe</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">childList</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">attributes</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">subtree</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">el</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">'p'</span><span class="p">);</span>
+<span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">el</span><span class="p">);</span>
+<span class="nx">el</span><span class="p">.</span><span class="nx">setAttribute</span><span class="p">(</span><span class="s1">'data-x'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1'</span><span class="p">);</span>
+<span class="nx">el</span><span class="p">.</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'hi'</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'sync code finished'</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>sync code finished
+callback with 3 records ['childList:P', 'attributes:data-x', 'childList:#text']
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>new MutationObserver(fn)</code> creates an observer. The callback receives a list of change records.</li>
+<li><code>observe(node, options)</code> starts watching. <code>childList</code>, <code>attributes</code> and <code>subtree</code> choose what to report.</li>
+<li>The three changes happen in the same task, so the browser delivers one callback, after the synchronous code.</li>
+</ul>
+</div>
+<p>What to look for: "sync code finished" prints first. The callback runs as a microtask.</p>
+<p>Try this next: call <code>mo.takeRecords()</code> right after the changes. It returns the same records at once, and the callback then has nothing to do.</p>
+<h3 id="lab-8-see-parse-html-in-a-performance-recording">Lab 8. See "Parse HTML" in a Performance recording</h3>
+<p>Goal: find the parser's work on the main thread, and a trace of it.</p>
+<p>Create <code>big.html</code> with a large page (the commands print 50,000 rows):</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>-e<span class="w"> </span><span class="s2">"let s='&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;title&gt;big&lt;/title&gt;&lt;table&gt;';for(let i=0;i&lt;50000;i++)s+='&lt;tr&gt;&lt;td&gt;row '+i+'&lt;td&gt;x';console.log(s)"</span><span class="w"> </span>&gt;<span class="w"> </span>big.html
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">node</span> <span class="n">-e</span> <span class="s2">"let s='&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;title&gt;big&lt;/title&gt;&lt;table&gt;';for(let i=0;i&lt;50000;i++)s+='&lt;tr&gt;&lt;td&gt;row '+i+'&lt;td&gt;x';console.log(s)"</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">-Encoding</span> <span class="n">utf8</span> <span class="n">big</span><span class="p">.</span><span class="n">html</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Start <code>node server.mjs</code>, open <code>http://localhost:8000/big.html</code>. In DevTools <strong>Performance</strong>, click the reload-and-record button. Then look at the <strong>Main</strong> track.</p>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>node -e "..."</code> runs the quoted JavaScript. It builds one long string of table rows without closing tags, which the parser must repair.</li>
+<li><code>&gt; big.html</code> (or <code>Out-File</code>) saves the output into a file.</li>
+<li>The reload-and-record button starts a trace, reloads the page and stops when it is idle.</li>
+</ul>
+</div>
+<p>What to look for: yellow "Parse HTML" slices, often split into pieces so the thread can yield, then "Recalculate Style" and "Layout". Use the <strong>Summary</strong> tab to see the share of loading, scripting and rendering.</p>
+<p>For raw trace events, open <code>chrome://tracing</code>, click <strong>Record</strong>, choose <strong>Manually select settings</strong>, tick the <code>blink</code>, <code>loading</code> and <code>devtools.timeline</code> categories (check the exact names in your version), record, load the page, and stop. Search the event list for <code>ParseHTML</code>.</p>
+<p>Try this next: replace the omitted <code>&lt;/td&gt;</code> and <code>&lt;/tr&gt;</code> with full closing tags and compare the parse time.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Putting plain scripts in <code>&lt;head&gt;</code> without <code>defer</code>.</strong> The page shows nothing until they finish. Use <code>defer</code>, or move them down.</li>
+<li><strong>Expecting <code>defer</code> on inline scripts.</strong> It only affects scripts with a <code>src</code>.</li>
+<li><strong>Reading the DOM too early.</strong> A script that runs before an element is parsed finds nothing. Wait for <code>DOMContentLoaded</code> or use <code>defer</code>.</li>
+<li><strong>Trusting "view source" as the DOM.</strong> Scripts, repair rules and the parser change the tree. Use the Elements panel.</li>
+<li><strong>Using <code>document.write</code> after load.</strong> It replaces the whole document. In the parser it also breaks the preload scanner's guesses.</li>
+<li><strong>Wrong encoding.</strong> A missing charset shows broken characters, or restarts the parse. Declare UTF-8 early.</li>
+<li><strong>Hiding the main image from the preload scanner.</strong> An image only referenced from JavaScript or CSS loads late.</li>
+<li><strong>Setting <code>innerHTML</code> with table pieces on the wrong element.</strong> The fragment parser uses the element as context, and drops tags that do not fit.</li>
+</ul>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="from-bytes-to-the-dom_1">From bytes to the DOM</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_bytes["Bytes"] --&gt; n_chars["Characters&lt;br/&gt;decoding"]
+    n_chars --&gt; n_tok["Tokens&lt;br/&gt;tokenizer states"]
+    n_tok --&gt; n_nodes["Nodes&lt;br/&gt;insertion modes"]
+    n_nodes --&gt; n_dom["DOM tree"]
+    n_dom --&gt; n_next["Style, layout, paint"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Bytes.</strong> The network delivers raw data in chunks.</li>
+<li><strong>Characters.</strong> The encoding turns bytes into text.</li>
+<li><strong>Tokens.</strong> The tokenizer state machine produces tags, attributes and text.</li>
+<li><strong>Nodes.</strong> Tree construction applies the insertion mode rules and error recovery.</li>
+<li><strong>DOM.</strong> The finished tree is what scripts and styles use.</li>
+<li><strong>Next steps.</strong> Style, layout and paint start from this tree.</li>
+</ol>
+</details>
+<h3 id="a-blocking-script-and-the-preload-scanner">A blocking script and the preload scanner</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_parser as HTML parser
+    participant p_scan as Preload scanner
+    participant p_net as Network
+    p_parser-&gt;&gt;p_net: Fetch app.js (blocking)
+    p_parser-&gt;&gt;p_parser: Pause
+    p_scan-&gt;&gt;p_net: Fetch style.css, hero.jpg early
+    p_net--&gt;&gt;p_parser: app.js arrives
+    p_parser-&gt;&gt;p_parser: Run app.js
+    p_parser-&gt;&gt;p_parser: Resume parsing</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Fetch and pause.</strong> The parser reaches a plain script and stops while it downloads and runs.</li>
+<li><strong>Look ahead.</strong> The preload scanner reads the rest of the HTML and starts other downloads at once.</li>
+<li><strong>Run and resume.</strong> After the script runs, parsing continues, and some files are already downloaded.</li>
+</ol>
+</details>
+<h3 id="tree-construction-state">Tree construction state</h3>
+<pre class="mermaid"><code>flowchart TD
+    n_tok["Token from tokenizer"] --&gt; n_mode{"Insertion mode"}
+    n_mode --&gt;|"in body"| n_body["Insert element&lt;br/&gt;push on stack"]
+    n_mode --&gt;|"in table"| n_table["Foster parent&lt;br/&gt;or table rules"]
+    n_mode --&gt;|"end tag b or i"| n_adopt["Adoption agency&lt;br/&gt;algorithm"]
+    n_body --&gt; n_stack["Stack of open elements"]
+    n_table --&gt; n_stack
+    n_adopt --&gt; n_stack
+    n_stack --&gt; n_tree["DOM tree grows"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Token in.</strong> Each token goes to the handler for the current insertion mode.</li>
+<li><strong>Mode decides.</strong> The same tag can be valid in one mode and an error in another.</li>
+<li><strong>Normal insert.</strong> In body, an element is created, appended to the current node and pushed.</li>
+<li><strong>Table rules.</strong> Content that does not belong in a table is moved before it.</li>
+<li><strong>Adoption agency.</strong> Mis-nested formatting end tags rebuild part of the tree.</li>
+<li><strong>Result.</strong> Every path ends with a valid tree.</li>
+</ol>
+</details>
+<h2 id="so">So ...</h2>
+<ul>
+<li>HTML goes from bytes to characters to tokens to nodes to the DOM, and it does this while downloading.</li>
+<li>The tokenizer and the tree builder are state machines defined in the standard, so every engine makes the same tree.</li>
+<li>Insertion modes, the open-element stack and the formatting list explain how broken HTML is repaired.</li>
+<li>Plain scripts block the parser. <code>defer</code> and modules wait until parsing ends. <code>async</code> runs when ready.</li>
+<li>The preload scanner downloads resources written in the HTML early. Resources found only by JavaScript are late.</li>
+<li><code>DOMContentLoaded</code> means the HTML is parsed. <code>load</code> means subresources are done too.</li>
+<li>You can test all of this with a small local server, <code>DOMParser</code>, <code>parse5</code> and the Performance panel.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://html.spec.whatwg.org/multipage/parsing.html">https://html.spec.whatwg.org/multipage/parsing.html</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/parsing.html#tokenization">https://html.spec.whatwg.org/multipage/parsing.html#tokenization</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/parsing.html#tree-construction">https://html.spec.whatwg.org/multipage/parsing.html#tree-construction</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/scripting.html#the-script-element">https://html.spec.whatwg.org/multipage/scripting.html#the-script-element</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work#parsing">https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work#parsing</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction">https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver">https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script</a></li>
+<li><a href="https://web.dev/articles/critical-rendering-path">https://web.dev/articles/critical-rendering-path</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

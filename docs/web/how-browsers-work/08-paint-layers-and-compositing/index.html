@@ -1,0 +1,1712 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>08 - Paint, Layers, Compositing and the GPU - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#08-paint-layers-compositing-and-the-gpu" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              08 - Paint, Layers, Compositing and the GPU
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#the-pipeline-after-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The pipeline after layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#paint-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paint order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display-lists-and-paint-chunks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display lists and paint chunks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#property-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Property trees
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layerization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layerization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#raster-and-tiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raster and tiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-compositor-thread-and-the-frame" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The compositor thread and the frame
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-frame-beginframe-and-the-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The frame: BeginFrame and the budget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scrolling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scrolling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#will-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        will-change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-engines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other engines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs-test-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Labs: test it yourself
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Labs: test it yourself">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-1-paint-flashing-and-layer-borders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 1. Paint flashing and layer borders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-2-compositor-only-animation-versus-layout-animation-with-a-busy-main-thread" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 2. Compositor-only animation versus layout animation, with a busy main thread
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-3-count-layers-and-see-their-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 3. Count layers and see their memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-4-inspect-chromes-gpu-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 4. Inspect Chrome's GPU status
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-5-scroll-jank-with-passive-and-non-passive-listeners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 5. Scroll jank with passive and non-passive listeners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-6-frame-rate-meter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 6. Frame rate meter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-7-record-a-frame-in-perfetto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 7. Record a frame in Perfetto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-8-firefox-webrender-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 8. Firefox WebRender check
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frame-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frame pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main-thread-versus-compositor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main thread versus compositor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-frame-from-beginframe-to-the-screen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A frame from BeginFrame to the screen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="08-paint-layers-compositing-and-the-gpu">08 - Paint, Layers, Compositing and the GPU</h1>
+<p>Once every box has a size and a position, the browser must draw them. These notes follow that path: from boxes to a list of drawing commands, to property trees and layers, to tiles and bitmaps, and to the compositor that the GPU uses to build the final frame. They explain why animating <code>transform</code> is cheap while animating <code>left</code> is not, what <code>will-change</code> really does, and how each engine (Chrome, Firefox, Safari) builds its frame.</p>
+<h3 id="the-pipeline-after-layout">The pipeline after layout</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pre-paint</strong></td>
+<td>Walk the boxes and build <strong>property trees</strong> (transform, clip, effect, scroll)</td>
+<td>Trees of state, shared by paint and compositing</td>
+</tr>
+<tr>
+<td><strong>Paint</strong> (record)</td>
+<td>Walk the boxes in paint order and record drawing commands</td>
+<td>A <strong>display list</strong>, split into <strong>paint chunks</strong></td>
+</tr>
+<tr>
+<td><strong>Layerize</strong></td>
+<td>Decide which chunks get their own compositor layer</td>
+<td>A layer list</td>
+</tr>
+<tr>
+<td><strong>Commit</strong></td>
+<td>Copy the layers and property trees to the compositor</td>
+<td>A pending tree on the compositor thread</td>
+</tr>
+<tr>
+<td><strong>Raster</strong></td>
+<td>Turn display lists into pixels, in tiles</td>
+<td>Bitmaps (textures)</td>
+</tr>
+<tr>
+<td><strong>Composite</strong></td>
+<td>Draw the tiles of each layer, with their transforms, clips and effects</td>
+<td>A compositor frame, then the frame on screen</td>
+</tr>
+</tbody>
+</table>
+<p>"Paint" in browser talk means <em>recording</em> what to draw. The pixels are made later, in raster.</p>
+<h3 id="paint-order">Paint order</h3>
+<p>Boxes are not drawn in DOM order. The CSS <strong>stacking context</strong> rules decide the order: background and borders first, then negative <code>z-index</code>, then block children, floats, inline content, and finally positive <code>z-index</code>. A new stacking context is created by <code>position</code> with <code>z-index</code>, <code>opacity</code> below 1, <code>transform</code>, <code>filter</code>, <code>isolation: isolate</code>, and others. Each stacking context paints as a unit, so a child with <code>z-index: 9999</code> cannot escape its parent's context.</p>
+<h3 id="display-lists-and-paint-chunks">Display lists and paint chunks</h3>
+<p>The paint step does not draw. It records a list of simple commands such as <em>fill rect</em>, <em>draw text run</em>, <em>draw image</em>. In Chrome these are paint ops (a <code>PaintOpBuffer</code>, built on Skia's drawing model). Because the list is just data, the browser can send it to another thread or process, replay it for each tile, and cache it when nothing changed.</p>
+<p>Blink groups consecutive display items that share the same drawing state into a <strong>paint chunk</strong>. Each chunk points to a <strong>property tree state</strong>: one node in each of the transform, clip and effect trees (and the scroll tree). This is the design called <em>CompositeAfterPaint</em>: paint comes first, then layerization decides which chunks become layers by looking at their property tree state. Look in <code>third_party/blink/renderer/platform/graphics/paint/</code> for <code>PaintChunk</code>, <code>PropertyTreeState</code> and the paint artifact types.</p>
+<h3 id="property-trees">Property trees</h3>
+<p>Instead of a nested layer tree where each layer holds its own transform, clip and opacity, modern engines keep four separate trees:</p>
+<table>
+<thead>
+<tr>
+<th>Tree</th>
+<th>Nodes hold</th>
+<th>Example cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transform</strong></td>
+<td>A matrix, and the scroll offset as a translation</td>
+<td><code>transform</code>, <code>translate</code>, scrolling</td>
+</tr>
+<tr>
+<td><strong>Clip</strong></td>
+<td>A rectangle (or rounded rectangle) that cuts off content</td>
+<td><code>overflow: hidden</code>, <code>clip-path</code></td>
+</tr>
+<tr>
+<td><strong>Effect</strong></td>
+<td>Opacity, filters, blend mode, masks</td>
+<td><code>opacity</code>, <code>filter</code>, <code>mix-blend-mode</code></td>
+</tr>
+<tr>
+<td><strong>Scroll</strong></td>
+<td>Scroll size, viewport size, and how to scroll</td>
+<td><code>overflow: auto</code>, the viewport</td>
+</tr>
+</tbody>
+</table>
+<p>Each node knows its parent. To change a transform or an opacity, the compositor edits one node. It does not need to repaint any layer. This is why an animation of <code>transform</code> or <code>opacity</code> can run without the main thread.</p>
+<h3 id="layerization">Layerization</h3>
+<p>A <strong>layer</strong> (in Chrome, a <code>cc::Layer</code>) is a surface that is rasterized once and then moved or blended by the compositor without redrawing. The browser promotes content to its own layer when it has a <em>direct compositing reason</em>:</p>
+<ul>
+<li>a 3D or animated <code>transform</code></li>
+<li>animated <code>opacity</code>, <code>filter</code> or <code>backdrop-filter</code></li>
+<li><code>will-change: transform</code> or <code>will-change: opacity</code></li>
+<li>a <code>&lt;video&gt;</code>, <code>&lt;canvas&gt;</code> or <code>&lt;iframe&gt;</code> with its own content</li>
+<li><code>position: fixed</code> or <code>sticky</code> content in many cases</li>
+<li>a scrollable box that scrolls on the compositor</li>
+</ul>
+<p>Content that overlaps a promoted layer and paints above it must also go into a layer, or it would be drawn in the wrong order. This is the <strong>overlap</strong> rule. Engines can <strong>squash</strong> several overlapping elements into one layer to limit the count. Too many reasons at once give a <strong>layer explosion</strong>.</p>
+<p>Layers are not free: each one needs GPU memory (about width times height times 4 bytes).</p>
+<h3 id="raster-and-tiles">Raster and tiles</h3>
+<p>The page can be far taller than the screen, so a layer is split into <strong>tiles</strong>. Only tiles near the viewport are rasterized first, and the compositor gives each tile a priority from its distance to the viewport. Tile size varies by platform and mode.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Where pixels are made</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Software raster</strong></td>
+<td>CPU, in the renderer or raster threads</td>
+<td>Used as a fallback, or where the GPU is blocked</td>
+</tr>
+<tr>
+<td><strong>GPU raster</strong></td>
+<td>The GPU, through Skia's GPU backend</td>
+<td>Default on most desktop and phone devices in Chrome</td>
+</tr>
+<tr>
+<td><strong>OOP-R</strong> (out-of-process raster)</td>
+<td>The GPU process replays the display list</td>
+<td>The renderer sends paint ops, not pixels. Better isolation and speed</td>
+</tr>
+</tbody>
+</table>
+<p>If you scroll faster than raster, the compositor has no tile to show and draws a placeholder. This is called <strong>checkerboarding</strong>.</p>
+<h3 id="the-compositor-thread-and-the-frame">The compositor thread and the frame</h3>
+<p>The <strong>main thread</strong> runs JavaScript, style and layout, and records paint. The <strong>compositor thread</strong> (in Chrome, the <em>cc</em> code in <code>cc/</code>) takes the layers and builds a <strong>compositor frame</strong>: a list of render passes with draw quads that point to tiles. It sends the frame to the display compositor in the GPU process (in Chrome, <em>viz</em>, in <code>components/viz/</code>), which combines frames from the browser UI, the page and iframes into the final image.</p>
+<p>Because the compositor is a separate thread, it can keep moving layers even when the main thread is busy.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Runs on</th>
+<th>Cost per frame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transform</code>, <code>opacity</code> (on a layer)</td>
+<td>Compositor only</td>
+<td>Very low</td>
+</tr>
+<tr>
+<td><code>color</code>, <code>background</code>, <code>box-shadow</code></td>
+<td>Main thread paint, then raster</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><code>width</code>, <code>height</code>, <code>top</code>, <code>left</code></td>
+<td>Main thread layout, paint, raster</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Check the latest</p>
+<p>Which properties can run purely on the compositor differs between browsers and changes over time. Check <a href="https://developer.mozilla.org/">MDN</a> and test in DevTools. The site CSS Triggers was a popular table, but it may be out of date.</p>
+</div>
+<h3 id="the-frame-beginframe-and-the-budget">The frame: BeginFrame and the budget</h3>
+<p>A frame is a race against the display refresh. In Chrome, the display compositor sends a <strong>BeginFrame</strong> signal to the compositor at each vsync (the screen's refresh pulse). The compositor then asks the main thread for a <strong>main frame</strong> (<code>BeginMainFrame</code>) if something needs an update. The steps are:</p>
+<ol>
+<li><code>BeginFrame</code> arrives, with a deadline.</li>
+<li>Main thread: input and <code>requestAnimationFrame</code> callbacks, then style, layout, pre-paint, paint.</li>
+<li><strong>Commit</strong>: the main thread hands the new layers to the compositor. The main thread waits during this short step.</li>
+<li>Compositor: activate the new tree when its tiles are ready, then <strong>draw</strong> and submit a compositor frame.</li>
+<li>Viz aggregates, draws, and swaps buffers at the next vsync.</li>
+</ol>
+<p>At 60 Hz a frame lasts 16.7 ms. At 120 Hz it lasts 8.3 ms. Main-thread work, raster and the compositor must all fit inside it, or frames are dropped (<strong>jank</strong>). If the main thread is late, the compositor can still draw a frame with the old main-thread content and new compositor-only changes such as scroll.</p>
+<h3 id="scrolling">Scrolling</h3>
+<p>Scrolling is the most important compositor job. If the scrolled content is on a layer and nothing needs the main thread, the compositor scrolls it alone, which is called <strong>async scrolling</strong>. Scroll event listeners can break this. A non-passive <code>touchstart</code> or <code>wheel</code> listener must run first, because it may call <code>preventDefault()</code>. Marking listeners <code>{ passive: true }</code> tells the browser it can scroll right away. Browsers treat these listeners as passive by default on <code>window</code>, <code>document</code> and <code>body</code>.</p>
+<h3 id="will-change">will-change</h3>
+<p><code>will-change: transform</code> tells the browser <em>"this will change soon, prepare a layer."</em> It can remove a first-frame stutter. It also costs memory and can make text look blurry on some devices. Use it on a few elements just before an animation, and remove it after.</p>
+<h3 id="other-engines">Other engines</h3>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chrome (Blink, cc, viz)</strong></td>
+<td>Property trees, paint chunks, cc layers, tiles, Skia raster (GPU or OOP-R), viz display compositor</td>
+</tr>
+<tr>
+<td><strong>Firefox (WebRender)</strong></td>
+<td>Layout builds a display list, which is sent to the <strong>WebRender</strong> renderer (in <code>gfx/wr/</code>, written in Rust). It does <strong>not</strong> raster tiles of pixels for most content. It draws shapes, text and images directly on the GPU with shaders, and keeps cached "picture" tiles for content that rarely changes. APZ (async pan and zoom) handles scrolling off the main thread</td>
+</tr>
+<tr>
+<td><strong>Safari (WebKit)</strong></td>
+<td>Layout objects map to layers that become <strong>Core Animation</strong> <code>CALayer</code> objects. Core Animation, run by the OS, composites them on Apple GPUs. Newer WebKit versions put much of this in a separate GPU process</td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary>For advanced users: frame budget, memory and smoother animation</summary>
+<ul>
+<li><strong>Two frames in flight.</strong> Chrome has a <em>pending tree</em> (being rasterized) and an <em>active tree</em> (being drawn). The pending tree becomes active only when its tiles are ready, so the screen never shows half-drawn tiles.</li>
+<li><strong>Frame sources.</strong> Main-frame updates and compositor-only updates are separate "frame sequences". Perfetto and <code>chrome://tracing</code> show flows between <code>BeginFrame</code>, <code>BeginMainFrame</code>, commit, raster and <code>DrawFrame</code>. Search the slice names, because exact names change.</li>
+<li><strong>Count layers.</strong> The DevTools <strong>Layers</strong> panel (More tools, Layers) shows layer count, memory and the reason each layer was created, if your version still has it.</li>
+<li><strong>Costly effects.</strong> <code>filter: blur()</code>, <code>backdrop-filter</code> and large <code>box-shadow</code> values can be expensive to raster, even on the GPU, because they need an extra render pass. Test on a low-end device.</li>
+<li><strong>Scroll-driven animations.</strong> <code>animation-timeline: scroll()</code> ties an animation to scroll position and can run off the main thread in supported browsers.</li>
+<li><strong>Canvas off the main thread.</strong> <code>OffscreenCanvas</code> lets a worker draw, so heavy drawing does not block input.</li>
+<li><strong>Respect user settings.</strong> Wrap large motion in <code>@media (prefers-reduced-motion: no-preference)</code>.</li>
+<li><strong>Render passes.</strong> An effect (opacity group, filter, mask) forces the compositor to draw its content into an intermediate texture first. Many nested effects mean many passes.</li>
+</ul>
+</details>
+<h2 id="tools">Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it shows</th>
+<th>How to open or install</th>
+<th>OS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DevTools <strong>Rendering</strong> panel</td>
+<td>Paint flashing, Layer borders, Frame Rendering Stats, Scrolling performance issues</td>
+<td>Three-dot menu, <strong>More tools</strong>, <strong>Rendering</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td>DevTools <strong>Layers</strong> panel</td>
+<td>The layer tree, memory estimate and compositing reasons</td>
+<td><strong>More tools</strong>, <strong>Layers</strong> (if your version has it)</td>
+<td>All</td>
+</tr>
+<tr>
+<td>DevTools <strong>Performance</strong> panel</td>
+<td>Frames track, main-thread slices, raster and GPU rows</td>
+<td><code>F12</code>, <strong>Performance</strong>, record</td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>chrome://gpu</code></td>
+<td>Which features use the GPU (rasterization, compositing, WebGL) and driver info</td>
+<td>Type it in the Chrome address bar</td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>chrome://tracing</code></td>
+<td>Raw trace with the <code>cc</code>, <code>viz</code> and <code>gpu</code> categories</td>
+<td>Type it in the address bar, <strong>Record</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td><a href="https://ui.perfetto.dev">ui.perfetto.dev</a></td>
+<td>A fast viewer and SQL query tool for traces</td>
+<td>Open in any browser, load a trace file</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Chrome Task Manager</td>
+<td>Memory and GPU memory per tab</td>
+<td><code>Shift+Esc</code> (Windows, Linux), <strong>Window</strong>, <strong>Task Manager</strong> (macOS)</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Firefox Profiler</td>
+<td>Compositor and WebRender markers</td>
+<td><a href="https://profiler.firefox.com">profiler.firefox.com</a></td>
+<td>All</td>
+</tr>
+<tr>
+<td><code>about:support</code> (Firefox)</td>
+<td>Whether WebRender is on, and graphics details</td>
+<td>Type it in the address bar</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Safari <strong>Web Inspector</strong></td>
+<td>Layers tab and timelines</td>
+<td><strong>Develop</strong> menu, <strong>Show Web Inspector</strong></td>
+<td>macOS</td>
+</tr>
+<tr>
+<td>Instruments (Xcode)</td>
+<td>System-level GPU and Core Animation traces</td>
+<td>Install Xcode</td>
+<td>macOS</td>
+</tr>
+</tbody>
+</table>
+<h2 id="labs-test-it-yourself">Labs: test it yourself</h2>
+<p>All labs run on your own machine with test pages you create. Chrome-specific steps are marked. The traces are stored on your machine.</p>
+<h3 id="lab-1-paint-flashing-and-layer-borders">Lab 1. Paint flashing and layer borders</h3>
+<p>Goal: see which animation repaints and which one is a layer.</p>
+<p>Create <code>anim.html</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">box</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">tomato</span><span class="p">;</span><span class="w"> </span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">absolute</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">a</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">left</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">animation</span><span class="p">:</span><span class="w"> </span><span class="n">moveLeft</span><span class="w"> </span><span class="mi">2</span><span class="kt">s</span><span class="w"> </span><span class="kc">infinite</span><span class="w"> </span><span class="kc">alternate</span><span class="w"> </span><span class="kc">linear</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">b</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">left</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">animation</span><span class="p">:</span><span class="w"> </span><span class="n">moveTransform</span><span class="w"> </span><span class="mi">2</span><span class="kt">s</span><span class="w"> </span><span class="kc">infinite</span><span class="w"> </span><span class="kc">alternate</span><span class="w"> </span><span class="kc">linear</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">@</span><span class="k">keyframes</span><span class="w"> </span><span class="nt">moveLeft</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">to</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">left</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">@</span><span class="k">keyframes</span><span class="w"> </span><span class="nt">moveTransform</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">to</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">transform</span><span class="p">:</span><span class="w"> </span><span class="nb">translateX</span><span class="p">(</span><span class="mi">300</span><span class="kt">px</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"box a"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"box b"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Open it. In DevTools, open the three-dot menu, <strong>More tools</strong>, <strong>Rendering</strong>. Tick <strong>Paint flashing</strong>, look, then untick it and tick <strong>Layer borders</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">What this page and these steps show</p>
+<ul>
+<li>Square <code>a</code> animates <code>left</code>, which changes geometry on every frame, so layout and paint run each frame.</li>
+<li>Square <code>b</code> animates <code>transform</code>, which the compositor can move alone.</li>
+<li><strong>Paint flashing</strong> draws a green flash over areas that were repainted.</li>
+<li><strong>Layer borders</strong> outlines compositor layers (orange) and tiles.</li>
+</ul>
+</div>
+<p>What to look for: square <code>a</code> flashes green all the time. Square <code>b</code> does not. Square <code>b</code> has its own border because the running animation gave it a layer.</p>
+<p>Try this next: change <code>.a</code> to animate <code>transform</code> too. The flashing stops.</p>
+<h3 id="lab-2-compositor-only-animation-versus-layout-animation-with-a-busy-main-thread">Lab 2. Compositor-only animation versus layout animation, with a busy main thread</h3>
+<p>Goal: prove that the compositor keeps <code>transform</code> smooth when the main thread is blocked.</p>
+<p>Add this script to the end of <code>anim.html</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">300</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">end</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">  </span><span class="p">},</span><span class="w"> </span><span class="mf">1000</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Reload and watch both squares for 10 seconds.</p>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>setInterval</code> runs every second.</li>
+<li>The <code>while</code> loop keeps the main thread busy for 300 ms each time.</li>
+</ul>
+</div>
+<p>What to look for: square <code>a</code> (animated with <code>left</code>) freezes for 300 ms each second. Square <code>b</code> (animated with <code>transform</code>) keeps moving, because its animation runs on the compositor thread. Record a trace in <strong>Performance</strong> to see long tasks on <strong>Main</strong>. The frames for the <code>transform</code> square keep coming while the main thread is busy.</p>
+<p>Try this next: change <code>moveTransform</code> to animate <code>top</code> instead. Square <code>b</code> now freezes too, because the compositor cannot run a <code>top</code> animation alone.</p>
+<h3 id="lab-3-count-layers-and-see-their-memory">Lab 3. Count layers and see their memory</h3>
+<p>Goal: measure the cost of layers and <code>will-change</code>.</p>
+<p>Create <code>layers.html</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">l</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">absolute</span><span class="p">;</span><span class="w"> </span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">left</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Number</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">URLSearchParams</span><span class="p">(</span><span class="nx">location</span><span class="p">.</span><span class="nx">search</span><span class="p">).</span><span class="nx">get</span><span class="p">(</span><span class="s1">'n'</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">n</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">'div'</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">d</span><span class="p">.</span><span class="nx">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'l'</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">d</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">willChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'transform'</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">d</span><span class="p">.</span><span class="nx">style</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">'px'</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">d</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'layers requested:'</span><span class="p">,</span><span class="w"> </span><span class="nx">n</span><span class="p">,</span><span class="w"> </span><span class="s1">'estimated GPU memory:'</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1000</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">4</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e6</span><span class="p">).</span><span class="nx">toFixed</span><span class="p">(</span><span class="mf">0</span><span class="p">),</span><span class="w"> </span><span class="s1">'MB'</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Open <code>layers.html?n=0</code>, then <code>layers.html?n=60</code>. In DevTools, open <strong>Rendering</strong> and enable <strong>Layer borders</strong>. Open the <strong>Layers</strong> panel if you have it. Open Chrome Task Manager (<code>Shift+Esc</code>), right-click the header, and add the <strong>GPU Memory</strong> column.</p>
+<div class="highlight"><span class="filename">Example output (console)</span><pre><span></span><code>layers requested: 60 estimated GPU memory: 240 MB
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>new URLSearchParams(location.search).get('n')</code> reads the <code>n</code> value from the URL.</li>
+<li>Each <code>div</code> has <code>will-change: transform</code>, so it gets its own layer.</li>
+<li>The console line is the rule of thumb: width times height times 4 bytes per pixel, per layer.</li>
+</ul>
+</div>
+<p>What to look for: the <strong>Layers</strong> panel lists the layers and a memory estimate. The Task Manager GPU memory for the tab grows with <code>n</code>. The real number depends on the browser, since engines can skip or share textures.</p>
+<p>Try this next: remove <code>will-change</code> and compare. Overlapping layers also have to be drawn on top of each other, so the <strong>Performance</strong> frames get longer.</p>
+<h3 id="lab-4-inspect-chromes-gpu-status">Lab 4. Inspect Chrome's GPU status</h3>
+<p>Goal: check whether raster and compositing use the GPU on your machine.</p>
+<p>Open <code>chrome://gpu</code> in Chrome.</p>
+<div class="admonition note">
+<p class="admonition-title">What this page shows</p>
+<ul>
+<li><strong>Graphics Feature Status</strong> lists features such as <em>Canvas</em>, <em>Compositing</em>, <em>Rasterization</em>, <em>Video Decode</em> and <em>WebGL</em>, each as "Hardware accelerated", "Software only" or "Disabled".</li>
+<li><strong>Driver information</strong> lists the GPU, the driver version and the graphics backend.</li>
+<li><strong>Problems detected</strong> lists blocklisted features and workarounds.</li>
+</ul>
+</div>
+<p>What to look for: <strong>Rasterization</strong> should say "Hardware accelerated" on most machines. If it says "Software only", your page raster runs on the CPU, and animations behave differently.</p>
+<p>Try this next: open <code>chrome://flags</code> and search for "GPU rasterization" or "Out-of-process rasterization". Flags change between versions, so only read them, and reset them after. Then reload <code>chrome://gpu</code> to see the effect.</p>
+<h3 id="lab-5-scroll-jank-with-passive-and-non-passive-listeners">Lab 5. Scroll jank with passive and non-passive listeners</h3>
+<p>Goal: see a scroll listener block async scrolling.</p>
+<p>Create <code>scroll.html</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"area"</span> <span class="na">style</span><span class="o">=</span><span class="s">"height: 300px; width: 400px; overflow: auto; border: 2px solid #888"</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">style</span><span class="o">=</span><span class="s">"height: 3000px; background: linear-gradient(#fff, #08f)"</span><span class="p">&gt;</span>scroll me<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"mode"</span><span class="p">&gt;</span>mode: none<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="kd">function</span><span class="w"> </span><span class="nx">busy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">80</span><span class="p">;</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">end</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">area</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'area'</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URLSearchParams</span><span class="p">(</span><span class="nx">location</span><span class="p">.</span><span class="nx">search</span><span class="p">).</span><span class="nx">get</span><span class="p">(</span><span class="s1">'mode'</span><span class="p">);</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">'mode'</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'mode: '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">mode</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">mode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'blocking'</span><span class="p">)</span><span class="w"> </span><span class="nx">area</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'wheel'</span><span class="p">,</span><span class="w"> </span><span class="nx">busy</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">passive</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">mode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'passive'</span><span class="p">)</span><span class="w"> </span><span class="nx">area</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'wheel'</span><span class="p">,</span><span class="w"> </span><span class="nx">busy</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">passive</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Open <code>scroll.html?mode=blocking</code> and scroll in the box with a mouse wheel or trackpad. Then open <code>scroll.html?mode=passive</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>busy()</code> blocks the main thread for 80 ms, like a heavy handler.</li>
+<li>With <code>passive: false</code>, the compositor must ask the main thread before every wheel scroll, because the handler could call <code>preventDefault()</code>. Each step waits for <code>busy()</code>.</li>
+<li>With <code>passive: true</code>, the compositor scrolls at once and runs the handler in parallel.</li>
+</ul>
+</div>
+<p>What to look for: the blocking page scrolls in steps of about 80 ms. The passive page scrolls smoothly even though the handler is the same. In <strong>Rendering</strong>, tick <strong>Scrolling performance issues</strong> to see areas that block async scroll.</p>
+<p>Try this next: attach the blocking listener to <code>window</code> instead. In Chrome, <code>wheel</code> listeners on <code>window</code>, <code>document</code> and <code>body</code> are passive by default, so scrolling stays smooth.</p>
+<h3 id="lab-6-frame-rate-meter">Lab 6. Frame rate meter</h3>
+<p>Goal: read FPS and GPU memory for a page while it animates.</p>
+<ol>
+<li>Open <code>anim.html</code> from Lab 1.</li>
+<li>In <strong>Rendering</strong>, tick <strong>Frame Rendering Stats</strong>.</li>
+<li>Add the busy-loop script from Lab 2 and reload.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">What these steps do</p>
+<ul>
+<li><strong>Frame Rendering Stats</strong> draws an overlay with the frame rate, the dropped frames and the GPU memory use.</li>
+<li>The busy loop forces main-thread frames to be dropped, while compositor frames continue.</li>
+</ul>
+</div>
+<p>What to look for: the frame rate in the overlay drops while the busy loop runs. Remove the <code>left</code> square and the rate stays steady, because only the <code>transform</code> animation is left.</p>
+<p>Try this next: resize the window to a very large size and watch the GPU memory number rise, since tiles and layers are larger.</p>
+<h3 id="lab-7-record-a-frame-in-perfetto">Lab 7. Record a frame in Perfetto</h3>
+<p>Goal: follow one frame through the main thread, the compositor and the GPU.</p>
+<ol>
+<li>In Chrome, open <code>chrome://tracing</code>.</li>
+<li>Click <strong>Record</strong>, choose <strong>Web developer</strong> (or manually select the <code>cc</code>, <code>gpu</code>, <code>viz</code> and <code>blink</code> categories), and click <strong>Record</strong>.</li>
+<li>Switch to <code>anim.html</code> for 3 seconds, switch back, and click <strong>Stop</strong>.</li>
+<li>Click <strong>Save</strong> to store a <code>.json</code> file.</li>
+<li>Open <a href="https://ui.perfetto.dev">ui.perfetto.dev</a> and drop the file in.</li>
+<li>Use the search box (<code>/</code>) to look for slices such as <code>BeginMainFrame</code>, <code>Commit</code>, <code>RasterTask</code> and <code>DrawFrame</code> (names can differ between versions).</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">What these steps do</p>
+<ul>
+<li><code>chrome://tracing</code> records trace events from all Chrome processes into one file.</li>
+<li>The categories pick which events are saved. More categories give bigger files.</li>
+<li>Perfetto shows the file as tracks per process and thread. The renderer main thread, the compositor thread, raster workers and the GPU process each have their own rows.</li>
+</ul>
+</div>
+<p>What to look for: for the <code>left</code> animation, each frame has a <code>BeginMainFrame</code>, a commit, raster tasks and a draw. For the <code>transform</code> animation, you mostly see compositor draws with no main-thread frame.</p>
+<p>Try this next: in Perfetto, run a query from the query page, for example <code>select name, count(*) c from slice group by name order by c desc limit 20</code>, to list the most common slices.</p>
+<h3 id="lab-8-firefox-webrender-check">Lab 8. Firefox WebRender check</h3>
+<p>Goal: confirm that WebRender is the compositor.</p>
+<ol>
+<li>Open <code>about:support</code> in Firefox.</li>
+<li>Scroll to <strong>Graphics</strong>, and find <strong>Compositing</strong>.</li>
+<li>Open <code>https://profiler.firefox.com</code>, start the profiler from the toolbar button with the <strong>Graphics</strong> preset, load <code>anim.html</code>, capture, and view the markers.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">What these steps do</p>
+<ul>
+<li><strong>Compositing</strong> says "WebRender" when it is used (check the exact word for your version).</li>
+<li>The profiler records compositor and renderer markers over time.</li>
+</ul>
+</div>
+<p>What to look for: the <strong>Compositing</strong> line, and compositor markers in the timeline.</p>
+<p>Try this next: compare the profile of the <code>left</code> animation and the <code>transform</code> animation.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Animating <code>top</code>, <code>left</code> or <code>width</code>.</strong> This runs layout and paint on every frame.</li>
+<li><strong><code>will-change</code> everywhere.</strong> Dozens of large layers can use hundreds of megabytes of GPU memory.</li>
+<li><strong>Huge layers.</strong> A full-screen element with <code>transform</code> on a 4K display needs about 33 MB for one layer.</li>
+<li><strong>Blocking listeners on scroll and touch.</strong> Add <code>passive: true</code> unless you must cancel the event.</li>
+<li><strong>Assuming a layer is always faster.</strong> Too many layers make compositing itself slow, and overlap can create more layers than you planned.</li>
+<li><strong>Using blur and shadow on big areas.</strong> They add render passes. Test on a low-end phone.</li>
+<li><strong>Believing <code>paint</code> means pixels.</strong> Paint records commands. Slow frames can be in raster or composite, not in your code.</li>
+</ul>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="frame-pipeline">Frame pipeline</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_layout["Layout"] --&gt; n_paint["Paint&lt;br/&gt;display list, chunks"]
+    n_paint --&gt; n_layer["Layerize&lt;br/&gt;property trees"]
+    n_layer --&gt; n_raster["Raster&lt;br/&gt;tiles to bitmaps"]
+    n_raster --&gt; n_comp["Composite&lt;br/&gt;GPU draws layers"]
+    n_comp --&gt; n_screen["Screen"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Layout.</strong> Boxes already have their geometry.</li>
+<li><strong>Paint.</strong> The browser records drawing commands, not pixels, in paint chunks.</li>
+<li><strong>Layerize.</strong> Parts that move or animate separately get their own layer, and share property trees.</li>
+<li><strong>Raster.</strong> Tiles of each layer are drawn into bitmaps, usually on the GPU.</li>
+<li><strong>Composite.</strong> The compositor blends the layers with their transforms and opacity.</li>
+<li><strong>Screen.</strong> The finished frame is shown at the next display refresh.</li>
+</ol>
+</details>
+<h3 id="main-thread-versus-compositor">Main thread versus compositor</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_main as Main thread
+    participant p_comp as Compositor thread
+    participant p_gpu as GPU
+    p_main-&gt;&gt;p_comp: Commit layer tree
+    p_comp-&gt;&gt;p_gpu: Raster tiles
+    p_comp-&gt;&gt;p_gpu: Draw layers
+    Note over p_main: busy running JavaScript
+    p_comp-&gt;&gt;p_gpu: Scroll or transform with no main thread work
+    p_gpu--&gt;&gt;p_comp: Frame ready</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Commit.</strong> The main thread hands the layer tree to the compositor.</li>
+<li><strong>Raster and draw.</strong> The compositor tells the GPU to make textures and draw them.</li>
+<li><strong>Busy main thread.</strong> JavaScript can block the main thread for a while.</li>
+<li><strong>Compositor-only work.</strong> Scrolling and transform animations keep running because they do not need the main thread.</li>
+</ol>
+</details>
+<h3 id="a-frame-from-beginframe-to-the-screen">A frame from BeginFrame to the screen</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_viz as Viz
+    participant p_comp as Compositor
+    participant p_main as Main thread
+    participant p_raster as Raster workers
+    p_viz-&gt;&gt;p_comp: BeginFrame (vsync, deadline)
+    p_comp-&gt;&gt;p_main: BeginMainFrame
+    p_main-&gt;&gt;p_main: rAF, style, layout, paint
+    p_main-&gt;&gt;p_comp: Commit
+    p_comp-&gt;&gt;p_raster: Raster tiles
+    p_raster--&gt;&gt;p_comp: Tiles ready
+    p_comp-&gt;&gt;p_viz: Submit compositor frame
+    p_viz-&gt;&gt;p_viz: Aggregate, draw, swap</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>BeginFrame.</strong> Viz tells the compositor a new frame is due, with a deadline.</li>
+<li><strong>BeginMainFrame.</strong> The compositor asks the main thread to update only if needed.</li>
+<li><strong>Main work.</strong> Scripts, style, layout and paint run on the main thread.</li>
+<li><strong>Commit.</strong> The new layers and trees move to the compositor.</li>
+<li><strong>Raster.</strong> Workers draw the tiles the frame needs.</li>
+<li><strong>Submit.</strong> The compositor sends a frame of draw quads to viz.</li>
+<li><strong>Draw and swap.</strong> Viz combines all surfaces and shows the result.</li>
+</ol>
+</details>
+<h2 id="so">So ...</h2>
+<ul>
+<li>Paint records drawing commands in chunks. Raster makes the pixels. Composite combines the layers.</li>
+<li>Stacking contexts decide paint order, not the DOM order.</li>
+<li>Transform, clip, effect and scroll property trees let the compositor change state without repainting.</li>
+<li>Layers and tiles let the browser reuse work and send it to the GPU. Every layer costs memory.</li>
+<li><code>transform</code> and <code>opacity</code> on a layer run on the compositor, so they stay smooth when the main thread is busy.</li>
+<li>Chrome uses cc and viz with Skia raster, Firefox uses WebRender, and Safari uses Core Animation.</li>
+<li>A frame must fit the refresh budget (16.7 ms at 60 Hz). Passive listeners keep scrolling off the main thread.</li>
+<li>Use <code>will-change</code> sparingly, and check your work with Rendering, Layers, <code>chrome://gpu</code> and a trace.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://developer.chrome.com/docs/devtools/rendering/">https://developer.chrome.com/docs/devtools/rendering/</a></li>
+<li><a href="https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count">https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index/Stacking_context">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index/Stacking_context</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/will-change">https://developer.mozilla.org/en-US/docs/Web/CSS/will-change</a></li>
+<li><a href="https://www.chromium.org/developers/design-documents/">https://www.chromium.org/developers/design-documents/</a></li>
+<li><a href="https://chromium.googlesource.com/chromium/src/+/main/docs/how_cc_works.md">https://chromium.googlesource.com/chromium/src/+/main/docs/how_cc_works.md</a></li>
+<li><a href="https://firefox-source-docs.mozilla.org/gfx/">https://firefox-source-docs.mozilla.org/gfx/</a></li>
+<li><a href="https://perfetto.dev/docs/">https://perfetto.dev/docs/</a></li>
+<li><a href="https://webkit.org/blog/">https://webkit.org/blog/</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

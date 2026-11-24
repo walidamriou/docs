@@ -1,0 +1,1273 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/09-javascript-engines/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/web/how-browsers-work/09-javascript-engines/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>09 - Moteurs JavaScript : analyse, JIT et ramasse-miettes - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#09-moteurs-javascript-analyse-jit-et-ramasse-miettes" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              09 - Moteurs JavaScript : analyse, JIT et ramasse-miettes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/09-javascript-engines/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/web/how-browsers-work/09-javascript-engines/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#les-trois-moteurs-principaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les trois moteurs principaux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-1-lanalyse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : l'analyse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-2-le-bytecode-et-linterpreteur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : le bytecode et l'interpréteur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-3-les-niveaux-jit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : les niveaux JIT
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classes-cachees-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes cachées (shapes)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desoptimisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Désoptimisation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ramasse-miettes-garbage-collection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ramasse-miettes (Garbage collection)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-observer-le-moteur-dans-devtools-et-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : observer le moteur dans DevTools et Node
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : observer le moteur dans DevTools et Node">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-voir-le-code-chaud-dans-un-profil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Voir le code chaud dans un profil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-declencher-une-desoptimisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Déclencher une désoptimisation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-voir-la-memoire-et-le-ramasse-miettes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Voir la mémoire et le ramasse-miettes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#du-texte-source-au-code-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Du texte source au code machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ramasse-miettes-generationnel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ramasse-miettes générationnel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="09-moteurs-javascript-analyse-jit-et-ramasse-miettes">09 - Moteurs JavaScript : analyse, JIT et ramasse-miettes</h1>
+<p>JavaScript ressemble à un simple langage de script, mais il tourne assez vite pour des jeux et des éditeurs. La raison est le moteur : un programme qui analyse votre code, l'exécute d'abord avec un interpréteur qui démarre vite, puis compile les parties chaudes en code machine. Ces notes expliquent chaque étape et montre comment la voir à l'œuvre.</p>
+<h3 id="les-trois-moteurs-principaux">Les trois moteurs principaux</h3>
+<table>
+<thead>
+<tr>
+<th>Moteur</th>
+<th>Navigateur</th>
+<th>Niveaux (simplifiés)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V8</strong></td>
+<td>Chrome, Edge, Node.js</td>
+<td>Ignition (interpréteur), Sparkplug (de base), Maglev et TurboFan (optimiseurs)</td>
+</tr>
+<tr>
+<td><strong>SpiderMonkey</strong></td>
+<td>Firefox</td>
+<td>Interpréteur, Baseline, Warp (optimiseur)</td>
+</tr>
+<tr>
+<td><strong>JavaScriptCore</strong></td>
+<td>Safari</td>
+<td>LLInt, Baseline, DFG, FTL</td>
+</tr>
+</tbody>
+</table>
+<p>Les noms changent souvent, mais l'idée est la même dans les trois : <strong>démarrer vite, puis optimiser ce qui sert beaucoup</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez les nouveautés</p>
+<p>Les noms des niveaux et les seuils changent selon les versions (par exemple V8 a ajouté Maglev après Sparkplug). Consultez <a href="https://v8.dev/">v8.dev</a> pour la conception actuelle.</p>
+</div>
+<h3 id="etape-1-lanalyse">Étape 1 : l'analyse</h3>
+<p>Le moteur transforme d'abord le texte source en <strong>arbre syntaxique abstrait (AST)</strong>. L'analyse coûte cher pour les gros bundles, donc les moteurs utilisent des astuces :</p>
+<ul>
+<li><strong>Analyse paresseuse (Lazy parsing).</strong> Une fonction pas encore appelée est seulement <em>pré-analysée</em> (on vérifie les erreurs de syntaxe sans la construire entièrement). Elle est analysée complètement au premier appel.</li>
+<li><strong>Cache de code (Code caching).</strong> Le résultat compilé peut être mis en cache, donc une seconde visite de la page évite ce travail.</li>
+<li><strong>Flux (Streaming).</strong> Chrome peut analyser un script pendant qu'il se télécharge encore.</li>
+</ul>
+<p>De petites fonctions entourées de parenthèses (un ancien indice pour les IIFE) sont parfois analysées immédiatement. Ne vous y fiez pas ; mesurez.</p>
+<h3 id="etape-2-le-bytecode-et-linterpreteur">Étape 2 : le bytecode et l'interpréteur</h3>
+<p>L'AST est transformé en <strong>bytecode</strong>, une liste compacte d'instructions simples. L'interpréteur l'exécute tout de suite. Il démarre vite et utilise peu de mémoire, mais il est lent par opération. Pendant l'exécution, il collecte des <strong>retours (feedback)</strong> : quels types sont apparus à chaque opération (toujours des nombres ? toujours la même forme d'objet ?).</p>
+<h3 id="etape-3-les-niveaux-jit">Étape 3 : les niveaux JIT</h3>
+<p>Quand une fonction s'exécute de nombreuses fois, elle devient <strong>chaude (hot)</strong> et un compilateur <strong>JIT</strong> (just-in-time, à la volée) la compile en code machine.</p>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Vitesse de compilation</th>
+<th>Vitesse du code</th>
+<th>Utilise le feedback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interpréteur</td>
+<td>Instantanée</td>
+<td>La plus lente</td>
+<td>Le collecte</td>
+</tr>
+<tr>
+<td>Baseline (de base)</td>
+<td>Très rapide</td>
+<td>Moyenne</td>
+<td>Un peu</td>
+</tr>
+<tr>
+<td>Optimiseur</td>
+<td>Lente</td>
+<td>La plus rapide</td>
+<td>Beaucoup</td>
+</tr>
+</tbody>
+</table>
+<p>Le compilateur optimiseur <strong>parie</strong> sur le feedback : « ce <code>+</code> a toujours vu deux petits entiers, donc j'émets une addition d'entiers sans vérification. » Le code machine contient une <strong>garde (guard)</strong> rapide. Si la garde échoue, le code est jeté.</p>
+<h3 id="classes-cachees-shapes">Classes cachées (shapes)</h3>
+<p>Les objets JavaScript sont dynamiques, mais chercher une propriété dans une table de hachage à chaque accès serait lent. Les moteurs donnent à chaque objet une <strong>classe cachée (hidden class)</strong> (V8 l'appelle <em>map</em>, Firefox <em>shape</em>). Les objets qui reçoivent les mêmes propriétés dans le même ordre partagent une classe cachée, et l'accès à une propriété devient un décalage fixe, souvent mis en cache dans un <strong>cache en ligne (inline cache)</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">Point</span><span class="p">(</span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">x</span><span class="p">;</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="nx">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">y</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Point</span><span class="p">(</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Point</span><span class="p">(</span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="p">);</span><span class="w">   </span><span class="c1">// same shape as a</span>
+<span class="nx">b</span><span class="p">.</span><span class="nx">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5</span><span class="p">;</span><span class="w">                      </span><span class="c1">// b gets a new shape</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li><code>Point</code> ajoute toujours <code>x</code> puis <code>y</code>, donc <code>a</code> et <code>b</code> commencent avec la même forme.</li>
+<li>Ajouter <code>z</code> à <code>b</code> le fait passer à une autre forme.</li>
+<li>Le code qui voit les deux formes au même endroit devient <strong>polymorphe (polymorphic)</strong>, et il est plus lent que le code qui n'en voit qu'une.</li>
+</ul>
+</div>
+<h3 id="desoptimisation">Désoptimisation</h3>
+<p>Si une garde échoue (par exemple une fonction qui recevait toujours des nombres reçoit maintenant une chaîne), le moteur <strong>désoptimise</strong> : il jette le code machine et revient à l'interpréteur. Après d'autres exécutions, il peut optimiser de nouveau. Quelques désoptimisations sont normales. Des boucles répétées d'optimisation et de désoptimisation font perdre du temps.</p>
+<p>Causes courantes : changer le type d'une variable, ajouter des propriétés dans un ordre différent, supprimer des propriétés, et mélanger des entiers et des flottants dans du code chaud.</p>
+<h3 id="ramasse-miettes-garbage-collection">Ramasse-miettes (Garbage collection)</h3>
+<p>La mémoire est libérée automatiquement. Les moteurs modernes utilisent un collecteur <strong>générationnel (generational)</strong>, fondé sur l'observation que la plupart des objets meurent jeunes.</p>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Idée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jeune génération (Young generation)</strong></td>
+<td>Les nouveaux objets vont ici. Un <em>scavenge</em> rapide et fréquent copie les objets vivants ailleurs et abandonne le reste.</td>
+</tr>
+<tr>
+<td><strong>Ancienne génération (Old generation)</strong></td>
+<td>Les objets qui survivent à quelques scavenges passent ici. Collectée moins souvent avec mark-and-sweep (et compactage).</td>
+</tr>
+<tr>
+<td><strong>Marquage incrémental et concurrent</strong></td>
+<td>Le marquage est découpé en petites étapes et en partie fait sur d'autres fils pour éviter de longues pauses.</td>
+</tr>
+</tbody>
+</table>
+<p>Le ramasse-miettes ne libère pas la mémoire encore <strong>atteignable (reachable)</strong>. Une fuite en JavaScript signifie garder une référence oubliée : un tableau global qui grossit, une fermeture (closure) qui retient un gros objet, un nœud DOM détaché encore dans une table, ou un écouteur d'événement jamais retiré.</p>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : tracer le moteur et gérer la mémoire</summary>
+<ul>
+<li><strong>Tracer l'optimisation.</strong> <code>node --trace-opt --trace-deopt app.js</code> affiche chaque fonction que V8 optimise et chacune qu'il jette, avec la raison.</li>
+<li><strong>Profiler dans Node.</strong> <code>node --prof app.js</code>, puis <code>node --prof-process isolate*.log</code>, donne un profil texte de l'endroit où le temps est passé. <code>node --cpu-prof</code> écrit un profil que DevTools peut ouvrir.</li>
+<li><strong>Références faibles.</strong> <code>WeakMap</code>, <code>WeakSet</code> et <code>WeakRef</code> tiennent des objets sans les garder en vie, ce qui convient aux caches indexés par des objets. Ne dépendez pas du moment exact où le collecteur s'exécute.</li>
+<li><strong>Trouver les fuites avec les retenues (retainers).</strong> Dans un instantané du tas (heap snapshot), sélectionnez un objet et lisez le panneau <strong>Retainers</strong>. Il montre la chaîne de références qui le garde en vie.</li>
+<li><strong>Limites du tas dans Node.</strong> <code>node --max-old-space-size=4096 app.js</code> relève la limite de l'ancienne génération (en Mo). Corriger la fuite vaut mieux que relever la limite.</li>
+<li><strong>WebAssembly.</strong> Le Wasm est compilé par le même moteur avec ses propres niveaux, et il n'a pas de classes cachées, donc sa vitesse est plus prévisible.</li>
+<li><strong>Cache de code.</strong> Gardez les scripts identiques octet pour octet entre les versions quand c'est possible. Un fichier modifié veut dire une nouvelle compilation.</li>
+</ul>
+</details>
+<h2 id="exemple-observer-le-moteur-dans-devtools-et-node">Exemple : observer le moteur dans DevTools et Node</h2>
+<h3 id="1-voir-le-code-chaud-dans-un-profil">1. Voir le code chaud dans un profil</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">sum</span><span class="p">(</span><span class="nx">arr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">arr</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">arr</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">s</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="kr">from</span><span class="p">({</span><span class="w"> </span><span class="nx">length</span><span class="o">:</span><span class="w"> </span><span class="mf">1e6</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">i</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">time</span><span class="p">(</span><span class="s1">'warm'</span><span class="p">);</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">50</span><span class="p">;</span><span class="w"> </span><span class="nx">r</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="nx">sum</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">timeEnd</span><span class="p">(</span><span class="s1">'warm'</span><span class="p">);</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li><code>sum</code> additionne les nombres d'un tableau d'un million d'entiers.</li>
+<li>La boucle l'appelle 50 fois pour que la fonction devienne chaude et soit optimisée.</li>
+<li><code>console.time</code> affiche le temps pris par la boucle.</li>
+</ul>
+</div>
+<p>Ouvrez les outils de développement, allez dans <strong>Performance</strong>, enregistrez, et lancez le code. Dans le diagramme en flammes (flame chart), les premiers appels sont plus lents, et les suivants accélèrent à mesure que la fonction est optimisée.</p>
+<h3 id="2-declencher-une-desoptimisation">2. Déclencher une désoptimisation</h3>
+<p>Lancez la même fonction avec des types mélangés après l'échauffement :</p>
+<div class="highlight"><pre><span></span><code><span class="nx">sum</span><span class="p">([</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">3</span><span class="p">]);</span><span class="w">          </span><span class="c1">// warm</span>
+<span class="nx">sum</span><span class="p">([</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'c'</span><span class="p">]);</span><span class="w">    </span><span class="c1">// string: guard fails, deopt</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li>Le premier appel garde le code optimisé pour les nombres uniquement.</li>
+<li>Le second appel passe des chaînes, donc la garde sur les entiers échoue et le moteur jette ce code.</li>
+</ul>
+</div>
+<p>Dans Node, vous pouvez journaliser cela :</p>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>--trace-deopt<span class="w"> </span>sum.js
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>node</code> exécute le script avec V8.</li>
+<li><code>--trace-deopt</code> affiche une ligne chaque fois que le moteur jette du code optimisé, avec la raison.</li>
+</ul>
+</div>
+<h3 id="3-voir-la-memoire-et-le-ramasse-miettes">3. Voir la mémoire et le ramasse-miettes</h3>
+<p>Dans les outils de développement, ouvrez <strong>Memory</strong>, prenez un <strong>Heap snapshot</strong>, lancez du code qui crée des objets, puis prenez-en un autre. Utilisez la vue de comparaison pour voir ce qui a grossi. Utilisez le panneau <strong>Performance</strong> avec la case <strong>Memory</strong> cochée pour voir le motif en dents de scie de l'allocation et du ramasse-miettes.</p>
+<p>À retenir : le moteur est un système à rétroaction. Des types et des formes stables donnent à l'optimiseur quelque chose sur quoi parier.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Changer la forme d'un objet dans du code chaud.</strong> Créez toutes les propriétés dans le constructeur, dans le même ordre.</li>
+<li><strong>Mélanger des types dans une variable ou un tableau.</strong> <code>[1, 'a', {}]</code> rend les caches en ligne polymorphes.</li>
+<li><strong>Utiliser <code>delete</code> sur des objets chauds.</strong> Cela fait passer l'objet en mode dictionnaire, lent. Mettez plutôt la valeur à <code>undefined</code> ou <code>null</code>.</li>
+<li><strong>Micro-benchmarks sans échauffement.</strong> Les premières exécutions mesurent l'interpréteur, pas le code optimisé.</li>
+<li><strong>Références oubliées.</strong> Les écouteurs d'événements, les minuteurs et les caches gardent les objets en vie.</li>
+<li><strong>Deviner au lieu de profiler.</strong> Les moteurs changent, donc les règles empiriques vieillissent. Mesurez.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="du-texte-source-au-code-machine">Du texte source au code machine</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_src["Texte source"] --&gt; n_parse["Analyseur&lt;br/&gt;AST"]
+    n_parse --&gt; n_byte["Bytecode"]
+    n_byte --&gt; n_int["Interpréteur&lt;br/&gt;collecte le feedback"]
+    n_int --&gt;|"chaude"| n_jit["JIT optimiseur&lt;br/&gt;code machine"]
+    n_jit --&gt;|"garde échouée"| n_deopt["Désoptimisation"]
+    n_deopt --&gt; n_int</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Texte source.</strong> Le script arrive du réseau ou du cache.</li>
+<li><strong>Analyseur.</strong> Il construit un arbre syntaxique, en analysant paresseusement quand il le peut.</li>
+<li><strong>Bytecode.</strong> L'arbre devient des instructions compactes.</li>
+<li><strong>Interpréteur.</strong> Le code s'exécute tout de suite, et le moteur enregistre les types et les formes.</li>
+<li><strong>JIT optimiseur.</strong> Les fonctions chaudes sont compilées grâce à ce feedback.</li>
+<li><strong>Désoptimisation.</strong> Si une hypothèse se brise, l'exécution retombe sur l'interpréteur.</li>
+</ol>
+</details>
+<h3 id="ramasse-miettes-generationnel">Ramasse-miettes générationnel</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_app as Votre code
+    participant p_young as Jeune génération
+    participant p_old as Ancienne génération
+    p_app-&gt;&gt;p_young: Allouer beaucoup de petits objets
+    Note over p_young: se remplit
+    p_young-&gt;&gt;p_young: Scavenge, copier les objets vivants
+    p_young-&gt;&gt;p_old: Promouvoir les survivants
+    Note over p_old: grossit lentement
+    p_old-&gt;&gt;p_old: Mark and sweep incrémental</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Allocation.</strong> Les nouveaux objets sont placés dans le petit espace jeune, ce qui coûte peu.</li>
+<li><strong>Scavenge.</strong> Quand il est plein, les objets vivants sont copiés et le reste est abandonné.</li>
+<li><strong>Promotion.</strong> Les objets qui survivent passent à l'ancienne génération.</li>
+<li><strong>Collecte de l'ancienne.</strong> Le grand espace est marqué par petites étapes et balayé, pour garder des pauses courtes.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Les moteurs analysent paresseusement, exécutent d'abord du bytecode, et compilent le code chaud avec un JIT.</li>
+<li>L'optimiseur parie sur les types et les formes vus jusque-là, et désoptimise si le pari échoue.</li>
+<li>Les classes cachées rendent l'accès aux propriétés rapide quand les objets ont la même disposition.</li>
+<li>Le ramasse-miettes générationnel rend les objets de courte vie peu coûteux, et ceux de longue vie plus coûteux.</li>
+<li>Écrivez du code stable et prévisible, et utilisez le profileur pour le confirmer.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://v8.dev/blog">https://v8.dev/blog</a></li>
+<li><a href="https://v8.dev/docs">https://v8.dev/docs</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Memory_management</a></li>
+<li><a href="https://developer.chrome.com/docs/devtools/memory-problems">https://developer.chrome.com/docs/devtools/memory-problems</a></li>
+<li><a href="https://spidermonkey.dev/">https://spidermonkey.dev/</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

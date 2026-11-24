@@ -1,0 +1,1259 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html" hreflang="en">
+        
+          <link rel="alternate" href="index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>11 - العمليات والعزل الأمني وعزل المواقع - وثائقي</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11-" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../../../index.html" title="وثائقي" class="md-header__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            وثائقي
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              11 - العمليات والعزل الأمني وعزل المواقع
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="وثائقي" class="md-nav__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    وثائقي
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    أدوات المطورين
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    أدوات المطورين
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    صيغ البيانات والملفات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    صيغ البيانات والملفات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عمليات التطوير
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    عمليات التطوير
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الشبكات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الشبكات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الفهرس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        لماذا يُقسَّم المتصفح
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        العمليات الرئيسية
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        صندوق العزل (The sandbox)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ipc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الاتصال بين العمليات (IPC)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        عملية لكل موقع وعزل المواقع
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spectre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        لماذا وُجد عزل المواقع: Spectre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        حمايات ذات صلة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        كلفة الذاكرة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مثال: افحص العمليات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مثال: افحص العمليات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. شاهدها في مدير المهام
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. شاهدها في نظام التشغيل
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. شاهد العزل عملياً
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أخطاء شائعة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المخططات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المخططات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        عمليات المتصفح
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iframe من موقع مختلف
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الخلاصة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="11-">11 - العمليات والعزل الأمني وعزل المواقع</h1>
+<p>المتصفح الحديث ليس برنامجاً واحداً. إنه مجموعة برامج تعمل جنباً إلى جنب وتتخاطب فيما بينها، ومعظمها محبوس في صندوق عزل (sandbox). يحمي هذا التقسيم المستخدم من الثغرات والهجمات، ويغيّر أيضاً استهلاك الذاكرة والسرعة. تصف هذه الملاحظات العمليات، وما يحجبه صندوق العزل، وكيف يتصدى عزل المواقع لهجمات مثل Spectre.</p>
+<h3 id="_1">لماذا يُقسَّم المتصفح</h3>
+<p>صفحة الويب شيفرة غير موثوقة، والشيفرة التي تحلّلها (HTML والصور والخطوط و JavaScript) كبيرة ومعقدة. قد تتيح ثغرة فيها للمهاجم تشغيل شيفرته. ولو عمل كل شيء في عملية واحدة لحصل المهاجم على صلاحيات المتصفح نفسها: الملفات وكلمات المرور والتبويبات الأخرى. ويحدّ تقسيم العمل إلى عمليات من الضرر، كما أن انهيار تبويب لا يُسقط البقية.</p>
+<h3 id="_2">العمليات الرئيسية</h3>
+<table>
+<thead>
+<tr>
+<th>العملية</th>
+<th>وظيفتها</th>
+<th>مستوى الثقة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>المتصفح (Browser)</strong></td>
+<td>الواجهة والتبويبات والإشارات المرجعية والأذونات وتنسيق باقي العمليات</td>
+<td>موثوقة تماماً</td>
+</tr>
+<tr>
+<td><strong>العرض (Renderer)</strong></td>
+<td>يشغّل HTML و CSS والتخطيط و JavaScript لمحتوى الويب</td>
+<td>غير موثوقة، ومعزولة</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>يتخاطب مع تعريف الرسوميات للتنقيط والتركيب</td>
+<td>مقيَّدة</td>
+</tr>
+<tr>
+<td><strong>الشبكة (Network)</strong></td>
+<td>ينفّذ DNS و TLS و HTTP وملفات تعريف الارتباط نيابة عن عمليات العرض</td>
+<td>مقيَّدة</td>
+</tr>
+<tr>
+<td><strong>أدوات مساعدة (Utility)</strong></td>
+<td>الصوت وفك الترميز وخدمات أخرى</td>
+<td>مقيَّدة</td>
+</tr>
+</tbody>
+</table>
+<p>في Chrome هذه عمليات منفصلة في نظام التشغيل. ويستخدم Firefox تخطيطاً مشابهاً (العملية الأم، وعمليات المحتوى، و GPU، والشبكة وغيرها). ويستخدم Safari محرك WebKit بعمليات WebContent والشبكة و GPU المنفصلة.</p>
+<h3 id="the-sandbox">صندوق العزل (The sandbox)</h3>
+<p>يسحب <strong>صندوق العزل</strong> صلاحيات من العملية بعد بدئها. في عملية العرض يحجب عادةً:</p>
+<ul>
+<li>قراءة الملفات أو الكتابة عليها</li>
+<li>فتح اتصالات الشبكة مباشرة (يجب أن تطلب من عملية الشبكة)</li>
+<li>تشغيل برامج أخرى</li>
+<li>معظم استدعاءات النظام (system calls)</li>
+</ul>
+<p>ويعتمد أسلوب بنائه على نظام التشغيل: seccomp-bpf والفضاءات (namespaces) في Linux، والرموز المقيَّدة (restricted tokens) وكائنات المهام (job objects) في Windows، وصندوق Seatbelt في macOS. فإذا استغل مهاجم ثغرة في عملية العرض وصل إلى عملية <strong>لا تستطيع فعل الكثير</strong>. وللهروب يحتاج إلى ثغرة ثانية، في عملية المتصفح أو في نظام التشغيل.</p>
+<h3 id="ipc">الاتصال بين العمليات (IPC)</h3>
+<p>لا تستطيع العمليات تشارك الذاكرة بحرية، فترسل رسائل عبر IPC (تسمّيه Chrome <em>Mojo</em> و Firefox <em>IPDL</em>). تطلب عملية العرض ملفاً أو طلباً شبكياً أو إذناً، وتقرر العملية صاحبة الصلاحيات هل تسمح به. وتُعامَل كل رسالة بوصفها مُدخلاً غير موثوق.</p>
+<h3 id="_3">عملية لكل موقع وعزل المواقع</h3>
+<p>كم عملية يستخدم المتصفح للتبويبات؟ تختلف النماذج:</p>
+<table>
+<thead>
+<tr>
+<th>النموذج</th>
+<th>الفكرة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>عملية لكل تبويب</strong></td>
+<td>يحصل كل تبويب على عملية (بسيط، وكان الافتراضي قديماً)</td>
+</tr>
+<tr>
+<td><strong>عملية لكل موقع</strong></td>
+<td>تتشارك صفحات الموقع نفسه عملية واحدة</td>
+</tr>
+<tr>
+<td><strong>عزل المواقع (Site isolation)</strong></td>
+<td>يكون كل <strong>موقع</strong> <strong>دائماً</strong> في عملية خاصة به، حتى داخل التبويب نفسه</td>
+</tr>
+</tbody>
+</table>
+<p><strong>الموقع (site)</strong> هو المخطط مع النطاق القابل للتسجيل (مثل <code>https://example.com</code>)، فتتشارك النطاقات الفرعية موقعاً واحداً.</p>
+<h3 id="spectre">لماذا وُجد عزل المواقع: Spectre</h3>
+<p>أظهرت هجمات <strong>Spectre</strong> في 2018 أن الشيفرة العاملة في عملية تستطيع استغلال التنفيذ التخميني للمعالج لـ<strong>قراءة ذاكرة عمليتها نفسها</strong>، حتى الذاكرة التي لا تملك حق قراءتها. وفي المتصفح، قد تقرأ صفحة خبيثة تضمّن صفحة الضحية في iframe بيانات الضحية من العملية نفسها.</p>
+<p>الحل هو عزل المواقع: وضع المواقع المختلفة في عمليات مختلفة، فيفصل نظام التشغيل ذاكرتها. لم تعد الصفحة قادرة على قراءة بيانات موقع آخر، حتى مع قناة جانبية في المعالج. ويحتاج هذا إلى <strong>iframes خارج العملية (out-of-process iframes)</strong>: يُرسَم iframe من موقع مختلف بعملية غير عملية الصفحة التي تضمّنه.</p>
+<p>فعّل Chrome عزل المواقع افتراضياً على سطح المكتب في 2018. ويسمي Firefox نسخته <strong>Fission</strong> وفعّلها لكل المستخدمين في 2021 و2022. وتصميم Safari مختلف، ويقوم على فصل العمليات وإجراءات تخفيف أخرى. ويختلف الدعم في الأجهزة المحمولة بسبب حدود الذاكرة.</p>
+<div class="admonition note">
+<p class="admonition-title">تحقق من الأحدث</p>
+<p>تتغير باستمرار القيم الافتراضية لعزل المواقع في Android و iOS ولعزل الإضافات. راجع <a href="https://www.chromium.org/Home/chromium-security/site-isolation/">chromium.org</a> ووثائق <a href="https://firefox-source-docs.mozilla.org/dom/ipc/fission/index.html">Firefox Fission</a>.</p>
+</div>
+<h3 id="_4">حمايات ذات صلة</h3>
+<table>
+<thead>
+<tr>
+<th>الميزة</th>
+<th>ما تفعله</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cross-Origin Opener Policy (COOP)</strong></td>
+<td>تضع الصفحة في مجموعة سياق تصفح خاصة بها، فلا تستطيع النوافذ المنبثقة الوصول إليها</td>
+</tr>
+<tr>
+<td><strong>Cross-Origin Embedder Policy (COEP)</strong></td>
+<td>تشترط أن توافق الموارد المضمَّنة صراحةً على تحميلها</td>
+</tr>
+<tr>
+<td><strong>CORB / ORB</strong></td>
+<td>تمنع استجابة من أصل آخر ونوعها غير صحيح (مثل HTML أو JSON يُحمَّل كسكربت) من الوصول إلى عملية العرض</td>
+</tr>
+<tr>
+<td><strong>عزل صارم للمواقع من أجل الإضافات</strong></td>
+<td>يُبعد صفحات الإضافات عن صفحات الويب</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_5">كلفة الذاكرة</h3>
+<p>كثرة العمليات تعني ذاكرة أكثر. لكل عملية عرض نسختها من محرك JavaScript ومكتبات Blink أو Gecko والذاكرات المؤقتة. وأُفيد بأن عزل المواقع في Chrome زاد استهلاك الذاكرة بنحو 10 إلى 13 بالمئة. وتقلّل المتصفحات ذلك بـ<strong>مشاركة</strong> الشيفرة المقروءة فقط بين العمليات، وبـ<strong>التخلص</strong> من التبويبات الخلفية أو تعليقها، وبتحديد عدد العمليات في الأجهزة قليلة الذاكرة.</p>
+<details class="tip">
+<summary>للمستخدمين المتقدمين: افحص صندوق العزل واختبر العزل</summary>
+<ul>
+<li><strong>حالة صندوق العزل.</strong> افتح <code>chrome://sandbox</code> (Linux و Windows) لترى هل طبقات صندوق العزل فعّالة في المتصفح الحالي.</li>
+<li><strong>أعلام العزل للاختبار.</strong> يفرض <code>--site-per-process</code> عزل المواقع الصارم، ويعطّله <code>--disable-site-isolation-trials</code>. استخدمهما للاختبار فقط، لا كإعداد عادي.</li>
+<li><strong>Origin-Agent-Cluster.</strong> تطلب الترويسة <code>Origin-Agent-Cluster: ?1</code> من المتصفح تجميع الصفحة بحسب الأصل الدقيق لا بحسب الموقع، فتحصل الأصول المتشاركة في الموقع على عزل أفضل.</li>
+<li><strong>Cross-Origin-Resource-Policy.</strong> تمنع <code>Cross-Origin-Resource-Policy: same-origin</code> الأصول الأخرى من تحميل موردك، فتحميه من هجمات القنوات الجانبية.</li>
+<li><strong>فضاءات Linux.</strong> في Linux يعرض <code>lsns</code> الفضاءات (namespaces) التي تستخدمها العمليات المعزولة. وغالباً تكون فضاءات الشبكة والمستخدم فارغة في عمليات العرض.</li>
+<li><strong>حدود الجوال.</strong> يحدّ Chrome على Android عدد عمليات العرض بحسب ذاكرة الجهاز، فيعزل المواقع التي فيها تسجيل دخول ومواقع أخرى، لا كلها.</li>
+</ul>
+</details>
+<h2 id="_6">مثال: افحص العمليات</h2>
+<h3 id="1">1. شاهدها في مدير المهام</h3>
+<p>في Chrome اضغط <strong>Shift + Esc</strong>، أو استخدم القائمة <strong>More tools</strong> ثم <strong>Task manager</strong>. لكل تبويب وإضافة صف فيه الذاكرة والمعالج. افتح صفحة فيها iframe من موقع مختلف (مثل موقع يضمّن فيديو) ولاحظ صفاً إضافياً من نوع <strong>Subframe</strong> لها.</p>
+<h3 id="2">2. شاهدها في نظام التشغيل</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS و Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>aux<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>chrome<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">Win32_Process</span> <span class="n">-Filter</span> <span class="s2">"Name='chrome.exe'"</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">ProcessId</span><span class="p">,</span> <span class="n">CommandLine</span> <span class="p">|</span> <span class="nb">Format-List</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الأوامر</p>
+<ul>
+<li><code>ps aux</code> يعرض كل العمليات العاملة مع أسطر أوامرها.</li>
+<li><code>grep -i chrome</code> يُبقي الأسطر التي تذكر Chrome فقط، مع تجاهل حالة الأحرف.</li>
+<li><code>head -n 20</code> يعرض أول عشرين سطراً. ابحث عن <code>--type=renderer</code> و <code>--type=gpu-process</code> و <code>--type=utility</code>.</li>
+<li>في Windows يعرض <code>Get-CimInstance Win32_Process</code> العمليات المسماة <code>chrome.exe</code> مع أسطر أوامرها الكاملة، فترى قيم <code>--type=</code> نفسها. ويعرضها تبويب <em>Details</em> في مدير المهام أيضاً، لكن دون أسطر الأوامر.</li>
+</ul>
+</div>
+<h3 id="3">3. شاهد العزل عملياً</h3>
+<p>افتح <code>chrome://process-internals</code> في Chrome واختر تبويب <strong>Frame Trees</strong>. يعرض كل إطار في الصفحة والعملية التي يعيش فيها. يظهر iframe من موقع مختلف في عملية غير عملية أبيه. وفي Firefox افتح <code>about:processes</code> لعرض مشابه.</p>
+<p>الخلاصة: التبويب الواحد ليس عملية واحدة. الصفحة التي فيها إطارات من مواقع أخرى تستخدم عدة عمليات، وهذا مقصود في التصميم.</p>
+<h2 id="_7">أخطاء شائعة</h2>
+<ul>
+<li><strong>التفكير بأن "تبويباً انهار، فالمتصفح معطوب".</strong> الانهيار هو هدف العزل: لا تُفقد إلا عملية العرض تلك.</li>
+<li><strong>إلقاء اللوم على المتصفح في استهلاك الذاكرة.</strong> جزء من الكلفة ثمن الأمان.</li>
+<li><strong>افتراض أن iframes المواقع الأخرى تتشارك ذاكرة الصفحة.</strong> مع عزل المواقع لا تتشاركها.</li>
+<li><strong>اعتبار صندوق العزل دفاعاً كاملاً.</strong> لا تزال الثغرات في عملية المتصفح أو نظام التشغيل تُستخدم للهروب.</li>
+<li><strong>تجاهل COOP و COEP.</strong> من دونهما لا تتوفر بعض الواجهات القوية (مثل المؤقتات عالية الدقة و <code>SharedArrayBuffer</code>) لأنها قد تساعد في هجوم القنوات الجانبية.</li>
+</ul>
+<h2 id="_8">المخططات</h2>
+<h3 id="_9">عمليات المتصفح</h3>
+<pre class="mermaid"><code>flowchart TD
+    n_browser["عملية المتصفح&lt;br/&gt;الواجهة والأذونات"]
+    n_browser --&gt; n_r1["عرض: example.com"]
+    n_browser --&gt; n_r2["عرض: other.org"]
+    n_browser --&gt; n_gpu["عملية GPU"]
+    n_browser --&gt; n_net["عملية الشبكة"]
+    n_r1 -.-&gt;|"IPC"| n_net
+    n_r2 -.-&gt;|"IPC"| n_gpu</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>عملية المتصفح.</strong> المنسّق الموثوق الذي يشغّل العمليات الأخرى ويشرف عليها.</li>
+<li><strong>عمليات العرض.</strong> واحدة لكل موقع (أو أكثر). تشغّل شيفرة الويب غير الموثوقة في صندوق العزل.</li>
+<li><strong>GPU والشبكة.</strong> عمليتان منفصلتان بصلاحيات محدودة ومخاطر خاصة بهما.</li>
+<li><strong>IPC.</strong> تطلب عمليات العرض من العمليات الأخرى كل ما لا تستطيع فعله بنفسها.</li>
+</ol>
+</details>
+<h3 id="iframe">iframe من موقع مختلف</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_user as المستخدم
+    participant p_a as عملية العرض A (الموقع A)
+    participant p_b as عملية العرض B (الموقع B)
+    participant p_browser as عملية المتصفح
+    p_user-&gt;&gt;p_a: فتح صفحة من الموقع A
+    p_a-&gt;&gt;p_browser: في الصفحة iframe من الموقع B
+    p_browser-&gt;&gt;p_b: تشغيل عملية عرض للموقع B أو إعادة استخدامها
+    p_b--&gt;&gt;p_browser: رسم الـ iframe
+    p_browser--&gt;&gt;p_a: عرض النتيجة داخل الصفحة</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>فتح الصفحة.</strong> تُحمَّل الصفحة الرئيسية في عملية عرض للموقع A.</li>
+<li><strong>اكتشاف iframe.</strong> ترى عملية العرض محتوى من موقع آخر.</li>
+<li><strong>عملية ثانية.</strong> يضع المتصفح الموقع B في عملية عرض مختلفة.</li>
+<li><strong>العزل.</strong> لا تستطيع شيفرة الموقع A قراءة ذاكرة الموقع B، حتى عبر قناة جانبية في المعالج.</li>
+</ol>
+</details>
+<h2 id="_10">الخلاصة</h2>
+<ul>
+<li>المتصفح عدة عمليات: المتصفح والعرض و GPU والشبكة وغيرها.</li>
+<li>تشغّل عمليات العرض محتوى ويب غير موثوق، فهي محبوسة في صندوق عزل.</li>
+<li>تتعاون العمليات عبر IPC وتعامل رسائل بعضها بعضاً بوصفها غير موثوقة.</li>
+<li>جعل Spectre ذاكرة العملية الواحدة غير آمنة، فوضع عزل المواقع كل موقع في عملية خاصة به.</li>
+<li>يكلّف العزل ذاكرة، وتستخدم المتصفحات المشاركة والتخلص من التبويبات لتخفيف ذلك.</li>
+<li>تضيف COOP و COEP و ORB حماية أخرى حول المحتوى من أصول مختلفة.</li>
+</ul>
+<h2 id="_11">المراجع</h2>
+<ul>
+<li><a href="https://www.chromium.org/Home/chromium-security/site-isolation/">https://www.chromium.org/Home/chromium-security/site-isolation/</a></li>
+<li><a href="https://www.chromium.org/developers/design-documents/multi-process-architecture/">https://www.chromium.org/developers/design-documents/multi-process-architecture/</a></li>
+<li><a href="https://firefox-source-docs.mozilla.org/dom/ipc/fission/index.html">https://firefox-source-docs.mozilla.org/dom/ipc/fission/index.html</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Cross-Origin_Resource_Policy">https://developer.mozilla.org/en-US/docs/Web/HTTP/Cross-Origin_Resource_Policy</a></li>
+<li><a href="https://web.dev/articles/why-coop-coep">https://web.dev/articles/why-coop-coep</a></li>
+</ul>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>عد إلى الأعلى</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    هذه وثائق شخصية.
+  </span>
+  <small>
+    <a href="../../../about.html">حول الموقع</a>
+    <a href="../../../privacy.html">الخصوصية</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

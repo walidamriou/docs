@@ -1,0 +1,1684 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/02-from-url-to-page/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/web/how-browsers-work/02-from-url-to-page/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>02 - De l'URL à la page : ce qui se passe pendant une navigation - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#02-de-lurl-a-la-page-ce-qui-se-passe-pendant-une-navigation" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              02 - De l'URL à la page : ce qui se passe pendant une navigation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/02-from-url-to-page/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/web/how-browsers-work/02-from-url-to-page/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#les-etapes-dans-lordre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les étapes dans l'ordre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-saisie-et-analyse-de-lurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Saisie et analyse de l'URL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-regles-de-securite-avant-tout-reseau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Règles de sécurité avant tout réseau
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-caches-et-service-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Caches et service workers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-dns-connexion-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. DNS, connexion, TLS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-requete-et-reponse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Requête et réponse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validation-et-debut-du-rendu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validation et début du rendu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modes-de-defaillance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modes de défaillance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outils
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#travaux-pratiques-testez-par-vous-meme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Travaux pratiques : testez par vous-même
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Travaux pratiques : testez par vous-même">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atelier-1-chronometrer-les-etapes-avec-curl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 1. Chronométrer les étapes avec curl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-2-lire-les-memes-donnees-dans-le-navigateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 2. Lire les mêmes données dans le navigateur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-3-suivre-le-dns-avec-dig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 3. Suivre le DNS avec dig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-4-suivre-une-chaine-de-redirections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 4. Suivre une chaîne de redirections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-5-forcer-un-nom-vers-une-adresse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 5. Forcer un nom vers une adresse
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-6-observer-la-poignee-de-main-tls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 6. Observer la poignée de main TLS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-7-hsts-et-la-redirection-interne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 7. HSTS et la redirection interne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-8-enregistrer-un-netlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 8. Enregistrer un NetLog
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-ligne-de-temps-dune-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La ligne de temps d'une navigation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ce-que-fait-chaque-partie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce que fait chaque partie
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-attributs-de-navigation-timing-sur-une-ligne-de-temps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les attributs de Navigation Timing sur une ligne de temps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="02-de-lurl-a-la-page-ce-qui-se-passe-pendant-une-navigation">02 - De l'URL à la page : ce qui se passe pendant une navigation</h1>
+<p>Vous tapez <code>example.com</code> et appuyez sur Entrée. Quelques centaines de millisecondes plus tard, une page apparaît. Entre ces deux instants, le navigateur analyse une URL, consulte plusieurs caches, trouve une adresse, ouvre une connexion sécurisée, envoie une requête, reçoit des octets et commence à construire la page. Ces notes suivent ce chemin dans l'ordre, nomment les spécifications et les parties du moteur derrière chaque étape, et montrent comment mesurer chaque étape vous-même.</p>
+<h3 id="les-etapes-dans-lordre">Les étapes dans l'ordre</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Étape</th>
+<th>Ce que le navigateur décide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Traitement de la saisie</td>
+<td>Est-ce une URL ou une recherche ?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Analyse de l'URL</td>
+<td>Schéma, hôte, port, chemin, requête, fragment</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Règles de sécurité</td>
+<td>Ce site doit-il utiliser HTTPS (HSTS) ? Est-il bloqué ?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Vérification des caches</td>
+<td>Une copie fraîche est-elle déjà stockée ? Y a-t-il un service worker ?</td>
+</tr>
+<tr>
+<td>5</td>
+<td>DNS</td>
+<td>Quelle adresse IP correspond à l'hôte ?</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Connexion</td>
+<td>Ouvrir une connexion TCP ou QUIC</td>
+</tr>
+<tr>
+<td>7</td>
+<td>TLS</td>
+<td>Convenir des clés, vérifier le certificat</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Requête</td>
+<td>Envoyer la requête HTTP avec cookies et en-têtes</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Réponse</td>
+<td>Lire le statut, les en-têtes et les premiers octets</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Validation (commit)</td>
+<td>Confier la réponse à un processus de rendu et lancer l'analyse</td>
+</tr>
+</tbody>
+</table>
+<p>Deux spécifications décrivent ce chemin. Le standard HTML définit <strong>navigate</strong>, l'algorithme qui démarre et termine une navigation. Le standard Fetch définit comment la requête est faite, avec les caches et les redirections. Les détails réseau en dessous du niveau des spécifications se trouvent dans le moteur : <code>net/</code> et <code>services/network/</code> dans Chromium, <code>netwerk/</code> dans Gecko, <code>Source/WebKit/NetworkProcess/</code> dans WebKit.</p>
+<h3 id="1-saisie-et-analyse-de-lurl">1. Saisie et analyse de l'URL</h3>
+<p>La barre d'adresse devine ce que vous avez voulu dire. Dans Chromium, c'est l'omnibox, et le code de « correction » (fixup) de <code>components/url_formatter/</code> transforme <code>example.com</code> en <code>https://example.com/</code> ou décide qu'il s'agit d'une recherche. Un texte avec des espaces devient une requête pour votre moteur de recherche par défaut.</p>
+<p>Une URL a des parties fixes :</p>
+<div class="highlight"><pre><span></span><code>https://user@www.example.com:8443/path/page.html?x=1&amp;y=2#section
+scheme   userinfo host        port  path           query   fragment
+</code></pre></div>
+<p>Le standard URL définit un seul <strong>analyseur d'URL de base (basic URL parser)</strong>, une machine à états que tous les navigateurs doivent suivre de la même façon. Il définit aussi :</p>
+<ul>
+<li><strong>L'analyse de l'hôte.</strong> Un hôte est un domaine, une adresse IPv4, une adresse IPv6, un hôte opaque ou un hôte vide. Les domaines passent par IDNA (UTS 46), donc <code>münchen.de</code> devient <code>xn--mnchen-3ya.de</code> (punycode).</li>
+<li><strong>Les ensembles d'encodage en pourcentage (percent-encode sets).</strong> Chaque partie de l'URL a sa propre liste de caractères à écrire sous la forme <code>%XX</code>.</li>
+<li><strong>Les ports par défaut.</strong> <code>https</code> a 443 et <code>http</code> a 80. Une URL avec le port par défaut est écrite sans lui.</li>
+</ul>
+<p>L'<strong>origine (origin)</strong> est le schéma, l'hôte et le port ensemble. Beaucoup de règles de sécurité, comme la politique de même origine, en dépendent. Le <strong>fragment</strong> (<code>#section</code>) n'est jamais envoyé au serveur.</p>
+<h3 id="2-regles-de-securite-avant-tout-reseau">2. Règles de sécurité avant tout réseau</h3>
+<ul>
+<li><strong>HSTS (HTTP Strict Transport Security).</strong> Si le site a déjà dit au navigateur, avec l'en-tête <code>Strict-Transport-Security</code>, d'utiliser toujours HTTPS, alors <code>http://</code> est réécrit en <code>https://</code> en local, avant qu'une requête ne parte. Chromium garde cela dans <code>net/http/transport_security_state</code>. Les navigateurs livrent aussi une <strong>liste de préchargement (preload list)</strong> de sites en HTTPS seul dès la première visite.</li>
+<li><strong>Mises à niveau HTTPS.</strong> Certains navigateurs peuvent essayer HTTPS d'abord pour les adresses saisies, et ne revenir à HTTP qu'après un échec.</li>
+<li><strong>Navigation sécurisée (Safe Browsing) et listes de blocage.</strong> Le navigateur peut arrêter le chargement si l'URL est connue comme dangereuse.</li>
+<li><strong>Politique d'entreprise.</strong> Un navigateur géré peut bloquer des hôtes ou imposer un proxy.</li>
+</ul>
+<h3 id="3-caches-et-service-workers">3. Caches et service workers</h3>
+<p>Avant d'utiliser le réseau, le navigateur regarde dans cet ordre :</p>
+<ol>
+<li>Un <strong>service worker</strong> qui contrôle ce périmètre. Il peut répondre lui-même.</li>
+<li>Le <strong>cache mémoire (memory cache)</strong> et le <strong>cache HTTP</strong> (sur disque). Une copie fraîche répond sans requête réseau.</li>
+<li>Le <strong>cache aller-retour (back/forward cache)</strong> si la navigation est un retour ou une avance. Toute la page peut être restaurée instantanément.</li>
+</ol>
+<h3 id="4-dns-connexion-tls">4. DNS, connexion, TLS</h3>
+<p>Si rien n'a répondu, le navigateur a besoin d'un serveur.</p>
+<ul>
+<li><strong>DNS</strong> transforme le nom d'hôte en une ou plusieurs adresses IP. Le navigateur, le système d'exploitation et le routeur ont chacun un cache. Une recherche DNS peut utiliser UDP en clair ou un DNS chiffré (DNS over HTTPS). Chromium a son propre résolveur dans <code>net/dns/</code>. Firefox appelle son client DoH <strong>TRR</strong> (Trusted Recursive Resolver), dans <code>netwerk/dns/</code>. Les navigateurs modernes demandent aussi des <strong>enregistrements HTTPS</strong> (type 65), qui peuvent annoncer HTTP/3 et d'autres indices avant toute connexion.</li>
+<li><strong>Connexion.</strong> HTTP/1.1 et HTTP/2 utilisent TCP, qui demande un aller-retour (round trip) pour sa poignée de main (handshake). HTTP/3 utilise QUIC sur UDP. Quand un hôte a des adresses IPv6 et IPv4, le navigateur les met en course (RFC 8305, « Happy Eyeballs »).</li>
+<li><strong>TLS.</strong> Le client et le serveur conviennent des clés et le navigateur vérifie le certificat du serveur. Avec TLS 1.3, cela prend un aller-retour de plus. Une session reprise peut être plus rapide.</li>
+</ul>
+<p>Chaque aller-retour coûte la distance jusqu'au serveur. Un serveur à 100 ms fait coûter 100 ms à chaque étape de la poignée de main.</p>
+<h3 id="5-requete-et-reponse">5. Requête et réponse</h3>
+<p>Le navigateur envoie une requête avec la méthode, le chemin, l'en-tête <code>Host</code>, les cookies du site, les en-têtes <code>Accept</code> et plus. Le serveur répond par une ligne de statut, des en-têtes et un corps.</p>
+<ul>
+<li>Le <strong>temps jusqu'au premier octet (TTFB)</strong> est le temps entre le début de la requête et le premier octet de la réponse.</li>
+<li>Une <strong>redirection</strong> (<code>301</code>, <code>302</code>, <code>303</code>, <code>307</code>, <code>308</code>) relance le processus pour la nouvelle URL, ajoutant souvent un tour complet de DNS, connexion et TLS. Le standard Fetch autorise au plus 20 redirections. Ensuite la requête échoue avec une erreur réseau.</li>
+<li>Dans Chromium, le processus du navigateur crée un <code>NavigationRequest</code>, et un chargeur réseau du service réseau fait la récupération. WebKit utilise <code>NetworkResourceLoader</code> dans le processus réseau. Gecko utilise <code>nsHttpChannel</code>.</li>
+</ul>
+<h3 id="6-validation-et-debut-du-rendu">6. Validation et début du rendu</h3>
+<p>Quand le navigateur a les en-têtes de la réponse et voit un type de contenu HTML, il <strong>valide (commit)</strong> la navigation : il choisit un processus de rendu (un nouveau si le site est différent), lui envoie les octets, et la page commence à être analysée pendant que le corps arrive encore. L'ancienne page reste visible jusqu'à ce que la nouvelle ait quelque chose à montrer. C'est pourquoi une navigation semble parfois « bloquée » avec l'ancienne page à l'écran.</p>
+<p>Certaines réponses ne sont jamais validées. Un <code>204 No Content</code> garde l'ancienne page. Une réponse avec <code>Content-Disposition: attachment</code>, ou d'un type que le navigateur ne sait pas afficher, devient un téléchargement.</p>
+<h3 id="modes-de-defaillance">Modes de défaillance</h3>
+<table>
+<thead>
+<tr>
+<th>Symptôme</th>
+<th>Couche probable</th>
+<th>Erreur Chrome typique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le nom ne se résout pas</td>
+<td>DNS</td>
+<td><code>ERR_NAME_NOT_RESOLVED</code></td>
+</tr>
+<tr>
+<td>Personne ne répond</td>
+<td>Connexion (pare-feu, serveur arrêté)</td>
+<td><code>ERR_CONNECTION_TIMED_OUT</code> ou <code>ERR_CONNECTION_REFUSED</code></td>
+</tr>
+<tr>
+<td>Avertissement de certificat</td>
+<td>TLS</td>
+<td><code>NET::ERR_CERT_DATE_INVALID</code>, <code>NET::ERR_CERT_AUTHORITY_INVALID</code></td>
+</tr>
+<tr>
+<td>Redirections sans fin</td>
+<td>HTTP</td>
+<td><code>ERR_TOO_MANY_REDIRECTS</code></td>
+</tr>
+<tr>
+<td>Page blanche après une longue attente</td>
+<td>Serveur lent (TTFB élevé)</td>
+<td>Pas d'erreur, seulement l'ancienne page et un indicateur de chargement</td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : raccourcir le chemin</summary>
+<ul>
+<li><strong><code>preconnect</code> et <code>dns-prefetch</code>.</strong> <code>&lt;link rel="preconnect" href="https://cdn.example.com"&gt;</code> fait DNS, TCP et TLS tôt pour un hôte que vous utiliserez bientôt. <code>dns-prefetch</code> ne fait que le DNS.</li>
+<li><strong>103 Early Hints.</strong> Le serveur envoie <code>103</code> avec des en-têtes <code>Link</code> pendant qu'il construit encore la page, pour que le navigateur charge CSS et polices plus tôt.</li>
+<li><strong>Règles de spéculation (speculation rules).</strong> <code>&lt;script type="speculationrules"&gt;</code> permet à une page de demander au navigateur de précharger (prefetch) ou de prérendre (prerender) la prochaine navigation. Une page prérendue est validée presque instantanément. <code>activationStart</code> dans Navigation Timing indique quand cela s'est produit.</li>
+<li><strong>Scanner de préchargement (preload scanner).</strong> Pendant que l'analyseur principal attend un script, un second passage léger parcourt le HTML en avance et commence à récupérer images, scripts et styles. Les scripts bloquants gênent donc moins.</li>
+<li><strong><code>Server-Timing</code>.</strong> Le serveur peut rapporter ses propres étapes dans un en-tête (<code>Server-Timing: db;dur=53</code>). DevTools les affiche dans l'onglet Timing.</li>
+<li><strong>Resource Timing.</strong> <code>performance.getEntriesByType('resource')</code> donne le même détail pour chaque fichier, pas seulement pour la page.</li>
+<li><strong>Préchargement HSTS.</strong> Soumettez votre domaine à la liste de préchargement pour que même la première visite n'utilise jamais <code>http://</code>.</li>
+<li><strong>Ordre de Navigation Timing L2.</strong> Les attributs suivent la ligne de temps <code>startTime</code>, <code>redirectStart</code>, <code>redirectEnd</code>, <code>fetchStart</code>, <code>domainLookupStart</code>, <code>domainLookupEnd</code>, <code>connectStart</code>, <code>secureConnectionStart</code>, <code>connectEnd</code>, <code>requestStart</code>, <code>responseStart</code>, <code>responseEnd</code>. Servez-vous-en pour trouver quel intervalle est long.</li>
+<li><strong>Exporter une trace.</strong> <code>chrome://net-export</code> enregistre tous les événements réseau du navigateur dans un fichier à examiner plus tard.</li>
+</ul>
+</details>
+<h2 id="outils">Outils</h2>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Ce qu'il montre</th>
+<th>Comment l'ouvrir ou l'installer</th>
+<th>Système</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>curl -w</code></td>
+<td>Temps de DNS, connexion, TLS, premier octet, redirections</td>
+<td>Intégré à macOS, Linux et Windows 10+ (<code>curl.exe</code>)</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>dig</code>, <code>nslookup</code>, <code>Resolve-DnsName</code></td>
+<td>Réponses DNS, TTL, chemin de résolution</td>
+<td><code>dig</code> : intégré à macOS, <code>apt install dnsutils</code> sur Debian et Ubuntu, <code>brew install bind</code> pour la dernière version. <code>nslookup</code>, <code>Resolve-DnsName</code> : intégrés à Windows</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>openssl s_client</code></td>
+<td>La poignée de main TLS, la version du protocole et la chaîne de certificats</td>
+<td>Intégré à macOS et Linux. Sous Windows, la copie fournie avec Git for Windows convient</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td>DevTools Network et Timing</td>
+<td>Phases de chaque requête, chaîne de redirections, <code>307 Internal Redirect</code> pour HSTS</td>
+<td><code>F12</code>, onglet Network</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td>Performance API</td>
+<td>Navigation Timing et Resource Timing en code</td>
+<td>Console de DevTools</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>chrome://net-internals/#hsts</code></td>
+<td>Consulter ou supprimer des entrées HSTS de votre navigateur</td>
+<td>Saisissez-le dans la barre d'adresse</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>chrome://net-export</code></td>
+<td>Un fichier NetLog de tous les événements réseau</td>
+<td>Saisissez-le dans la barre d'adresse</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>curl --resolve</code></td>
+<td>Forcer un nom d'hôte vers une adresse IP</td>
+<td>Intégré à curl</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td>Lighthouse</td>
+<td>Mesure en laboratoire du TTFB et de tout le chargement</td>
+<td>Onglet Lighthouse de DevTools, ou <code>npx lighthouse URL</code></td>
+<td>Tous</td>
+</tr>
+</tbody>
+</table>
+<h2 id="travaux-pratiques-testez-par-vous-meme">Travaux pratiques : testez par vous-même</h2>
+<p>Les ateliers utilisent des hôtes publics d'exemple ou votre propre navigateur. Ne dirigez pas de scans ni de boucles lourdes vers des serveurs qui ne sont pas à vous.</p>
+<h3 id="atelier-1-chronometrer-les-etapes-avec-curl">Atelier 1. Chronométrer les étapes avec curl</h3>
+<p>Objectif : voir DNS, connexion, TLS et premier octet comme des nombres séparés.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-s<span class="w"> </span>-w<span class="w"> </span><span class="s1">'dns: %{time_namelookup}s\nconnect: %{time_connect}s\ntls: %{time_appconnect}s\nstart: %{time_starttransfer}s\ntotal: %{time_total}s\nversion: %{http_version}\nip: %{remote_ip}\n'</span><span class="w"> </span>https://example.com/
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-o</span> <span class="n">NUL</span> <span class="n">-s</span> <span class="n">-w</span> <span class="s1">'dns: %{time_namelookup}s\nconnect: %{time_connect}s\ntls: %{time_appconnect}s\nstart: %{time_starttransfer}s\ntotal: %{time_total}s\nversion: %{http_version}\nip: %{remote_ip}\n'</span> <span class="n">https</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">/</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>dns: 0.011582s
+connect: 0.018415s
+tls: 0.032405s
+start: 0.043352s
+total: 0.043418s
+version: 2
+ip: 172.66.147.243
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>curl</code> fait la requête HTTPS.</li>
+<li><code>-o /dev/null</code> (<code>-o NUL</code> sous Windows) jette le corps, <code>-s</code> masque la barre de progression.</li>
+<li>Sous Windows, tapez <code>curl.exe</code>, car <code>curl</code> seul est un alias d'une autre commande PowerShell.</li>
+<li><code>-w '...'</code> affiche un modèle après la requête, avec des variables de temps : recherche DNS finie, connexion TCP finie, TLS fini, premier octet reçu et total.</li>
+<li><code>%{http_version}</code> et <code>%{remote_ip}</code> affichent la version HTTP utilisée et l'adresse à laquelle curl s'est connecté.</li>
+<li>Chaque temps compte depuis le début de la requête ; soustrayez la ligne du dessus pour obtenir le coût d'une étape.</li>
+</ul>
+</div>
+<p>Que regarder : <code>tls</code> moins <code>connect</code> est le coût de TLS. <code>start</code> moins <code>tls</code> est l'attente du serveur plus un aller-retour.</p>
+<p>Essayez ensuite : relancez. curl ouvre une nouvelle connexion à chaque exécution, donc <code>connect</code> et <code>tls</code> restent, mais <code>dns</code> peut tomber presque à zéro car votre système a mis la réponse en cache. Puis essayez un site lointain et comparez.</p>
+<h3 id="atelier-2-lire-les-memes-donnees-dans-le-navigateur">Atelier 2. Lire les mêmes données dans le navigateur</h3>
+<p>Objectif : obtenir Navigation Timing depuis la page elle-même.</p>
+<p>Ouvrez DevTools sur n'importe quelle page, allez dans la Console et exécutez :</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">getEntriesByType</span><span class="p">(</span><span class="s1">'navigation'</span><span class="p">)[</span><span class="mf">0</span><span class="p">];</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">table</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">dns</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">domainLookupEnd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">domainLookupStart</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">connect</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">connectEnd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">connectStart</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">tls</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">secureConnectionStart</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">connectEnd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">secureConnectionStart</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">request_to_first_byte</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">responseStart</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">requestStart</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">download</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">responseEnd</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">responseStart</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">dom_interactive</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">domInteractive</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">dom_content_loaded</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">domContentLoadedEventStart</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">load</span><span class="o">:</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">loadEventStart</span>
+<span class="p">});</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>┌───────────────────────┬────────┐
+│ (index)               │ Values │
+├───────────────────────┼────────┤
+│ dns                   │ 0      │
+│ connect               │ 0      │
+│ tls                   │ 0      │
+│ request_to_first_byte │ 87.3   │
+│ download              │ 4.1    │
+│ dom_interactive       │ 142.6  │
+└───────────────────────┴────────┘
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li><code>performance.getEntriesByType('navigation')[0]</code> renvoie l'enregistrement Navigation Timing de la page courante. Les temps sont en millisecondes depuis le début de la navigation.</li>
+<li>Les soustractions transforment les horodatages en durée de chaque étape.</li>
+<li><code>console.table</code> les affiche dans un petit tableau. Une valeur de 0 pour <code>dns</code> ou <code>connect</code> signifie un cache ou une connexion réutilisée.</li>
+</ul>
+</div>
+<p>Que regarder : lors d'un rechargement, <code>dns</code>, <code>connect</code> et <code>tls</code> valent en général 0 car la connexion est réutilisée.</p>
+<p>Essayez ensuite : rechargez avec le cache désactivé (DevTools, onglet Network, « Disable cache »). Ouvrez une nouvelle fenêtre de navigation privée pour un démarrage à froid sans connexion.</p>
+<h3 id="atelier-3-suivre-le-dns-avec-dig">Atelier 3. Suivre le DNS avec dig</h3>
+<p>Objectif : voir une réponse, son TTL et le chemin depuis les serveurs racine.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">macOS and Linux</label><label for="__tabbed_2_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>dig<span class="w"> </span>example.com<span class="w"> </span>A<span class="w"> </span>+noall<span class="w"> </span>+answer
+dig<span class="w"> </span>+trace<span class="w"> </span>+short<span class="w"> </span>example.com
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">Resolve-DnsName</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span> <span class="n">-Type</span> <span class="n">A</span>
+<span class="n">nslookup</span> <span class="n">-type</span><span class="p">=</span><span class="n">NS</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>example.com.        196 IN  A   172.66.147.243
+example.com.        196 IN  A   104.20.23.154
+
+NS a.root-servers.net. from server 192.168.188.1 in 4 ms.
+NS b.root-servers.net. from server 192.168.188.1 in 4 ms.
+...
+A 104.20.23.154 from server hera.ns.cloudflare.com in 8 ms.
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>dig example.com A</code> demande les enregistrements d'adresses IPv4 (<code>A</code>).</li>
+<li><code>+noall +answer</code> masque tout sauf la section réponse.</li>
+<li>Le nombre après le nom (196) est le <strong>TTL</strong> : les secondes pendant lesquelles la réponse peut rester en cache. Relancez et il diminue.</li>
+<li><code>+trace</code> ignore le cache de votre résolveur et part des serveurs racine, puis les serveurs de <code>com.</code>, puis ceux de <code>example.com</code>.</li>
+<li><code>+short</code> affiche une ligne compacte par étape.</li>
+<li><code>Resolve-DnsName</code> est la commande de recherche de PowerShell, et <code>nslookup -type=NS</code> liste les serveurs de noms. Un suivi complet n'existe pas dans ces outils. Utilisez <code>dig</code> depuis WSL ou installez les outils BIND si vous en avez besoin.</li>
+</ul>
+</div>
+<p>Que regarder : chaque étape du suivi est un renvoi, de la racine au domaine de premier niveau puis aux serveurs de la zone.</p>
+<p>Essayez ensuite : interrogez un résolveur précis avec <code>dig @1.1.1.1 example.com</code> et comparez le TTL avec votre résolveur par défaut.</p>
+<h3 id="atelier-4-suivre-une-chaine-de-redirections">Atelier 4. Suivre une chaîne de redirections</h3>
+<p>Objectif : compter les allers-retours supplémentaires que les redirections ajoutent.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS and Linux</label><label for="__tabbed_3_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sIL<span class="w"> </span>http://github.com/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s1">'^(HTTP|location)'</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-L<span class="w"> </span>-w<span class="w"> </span><span class="s1">'redirects: %{num_redirects}\nfinal: %{url_effective}\ntotal: %{time_total}s\n'</span><span class="w"> </span>http://github.com/
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-sIL</span> <span class="n">http</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'^(HTTP|location)'</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">-o</span> <span class="n">NUL</span> <span class="n">-L</span> <span class="n">-w</span> <span class="s1">'redirects: %{num_redirects}\nfinal: %{url_effective}\ntotal: %{time_total}s\n'</span> <span class="n">http</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>HTTP/1.1 301 Moved Permanently
+Location: https://github.com/
+HTTP/2 200
+redirects: 1
+final: https://github.com/
+total: 0.375689s
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>-I</code> envoie des requêtes <code>HEAD</code>, donc seuls les en-têtes reviennent. <code>-L</code> suit les redirections et <code>-s</code> est silencieux.</li>
+<li><code>grep -i -E '^(HTTP|location)'</code> garde les lignes de statut et les en-têtes <code>Location</code>, qui montrent chaque saut.</li>
+<li><code>-w</code> affiche le nombre de redirections, l'URL finale et le temps total après tous les sauts.</li>
+</ul>
+</div>
+<p>Que regarder : le premier saut est en HTTP simple. Cet aller-retour complet, avec sa propre connexion, n'existe que pour dire au navigateur d'utiliser HTTPS.</p>
+<p>Essayez ensuite : limitez les sauts avec <code>--max-redirs 0</code> pour voir que curl s'arrête à la première réponse. Comparez le temps total avec une requête directe en <code>https://</code>.</p>
+<h3 id="atelier-5-forcer-un-nom-vers-une-adresse">Atelier 5. Forcer un nom vers une adresse</h3>
+<p>Objectif : tester un serveur avant que le DNS ne pointe vers lui.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">macOS and Linux</label><label for="__tabbed_4_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--resolve<span class="w"> </span>example.com:443:104.20.23.154<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{remote_ip} %{http_code}\n'</span><span class="w"> </span>https://example.com/
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-resolve</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">:</span><span class="n">443</span><span class="p">:</span><span class="n">104</span><span class="p">.</span><span class="n">20</span><span class="p">.</span><span class="n">23</span><span class="p">.</span><span class="n">154</span> <span class="n">-s</span> <span class="n">-o</span> <span class="n">NUL</span> <span class="n">-w</span> <span class="s1">'%{remote_ip} %{http_code}\n'</span> <span class="n">https</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">/</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>104.20.23.154 200
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>--resolve host:port:address</code> place une entrée privée dans le cache DNS de curl. Aucune requête DNS n'est faite pour cet hôte.</li>
+<li>L'URL, l'en-tête <code>Host</code> et le nom de serveur TLS (SNI) disent toujours <code>example.com</code>, donc la vérification du certificat se fait normalement.</li>
+<li><code>-w '%{remote_ip} %{http_code}\n'</code> affiche l'adresse utilisée par curl et le code de statut.</li>
+<li>Remplacez l'adresse par une issue de <code>dig</code> dans l'atelier 3. Utilisez l'adresse de votre nouveau serveur quand vous testez une migration.</li>
+</ul>
+</div>
+<p>Que regarder : la sortie montre l'adresse que vous avez choisie, pas celle que le DNS a renvoyée.</p>
+<p>Essayez ensuite : utilisez une adresse où rien n'écoute (par exemple <code>192.0.2.1</code>, une adresse réservée à la documentation) et regardez la requête attendre jusqu'au délai de curl. Ajoutez <code>--connect-timeout 3</code> pour arrêter plus tôt.</p>
+<h3 id="atelier-6-observer-la-poignee-de-main-tls">Atelier 6. Observer la poignée de main TLS</h3>
+<p>Objectif : voir la version de TLS, la chaîne de certificats et le résultat de la vérification.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">macOS and Linux</label><label for="__tabbed_5_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>openssl<span class="w"> </span>s_client<span class="w"> </span>-connect<span class="w"> </span>example.com:443<span class="w"> </span>-servername<span class="w"> </span>example.com<span class="w"> </span>-alpn<span class="w"> </span>h2<span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'Protocol|Cipher|ALPN|Verification'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">echo </span><span class="s2">""</span> <span class="p">|</span> <span class="n">openssl</span> <span class="n">s_client</span> <span class="n">-connect</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">:</span><span class="n">443</span> <span class="n">-servername</span> <span class="n">example</span><span class="p">.</span><span class="n">com</span> <span class="n">-alpn</span> <span class="n">h2</span> <span class="n">2</span><span class="p">&gt;</span><span class="nv">$null</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'Protocol|Cipher|ALPN|Verification'</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verification: OK
+ALPN protocol: h2
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>openssl s_client -connect host:443</code> ouvre une connexion TCP et lance une poignée de main TLS.</li>
+<li><code>-servername example.com</code> envoie le SNI, pour que le serveur choisisse le bon certificat.</li>
+<li><code>-alpn h2</code> propose HTTP/2 dans la poignée de main. Le choix du serveur apparaît dans <code>ALPN protocol</code>.</li>
+<li><code>echo |</code> (ou <code>echo "" |</code>) ferme l'entrée aussitôt, donc la commande s'arrête après la poignée de main.</li>
+<li><code>2&gt;/dev/null</code> masque les messages de diagnostic d'OpenSSL sur stderr. <code>2&gt;$null</code> fait de même dans PowerShell.</li>
+<li><code>grep -E</code> (ou <code>Select-String</code>) garde les lignes sur la version, le chiffrement, ALPN et le résultat de la vérification.</li>
+<li>Sous Windows, <code>openssl</code> n'est pas intégré. La copie de Git for Windows (<code>usr\bin\openssl.exe</code>) convient.</li>
+</ul>
+</div>
+<p>Que regarder : la version de TLS, qui a choisi le protocole ALPN et <code>Verification: OK</code>.</p>
+<p>Essayez ensuite : retirez <code>2&gt;/dev/null</code> et <code>grep</code> pour lire toute la chaîne. Affichez les noms et les dates avec <code>... | openssl x509 -noout -subject -issuer -dates</code>.</p>
+<h3 id="atelier-7-hsts-et-la-redirection-interne">Atelier 7. HSTS et la redirection interne</h3>
+<p>Objectif : voir une requête <code>http://</code> améliorée sans aucune requête réseau.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">macOS and Linux</label><label for="__tabbed_6_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sI<span class="w"> </span>https://github.com/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>strict-transport-security
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-sI</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'strict-transport-security'</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>strict-transport-security: max-age=31536000; includeSubdomains; preload
+</code></pre></div>
+<p>Maintenant, dans Chrome ou Edge, ouvrez DevTools, allez dans l'onglet Network, cochez « Preserve log » et visitez <code>http://github.com/</code>. Ouvrez <code>chrome://net-internals/#hsts</code> et saisissez <code>github.com</code> sous « Query HSTS/PKP domain ».</p>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cet atelier</p>
+<ul>
+<li>L'en-tête dit au navigateur d'utiliser HTTPS pendant <code>max-age</code> secondes (31536000 s font un an), sous-domaines compris (<code>includeSubdomains</code>), et indique que le site est dans la liste de préchargement ou veut y entrer (<code>preload</code>).</li>
+<li>Dans l'onglet Network, la première ligne de <code>http://github.com/</code> montre le statut <code>307 Internal Redirect</code>. Elle a été faite dans le navigateur. Aucun paquet n'a quitté la machine.</li>
+<li>La page HSTS indique si le domaine est dans l'ensemble dynamique ou dans la liste de préchargement statique.</li>
+<li>Comparez avec l'atelier 4 : <code>curl</code> n'a pas de mémoire HSTS, donc il fait le vrai <code>301</code>.</li>
+</ul>
+</div>
+<p>Que regarder : un <code>307</code> sans durées, et un résultat « Found » sur la page de requête HSTS.</p>
+<p>Essayez ensuite : sur la même page, supprimez l'entrée d'un domaine de test, mais seulement un que vous avez ajouté vous-même. Ne supprimez pas les entrées de sites dont vous dépendez.</p>
+<h3 id="atelier-8-enregistrer-un-netlog">Atelier 8. Enregistrer un NetLog</h3>
+<p>Objectif : capturer tous les événements DNS, sockets et TLS de votre navigateur pour une navigation.</p>
+<p>Ouvrez <code>chrome://net-export</code> dans Chrome ou Edge. Choisissez « Start Logging to Disk » et un fichier. Visitez une page dans un autre onglet. Revenez et appuyez sur « Stop Logging ». Ouvrez le fichier dans le lecteur NetLog indiqué par cette page.</p>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cet atelier</p>
+<ul>
+<li><code>chrome://net-export</code> écrit un fichier JSON des événements réseau du navigateur : requêtes URL, tâches DNS, connexions de sockets, sessions TLS et QUIC.</li>
+<li>Le lecteur regroupe les événements par source (requête URL, socket, tâche du résolveur) et affiche des lignes de temps.</li>
+<li>Le journal peut contenir des cookies et des en-têtes. Par défaut, la page les retire. Gardez le fichier privé et supprimez-le après usage.</li>
+</ul>
+</div>
+<p>Que regarder : une source <code>URL_REQUEST</code> avec des événements enfants <code>HOST_RESOLVER_IMPL_JOB</code>, <code>SOCKET</code> et <code>SSL_CONNECT</code>.</p>
+<p>Essayez ensuite : enregistrez une page qui redirige et comptez les sources <code>URL_REQUEST</code>.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Ne compter que le temps du serveur.</strong> DNS, TCP et TLS passent d'abord et peuvent durer plus que le travail du serveur.</li>
+<li><strong>Ignorer les redirections.</strong> <code>http://</code> vers <code>https://</code> vers <code>www</code> vers une page de connexion fait trois allers-retours avant d'afficher quoi que ce soit.</li>
+<li><strong>Tester seulement avec un cache chaud.</strong> Les nouveaux visiteurs n'ont ni cache ni connexion.</li>
+<li><strong>Oublier que Navigation Timing commence à la navigation.</strong> Le temps avant la navigation (saisie, démarrage du navigateur) n'est pas inclus.</li>
+<li><strong>Croire que le fragment va au serveur.</strong> Non. Les serveurs ne le voient jamais.</li>
+<li><strong>Croire que <code>curl</code> imite le navigateur.</strong> curl n'a pas de mémoire HSTS, ne réutilise pas les connexions entre exécutions et a une autre pile TLS. Servez-vous-en pour isoler les couches, et de DevTools pour la vraie page.</li>
+<li><strong>Prendre une réponse DNS pour définitive.</strong> Le TTL est une promesse aux caches, pas à vous. Après un changement de DNS, les anciennes réponses peuvent vivre jusqu'à la fin de leur TTL.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="la-ligne-de-temps-dune-navigation">La ligne de temps d'une navigation</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_url["Analyser l'URL"] --&gt; n_sec["HSTS et politique"]
+    n_sec --&gt; n_cache["Service worker&lt;br/&gt;et caches"]
+    n_cache --&gt;|"absent"| n_dns["DNS"]
+    n_dns --&gt; n_conn["TCP ou QUIC"]
+    n_conn --&gt; n_tls["TLS"]
+    n_tls --&gt; n_req["Requête HTTP"]
+    n_req --&gt; n_res["En-têtes de réponse"]
+    n_res --&gt; n_commit["Validation et analyse"]
+    n_cache --&gt;|"présent"| n_commit</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Analyse et politique.</strong> L'URL est analysée, et HSTS peut réécrire <code>http</code> en <code>https</code> avant tout envoi.</li>
+<li><strong>Caches.</strong> Un service worker ou une entrée de cache fraîche peut répondre sans aucun usage du réseau.</li>
+<li><strong>Du DNS à TLS.</strong> En cas d'absence, le navigateur trouve l'adresse, ouvre une connexion et la sécurise.</li>
+<li><strong>Requête et réponse.</strong> Le serveur renvoie les en-têtes, et les premiers octets peuvent suivre aussitôt.</li>
+<li><strong>Validation.</strong> Un processus de rendu prend le relais et l'analyse commence.</li>
+</ol>
+</details>
+<h3 id="ce-que-fait-chaque-partie">Ce que fait chaque partie</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_b as Navigateur
+    participant p_d as Résolveur DNS
+    participant p_s as Serveur
+    p_b-&gt;&gt;p_d: Où est example.com ?
+    p_d--&gt;&gt;p_b: Adresse IP
+    p_b-&gt;&gt;p_s: Ouvrir la connexion et poignée de main TLS
+    p_s--&gt;&gt;p_b: Certificat et clés
+    p_b-&gt;&gt;p_s: GET / (cookies, en-têtes)
+    p_s--&gt;&gt;p_b: 200 OK, en-têtes, octets HTML
+    p_b-&gt;&gt;p_b: Commencer l'analyse pendant que les octets arrivent</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>DNS.</strong> Le navigateur demande l'adresse à un résolveur. Une réponse en cache saute cette étape.</li>
+<li><strong>Poignée de main.</strong> La connexion et TLS donnent un canal sécurisé.</li>
+<li><strong>Requête.</strong> Le navigateur envoie un <code>GET</code> avec ses en-têtes et ses cookies.</li>
+<li><strong>Réponse.</strong> Le serveur répond, et le corps arrive par morceaux.</li>
+<li><strong>Analyse anticipée.</strong> Le navigateur n'attend pas la fin du HTML.</li>
+</ol>
+</details>
+<h3 id="les-attributs-de-navigation-timing-sur-une-ligne-de-temps">Les attributs de Navigation Timing sur une ligne de temps</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_t0["startTime"] --&gt; n_rd["redirectStart&lt;br/&gt;redirectEnd"]
+    n_rd --&gt; n_f["fetchStart"]
+    n_f --&gt; n_d["domainLookupStart&lt;br/&gt;domainLookupEnd"]
+    n_d --&gt; n_c["connectStart&lt;br/&gt;secureConnectionStart&lt;br/&gt;connectEnd"]
+    n_c --&gt; n_q["requestStart"]
+    n_q --&gt; n_rs["responseStart&lt;br/&gt;(TTFB)"]
+    n_rs --&gt; n_re["responseEnd"]
+    n_re --&gt; n_dom["domInteractive&lt;br/&gt;puis load"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Début et redirections.</strong> <code>startTime</code> vaut zéro. Le temps de redirection est compté avant <code>fetchStart</code>.</li>
+<li><strong>DNS et connexion.</strong> <code>domainLookup*</code> est le DNS. <code>connect*</code> couvre TCP, et TLS commence à <code>secureConnectionStart</code>.</li>
+<li><strong>TTFB.</strong> <code>responseStart</code> moins <code>requestStart</code> est l'attente du serveur plus un trajet réseau.</li>
+<li><strong>Après le corps.</strong> <code>responseEnd</code> est le dernier octet. Les événements DOM et load viennent ensuite.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Une navigation est une chaîne : URL, politique, caches, DNS, connexion, TLS, requête, réponse, validation.</li>
+<li>HSTS et les caches peuvent supprimer la plus grande partie de la chaîne.</li>
+<li>Chaque aller-retour coûte votre distance au serveur, donc les poignées de main dominent les premiers chargements.</li>
+<li>Le navigateur commence l'analyse pendant que le HTML se télécharge encore.</li>
+<li>Redirections, TTL DNS et ordre des poignées de main expliquent la plupart des premiers chargements lents.</li>
+<li>Chaque échec a une couche : DNS, connexion, TLS, HTTP. Le code d'erreur la désigne.</li>
+<li><code>performance.getEntriesByType('navigation')</code>, <code>curl -w</code>, <code>dig</code> et <code>openssl s_client</code> montrent où va le temps.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work">https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Navigation_timing">https://developer.mozilla.org/en-US/docs/Web/API/Performance_API/Navigation_timing</a></li>
+<li><a href="https://web.dev/articles/ttfb">https://web.dev/articles/ttfb</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security</a></li>
+<li><a href="https://url.spec.whatwg.org/">https://url.spec.whatwg.org/</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/browsing-the-web.html">https://html.spec.whatwg.org/multipage/browsing-the-web.html</a></li>
+<li><a href="https://fetch.spec.whatwg.org/">https://fetch.spec.whatwg.org/</a></li>
+<li><a href="https://www.w3.org/TR/navigation-timing-2/">https://www.w3.org/TR/navigation-timing-2/</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc8305">https://datatracker.ietf.org/doc/html/rfc8305</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

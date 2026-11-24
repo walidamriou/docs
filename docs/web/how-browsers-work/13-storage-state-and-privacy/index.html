@@ -1,0 +1,1981 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/web/how-browsers-work/13-storage-state-and-privacy/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/web/how-browsers-work/13-storage-state-and-privacy/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>13 - Browser Storage, State and Privacy - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#13-browser-storage-state-and-privacy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              13 - Browser Storage, State and Privacy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/web/how-browsers-work/13-storage-state-and-privacy/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/web/how-browsers-work/13-storage-state-and-privacy/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#the-storage-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The storage types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#origin-and-site" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Origin and site
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-the-data-lives-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the data lives on disk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cookies-in-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cookies in detail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quotas-and-eviction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quotas and eviction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#storage-partitioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Storage partitioning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#third-party-cookies-and-blocking-differences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Third-party cookies and blocking differences
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fingerprinting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fingerprinting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs-test-it-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Labs: test it yourself
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Labs: test it yourself">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-1-watch-cookies-on-the-wire-with-curl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 1. Watch cookies on the wire with curl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-2-prove-what-samesite-does-with-two-sites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 2. Prove what SameSite does with two sites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-3-partitioned-storage-and-the-storage-access-api-probe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 3. Partitioned storage and the Storage Access API probe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-4-fill-the-quota-and-watch-eviction-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 4. Fill the quota and watch eviction rules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-5-opfs-versus-localstorage-speed-and-blocking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 5. OPFS versus localStorage: speed and blocking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-6-indexeddb-versioning-and-the-inactive-transaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 6. IndexedDB versioning and the inactive transaction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-7-look-at-a-real-profile-read-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lab 7. Look at a real profile (read-only)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-storage-should-i-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which storage should I use?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-same-widget-on-two-sites-partitioned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same widget on two sites, partitioned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-the-browser-decides-what-to-evict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the browser decides what to evict
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="13-browser-storage-state-and-privacy">13 - Browser Storage, State and Privacy</h1>
+<p>A browser keeps data for sites: login cookies, settings, offline files, cached responses. Each storage type has its own size limits, lifetime and rules about who may read it. Privacy features such as storage partitioning and tracking protection change those rules over time. These notes explain each storage type, how it lives on disk, how the browser decides what to delete, and how tracking and its defenses work. After them you can pick the right place for data, predict what breaks when the rules change, and test each claim on your own machine.</p>
+<h3 id="the-storage-types">The storage types</h3>
+<table>
+<thead>
+<tr>
+<th>Storage</th>
+<th>What it holds</th>
+<th>Size</th>
+<th>Sent to server?</th>
+<th>Lives in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cookies</strong></td>
+<td>Small name/value pairs</td>
+<td>About 4 KB each</td>
+<td>Yes, with matching requests</td>
+<td>Browser, per site</td>
+</tr>
+<tr>
+<td><strong>localStorage</strong></td>
+<td>Strings, key/value</td>
+<td>Roughly 5 MB per origin</td>
+<td>No</td>
+<td>Disk, until cleared</td>
+</tr>
+<tr>
+<td><strong>sessionStorage</strong></td>
+<td>Strings, key/value</td>
+<td>Roughly 5 MB per origin</td>
+<td>No</td>
+<td>One tab, until it closes</td>
+</tr>
+<tr>
+<td><strong>IndexedDB</strong></td>
+<td>Structured objects, blobs, indexes</td>
+<td>Large, shared quota</td>
+<td>No</td>
+<td>Disk</td>
+</tr>
+<tr>
+<td><strong>Cache API</strong></td>
+<td>Request/response pairs</td>
+<td>Large, shared quota</td>
+<td>No</td>
+<td>Disk</td>
+</tr>
+<tr>
+<td><strong>Origin Private File System (OPFS)</strong></td>
+<td>Files and folders private to the origin</td>
+<td>Large, shared quota</td>
+<td>No</td>
+<td>Disk</td>
+</tr>
+<tr>
+<td><strong>Service worker registrations</strong></td>
+<td>Scripts and their state</td>
+<td>Counted in the quota</td>
+<td>No</td>
+<td>Disk</td>
+</tr>
+</tbody>
+</table>
+<p>The 5 MB figure for <code>localStorage</code> is a common default, not a standard. Browsers differ, so treat it as a rough guide.</p>
+<h3 id="origin-and-site">Origin and site</h3>
+<p>Most storage is separated by <strong>origin</strong>: the scheme, host and port together. <code>https://app.example.com</code> and <code>https://www.example.com</code> are different origins. Cookies and many privacy rules use the broader idea of a <strong>site</strong>: the scheme plus the <strong>registrable domain</strong> (<code>example.com</code>). The browser finds that domain with the <strong>Public Suffix List</strong>, which says that <code>co.uk</code> and <code>github.io</code> are suffixes, so <code>a.github.io</code> and <code>b.github.io</code> are different sites.</p>
+<p>A <strong>same-site</strong> request stays inside one site. A <strong>cross-site</strong> request goes to another. Ports do not matter for a site, but they do matter for an origin. Two IP addresses (<code>127.0.0.1</code> and <code>[::1]</code>) or <code>localhost</code> and <code>127.0.0.1</code> are different sites, which is handy for testing.</p>
+<h3 id="where-the-data-lives-on-disk">Where the data lives on disk</h3>
+<p>Each engine keeps storage inside the user profile folder. The formats are implementation details and change, but they are worth knowing when you debug.</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Chromium (inside the profile, for example <code>Default/</code>)</th>
+<th>Firefox (inside the profile)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cookies</td>
+<td><code>Cookies</code> (<code>Network/Cookies</code> in versions from about 2021 to 2025), a SQLite database, values encrypted</td>
+<td><code>cookies.sqlite</code></td>
+</tr>
+<tr>
+<td>localStorage</td>
+<td><code>Local Storage/leveldb</code>, a LevelDB database</td>
+<td><code>storage/default/&lt;origin&gt;/ls/data.sqlite</code></td>
+</tr>
+<tr>
+<td>IndexedDB</td>
+<td><code>IndexedDB/&lt;origin&gt;.indexeddb.leveldb</code> plus a blobs folder</td>
+<td><code>storage/default/&lt;origin&gt;/idb/*.sqlite</code></td>
+</tr>
+<tr>
+<td>Cache API</td>
+<td><code>Service Worker/CacheStorage</code></td>
+<td><code>storage/default/&lt;origin&gt;/cache/</code></td>
+</tr>
+<tr>
+<td>OPFS</td>
+<td><code>File System</code></td>
+<td><code>storage/default/&lt;origin&gt;/fs/</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>LevelDB</strong> is a log-structured key/value store: writes go to a log and an in-memory table, then are flushed into sorted files. <strong>SQLite</strong> is a relational database in a single file with a write-ahead log. WebKit uses SQLite for IndexedDB. Chromium has been adding a SQLite backend for IndexedDB, so check which backend your version uses.</p>
+<div class="admonition note">
+<p class="admonition-title">Check the latest storage layout</p>
+<p>Folder names and backends change between releases. Treat the table as a map to start from, and confirm in the engine docs or by looking at your own profile (Lab 7).</p>
+</div>
+<h3 id="cookies-in-detail">Cookies in detail</h3>
+<p>A server sets a cookie with a <code>Set-Cookie</code> header, and the browser sends it back in a <code>Cookie</code> header. The rules are defined by RFC 6265 and its update, the draft known as <strong>RFC 6265bis</strong>.</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: __Host-session=abc123; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this header does</p>
+<ul>
+<li><code>__Host-session=abc123</code> is the name and value. The <code>__Host-</code> prefix is a rule, explained below.</li>
+<li><code>Secure</code> sends the cookie only over HTTPS.</li>
+<li><code>HttpOnly</code> hides it from JavaScript, so an injected script cannot read it.</li>
+<li><code>SameSite=Lax</code> leaves it out of most cross-site requests. Top-level navigation by link still includes it.</li>
+<li><code>Path=/</code> makes it valid for the whole site.</li>
+<li><code>Max-Age=3600</code> expires it after one hour. Without <code>Max-Age</code> or <code>Expires</code>, it is a session cookie and goes away when the browser closes (browsers that restore sessions may keep it longer).</li>
+</ul>
+</div>
+<p>Rules worth knowing:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Host-only versus domain cookie</strong></td>
+<td>With no <code>Domain</code> attribute, only the exact host gets the cookie. <code>Domain=example.com</code> shares it with every subdomain, which is a wider trust boundary.</td>
+</tr>
+<tr>
+<td><strong><code>SameSite</code></strong></td>
+<td><code>Strict</code>: never sent cross-site. <code>Lax</code>: sent on cross-site top-level navigation with a safe method such as GET. <code>None</code>: always sent, but requires <code>Secure</code>.</td>
+</tr>
+<tr>
+<td><strong>Lax by default</strong></td>
+<td>A cookie with no <code>SameSite</code> is treated as <code>Lax</code> in current Chromium, Firefox and Safari. Chromium adds a short exception (about two minutes) that sends such cookies on top-level POST.</td>
+</tr>
+<tr>
+<td><strong>Schemeful same-site</strong></td>
+<td>Browsers can treat <code>http://example.com</code> and <code>https://example.com</code> as different sites for <code>SameSite</code>.</td>
+</tr>
+<tr>
+<td><strong><code>__Secure-</code> prefix</strong></td>
+<td>The browser rejects the cookie unless it has <code>Secure</code> and comes from a secure origin.</td>
+</tr>
+<tr>
+<td><strong><code>__Host-</code> prefix</strong></td>
+<td>Like <code>__Secure-</code>, and also needs <code>Path=/</code> and no <code>Domain</code>. This locks the cookie to one host and blocks a sibling subdomain from overwriting it.</td>
+</tr>
+<tr>
+<td><strong>Lifetime cap</strong></td>
+<td>Chromium caps cookie lifetime (about 400 days). Safari caps cookies set by JavaScript (see ITP below).</td>
+</tr>
+<tr>
+<td><strong>Order</strong></td>
+<td>The <code>Cookie</code> header lists longer paths first, then older cookies first. Servers must not rely on this.</td>
+</tr>
+</tbody>
+</table>
+<p><code>SameSite</code> protects against <strong>cross-site request forgery (CSRF)</strong> because a forged request from another site no longer carries the cookie. It is not a replacement for CSRF tokens on sensitive actions, and it does not stop attacks from a sibling subdomain, since they are same-site.</p>
+<h3 id="quotas-and-eviction">Quotas and eviction</h3>
+<p>IndexedDB, the Cache API, OPFS and service workers share one <strong>storage quota</strong> per origin. A <strong>quota manager</strong> inside the browser tracks usage per origin and decides what to delete. In Chromium the code lives under <code>storage/browser/quota</code> (class <code>QuotaManager</code>). Firefox has a similar component in <code>dom/quota</code>.</p>
+<p>The limits are a share of free disk space and differ by browser and by profile type. MDN keeps a table of current limits. Two ideas stay the same:</p>
+<ul>
+<li><strong>Best effort.</strong> By default, an origin's data can be deleted by the browser when disk space is low. The browser evicts <strong>whole origins</strong>, <strong>least recently used first</strong>. It never deletes half of an origin's IndexedDB.</li>
+<li><strong>Persistent.</strong> After <code>navigator.storage.persist()</code> succeeds, the origin is exempt from automatic eviction. The user can still clear it by hand.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">granted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">storage</span><span class="p">.</span><span class="nx">persist</span><span class="p">();</span>
+<span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">usage</span><span class="p">,</span><span class="w"> </span><span class="nx">quota</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">storage</span><span class="p">.</span><span class="nx">estimate</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">({</span><span class="w"> </span><span class="nx">granted</span><span class="p">,</span><span class="w"> </span><span class="nx">usage</span><span class="p">,</span><span class="w"> </span><span class="nx">quota</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>navigator.storage.persist()</code> asks the browser not to evict this origin's data. The browser may allow it, refuse it, or ask the user, depending on the browser.</li>
+<li><code>navigator.storage.estimate()</code> returns how many bytes the origin uses and the quota it may use. The numbers are deliberately imprecise, to limit fingerprinting.</li>
+<li><code>console.log</code> prints the results in the console.</li>
+</ul>
+</div>
+<p><strong>Storage Buckets</strong> (Chromium only at the time of writing) split one origin's storage into named buckets. Each bucket can have its own <code>persisted</code> flag, <code>durability</code>, <code>quota</code> and <code>expires</code> value, so a site can mark a cache as disposable and a drafts database as important.</p>
+<p>Safari also deletes script-writable storage for a site after a period without user interaction (see ITP below). Check the current rule, because it changes.</p>
+<h3 id="storage-partitioning">Storage partitioning</h3>
+<p>A page can embed another site, such as a video or a payment widget. Old browsers gave the embedded site the same cookies and storage it had when visited alone. That allowed <strong>cross-site tracking</strong>: an ad network embedded on many sites could recognize one person everywhere.</p>
+<p><strong>Partitioning</strong> fixes this by adding the top-level site to the storage key. The same widget on <code>news.example</code> and on <code>shop.example</code> now gets two separate storage areas.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Key in Chromium</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HTTP cache</strong></td>
+<td><strong>Network Isolation Key</strong>: top-frame site and frame site</td>
+<td>The same image has one cache entry per pair, so a cached resource cannot reveal where else you have been</td>
+</tr>
+<tr>
+<td><strong>Storage (IndexedDB, localStorage, Cache API, workers, BroadcastChannel)</strong></td>
+<td><strong>Storage Key</strong>: origin, top-level site and an ancestor chain bit</td>
+<td>The bit tells whether any ancestor frame was cross-site</td>
+</tr>
+<tr>
+<td><strong>Cookies</strong></td>
+<td>Unpartitioned by default, partitioned only with <code>Partitioned</code> (CHIPS)</td>
+<td>The partition key is the top-level site</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CHIPS</strong> (Cookies Having Independent Partitioned State) lets an embed opt in:</p>
+<div class="highlight"><pre><span></span><code><span class="err">Set-Cookie: __Host-widget=1; Secure; SameSite=None; Path=/; Partitioned</span>
+</code></pre></div>
+<p>The cookie is stored with the top-level site as part of its key, so it works for the embedded chat or map but cannot follow the user to another site.</p>
+<p>Firefox calls its design <strong>Total Cookie Protection</strong> (state partitioning for all third-party cookies and storage). Safari has long blocked third-party cookies and partitions other storage. The exact lists differ, so test in each browser (Lab 3).</p>
+<h3 id="third-party-cookies-and-blocking-differences">Third-party cookies and blocking differences</h3>
+<p>A <strong>third-party cookie</strong> is set or sent by a site other than the one in the address bar. Each vendor protects users in a different way.</p>
+<table>
+<thead>
+<tr>
+<th>Browser</th>
+<th>Feature</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Safari</strong></td>
+<td>Intelligent Tracking Prevention (ITP)</td>
+<td>Blocks third-party cookies. Caps lifetime of cookies written by JavaScript and of script-writable storage (7 days without user interaction, shorter for domains classified as trackers). Also limits CNAME-cloaked and link-decorated tracking.</td>
+</tr>
+<tr>
+<td><strong>Firefox</strong></td>
+<td>Enhanced Tracking Protection (ETP)</td>
+<td>Blocks known trackers using a list, and partitions the rest (Total Cookie Protection). Strict mode adds fingerprinting protection.</td>
+</tr>
+<tr>
+<td><strong>Edge</strong></td>
+<td>Tracking Prevention</td>
+<td>Basic, Balanced and Strict levels that block trackers from a Microsoft-curated list.</td>
+</tr>
+<tr>
+<td><strong>Chrome</strong></td>
+<td>Privacy Sandbox and user settings</td>
+<td>Has changed its plans about third-party cookies more than once. Partitions HTTP cache and storage. Offers CHIPS and related APIs.</td>
+</tr>
+<tr>
+<td><strong>Brave</strong></td>
+<td>Shields</td>
+<td>Blocks trackers and randomizes some fingerprinting inputs.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Check the latest third-party cookie behavior</p>
+<p>Browser policy here moves often. Check <a href="https://developer.chrome.com/docs/privacy-sandbox/">Privacy Sandbox on developer.chrome.com</a>, the Firefox and WebKit privacy pages, and MDN, before you design a feature that needs cross-site cookies.</p>
+</div>
+<p>When a legitimate embed needs unpartitioned cookies, such as a federated login or a support widget, it uses the <strong>Storage Access API</strong>. In the iframe, <code>await document.hasStorageAccess()</code> checks the current state, and <code>await document.requestStorageAccess()</code> asks for access. It must run after a user gesture, and the browser decides whether to prompt, allow or reject. A sandboxed iframe needs <code>allow-storage-access-by-user-activation</code>.</p>
+<h3 id="fingerprinting">Fingerprinting</h3>
+<p>Even without cookies, a site can build an identifier from many small facts. This is <strong>fingerprinting</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>What leaks</th>
+<th>Common mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canvas and WebGL</td>
+<td>Pixel differences from GPU and driver, renderer string</td>
+<td>Return noise or a generic string (Brave, Firefox with resistFingerprinting)</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>Floating-point differences in <code>AudioContext</code> output</td>
+<td>Noise</td>
+</tr>
+<tr>
+<td>Fonts</td>
+<td>The list of installed fonts, measured through text width</td>
+<td>Limit to a standard set</td>
+</tr>
+<tr>
+<td>Screen, time zone, language</td>
+<td>Resolution, <code>Intl</code> data, <code>navigator.languages</code></td>
+<td>Round values or report defaults</td>
+</tr>
+<tr>
+<td><code>User-Agent</code> and Client Hints</td>
+<td>Browser, version, OS, device model</td>
+<td><strong>User-Agent reduction</strong>: send less, and make detail opt-in through Client Hints</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td><code>navigator.hardwareConcurrency</code>, <code>deviceMemory</code></td>
+<td>Cap or round values</td>
+</tr>
+<tr>
+<td>Storage and timing</td>
+<td><code>estimate()</code> quota, high-resolution timers</td>
+<td>Imprecise numbers, coarse timers</td>
+</tr>
+</tbody>
+</table>
+<p>Browsers choose between three tools: <strong>reduce</strong> detail, <strong>add noise</strong>, or <strong>block</strong> known fingerprinting scripts. Each has a cost, since sites that legitimately need the data may break. A fingerprint is probabilistic. More surfaces combined make it more unique.</p>
+<details class="tip">
+<summary>For advanced users: access control, transactions and file systems</summary>
+<ul>
+<li><strong>IndexedDB transactions.</strong> A transaction has a mode (<code>readonly</code>, <code>readwrite</code>, <code>versionchange</code>) and a scope of object stores. Overlapping <code>readwrite</code> transactions run one after another, and read-only ones can overlap. A transaction auto-commits when it has no pending requests at the end of a task. If you <code>await</code> something that is not an IndexedDB request (for example <code>fetch</code>), the transaction becomes inactive and the next request throws <code>TransactionInactiveError</code>.</li>
+<li><strong>Durability.</strong> <code>db.transaction(store, "readwrite", { durability: "relaxed" })</code> lets the browser report completion before the data reaches the disk, which is faster and less safe. <code>"strict"</code> waits for a flush. <code>"default"</code> lets the browser choose.</li>
+<li><strong>Schema changes.</strong> <code>indexedDB.open(name, newVersion)</code> fires <code>versionchange</code> on other open connections. If they do not call <code>close()</code>, the upgrade request gets a <code>blocked</code> event and waits.</li>
+<li><strong>Cache API versus HTTP cache.</strong> The HTTP cache follows <code>Cache-Control</code>, <code>ETag</code> and <code>Vary</code>, and is managed by the browser. The Cache API is a plain store you control: <code>cache.put(request, response)</code>, no freshness rules, no automatic expiry, and matching follows the <code>Vary</code> header unless you pass <code>ignoreVary</code>. Keep one in code and one in headers, and avoid double caching.</li>
+<li><strong>Origin Private File System.</strong> <code>await navigator.storage.getDirectory()</code> returns a private root. In a dedicated worker, <code>fileHandle.createSyncAccessHandle()</code> gives synchronous <code>read</code>, <code>write</code>, <code>flush</code> and <code>truncate</code> calls, which is why SQLite compiled to Wasm runs well on it. Files are not visible to the user's file manager.</li>
+<li><strong>Sync between tabs.</strong> The <code>storage</code> event fires in other same-origin tabs when <code>localStorage</code> changes. <code>BroadcastChannel</code> sends messages between same-origin tabs without writing to storage. The Web Locks API (<code>navigator.locks</code>) coordinates work across tabs.</li>
+<li><strong>Private windows.</strong> Private mode uses a temporary profile with smaller or hidden quotas, so <code>estimate()</code> may differ and data disappears when the window closes.</li>
+<li><strong>Wipe on logout.</strong> The <code>Clear-Site-Data: "cache", "cookies", "storage"</code> response header clears an origin's data when the user signs out.</li>
+</ul>
+</details>
+<h2 id="tools">Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it shows</th>
+<th>How to open or install</th>
+<th>OS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DevTools, Application panel</strong> (Chrome, Edge)</td>
+<td>Cookies with all attributes, storage, quota usage, partition key, Clear site data button</td>
+<td><code>F12</code>, then <strong>Application</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td><strong>DevTools, Storage panel</strong> (Firefox)</td>
+<td>Cookies, localStorage, IndexedDB, Cache storage</td>
+<td><code>F12</code>, then <strong>Storage</strong></td>
+<td>All</td>
+</tr>
+<tr>
+<td><strong>Web Inspector, Storage tab</strong> (Safari)</td>
+<td>Cookies and storage of the page</td>
+<td>Enable the Develop menu, then open Web Inspector</td>
+<td>macOS, iOS</td>
+</tr>
+<tr>
+<td><strong><code>curl</code></strong></td>
+<td>Raw <code>Set-Cookie</code> and <code>Cookie</code> headers, and a cookie jar file</td>
+<td>Preinstalled on macOS and Linux. <code>curl.exe</code> on Windows 10 and later</td>
+<td>All</td>
+</tr>
+<tr>
+<td><strong><code>sqlite3</code></strong></td>
+<td>Reads the SQLite files in a profile (on a copy)</td>
+<td><code>brew install sqlite</code>, <code>apt install sqlite3</code>, or <code>winget install SQLite.SQLite</code></td>
+<td>All</td>
+</tr>
+<tr>
+<td><strong><code>chrome://settings/cookies</code></strong> and <strong><code>about:preferences#privacy</code></strong></td>
+<td>Cookie and tracking settings</td>
+<td>Type in the address bar</td>
+<td>All</td>
+</tr>
+<tr>
+<td><strong><code>python3 -m http.server</code></strong></td>
+<td>Serves your test pages on localhost</td>
+<td>Preinstalled with Python</td>
+<td>All</td>
+</tr>
+</tbody>
+</table>
+<h2 id="labs-test-it-yourself">Labs: test it yourself</h2>
+<p>These labs run on your own machine with your own test pages. Close other servers on ports 8765, 8081 and 9091, or change the port. Use a throwaway browser profile if you do not want test data in your main one.</p>
+<h3 id="lab-1-watch-cookies-on-the-wire-with-curl">Lab 1. Watch cookies on the wire with <code>curl</code></h3>
+<p>Goal: see <code>Set-Cookie</code>, the cookie jar file and the <code>Cookie</code> header, with no browser involved.</p>
+<p>Save this server as <code>samesite_server.py</code>. It also powers Lab 2.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">http.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseHTTPRequestHandler</span><span class="p">,</span> <span class="n">ThreadingHTTPServer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">http.cookies</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleCookie</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">urlparse</span><span class="p">,</span> <span class="n">parse_qs</span>
+
+<span class="n">PAGE</span> <span class="o">=</span> <span class="s2">"""&lt;!doctype html&gt;</span>
+<span class="s2">&lt;meta charset="utf-8"&gt;</span>
+<span class="s2">&lt;title&gt;SameSite test&lt;/title&gt;</span>
+<span class="s2">&lt;p&gt;This page is on &lt;b id="host"&gt;&lt;/b&gt;. Target: &lt;b&gt;http://localhost:8765&lt;/b&gt;&lt;/p&gt;</span>
+<span class="s2">&lt;p&gt;&lt;a id="link" href="http://localhost:8765/show?via=link"&gt;1. top-level link (GET)&lt;/a&gt;&lt;/p&gt;</span>
+<span class="s2">&lt;form id="form" method="post" action="http://localhost:8765/show?via=form-post"&gt;</span>
+<span class="s2">  &lt;button&gt;2. top-level form (POST)&lt;/button&gt;</span>
+<span class="s2">&lt;/form&gt;</span>
+<span class="s2">&lt;iframe src="http://localhost:8765/show?via=iframe" width="300" height="60"&gt;&lt;/iframe&gt;</span>
+<span class="s2">&lt;img src="http://localhost:8765/show?via=img" width="1" height="1"&gt;</span>
+<span class="s2">&lt;script&gt;document.getElementById("host").textContent = location.host;&lt;/script&gt;</span>
+<span class="s2">"""</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Handler</span><span class="p">(</span><span class="n">BaseHTTPRequestHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">cookies</span><span class="o">=</span><span class="p">()):</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">send_response</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Content-Type"</span><span class="p">,</span> <span class="s2">"text/html; charset=utf-8"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cookies</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Set-Cookie"</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Content-Length"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end_headers</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">wfile</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_any</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">url</span> <span class="o">=</span> <span class="n">urlparse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">url</span><span class="o">.</span><span class="n">path</span> <span class="o">==</span> <span class="s2">"/set"</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reply</span><span class="p">(</span><span class="s2">"cookies set"</span><span class="p">,</span> <span class="p">[</span>
+                <span class="s2">"c_strict=1; Path=/; SameSite=Strict"</span><span class="p">,</span>
+                <span class="s2">"c_lax=1; Path=/; SameSite=Lax"</span><span class="p">,</span>
+                <span class="s2">"c_none=1; Path=/; SameSite=None; Secure"</span><span class="p">,</span>
+                <span class="s2">"c_default=1; Path=/"</span><span class="p">,</span>
+            <span class="p">])</span>
+        <span class="k">elif</span> <span class="n">url</span><span class="o">.</span><span class="n">path</span> <span class="o">==</span> <span class="s2">"/show"</span><span class="p">:</span>
+            <span class="n">jar</span> <span class="o">=</span> <span class="n">SimpleCookie</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Cookie"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+            <span class="n">via</span> <span class="o">=</span> <span class="n">parse_qs</span><span class="p">(</span><span class="n">url</span><span class="o">.</span><span class="n">query</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"via"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"?"</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">command</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2"> via=</span><span class="si">{</span><span class="n">via</span><span class="si">:</span><span class="s2">10</span><span class="si">}</span><span class="s2"> cookies received: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">jar</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">flush</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reply</span><span class="p">(</span><span class="s2">"see the terminal"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">reply</span><span class="p">(</span><span class="n">PAGE</span><span class="p">)</span>
+
+    <span class="n">do_GET</span> <span class="o">=</span> <span class="n">handle_any</span>
+    <span class="n">do_POST</span> <span class="o">=</span> <span class="n">handle_any</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">log_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+<span class="n">ThreadingHTTPServer</span><span class="p">((</span><span class="s2">""</span><span class="p">,</span> <span class="mi">8765</span><span class="p">),</span> <span class="n">Handler</span><span class="p">)</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
+</code></pre></div>
+<p>Run the server in one terminal. In a second terminal run the <code>curl</code> commands.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>samesite_server.py
+curl<span class="w"> </span>-s<span class="w"> </span>-v<span class="w"> </span>-c<span class="w"> </span>jar.txt<span class="w"> </span>http://localhost:8765/set
+cat<span class="w"> </span>jar.txt
+curl<span class="w"> </span>-s<span class="w"> </span>-b<span class="w"> </span>jar.txt<span class="w"> </span><span class="s2">"http://localhost:8765/show?via=curl"</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">samesite_server</span><span class="p">.</span><span class="n">py</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">-v</span> <span class="n">-c</span> <span class="n">jar</span><span class="p">.</span><span class="n">txt</span> <span class="n">http</span><span class="p">://</span><span class="n">localhost</span><span class="p">:</span><span class="n">8765</span><span class="p">/</span><span class="nb">set</span>
+<span class="nb">Get-Content</span> <span class="n">jar</span><span class="p">.</span><span class="n">txt</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">-b</span> <span class="n">jar</span><span class="p">.</span><span class="n">txt</span> <span class="s2">"http://localhost:8765/show?via=curl"</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>&lt; Set-Cookie: c_strict=1; Path=/; SameSite=Strict
+&lt; Set-Cookie: c_lax=1; Path=/; SameSite=Lax
+&lt; Set-Cookie: c_none=1; Path=/; SameSite=None; Secure
+&lt; Set-Cookie: c_default=1; Path=/
+
+localhost   FALSE   /   FALSE   0   c_default   1
+localhost   FALSE   /   TRUE    0   c_none  1
+localhost   FALSE   /   FALSE   0   c_lax   1
+localhost   FALSE   /   FALSE   0   c_strict    1
+
+GET  via=curl       cookies received: ['c_default', 'c_lax', 'c_none', 'c_strict']
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>python3 samesite_server.py</code> starts the test server on port 8765 and prints one line for each request to <code>/show</code>.</li>
+<li><code>curl -s -v -c jar.txt URL</code> sends a request. <code>-s</code> hides the progress meter, <code>-v</code> prints request and response headers (lines starting with <code>&lt;</code> are the response), and <code>-c jar.txt</code> saves received cookies to a file in the Netscape jar format.</li>
+<li><code>cat jar.txt</code> (or <code>Get-Content jar.txt</code>) prints the jar. Columns are domain, include-subdomains flag, path, secure flag, expiry (0 means session), name and value. <code>HttpOnly</code> cookies would show a <code>#HttpOnly_</code> prefix on the domain.</li>
+<li><code>curl -s -b jar.txt URL</code> sends the cookies from the file in a <code>Cookie</code> header. <code>curl</code> has no concept of <code>SameSite</code>, so it sends all four.</li>
+</ul>
+</div>
+<p>What to look for: the server sees all four cookies from <code>curl</code>, because <code>curl</code> is not a browser and applies no <code>SameSite</code> rule. Only browsers filter by site. Add <code>HttpOnly</code> to a <code>Set-Cookie</code> line, rerun, and find it in the jar.</p>
+<p>Try this next: change a cookie to <code>__Host-c_host=1; Path=/</code> and see that <code>curl</code> stores it over HTTP, while a browser rejects a <code>__Host-</code> cookie that lacks <code>Secure</code>.</p>
+<h3 id="lab-2-prove-what-samesite-does-with-two-sites">Lab 2. Prove what <code>SameSite</code> does with two sites</h3>
+<p>Goal: see which cookies a browser attaches to a link, a form, an iframe and an image across sites.</p>
+<p><code>localhost</code> and <code>127.0.0.1</code> are different sites, so a page on one acts as the "other" site. Keep the server from Lab 1 running.</p>
+<ol>
+<li>Open <code>http://localhost:8765/set</code> in your browser. The four cookies are stored.</li>
+<li>Open <code>http://127.0.0.1:8765/</code>. The page loads an iframe and an image from <code>localhost</code>, which are cross-site requests. Look at the server terminal.</li>
+<li>Click the link, go back, then press the form button. Look at the terminal after each.</li>
+</ol>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>GET  via=img        cookies received: ['c_none']
+GET  via=iframe     cookies received: ['c_none']
+GET  via=link       cookies received: ['c_default', 'c_lax', 'c_none']
+POST via=form-post  cookies received: ['c_default', 'c_none']
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this experiment does</p>
+<ul>
+<li>The <code>img</code> and <code>iframe</code> are cross-site subresource requests. Only the <code>SameSite=None</code> cookie is sent.</li>
+<li>The link is a cross-site top-level <code>GET</code>. <code>Lax</code> and the default (which behaves as <code>Lax</code>) are sent, but <code>Strict</code> is not.</li>
+<li>The form is a cross-site top-level <code>POST</code>. <code>Lax</code> is not sent. In Chromium, <code>c_default</code> is sent anyway because of the short Lax-plus-POST exception for cookies without an explicit attribute.</li>
+<li>The <code>c_none</code> cookie has <code>Secure</code>. Browsers accept it on <code>localhost</code> over plain HTTP.</li>
+</ul>
+</div>
+<p>What to look for: the <code>Strict</code> cookie never travels cross-site. The result for <code>c_default</code> depends on the browser. Open the <strong>Application</strong> panel, then <strong>Cookies</strong>, to read the <code>SameSite</code> column.</p>
+<p>Try this next: open the same pages in Firefox and Safari, and compare the output line by line. Then change <code>c_default</code> to <code>SameSite=Lax</code> to remove the browser-specific exception.</p>
+<h3 id="lab-3-partitioned-storage-and-the-storage-access-api-probe">Lab 3. Partitioned storage and the Storage Access API probe</h3>
+<p>Goal: see one embedded widget get different storage on two top-level sites.</p>
+<p>Create two folders. <code>top/top.html</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Top-level page<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Top-level site: <span class="p">&lt;</span><span class="nt">b</span> <span class="na">id</span><span class="o">=</span><span class="s">"host"</span><span class="p">&gt;&lt;/</span><span class="nt">b</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>The embedded widget reports: <span class="p">&lt;</span><span class="nt">b</span> <span class="na">id</span><span class="o">=</span><span class="s">"seen"</span><span class="p">&gt;</span>(waiting)<span class="p">&lt;/</span><span class="nt">b</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">iframe</span> <span class="na">src</span><span class="o">=</span><span class="s">"http://[::1]:9091/widget.html"</span> <span class="na">width</span><span class="o">=</span><span class="s">"420"</span> <span class="na">height</span><span class="o">=</span><span class="s">"120"</span><span class="p">&gt;&lt;/</span><span class="nt">iframe</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"host"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">location</span><span class="p">.</span><span class="nx">host</span><span class="p">;</span>
+<span class="nx">addEventListener</span><span class="p">(</span><span class="s2">"message"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"seen"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">;</span>
+<span class="p">});</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<p><code>widget/widget.html</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Widget<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">"ask"</span><span class="p">&gt;</span>Ask for storage access<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">getItem</span><span class="p">(</span><span class="s2">"widget-id"</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">random</span><span class="p">().</span><span class="nx">toString</span><span class="p">(</span><span class="mf">36</span><span class="p">).</span><span class="nx">slice</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="mf">8</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">setItem</span><span class="p">(</span><span class="s2">"widget-id"</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">report</span><span class="p">(</span><span class="nx">note</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">has</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">hasStorageAccess</span><span class="p">();</span>
+<span class="w">  </span><span class="nx">parent</span><span class="p">.</span><span class="nx">postMessage</span><span class="p">(</span><span class="s2">"id="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">" hasStorageAccess="</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">has</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">" "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">note</span><span class="p">,</span><span class="w"> </span><span class="s2">"*"</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nx">report</span><span class="p">(</span><span class="s2">""</span><span class="p">);</span>
+<span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"ask"</span><span class="p">).</span><span class="nx">onclick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">requestStorageAccess</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">report</span><span class="p">(</span><span class="s2">"(granted)"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">report</span><span class="p">(</span><span class="s2">"("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">")"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">macOS and Linux</label><label for="__tabbed_2_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">8081</span><span class="w"> </span>--directory<span class="w"> </span>top
+python3<span class="w"> </span>-m<span class="w"> </span>http.server<span class="w"> </span><span class="m">9091</span><span class="w"> </span>--bind<span class="w"> </span>::<span class="w"> </span>--directory<span class="w"> </span>widget
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">http</span><span class="p">.</span><span class="n">server</span> <span class="n">8081</span> <span class="p">-</span><span class="n">-directory</span> <span class="n">top</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">http</span><span class="p">.</span><span class="n">server</span> <span class="n">9091</span> <span class="p">-</span><span class="n">-bind</span> <span class="p">::</span> <span class="p">-</span><span class="n">-directory</span> <span class="n">widget</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Run each server in its own terminal. Then open <code>http://localhost:8081/top.html</code>, then <code>http://127.0.0.1:8081/top.html</code>, then <code>localhost</code> again.</p>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>localhost:8081   -&gt;  id=5e3jmf hasStorageAccess=true
+127.0.0.1:8081   -&gt;  id=3qw684 hasStorageAccess=true
+localhost:8081   -&gt;  id=5e3jmf hasStorageAccess=true
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>python3 -m http.server 8081 --directory top</code> serves the folder <code>top</code> on port 8081. The two top-level "sites" are the same server reached by two host names.</li>
+<li><code>--bind ::</code> makes the widget server listen on IPv6, so it can be reached as <code>[::1]</code>. That is a third site, different from <code>localhost</code> and <code>127.0.0.1</code>.</li>
+<li>The widget writes a random id to its own <code>localStorage</code> and sends it up with <code>postMessage</code>.</li>
+<li><code>document.hasStorageAccess()</code> reports whether the frame can use its first-party storage and cookies. <code>requestStorageAccess()</code> asks for them after a click.</li>
+</ul>
+</div>
+<p>What to look for: the ids differ between the two top-level sites and repeat on the second visit to the same site. That is storage partitioning, with a key made of the top-level site plus the widget's origin. In Chrome <code>hasStorageAccess</code> is usually <code>true</code> because third-party cookies are still allowed there. In Safari it is <code>false</code> until the user allows it, and the button triggers the prompt or rejection.</p>
+<p>Try this next: open DevTools, go to <strong>Application</strong> then <strong>Storage</strong>, and look at the widget frame's <code>localStorage</code>. Then block third-party cookies in settings and reload to see how <code>hasStorageAccess</code> changes.</p>
+<h3 id="lab-4-fill-the-quota-and-watch-eviction-rules">Lab 4. Fill the quota and watch eviction rules</h3>
+<p>Goal: read the quota, hit the limit, and see the error. Use a throwaway profile or an Incognito window, because this writes real data to disk.</p>
+<p>Serve any page from <code>localhost</code> (for example Lab 3's <code>top</code> folder), open it, and paste into the console:</p>
+<div class="highlight"><pre><span></span><code><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">fill</span><span class="p">(</span><span class="nx">factory</span><span class="p">,</span><span class="w"> </span><span class="nx">chunkMB</span><span class="p">,</span><span class="w"> </span><span class="nx">maxChunks</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">reject</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">factory</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="s2">"fill-test"</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">req</span><span class="p">.</span><span class="nx">onupgradeneeded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">result</span><span class="p">.</span><span class="nx">createObjectStore</span><span class="p">(</span><span class="s2">"blobs"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">autoIncrement</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">req</span><span class="p">.</span><span class="nx">onsuccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">resolve</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">result</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">req</span><span class="p">.</span><span class="nx">onerror</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">reject</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">error</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">written</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">maxChunks</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">reject</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">tx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">transaction</span><span class="p">(</span><span class="s2">"blobs"</span><span class="p">,</span><span class="w"> </span><span class="s2">"readwrite"</span><span class="p">);</span>
+<span class="w">        </span><span class="nx">tx</span><span class="p">.</span><span class="nx">objectStore</span><span class="p">(</span><span class="s2">"blobs"</span><span class="p">).</span><span class="nx">add</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">Blob</span><span class="p">([</span><span class="ow">new</span><span class="w"> </span><span class="nb">Uint8Array</span><span class="p">(</span><span class="nx">chunkMB</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024</span><span class="p">)]));</span>
+<span class="w">        </span><span class="nx">tx</span><span class="p">.</span><span class="nx">oncomplete</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">resolve</span><span class="p">;</span>
+<span class="w">        </span><span class="nx">tx</span><span class="p">.</span><span class="nx">onabort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">reject</span><span class="p">(</span><span class="nx">tx</span><span class="p">.</span><span class="nx">error</span><span class="p">);</span>
+<span class="w">      </span><span class="p">});</span>
+<span class="w">      </span><span class="nx">written</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">chunkMB</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"stopped after"</span><span class="p">,</span><span class="w"> </span><span class="nx">written</span><span class="p">,</span><span class="w"> </span><span class="s2">"MB:"</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
+<span class="w">      </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="nx">db</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">written</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">storage</span><span class="p">.</span><span class="nx">estimate</span><span class="p">());</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"wrote MB:"</span><span class="p">,</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fill</span><span class="p">(</span><span class="nx">indexedDB</span><span class="p">,</span><span class="w"> </span><span class="mf">50</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="p">));</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">storage</span><span class="p">.</span><span class="nx">estimate</span><span class="p">());</span>
+</code></pre></div>
+<p>Then try the small, artificial limit of a storage bucket (Chromium only):</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">bucket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">storageBuckets</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="s2">"small"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">quota</span><span class="o">:</span><span class="w"> </span><span class="mf">20</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"wrote MB:"</span><span class="p">,</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fill</span><span class="p">(</span><span class="nx">bucket</span><span class="p">.</span><span class="nx">indexedDB</span><span class="p">,</span><span class="w"> </span><span class="mf">5</span><span class="p">,</span><span class="w"> </span><span class="mf">10</span><span class="p">));</span>
+</code></pre></div>
+<p>When you finish, clean up:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">indexedDB</span><span class="p">.</span><span class="nx">deleteDatabase</span><span class="p">(</span><span class="s2">"fill-test"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">storageBuckets</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="s2">"small"</span><span class="p">);</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>{quota: 10737418240, usage: 0, usageDetails: {}}
+wrote MB: 200
+{quota: 10737418240, usage: 209715200, usageDetails: {indexedDB: 209715200}}
+stopped after 15 MB: QuotaExceededError
+wrote MB: 15
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>fill</code> opens a database named <code>fill-test</code> in the given IndexedDB factory and stores one zero-filled <code>Blob</code> per transaction.</li>
+<li>The <code>try</code>/<code>catch</code> stops at the first failed transaction. A full quota aborts the transaction with <code>QuotaExceededError</code>.</li>
+<li><code>navigator.storage.estimate()</code> shows <code>usage</code> and <code>quota</code> before and after. Values are rounded and may include some padding.</li>
+<li><code>navigator.storageBuckets.open(name, { quota })</code> creates a named bucket with its own byte limit. <code>bucket.indexedDB</code> is an IndexedDB factory inside that bucket.</li>
+<li><code>deleteDatabase</code> and <code>storageBuckets.delete</code> remove the test data.</li>
+</ul>
+</div>
+<p>What to look for: the default quota is huge (a large share of free disk), so you will not reach it with a small loop. The bucket quota is small, so you reach it quickly and see the exact error name. In a real site, catch <code>QuotaExceededError</code> and delete your own old data.</p>
+<p>Try this next: call <code>await navigator.storage.persist()</code> before filling and compare the result in different browsers. Open <code>chrome://settings/content/all</code> or the <strong>Application</strong> panel, then <strong>Storage</strong>, and use <strong>Clear site data</strong>.</p>
+<h3 id="lab-5-opfs-versus-localstorage-speed-and-blocking">Lab 5. OPFS versus <code>localStorage</code>: speed and blocking</h3>
+<p>Goal: measure why <code>localStorage</code> is a poor place for big data.</p>
+<p>Save as <code>top/bench.html</code> and open it from the Lab 3 server on <code>http://localhost:8081/bench.html</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">"utf-8"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>OPFS vs localStorage<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">pre</span> <span class="na">id</span><span class="o">=</span><span class="s">"out"</span><span class="p">&gt;</span>running...<span class="p">&lt;/</span><span class="nt">pre</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">workerSource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span>
+<span class="sb">  onmessage = async () =&gt; {</span>
+<span class="sb">    const root = await navigator.storage.getDirectory();</span>
+<span class="sb">    const file = await root.getFileHandle("bench.bin", { create: true });</span>
+<span class="sb">    const handle = await file.createSyncAccessHandle();</span>
+<span class="sb">    const chunk = new Uint8Array(1024 * 1024);</span>
+<span class="sb">    const start = performance.now();</span>
+<span class="sb">    for (let i = 0; i &lt; 4; i++) handle.write(chunk, { at: i * chunk.length });</span>
+<span class="sb">    handle.flush();</span>
+<span class="sb">    handle.close();</span>
+<span class="sb">    postMessage(performance.now() - start);</span>
+<span class="sb">  };</span>
+<span class="sb">`</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">benchLocalStorage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"x"</span><span class="p">.</span><span class="nx">repeat</span><span class="p">(</span><span class="mf">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1024</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">20</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">setItem</span><span class="p">(</span><span class="s2">"bench"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">i</span><span class="p">,</span><span class="w"> </span><span class="nx">chunk</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s2">"stopped: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">err</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">20</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="nx">localStorage</span><span class="p">.</span><span class="nx">removeItem</span><span class="p">(</span><span class="s2">"bench"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">i</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">start</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">" ms for 20 x 100 KB characters"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">worker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Worker</span><span class="p">(</span><span class="nx">URL</span><span class="p">.</span><span class="nx">createObjectURL</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nx">Blob</span><span class="p">([</span><span class="nx">workerSource</span><span class="p">])));</span>
+<span class="nx">worker</span><span class="p">.</span><span class="nx">onmessage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s2">"out"</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="s2">"OPFS (sync handle, worker): "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">data</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">" ms for 4 MB\n"</span><span class="w"> </span><span class="o">+</span>
+<span class="w">    </span><span class="s2">"localStorage (main thread): "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">benchLocalStorage</span><span class="p">();</span>
+<span class="p">};</span>
+<span class="nx">worker</span><span class="p">.</span><span class="nx">postMessage</span><span class="p">(</span><span class="s2">"go"</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>OPFS (sync handle, worker): 12 ms for 4 MB
+localStorage (main thread): 4 ms for 20 x 100 KB characters
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li>The worker (created from a <code>Blob</code> URL) opens the origin's private file system and gets a <strong>synchronous access handle</strong>, which only dedicated workers may use.</li>
+<li><code>handle.write(chunk, { at })</code> writes 1 MB at a byte offset. <code>flush()</code> forces the data to storage and <code>close()</code> releases the lock on the file.</li>
+<li><code>benchLocalStorage</code> writes 20 strings of 100,000 characters on the main thread. <code>localStorage</code> is synchronous, so the page cannot paint or react while it runs. The <code>finally</code> block removes the keys.</li>
+<li>The two numbers are not a fair race. They show scale and, more important, which thread is blocked.</li>
+</ul>
+</div>
+<p>What to look for: both are fast for small data on a fast disk. The difference that matters is that OPFS runs off the main thread and has no 5 MB cap, while <code>localStorage</code> blocks the main thread and throws <code>QuotaExceededError</code> near its limit. Raise the <code>localStorage</code> loop to 60 iterations to see it fail.</p>
+<p>Try this next: replace the <code>localStorage</code> part with an IndexedDB write of the same size and compare. Run it in the Performance panel to see the main-thread blocks.</p>
+<h3 id="lab-6-indexeddb-versioning-and-the-inactive-transaction">Lab 6. IndexedDB versioning and the inactive transaction</h3>
+<p>Goal: trigger the <code>blocked</code> event and <code>TransactionInactiveError</code> on purpose.</p>
+<p>Open two tabs of the same origin (for example <code>http://localhost:8081/top.html</code>), and paste this helper in both consoles:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">version</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">reject</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">req</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">indexedDB</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="s2">"lab"</span><span class="p">,</span><span class="w"> </span><span class="nx">version</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">req</span><span class="p">.</span><span class="nx">onupgradeneeded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"upgrade"</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">oldVersion</span><span class="p">,</span><span class="w"> </span><span class="s2">"-&gt;"</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">newVersion</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">req</span><span class="p">.</span><span class="nx">result</span><span class="p">.</span><span class="nx">objectStoreNames</span><span class="p">.</span><span class="nx">contains</span><span class="p">(</span><span class="s2">"kv"</span><span class="p">))</span><span class="w"> </span><span class="nx">req</span><span class="p">.</span><span class="nx">result</span><span class="p">.</span><span class="nx">createObjectStore</span><span class="p">(</span><span class="s2">"kv"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="w">  </span><span class="nx">req</span><span class="p">.</span><span class="nx">onblocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"blocked: another tab keeps an older connection open"</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">req</span><span class="p">.</span><span class="nx">onsuccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">resolve</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">result</span><span class="p">);</span>
+<span class="w">  </span><span class="nx">req</span><span class="p">.</span><span class="nx">onerror</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">reject</span><span class="p">(</span><span class="nx">req</span><span class="p">.</span><span class="nx">error</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
+<p>In tab 1: <code>const db = await open(1);</code>. In tab 2: <code>const db2 = await open(2);</code>. The second call prints <code>blocked</code> and waits. In tab 1 run <code>db.close();</code> and watch tab 2 finish the upgrade. Then, in any tab, test the transaction rule:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">tx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">db2</span><span class="p">.</span><span class="nx">transaction</span><span class="p">(</span><span class="s2">"kv"</span><span class="p">,</span><span class="w"> </span><span class="s2">"readwrite"</span><span class="p">);</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">store</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">tx</span><span class="p">.</span><span class="nx">objectStore</span><span class="p">(</span><span class="s2">"kv"</span><span class="p">);</span>
+<span class="nx">store</span><span class="p">.</span><span class="nx">put</span><span class="p">(</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="s2">"a"</span><span class="p">);</span>
+<span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">r</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">));</span>
+<span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">store</span><span class="p">.</span><span class="nx">put</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="s2">"b"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">err</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>upgrade 0 -&gt; 1
+blocked: another tab keeps an older connection open
+upgrade 1 -&gt; 2
+TransactionInactiveError
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this code does</p>
+<ul>
+<li><code>indexedDB.open("lab", version)</code> opens the database. A higher version than the stored one runs <code>onupgradeneeded</code> inside a <code>versionchange</code> transaction, the only place to create object stores.</li>
+<li>While another connection to version 1 is open and has not closed, the upgrade waits and <code>onblocked</code> fires. Good code listens for <code>onversionchange</code> on its connections and calls <code>db.close()</code>.</li>
+<li><code>setTimeout</code> ends the current task. A transaction is active only during the task that created it and during its own request callbacks, so the second <code>put</code> throws.</li>
+</ul>
+</div>
+<p>What to look for: the transaction finished its work as soon as the first request completed and no new request was pending. That is the auto-commit rule, and it is why you must not <code>await fetch()</code> inside a transaction.</p>
+<p>Try this next: add <code>db.onversionchange = () =&gt; db.close();</code> in tab 1 before step two, and confirm the upgrade no longer blocks.</p>
+<h3 id="lab-7-look-at-a-real-profile-read-only">Lab 7. Look at a real profile (read-only)</h3>
+<p>Goal: see that cookies and storage are ordinary SQLite and LevelDB files. Do this only on your own profile. Quit the browser first, or copy the file, because the browser locks it. Never edit these files.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS</label><label for="__tabbed_3_2">Linux</label><label for="__tabbed_3_3">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Library/Application Support/Google/Chrome/Default/Cookies"</span><span class="w"> </span>/tmp/cookies-copy.db
+sqlite3<span class="w"> </span>/tmp/cookies-copy.db<span class="w"> </span><span class="s2">"select host_key, name, is_secure, is_httponly, samesite from cookies limit 5;"</span>
+ls<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/Library/Application Support/Google/Chrome/Default/IndexedDB"</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/google-chrome/Default/Cookies"</span><span class="w"> </span>/tmp/cookies-copy.db
+sqlite3<span class="w"> </span>/tmp/cookies-copy.db<span class="w"> </span><span class="s2">"select host_key, name, is_secure, is_httponly, samesite from cookies limit 5;"</span>
+ls<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.config/google-chrome/Default/IndexedDB"</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">Copy-Item</span> <span class="s2">"$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Cookies"</span> <span class="s2">"$env:TEMP\cookies-copy.db"</span>
+<span class="n">sqlite3</span> <span class="s2">"$env:TEMP\cookies-copy.db"</span> <span class="s2">"select host_key, name, is_secure, is_httponly, samesite from cookies limit 5;"</span>
+<span class="nb">Get-ChildItem</span> <span class="s2">"$env:LOCALAPPDATA\Google\Chrome\User Data\Default\IndexedDB"</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>localhost|c_default|0|0|-1
+localhost|c_lax|0|0|1
+localhost|c_none|1|0|0
+localhost|c_strict|0|0|2
+http_localhost_8081.indexeddb.blob
+http_localhost_8081.indexeddb.leveldb
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What these commands do</p>
+<ul>
+<li><code>cp</code> or <code>Copy-Item</code> makes a copy, so the browser's lock does not matter and the original is untouched.</li>
+<li><code>sqlite3 FILE "SQL"</code> runs one query. The columns are the host, name, the <code>Secure</code> and <code>HttpOnly</code> flags, and the numeric <code>SameSite</code> value (<code>-1</code> unspecified, <code>0</code> none, <code>1</code> lax, <code>2</code> strict). Cookie values are encrypted, so the query does not select them.</li>
+<li><code>ls</code> or <code>Get-ChildItem</code> lists the IndexedDB folder. Each origin has a LevelDB directory, and large values sit in a blob directory.</li>
+</ul>
+</div>
+<p>What to look for: one folder per origin, named from the scheme, host and port. Older Chrome versions keep the file at <code>Default/Network/Cookies</code>, so try that path if the copy fails. Table and column names can change between versions, so if the query fails, run <code>sqlite3 /tmp/cookies-copy.db ".schema cookies"</code> first. For Firefox, the same idea works on <code>cookies.sqlite</code> in the folder shown at <code>about:support</code> under <strong>Profile Folder</strong>.</p>
+<p>Try this next: delete the copy when you finish (<code>rm /tmp/cookies-copy.db</code>), and note how many trackers have cookies in a normal profile.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Storing tokens in <code>localStorage</code>.</strong> Any script on the page can read them, including an injected one. Prefer an <code>HttpOnly</code> cookie for session credentials.</li>
+<li><strong>Treating storage as permanent.</strong> Without <code>persist()</code>, a full disk can erase your IndexedDB. Keep a copy on the server for anything important.</li>
+<li><strong>Forgetting <code>SameSite</code>.</strong> Relying on defaults breaks when a browser changes them. Set it explicitly, and use <code>SameSite=None; Secure</code> only for real cross-site needs.</li>
+<li><strong>Using <code>Domain</code> without a reason.</strong> It shares the cookie with every subdomain, including a vulnerable one. Prefer a <code>__Host-</code> cookie.</li>
+<li><strong>Assuming embedded storage is shared.</strong> With partitioning, a widget on two sites cannot recognize a visitor across them. Use CHIPS or the Storage Access API when you truly need state.</li>
+<li><strong>Awaiting other work inside an IndexedDB transaction.</strong> The transaction commits and the next request fails. Read the data first, then open the transaction.</li>
+<li><strong>Large synchronous reads.</strong> <code>localStorage</code> blocks the main thread. Use IndexedDB or OPFS for big data.</li>
+<li><strong>Double caching.</strong> A service worker that stores responses in the Cache API on top of HTTP caching can serve stale files for a long time. Version your caches and delete old ones.</li>
+</ul>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="which-storage-should-i-use">Which storage should I use?</h3>
+<pre class="mermaid"><code>flowchart TD
+    Q["Need to keep data"] --&gt; A{"Server needs it&lt;br/&gt;with each request?"}
+    A --&gt;|yes| B["Cookie&lt;br/&gt;(HttpOnly, Secure, SameSite)"]
+    A --&gt;|no| C{"Large or structured?"}
+    C --&gt;|yes| D{"Whole responses&lt;br/&gt;for offline use?"}
+    D --&gt;|yes| E["Cache API"]
+    D --&gt;|no| F{"Files or a&lt;br/&gt;database engine?"}
+    F --&gt;|yes| J["OPFS"]
+    F --&gt;|no| K["IndexedDB"]
+    C --&gt;|no| G{"Only for this tab?"}
+    G --&gt;|yes| H["sessionStorage"]
+    G --&gt;|no| I["localStorage"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Server needs it.</strong> Only cookies travel with requests automatically.</li>
+<li><strong>Large or structured.</strong> IndexedDB stores objects and blobs with indexes.</li>
+<li><strong>Offline responses.</strong> The Cache API stores full request and response pairs, often used by service workers.</li>
+<li><strong>Files and databases.</strong> OPFS gives fast file access in a worker, which suits SQLite compiled to Wasm.</li>
+<li><strong>Small strings.</strong> <code>localStorage</code> lasts, <code>sessionStorage</code> ends with the tab.</li>
+</ol>
+</details>
+<h3 id="the-same-widget-on-two-sites-partitioned">The same widget on two sites, partitioned</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_news as news.example
+    participant p_shop as shop.example
+    participant p_widget as widget.example
+    participant p_store as Browser storage
+    p_news-&gt;&gt;p_widget: Embed widget
+    p_widget-&gt;&gt;p_store: Write id=1 (key: news + widget)
+    p_shop-&gt;&gt;p_widget: Embed widget
+    p_widget-&gt;&gt;p_store: Read (key: shop + widget)
+    p_store--&gt;&gt;p_widget: Empty</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>First embed.</strong> The widget stores an identifier under a key made of the top-level site and its own site.</li>
+<li><strong>Second embed.</strong> The same widget on another site uses a different key.</li>
+<li><strong>Empty read.</strong> The widget cannot see the first identifier, so it cannot link the two visits.</li>
+</ol>
+</details>
+<h3 id="how-the-browser-decides-what-to-evict">How the browser decides what to evict</h3>
+<pre class="mermaid"><code>flowchart TD
+    n_use["Origin writes data"] --&gt; n_qm["Quota manager&lt;br/&gt;records usage"]
+    n_qm --&gt; n_over{"Over origin quota?"}
+    n_over --&gt;|yes| n_err["QuotaExceededError"]
+    n_over --&gt;|no| n_disk{"Disk space low?"}
+    n_disk --&gt;|no| n_ok["Keep everything"]
+    n_disk --&gt;|yes| n_pers{"Origin is persistent?"}
+    n_pers --&gt;|yes| n_skip["Skip it"]
+    n_pers --&gt;|no| n_lru["Delete whole origins,&lt;br/&gt;least recently used first"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Usage.</strong> The quota manager counts bytes per origin (and per bucket where supported).</li>
+<li><strong>Quota error.</strong> Hitting the origin limit fails the write. The browser does not evict to make room for the same origin.</li>
+<li><strong>Disk pressure.</strong> When the device runs low, the browser starts evicting.</li>
+<li><strong>Persistent origins.</strong> Granted <code>persist()</code> origins are skipped.</li>
+<li><strong>LRU order.</strong> Best-effort origins are deleted whole, starting with the one used longest ago.</li>
+</ol>
+</details>
+<h2 id="so">So ...</h2>
+<ul>
+<li>Cookies go to the server. Everything else stays in the browser.</li>
+<li>Set <code>HttpOnly</code>, <code>Secure</code> and an explicit <code>SameSite</code> on session cookies, and use the <code>__Host-</code> prefix when you can.</li>
+<li><code>localStorage</code> is small and blocking. IndexedDB, the Cache API and OPFS are for larger data.</li>
+<li>Storage is best effort. The browser evicts whole origins, least recently used first, unless you get <code>persist()</code>.</li>
+<li>Partitioning keys storage and the HTTP cache by top-level site, so an embed cannot follow a person across sites.</li>
+<li>Safari, Firefox, Edge and Chrome protect against tracking in different ways, so test in all of them.</li>
+<li>Fingerprinting works without cookies, and browsers answer by returning less detail, adding noise or blocking known scripts.</li>
+</ul>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage_API">https://developer.mozilla.org/en-US/docs/Web/API/Storage_API</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria">https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies">https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API">https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system">https://developer.mozilla.org/en-US/docs/Web/API/File_System_API/Origin_private_file_system</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API">https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Privacy">https://developer.mozilla.org/en-US/docs/Web/Privacy</a></li>
+<li><a href="https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html">https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html</a></li>
+<li><a href="https://web.dev/articles/storage-for-the-web">https://web.dev/articles/storage-for-the-web</a></li>
+<li><a href="https://webkit.org/tracking-prevention/">https://webkit.org/tracking-prevention/</a></li>
+<li><a href="https://developer.chrome.com/docs/privacy-sandbox/">https://developer.chrome.com/docs/privacy-sandbox/</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

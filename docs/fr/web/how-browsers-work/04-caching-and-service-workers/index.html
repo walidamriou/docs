@@ -1,0 +1,1362 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/04-caching-and-service-workers/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/web/how-browsers-work/04-caching-and-service-workers/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>04 - Cache HTTP et service workers - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#04-cache-http-et-service-workers" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              04 - Cache HTTP et service workers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/04-caching-and-service-workers/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/web/how-browsers-work/04-caching-and-service-workers/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#les-caches-dun-navigateur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les caches d'un navigateur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fraiche-ou-perimee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fraîche ou périmée
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revalidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revalidation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vary-et-cles-de-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vary et clés de cache
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#invalidation-du-cache-cache-busting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invalidation du cache (Cache busting)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-cache-de-navigation-avantarriere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le cache de navigation avant/arrière
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#service-workers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Service workers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strategies-de-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stratégies de cache
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-en-tetes-de-cache-et-petit-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : en-têtes de cache et petit worker
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : en-têtes de cache et petit worker">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-regarder-les-en-tetes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Regarder les en-têtes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-tester-la-revalidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Tester la revalidation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-un-service-worker-cache-dabord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Un service worker « cache d'abord »
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decider-dutiliser-le-reseau-ou-non" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Décider d'utiliser le réseau ou non
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cycle-de-vie-dun-service-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle de vie d'un service worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="04-cache-http-et-service-workers">04 - Cache HTTP et service workers</h1>
+<p>La requête la plus rapide est celle qui ne quitte jamais l'appareil. Les navigateurs gardent des copies des réponses et les réutilisent selon des règles que le serveur fixe avec des en-têtes HTTP. Un <strong>service worker</strong> va plus loin : c'est un script placé entre la page et le réseau, qui décide de ce qu'il faut répondre. Ces notes expliquent les règles du cache, le fonctionnement de la revalidation, les différents caches d'un navigateur, et le cycle de vie d'un service worker avec les stratégies de cache courantes.</p>
+<h3 id="les-caches-dun-navigateur">Les caches d'un navigateur</h3>
+<table>
+<thead>
+<tr>
+<th>Cache</th>
+<th>Emplacement</th>
+<th>Ce qu'il contient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cache mémoire (Memory cache)</strong></td>
+<td>RAM, par processus</td>
+<td>Les ressources de la page courante. Rapide, disparaît à la fermeture de la page</td>
+</tr>
+<tr>
+<td><strong>Cache HTTP</strong></td>
+<td>Disque</td>
+<td>Les réponses stockées selon les règles de HTTP</td>
+</tr>
+<tr>
+<td><strong>API Cache</strong></td>
+<td>Disque, contrôlée par script</td>
+<td>Les réponses qu'un service worker ou une page stocke volontairement</td>
+</tr>
+<tr>
+<td><strong>Cache de navigation avant/arrière (bfcache)</strong></td>
+<td>RAM</td>
+<td>Une copie figée de toute une page pour des retours et avances rapides</td>
+</tr>
+<tr>
+<td><strong>Caches partagés (Shared caches)</strong></td>
+<td>Proxys et CDN</td>
+<td>Les réponses stockées entre le navigateur et le serveur d'origine</td>
+</tr>
+</tbody>
+</table>
+<h3 id="fraiche-ou-perimee">Fraîche ou périmée</h3>
+<p>Une réponse stockée est <strong>fraîche (fresh)</strong> tant que son âge est inférieur à sa durée de fraîcheur. Une réponse fraîche est utilisée sans aucune requête réseau. Une réponse <strong>périmée (stale)</strong> doit d'abord être vérifiée.</p>
+<p>Le serveur fixe la durée avec <code>Cache-Control</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>max-age=3600</code></td>
+<td>Fraîche pendant 3600 secondes à partir de sa génération</td>
+</tr>
+<tr>
+<td><code>s-maxage=600</code></td>
+<td>Comme <code>max-age</code>, mais seulement pour les caches partagés comme un CDN</td>
+</tr>
+<tr>
+<td><code>no-cache</code></td>
+<td>Peut être stockée, mais doit être <strong>revalidée</strong> avant chaque utilisation</td>
+</tr>
+<tr>
+<td><code>no-store</code></td>
+<td>Ne pas la garder du tout (données sensibles)</td>
+</tr>
+<tr>
+<td><code>public</code> / <code>private</code></td>
+<td>Un cache partagé peut-il la stocker, ou seulement le navigateur de l'utilisateur ?</td>
+</tr>
+<tr>
+<td><code>immutable</code></td>
+<td>Ne changera jamais pendant sa durée de vie, donc pas de revalidation au rechargement</td>
+</tr>
+<tr>
+<td><code>stale-while-revalidate=60</code></td>
+<td>Peut être servie périmée pendant 60 s pendant qu'un rafraîchissement a lieu en arrière-plan</td>
+</tr>
+<tr>
+<td><code>must-revalidate</code></td>
+<td>Une fois périmée, ne jamais la servir sans vérification</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">no-cache ne veut pas dire pas de cache</p>
+<p><code>no-cache</code> autorise le stockage mais impose une vérification à chaque fois. Pour interdire le stockage, utilisez <code>no-store</code>.</p>
+</div>
+<p>S'il n'y a ni <code>Cache-Control</code> ni <code>Expires</code>, le navigateur peut utiliser une <strong>fraîcheur heuristique (heuristic freshness)</strong> : souvent une fraction (environ 10 pour cent) du temps écoulé depuis <code>Last-Modified</code>. La norme l'autorise, mais c'est difficile à prévoir. Définissez des en-têtes explicites.</p>
+<h3 id="revalidation">Revalidation</h3>
+<p>Quand une réponse est périmée, le navigateur peut demander au serveur si elle a changé au lieu de la télécharger de nouveau. Il envoie un validateur enregistré plus tôt :</p>
+<table>
+<thead>
+<tr>
+<th>En-tête enregistré</th>
+<th>Renvoyé sous la forme</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ETag: "abc123"</code></td>
+<td><code>If-None-Match: "abc123"</code></td>
+<td>N'envoyer un corps que si l'étiquette a changé</td>
+</tr>
+<tr>
+<td><code>Last-Modified: ...</code></td>
+<td><code>If-Modified-Since: ...</code></td>
+<td>N'envoyer un corps que s'il a été modifié après cette date</td>
+</tr>
+</tbody>
+</table>
+<p>Si rien n'a changé, le serveur répond <code>304 Not Modified</code> sans corps. Le navigateur réutilise la copie stockée et remet sa fraîcheur à zéro. Un <code>304</code> coûte encore un aller-retour, mais pas le téléchargement.</p>
+<h3 id="vary-et-cles-de-cache">Vary et clés de cache</h3>
+<p>Une clé de cache est l'URL plus les en-têtes cités dans <code>Vary</code>. <code>Vary: Accept-Encoding</code> stocke des copies séparées pour gzip et Brotli. <code>Vary: Cookie</code> désactive en pratique le partage entre utilisateurs. Les navigateurs modernes partitionnent aussi les caches par site de premier niveau (top-level site), pour qu'un site ne puisse pas savoir ce qu'un autre site a chargé.</p>
+<h3 id="invalidation-du-cache-cache-busting">Invalidation du cache (Cache busting)</h3>
+<p>Les longues durées ne sont sûres que si l'URL change chaque fois que le fichier change. Les outils de build mettent une empreinte du contenu dans le nom (<code>app.3f9a1c.js</code>) et envoient <code>Cache-Control: public, max-age=31536000, immutable</code>. Le HTML qui y renvoie reste en <code>no-cache</code>, pour voir toujours les noms les plus récents.</p>
+<h3 id="le-cache-de-navigation-avantarriere">Le cache de navigation avant/arrière</h3>
+<p>Quand vous quittez une page, le navigateur peut figer toute la page en mémoire, y compris son tas JavaScript. Revenir en arrière la restaure aussitôt, sans rechargement. Certaines choses l'empêchent, comme un gestionnaire d'événement <code>unload</code>, des connexions ouvertes qui ne peuvent pas être mises en pause, ou certains cas de <code>Cache-Control: no-store</code>. La prise en charge et les règles varient selon le navigateur et changent selon les versions.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez les dernières règles du bfcache</p>
+<p>La liste de ce qui bloque le bfcache change. Consultez <a href="https://web.dev/articles/bfcache">web.dev sur le bfcache</a> et testez avec le panneau Application des outils de développement.</p>
+</div>
+<h3 id="service-workers">Service workers</h3>
+<p>Un <strong>service worker</strong> est un fichier JavaScript qui s'exécute dans un thread séparé, sans accès au DOM. Le navigateur le démarre au besoin et l'arrête quand il est inactif. Il contrôle les pages situées dans son <strong>périmètre (scope)</strong> et reçoit chacune de leurs requêtes dans un événement <code>fetch</code>.</p>
+<p>Conditions : HTTPS (ou <code>localhost</code> en développement), et le fichier du worker doit être de la même origine.</p>
+<p><strong>Cycle de vie :</strong></p>
+<ol>
+<li><strong>Enregistrement (Register).</strong> La page appelle <code>navigator.serviceWorker.register('/sw.js')</code>.</li>
+<li><strong>Installation (Install).</strong> Le worker exécute <code>install</code> une seule fois. Il remplit en général un cache avec les fichiers essentiels.</li>
+<li><strong>Attente (Waiting).</strong> Une nouvelle version attend tant que l'ancienne contrôle encore des pages ouvertes.</li>
+<li><strong>Activation (Activate).</strong> Le worker prend le contrôle. <code>activate</code> est l'endroit pour supprimer les anciens caches.</li>
+<li><strong>Interception (Fetch).</strong> Ensuite, chaque requête du périmètre déclenche un événement <code>fetch</code>.</li>
+</ol>
+<p>Le navigateur cherche un nouveau <code>sw.js</code> lors d'une navigation (au moins toutes les 24 heures) et compare les octets. Un seul octet modifié lance une mise à jour.</p>
+<h3 id="strategies-de-cache">Stratégies de cache</h3>
+<table>
+<thead>
+<tr>
+<th>Stratégie</th>
+<th>Fonctionnement</th>
+<th>Bonne pour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cache d'abord (Cache first)</strong></td>
+<td>Répond depuis le cache, se rabat sur le réseau</td>
+<td>Fichiers statiques versionnés</td>
+</tr>
+<tr>
+<td><strong>Réseau d'abord (Network first)</strong></td>
+<td>Essaie le réseau, se rabat sur le cache</td>
+<td>Pages qui doivent être fraîches, avec secours hors ligne</td>
+</tr>
+<tr>
+<td><strong>Stale-while-revalidate</strong></td>
+<td>Répond tout de suite depuis le cache, met à jour le cache en arrière-plan</td>
+<td>Avatars, flux, données non critiques</td>
+</tr>
+<tr>
+<td><strong>Réseau seulement (Network only)</strong></td>
+<td>Ne met jamais en cache</td>
+<td>Paiements, données en direct</td>
+</tr>
+<tr>
+<td><strong>Cache seulement (Cache only)</strong></td>
+<td>Seulement ce qui a été préchargé</td>
+<td>Coque d'une application conçue d'abord hors ligne</td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : un contrôle plus fin</summary>
+<ul>
+<li><strong>Résilience.</strong> <code>stale-if-error=86400</code> permet à un cache de servir une ancienne copie pendant un jour quand l'origine tombe en panne. C'est une protection bon marché contre les pannes.</li>
+<li><strong>Déboguer les caches partagés.</strong> L'en-tête de réponse <code>Cache-Status</code> (RFC 9211) indique si un CDN a trouvé, manqué ou revalidé la copie.</li>
+<li><strong>Nettoyer à la déconnexion.</strong> <code>Clear-Site-Data: "cache", "cookies", "storage"</code> supprime les données stockées de votre origine quand l'utilisateur se déconnecte.</li>
+<li><strong>Préchargement de navigation (Navigation preload).</strong> <code>registration.navigationPreload.enable()</code> lance la requête réseau pendant que le service worker démarre, donc un worker froid ne retarde pas les navigations.</li>
+<li><strong>Sauter l'attente.</strong> <code>self.skipWaiting()</code> et <code>clients.claim()</code> font prendre le contrôle immédiatement au nouveau worker. Cela peut mélanger d'anciennes pages avec du code neuf, donc utilisez-les avec précaution.</li>
+<li><strong>Utiliser une bibliothèque.</strong> Workbox fournit des stratégies testées, du préchargement et l'expiration du cache, pour ne pas les écrire à la main.</li>
+<li><strong>Partitionnement du cache (Cache partitioning).</strong> Les navigateurs indexent le cache HTTP par le site de premier niveau en plus de l'URL, donc un fichier de CDN partagé est téléchargé une fois par site, pas une fois par utilisateur.</li>
+</ul>
+</details>
+<h2 id="exemple-en-tetes-de-cache-et-petit-worker">Exemple : en-têtes de cache et petit worker</h2>
+<h3 id="1-regarder-les-en-tetes">1. Regarder les en-têtes</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS et Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sI<span class="w"> </span>https://example.com/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-E<span class="w"> </span><span class="s1">'cache-control|etag|last-modified|age|vary'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-sI</span> <span class="n">https</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">/</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'cache-control|etag|last-modified|age|vary'</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>curl -sI</code> récupère seulement les en-têtes de réponse, en silence. Sous Windows, tapez <code>curl.exe</code>, car <code>curl</code> seul est un alias d'une autre commande PowerShell.</li>
+<li><code>grep -i -E '...'</code> (ou <code>Select-String -Pattern '...'</code> dans PowerShell) garde les lignes sur le cache : durée, validateurs, âge dans un cache partagé et clé <code>Vary</code>.</li>
+</ul>
+</div>
+<h3 id="2-tester-la-revalidation">2. Tester la revalidation</h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">macOS et Linux</label><label for="__tabbed_2_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nv">ETAG</span><span class="o">=</span><span class="k">$(</span>curl<span class="w"> </span>-sI<span class="w"> </span>https://example.com/<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">': '</span><span class="w"> </span><span class="s1">'tolower($1)=="etag"{print $2}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span>-d<span class="w"> </span><span class="s1">'\r'</span><span class="k">)</span>
+curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">"If-None-Match: </span><span class="nv">$ETAG</span><span class="s2">"</span><span class="w"> </span>https://example.com/
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nv">$etag</span> <span class="p">=</span> <span class="p">((</span><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-sI</span> <span class="n">https</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">/</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'^etag:'</span><span class="p">).</span><span class="n">Line</span> <span class="n">-split</span> <span class="s1">': '</span><span class="p">,</span><span class="n">2</span><span class="p">)[</span><span class="n">1</span><span class="p">].</span><span class="n">Trim</span><span class="p">()</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">-o</span> <span class="n">NUL</span> <span class="n">-w</span> <span class="s1">'%{http_code}\n'</span> <span class="n">-H</span> <span class="s2">"If-None-Match: $etag"</span> <span class="n">https</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">/</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li>La première ligne lit la valeur de <code>ETag</code> dans les en-têtes, la met dans une variable et supprime la fin de ligne.</li>
+<li>La seconde renvoie la requête avec <code>If-None-Match</code> (<code>-o NUL</code> sous Windows remplace <code>-o /dev/null</code>). Un <code>304</code> signifie que le serveur est d'accord : la copie est toujours bonne. Si le serveur n'envoie pas d'<code>ETag</code>, la première commande donne une valeur vide, donc vérifiez d'abord les en-têtes.</li>
+</ul>
+</div>
+<h3 id="3-un-service-worker-cache-dabord">3. Un service worker « cache d'abord »</h3>
+<p>Mettez <code>index.html</code>, <code>app.js</code> et <code>sw.js</code> sur un serveur local (par exemple <code>python3 -m http.server</code>). Dans <code>sw.js</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">CACHE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'v1'</span><span class="p">;</span>
+<span class="nx">self</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'install'</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">e</span><span class="p">.</span><span class="nx">waitUntil</span><span class="p">(</span><span class="nx">caches</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="nx">CACHE</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="nx">c</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">c</span><span class="p">.</span><span class="nx">addAll</span><span class="p">([</span><span class="s1">'/'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/app.js'</span><span class="p">])));</span>
+<span class="p">});</span>
+<span class="nx">self</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'activate'</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">e</span><span class="p">.</span><span class="nx">waitUntil</span><span class="p">(</span><span class="nx">caches</span><span class="p">.</span><span class="nx">keys</span><span class="p">().</span><span class="nx">then</span><span class="p">(</span><span class="nx">keys</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">    </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span><span class="nx">keys</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nx">k</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">k</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">CACHE</span><span class="p">).</span><span class="nx">map</span><span class="p">(</span><span class="nx">k</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">caches</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="nx">k</span><span class="p">)))));</span>
+<span class="p">});</span>
+<span class="nx">self</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'fetch'</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">e</span><span class="p">.</span><span class="nx">respondWith</span><span class="p">(</span><span class="nx">caches</span><span class="p">.</span><span class="nx">match</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">request</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span><span class="nx">hit</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">hit</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">request</span><span class="p">)));</span>
+<span class="p">});</span>
+</code></pre></div>
+<p>Enregistrez-le depuis la page :</p>
+<div class="highlight"><pre><span></span><code><span class="nx">navigator</span><span class="p">.</span><span class="nx">serviceWorker</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s1">'/sw.js'</span><span class="p">);</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li><code>install</code> ouvre un cache nommé <code>v1</code> et y stocke deux fichiers. <code>waitUntil</code> garde le worker en vie jusqu'à la fin du travail.</li>
+<li><code>activate</code> supprime les caches qui ne correspondent pas au nom courant, ce qui nettoie les anciennes versions.</li>
+<li><code>fetch</code> répond depuis le cache s'il y a une correspondance, sinon va sur le réseau.</li>
+<li><code>register</code> demande au navigateur de télécharger et d'exécuter le worker pour ce périmètre.</li>
+</ul>
+</div>
+<p>Ouvrez les outils de développement, <strong>Application</strong>, <strong>Service Workers</strong> pour voir son état, et cochez <strong>Offline</strong> pour le tester. Changez <code>CACHE</code> en <code>v2</code> et rechargez pour observer la mise à jour, l'état d'attente et l'activation.</p>
+<p>À retenir : les en-têtes HTTP décident quand le navigateur peut éviter le réseau. Un service worker décide de ce qui se passe quand il va sur le réseau, et quand il ne le peut pas.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Un long <code>max-age</code> sur un fichier au nom stable.</strong> Les utilisateurs gardent l'ancien code pendant des mois. Mettez une empreinte dans le nom ou raccourcissez la durée.</li>
+<li><strong>Utiliser <code>no-cache</code> pour dire « ne pas stocker ».</strong> Utilisez <code>no-store</code> pour les secrets.</li>
+<li><strong>Mettre le HTML en cache longtemps.</strong> La page qui renvoie vers les nouveaux fichiers doit rester fraîche.</li>
+<li><strong>Mettre en cache publiquement des réponses personnalisées.</strong> Un CDN peut montrer à d'autres une réponse <code>public</code> contenant des données d'utilisateur. Utilisez <code>private</code>.</li>
+<li><strong>Oublier de versionner les caches du service worker.</strong> Sans nettoyage dans <code>activate</code>, les anciens fichiers restent pour toujours.</li>
+<li><strong>Donner au fichier du service worker lui-même une longue durée de cache.</strong> Les mises à jour arrivent alors en retard. Servez <code>sw.js</code> avec <code>no-cache</code>.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="decider-dutiliser-le-reseau-ou-non">Décider d'utiliser le réseau ou non</h3>
+<pre class="mermaid"><code>flowchart TD
+    n_req["Requête"] --&gt; n_sw{"Le service worker&lt;br/&gt;répond ?"}
+    n_sw --&gt;|"oui"| n_done["Réponse"]
+    n_sw --&gt;|"non"| n_http{"Dans le cache HTTP ?"}
+    n_http --&gt;|"non"| n_net["Requête réseau"]
+    n_http --&gt;|"oui, fraîche"| n_done
+    n_http --&gt;|"oui, périmée"| n_val["Revalider&lt;br/&gt;If-None-Match"]
+    n_val --&gt;|"304"| n_done
+    n_val --&gt;|"200"| n_net
+    n_net --&gt; n_done</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Service worker d'abord.</strong> S'il contrôle la page, il voit la requête avant le cache HTTP.</li>
+<li><strong>Succès frais.</strong> Une réponse stockée fraîche est utilisée sans requête.</li>
+<li><strong>Succès périmé.</strong> Le navigateur demande au serveur si la copie est toujours valide.</li>
+<li><strong><code>304</code> ou <code>200</code>.</strong> Un <code>304</code> réutilise la copie. Un <code>200</code> la remplace par un nouveau corps.</li>
+</ol>
+</details>
+<h3 id="cycle-de-vie-dun-service-worker">Cycle de vie d'un service worker</h3>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; Installing: register()
+    Installing --&gt; Waiting: installation terminée&lt;br/&gt;ancien worker encore actif
+    Installing --&gt; Activating: pas d'ancien worker
+    Waiting --&gt; Activating: anciennes pages fermées&lt;br/&gt;ou skipWaiting()
+    Activating --&gt; Activated: activation terminée
+    Activated --&gt; Redundant: remplacé par une nouvelle version
+    Installing --&gt; Redundant: échec de l'installation
+    Redundant --&gt; [*]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Installing.</strong> Le nouveau worker prépare ses caches.</li>
+<li><strong>Waiting.</strong> Il ne prend pas la main tant que des pages utilisent l'ancienne version, pour éviter de mélanger les versions.</li>
+<li><strong>Activating.</strong> Le worker nettoie et prend possession de son périmètre.</li>
+<li><strong>Redundant.</strong> Un worker en échec ou remplacé est écarté.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Les réponses fraîches en cache n'ont pas besoin de réseau. Les périmées sont revalidées avec <code>ETag</code> ou <code>Last-Modified</code> et souvent reçoivent un <code>304</code>.</li>
+<li><code>no-cache</code> veut dire « vérifier d'abord ». <code>no-store</code> veut dire « ne pas garder ».</li>
+<li>Mettez une empreinte dans les noms de fichiers et utilisez de longues durées avec <code>immutable</code>. Gardez le HTML frais.</li>
+<li>Les navigateurs ont plusieurs caches : mémoire, HTTP, API Cache et bfcache.</li>
+<li>Un service worker intercepte les requêtes et choisit une stratégie : cache d'abord, réseau d'abord ou stale-while-revalidate.</li>
+<li>Les service workers demandent HTTPS, ont un cycle de vie (installation, attente, activation) et doivent nettoyer les anciens caches.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching">https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc9111">https://datatracker.ietf.org/doc/html/rfc9111</a></li>
+<li><a href="https://web.dev/articles/http-cache">https://web.dev/articles/http-cache</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API">https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API</a></li>
+<li><a href="https://web.dev/articles/service-worker-lifecycle">https://web.dev/articles/service-worker-lifecycle</a></li>
+<li><a href="https://web.dev/articles/bfcache">https://web.dev/articles/bfcache</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

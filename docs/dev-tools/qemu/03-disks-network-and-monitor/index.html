@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../index.html" hreflang="en">
+          <link rel="alternate" href="index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../ar/index.html" hreflang="ar">
+          <link rel="alternate" href="../../../ar/dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+          <link rel="alternate" href="../../../fr/dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="en" class="md-select__link">
+            <a href="index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../ar/index.html" hreflang="ar" class="md-select__link">
+            <a href="../../../ar/dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+            <a href="../../../fr/dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Artificial Intelligence
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Artificial Intelligence
+    Web
   
 
           </label>
@@ -920,7 +920,7 @@
                   
 
 <h1 id="03-snapshots-networking-and-the-qemu-monitor">03 - Snapshots, networking and the QEMU monitor</h1>
-<p>This article covers three tools for a running VM: overlays and snapshots to undo changes, port forwarding to connect to the guest, and the QEMU monitor to control the VM.</p>
+<p>These notes cover three tools for a running VM: overlays and snapshots to undo changes, port forwarding to connect to the guest, and the QEMU monitor to control the VM.</p>
 <h3 id="overlays-and-snapshots">Overlays and snapshots</h3>
 <table>
 <thead>
@@ -1132,6 +1132,15 @@ VM status: running
 <p class="admonition-title">Do not change the backing file</p>
 <p>If you boot or change <code>disk.qcow2</code> after you create overlays, the overlays can become corrupt. Treat the backing file as read-only.</p>
 </div>
+<details class="tip">
+<summary>For advanced users: QMP and explicit devices</summary>
+<ul>
+<li><strong>QMP.</strong> The monitor is made for humans. For programs, use the QEMU Machine Protocol (QMP), which speaks JSON. Start QEMU with <code>-qmp tcp:127.0.0.1:4444,server=on,wait=off</code>, connect with any TCP client, and send <code>{"execute": "qmp_capabilities"}</code> first. Scripts can then query status, take snapshots and power the VM off.</li>
+<li><strong>Explicit network devices.</strong> <code>-nic</code> is a short form. The long form gives full control: <code>-netdev user,id=n0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=n0,mac=52:54:00:12:34:56</code>.</li>
+<li><strong>Several forwards.</strong> Repeat <code>hostfwd</code> in one option: <code>-nic user,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:8080-:80</code>.</li>
+<li><strong>Check what QEMU created.</strong> In the monitor, <code>info network</code> and <code>info qtree</code> show the real device tree.</li>
+</ul>
+</details>
 <h2 id="common-mistakes">Common mistakes</h2>
 <ul>
 <li><strong>Forwarding to a port with no service.</strong> The connection fails. Start the service in the guest first, for example <code>sshd</code>.</li>

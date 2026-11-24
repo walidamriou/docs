@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../../index.html" hreflang="en">
+          <link rel="alternate" href="../../../../dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+          <link rel="alternate" href="../../../../ar/dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../index.html" hreflang="fr">
+          <link rel="alternate" href="index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+            <a href="../../../../dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+            <a href="../../../../ar/dev-tools/qemu/02-create-and-boot-a-vm/index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+            <a href="index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Intelligence artificielle
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Intelligence artificielle
+    Web
   
 
           </label>
@@ -909,7 +909,7 @@
                   
 
 <h1 id="02-creer-un-disque-et-demarrer-une-machine-virtuelle">02 - Créer un disque et démarrer une machine virtuelle</h1>
-<p>Une VM QEMU a besoin d'une image disque, et d'un ISO d'installation ou d'une image système existante. Cet article crée un disque, installe un système d'exploitation depuis un ISO, puis le démarre depuis le disque.</p>
+<p>Une VM QEMU a besoin d'une image disque, et d'un ISO d'installation ou d'une image système existante. Ces notes créent un disque, installe un système d'exploitation depuis un ISO, puis le démarre depuis le disque.</p>
 <h3 id="les-elements-dune-commande">Les éléments d'une commande</h3>
 <table>
 <thead>
@@ -1149,6 +1149,16 @@ disk size: 4.2 GiB
 <p class="admonition-title">Vérifiez les dernières touches</p>
 <p>Les combinaisons de touches et les types d'affichage dépendent de la version de QEMU et de l'hôte. Consultez le <a href="https://www.qemu.org/docs/master/system/invocation.html">manuel d'invocation</a>.</p>
 </div>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : démarrages plus rapides et scriptables</summary>
+<ul>
+<li><strong>Démarrer un noyau directement.</strong> Évitez le chargeur de démarrage du disque avec <code>-kernel vmlinuz -initrd initrd.img -append "console=ttyS0 root=/dev/vda1"</code>. La VM démarre en environ une seconde, ce qui est idéal pour les tests.</li>
+<li><strong>Utiliser une image cloud.</strong> Au lieu d'un installateur, téléchargez une image cloud prête à l'emploi (par exemple les images « cloud » d'Ubuntu ou de Debian) et donnez-lui une configuration de premier démarrage avec cloud-init. Vous obtenez une VM configurée sans installation manuelle.</li>
+<li><strong>Exécuter dans le terminal.</strong> <code>-nographic</code> supprime la fenêtre et relie la console série à votre terminal. Ajoutez <code>console=ttyS0</code> à la ligne de commande du noyau pour que l'invité écrive là.</li>
+<li><strong>Disque plus rapide.</strong> Ajoutez <code>cache=none,aio=native</code> (Linux) ou <code>discard=unmap</code> à <code>-drive</code> pour tester des charges lourdes en disque. Mesurez avant et après.</li>
+<li><strong>Type de machine plus léger.</strong> Sur x86-64, <code>-machine microvm</code> démarre plus vite que <code>q35</code>, mais il gère moins de périphériques et demande un noyau compatible.</li>
+</ul>
+</details>
 <h2 id="erreurs-courantes">Erreurs courantes</h2>
 <ul>
 <li><strong>Garder <code>-cdrom</code> après l'installation.</strong> L'invité démarre de nouveau sur l'installateur. Supprimez l'option.</li>

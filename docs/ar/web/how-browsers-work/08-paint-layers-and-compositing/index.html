@@ -1,0 +1,1230 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/08-paint-layers-and-compositing/index.html" hreflang="en">
+        
+          <link rel="alternate" href="index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>08 - الرسم والطبقات والتركيب ووحدة GPU - وثائقي</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#08-gpu" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../../../index.html" title="وثائقي" class="md-header__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            وثائقي
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              08 - الرسم والطبقات والتركيب ووحدة GPU
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/08-paint-layers-and-compositing/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="وثائقي" class="md-nav__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    وثائقي
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    أدوات المطورين
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    أدوات المطورين
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    صيغ البيانات والملفات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    صيغ البيانات والملفات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عمليات التطوير
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    عمليات التطوير
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الشبكات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الشبكات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الفهرس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خط المعالجة بعد التخطيط
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ترتيب الرسم
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        قوائم العرض
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        التنقيط والبلاطات
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الطبقات
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خيط المركِّب
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        التمرير
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#will-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        will-change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مثال: اعثر على الطبقات وإعادات الرسم في أدوات المطور
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مثال: اعثر على الطبقات وإعادات الرسم في أدوات المطور">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. أظهر وميض الرسم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. أظهر الطبقات
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. سجّل أثراً (trace)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        أخطاء شائعة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المخططات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المخططات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        خط معالجة الإطار
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الخيط الرئيسي مقابل المركِّب
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الخلاصة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="08-gpu">08 - الرسم والطبقات والتركيب ووحدة GPU</h1>
+<p>عندما يصبح لكل صندوق حجم وموضع، يجب على المتصفح أن يرسمها. تتتبع هذه الملاحظات هذا المسار: من الصناديق إلى قائمة أوامر رسم، إلى صور نقطية (bitmaps)، إلى طبقات تجمعها وحدة GPU في الإطار النهائي. ويشرح لماذا يكلّف تحريك <code>transform</code> القليل بينما يكلّف تحريك <code>left</code> كثيراً، وما الذي تفعله <code>will-change</code> حقاً.</p>
+<h3 id="_1">خط المعالجة بعد التخطيط</h3>
+<table>
+<thead>
+<tr>
+<th>الخطوة</th>
+<th>ما يحدث</th>
+<th>الناتج</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>الرسم (Paint)</strong> (التسجيل)</td>
+<td>المرور على الصناديق بترتيب الرسم وتسجيل أوامر الرسم</td>
+<td><strong>قائمة عرض (display list)</strong></td>
+</tr>
+<tr>
+<td><strong>التقسيم إلى طبقات (Layerize)</strong></td>
+<td>تحديد أجزاء الصفحة التي تحصل على طبقة خاصة</td>
+<td>شجرة طبقات</td>
+</tr>
+<tr>
+<td><strong>التنقيط (Raster)</strong></td>
+<td>تحويل قوائم العرض إلى بكسلات، على شكل بلاطات (tiles)</td>
+<td>صور نقطية (textures)</td>
+</tr>
+<tr>
+<td><strong>التركيب (Composite)</strong></td>
+<td>دمج الطبقات بالترتيب مع تحويلاتها وشفافيتها</td>
+<td>الإطار الظاهر على الشاشة</td>
+</tr>
+</tbody>
+</table>
+<p>"الرسم" في لغة المتصفحات يعني <em>تسجيل</em> ما سيُرسَم. أما البكسلات فتُصنع لاحقاً، في مرحلة التنقيط.</p>
+<h3 id="_2">ترتيب الرسم</h3>
+<p>لا تُرسم الصناديق بترتيب DOM. تحدد قواعد CSS الخاصة بـ<strong>سياق التكديس (stacking context)</strong> الترتيب: الخلفية والإطارات أولاً، ثم <code>z-index</code> السالب، ثم الأبناء من نوع كتلة، ثم العوائم (floats)، ثم المحتوى السطري، وأخيراً <code>z-index</code> الموجب. وينشأ سياق تكديس جديد من <code>position</code> مع <code>z-index</code>، ومن <code>opacity</code> أقل من 1، و<code>transform</code>، و<code>filter</code>، و<code>isolation: isolate</code>، وغيرها.</p>
+<h3 id="_3">قوائم العرض</h3>
+<p>لا تُنفّذ خطوة الرسم الرسم فعلاً. هي تسجل قائمة أوامر بسيطة مثل <em>تعبئة مستطيل</em> و<em>رسم مقطع نص</em> و<em>رسم صورة</em>. ولأن القائمة بيانات فقط، يستطيع المتصفح إرسالها إلى خيط أو عملية أخرى، وإعادة تشغيلها لكل بلاطة، وتخزينها مؤقتاً إذا لم يتغير شيء.</p>
+<h3 id="_4">التنقيط والبلاطات</h3>
+<p>قد تكون الصفحة أطول بكثير من الشاشة، فتُقسَّم الطبقة إلى <strong>بلاطات (tiles)</strong> (مثلاً 256 × 256 بكسل). تُنقَّط أولاً البلاطات القريبة من منفذ العرض (viewport) فقط. ويمكن للتنقيط أن يعمل على المعالج أو على GPU. يستخدم Chrome و Firefox التنقيط على GPU في معظم الأجهزة اليوم، ويستخدم Safari تقنيتي Core Animation و Metal على عتاد Apple. ويختلف التصميم الدقيق من محرك إلى آخر.</p>
+<h3 id="_5">الطبقات</h3>
+<p><strong>الطبقة (layer)</strong> سطح يُنقَّط مرة واحدة ثم يحرّكه المركِّب (compositor) أو يمزجه دون إعادة رسم. يرقّي المتصفح العنصر إلى طبقة خاصة به عندما يكون له:</p>
+<ul>
+<li><code>transform</code> ثلاثي الأبعاد أو متحرك</li>
+<li><code>opacity</code> متحركة</li>
+<li><code>will-change: transform</code> أو <code>will-change: opacity</code></li>
+<li><code>&lt;video&gt;</code> أو <code>&lt;canvas&gt;</code> أو <code>&lt;iframe&gt;</code> له محتوى خاص</li>
+<li>محتوى <code>position: fixed</code> في حالات كثيرة</li>
+</ul>
+<p>والطبقات ليست مجانية: كل واحدة تحتاج إلى ذاكرة GPU (نحو العرض × الارتفاع × 4 بايت).</p>
+<h3 id="_6">خيط المركِّب</h3>
+<p>يشغّل <strong>الخيط الرئيسي (main thread)</strong> JavaScript والأنماط والتخطيط، ويسجّل الرسم. أما <strong>خيط المركِّب (compositor thread)</strong> فيأخذ الطبقات ويبني الإطار. وبما أنه خيط منفصل، يستطيع الاستمرار في تحريك الطبقات حتى لو كان الخيط الرئيسي مشغولاً.</p>
+<p>لهذا يبقى بعض العمل سلساً أثناء JavaScript الثقيل:</p>
+<table>
+<thead>
+<tr>
+<th>التغيير</th>
+<th>يعمل على</th>
+<th>الكلفة لكل إطار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transform</code> و <code>opacity</code> (على طبقة)</td>
+<td>المركِّب فقط</td>
+<td>منخفضة جداً</td>
+</tr>
+<tr>
+<td><code>color</code> و <code>background</code> و <code>box-shadow</code></td>
+<td>رسم في الخيط الرئيسي، ثم تنقيط</td>
+<td>متوسطة</td>
+</tr>
+<tr>
+<td><code>width</code> و <code>height</code> و <code>top</code> و <code>left</code></td>
+<td>تخطيط ورسم وتنقيط في الخيط الرئيسي</td>
+<td>عالية</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">تحقق من الأحدث</p>
+<p>تختلف الخصائص التي يمكن أن تعمل على المركِّب وحده باختلاف المتصفحات وتتغير بمرور الوقت. ويستطيع Chrome أيضاً تركيب بعض تأثيرات <code>filter</code> و <code>backdrop-filter</code>. راجع <a href="https://csstriggers.com/">CSS Triggers</a> (إن كان لا يزال محدَّثاً)، واختبر في أدوات المطور.</p>
+</div>
+<h3 id="_7">التمرير</h3>
+<p>التمرير أهم مهمة للمركِّب. إذا كان المحتوى الممرَّر على طبقة ولا شيء يحتاج إلى الخيط الرئيسي، يمرّره المركِّب وحده، وهذا ما يسمى <strong>التمرير غير المتزامن (async scrolling)</strong>. يمكن لمستمعي أحداث التمرير أن يكسروا ذلك. فالمستمع غير السلبي (non-passive) لـ <code>touchstart</code> أو <code>wheel</code> يجب تشغيله أولاً لأنه قد يستدعي <code>preventDefault()</code>. ويخبر وسم المستمعين بـ <code>{ passive: true }</code> المتصفح بأنه يستطيع التمرير فوراً.</p>
+<h3 id="will-change">will-change</h3>
+<p>تخبر <code>will-change: transform</code> المتصفح <em>"سيتغير هذا قريباً، جهّز طبقة."</em> وقد تزيل تقطّع الإطار الأول. لكنها تكلّف ذاكرة وقد تجعل النص يبدو ضبابياً في بعض الأجهزة. استخدمها على عناصر قليلة قبل التحريك مباشرة، لا على كل شيء.</p>
+<details class="tip">
+<summary>للمستخدمين المتقدمين: ميزانية الإطار والذاكرة وحركة أنعم</summary>
+<ul>
+<li><strong>ميزانية الإطار.</strong> عند 60 هرتز يدوم الإطار 16.7 ملّي ثانية، وعند 120 هرتز يدوم 8.3 ملّي ثانية. يجب أن يتسع في هذا الزمن عمل الخيط الرئيسي والتنقيط والمركِّب جميعاً، وإلا سقطت إطارات.</li>
+<li><strong>عدّ الطبقات.</strong> افتح لوحة Layers (أدوات المطور ثم More tools ثم Layers) لترى عدد الطبقات وذاكرتها وسبب إنشاء كل طبقة.</li>
+<li><strong>تأثيرات مكلفة.</strong> قد يكون تنقيط <code>filter: blur()</code> و <code>backdrop-filter</code> وقيم <code>box-shadow</code> الكبيرة مكلفاً حتى على GPU. اختبر على جهاز ضعيف.</li>
+<li><strong>الحركات المرتبطة بالتمرير.</strong> يربط <code>animation-timeline: scroll()</code> الحركة بموضع التمرير، وقد يعمل خارج الخيط الرئيسي في المتصفحات الداعمة.</li>
+<li><strong>Canvas خارج الخيط الرئيسي.</strong> يتيح <code>OffscreenCanvas</code> لعامل (worker) أن يرسم، فلا يحجب الرسم الثقيل الإدخال.</li>
+<li><strong>احترم إعدادات المستخدم.</strong> غلّف الحركة الكبيرة في <code>@media (prefers-reduced-motion: no-preference)</code>.</li>
+</ul>
+</details>
+<h2 id="_8">مثال: اعثر على الطبقات وإعادات الرسم في أدوات المطور</h2>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">box</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">tomato</span><span class="p">;</span><span class="w"> </span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">absolute</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">a</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">left</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">animation</span><span class="p">:</span><span class="w"> </span><span class="n">moveLeft</span><span class="w"> </span><span class="mi">2</span><span class="kt">s</span><span class="w"> </span><span class="kc">infinite</span><span class="w"> </span><span class="kc">alternate</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">.</span><span class="nc">b</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">animation</span><span class="p">:</span><span class="w"> </span><span class="n">moveTransform</span><span class="w"> </span><span class="mi">2</span><span class="kt">s</span><span class="w"> </span><span class="kc">infinite</span><span class="w"> </span><span class="kc">alternate</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">@</span><span class="k">keyframes</span><span class="w"> </span><span class="nt">moveLeft</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">to</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">left</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">@</span><span class="k">keyframes</span><span class="w"> </span><span class="nt">moveTransform</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">to</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">transform</span><span class="p">:</span><span class="w"> </span><span class="nb">translateX</span><span class="p">(</span><span class="mi">300</span><span class="kt">px</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"box a"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"box b"</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">ماذا تفعل هذه الشيفرة</p>
+<ul>
+<li>يوضع مربعان متطابقان باللون الأحمر في الصفحة.</li>
+<li>يُحرَّك المربع <code>a</code> بالخاصية <code>left</code>، فتتغير الهندسة في كل إطار.</li>
+<li>ويُحرَّك المربع <code>b</code> بالخاصية <code>transform</code>، ويستطيع المركِّب تحريكه وحده.</li>
+</ul>
+</div>
+<h3 id="1">1. أظهر وميض الرسم</h3>
+<p>في أدوات مطوري Chrome افتح قائمة النقاط الثلاث، ثم <strong>More tools</strong>، ثم <strong>Rendering</strong>، وفعّل <strong>Paint flashing</strong>. يومض المربع <code>a</code> بالأخضر طوال الوقت، ولا يومض المربع <code>b</code>.</p>
+<h3 id="2">2. أظهر الطبقات</h3>
+<p>في لوحة <strong>Rendering</strong> فعّل <strong>Layer borders</strong>. يحصل المربع <code>b</code> على إطار برتقالي لأنه رُقّي إلى طبقة خاصة به.</p>
+<h3 id="3-trace">3. سجّل أثراً (trace)</h3>
+<p>افتح <strong>Performance</strong>، وسجّل ثانيتين، وانظر إلى صفّي <strong>Frames</strong> و <strong>Main</strong>. تملأ حركة <code>left</code> الخيط الرئيسي بالتخطيط والرسم والتنقيط. أما حركة <code>transform</code> فتتركه خاملاً تقريباً.</p>
+<p>الخلاصة: حرّك <code>transform</code> و <code>opacity</code> متى استطعت. فهما يتجاوزان التخطيط والرسم، ويؤدي المركِّب العمل.</p>
+<h2 id="_9">أخطاء شائعة</h2>
+<ul>
+<li><strong>تحريك <code>top</code> أو <code>left</code> أو <code>width</code>.</strong> يشغّل التخطيط والرسم في كل إطار.</li>
+<li><strong><code>will-change</code> في كل مكان.</strong> عشرات الطبقات الكبيرة قد تستهلك مئات الميغابايت من ذاكرة GPU.</li>
+<li><strong>طبقات ضخمة.</strong> عنصر بملء الشاشة مع <code>transform</code> على شاشة 4K يحتاج إلى نحو 33 MB لطبقة واحدة.</li>
+<li><strong>مستمعون حاجبون للتمرير واللمس.</strong> أضف <code>passive: true</code> ما لم يكن عليك إلغاء الحدث.</li>
+<li><strong>افتراض أن الطبقة أسرع دائماً.</strong> كثرة الطبقات تجعل التركيب نفسه بطيئاً.</li>
+</ul>
+<h2 id="_10">المخططات</h2>
+<h3 id="_11">خط معالجة الإطار</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_layout["التخطيط"] --&gt; n_paint["الرسم&lt;br/&gt;قائمة العرض"]
+    n_paint --&gt; n_layer["التقسيم إلى طبقات"]
+    n_layer --&gt; n_raster["التنقيط&lt;br/&gt;من البلاطات إلى صور نقطية"]
+    n_raster --&gt; n_comp["التركيب&lt;br/&gt;GPU ترسم الطبقات"]
+    n_comp --&gt; n_screen["الشاشة"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>التخطيط.</strong> صارت للصناديق هندستها.</li>
+<li><strong>الرسم.</strong> يسجّل المتصفح أوامر الرسم، لا البكسلات.</li>
+<li><strong>التقسيم إلى طبقات.</strong> الأجزاء التي تتحرك أو تُحرَّك على حدة تحصل على طبقة خاصة.</li>
+<li><strong>التنقيط.</strong> تُرسم بلاطات كل طبقة في صور نقطية، غالباً على GPU.</li>
+<li><strong>التركيب.</strong> يمزج المركِّب الطبقات مع تحويلاتها وشفافيتها.</li>
+<li><strong>الشاشة.</strong> يظهر الإطار الجاهز عند التحديث التالي للعرض.</li>
+</ol>
+</details>
+<h3 id="_12">الخيط الرئيسي مقابل المركِّب</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_main as الخيط الرئيسي
+    participant p_comp as خيط المركِّب
+    participant p_gpu as GPU
+    p_main-&gt;&gt;p_comp: تثبيت شجرة الطبقات
+    p_comp-&gt;&gt;p_gpu: تنقيط البلاطات
+    p_comp-&gt;&gt;p_gpu: رسم الطبقات
+    Note over p_main: مشغول بتنفيذ JavaScript
+    p_comp-&gt;&gt;p_gpu: تمرير أو transform دون عمل من الخيط الرئيسي
+    p_gpu--&gt;&gt;p_comp: الإطار جاهز</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>التثبيت (Commit).</strong> يسلّم الخيط الرئيسي شجرة الطبقات إلى المركِّب.</li>
+<li><strong>التنقيط والرسم.</strong> يطلب المركِّب من GPU صنع النسيجات (textures) ورسمها.</li>
+<li><strong>خيط رئيسي مشغول.</strong> قد يحجب JavaScript الخيط الرئيسي لفترة.</li>
+<li><strong>عمل المركِّب وحده.</strong> يستمر التمرير وحركات transform لأنها لا تحتاج إلى الخيط الرئيسي.</li>
+</ol>
+</details>
+<h2 id="_13">الخلاصة</h2>
+<ul>
+<li>يسجّل الرسم أوامر الرسم. ويصنع التنقيط البكسلات. ويجمع التركيب الطبقات.</li>
+<li>تحدد سياقات التكديس ترتيب الرسم، لا ترتيب DOM.</li>
+<li>تتيح الطبقات والبلاطات للمتصفح إعادة استخدام العمل وإرساله إلى GPU.</li>
+<li>يعمل <code>transform</code> و <code>opacity</code> على طبقة في المركِّب، فيبقيان سلسين.</li>
+<li>تُبقي المستمعات السلبية (passive) التمرير خارج الخيط الرئيسي.</li>
+<li>استخدم <code>will-change</code> باعتدال، لأن كل طبقة تكلّف ذاكرة GPU.</li>
+</ul>
+<h2 id="_14">المراجع</h2>
+<ul>
+<li><a href="https://developer.chrome.com/docs/devtools/rendering/">https://developer.chrome.com/docs/devtools/rendering/</a></li>
+<li><a href="https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count">https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index/Stacking_context">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index/Stacking_context</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/will-change">https://developer.mozilla.org/en-US/docs/Web/CSS/will-change</a></li>
+<li><a href="https://www.chromium.org/developers/design-documents/">https://www.chromium.org/developers/design-documents/</a></li>
+</ul>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>عد إلى الأعلى</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    هذه وثائق شخصية.
+  </span>
+  <small>
+    <a href="../../../about.html">حول الموقع</a>
+    <a href="../../../privacy.html">الخصوصية</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

@@ -201,6 +201,14 @@
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
     </url>
     <url>
+        <loc>dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+    </url>
+    <url>
         <loc>embedded-linux/index.html</loc>
         <lastmod>2026-11-24</lastmod>
         <changefreq>daily</changefreq>
@@ -247,6 +255,174 @@
         <xhtml:link rel="alternate" hreflang="en" href="web/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/web/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/web/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/01-what-a-browser-is/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/01-what-a-browser-is/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/01-what-a-browser-is/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/01-what-a-browser-is/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/02-from-url-to-page/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/02-from-url-to-page/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/02-from-url-to-page/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/02-from-url-to-page/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/03-networking-in-the-browser/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/04-caching-and-service-workers/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/05-parsing-html-and-the-dom/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/06-css-and-style-calculation/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/07-layout-and-the-render-tree/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/08-paint-layers-and-compositing/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/09-javascript-engines/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/09-javascript-engines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/09-javascript-engines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/09-javascript-engines/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/10-the-event-loop/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/10-the-event-loop/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/10-the-event-loop/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/10-the-event-loop/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/12-the-web-security-model/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/12-the-web-security-model/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/12-the-web-security-model/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/12-the-web-security-model/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/13-storage-state-and-privacy/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/15-engines-and-standards/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/15-engines-and-standards/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/15-engines-and-standards/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/15-engines-and-standards/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/16-devtools-and-debugging/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/17-webassembly/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/17-webassembly/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/17-webassembly/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/17-webassembly/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/19-webgl/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/19-webgl/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/19-webgl/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/19-webgl/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/20-webgpu/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/20-webgpu/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/20-webgpu/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/20-webgpu/index.html"/>
+    </url>
+    <url>
+        <loc>web/how-browsers-work/22-build-a-toy-rendering-engine/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
     </url>
     <url>
         <loc>ar/about.html</loc>
@@ -449,6 +625,14 @@
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
     </url>
     <url>
+        <loc>ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+    </url>
+    <url>
         <loc>ar/embedded-linux/index.html</loc>
         <lastmod>2026-11-24</lastmod>
         <changefreq>daily</changefreq>
@@ -495,6 +679,174 @@
         <xhtml:link rel="alternate" hreflang="ar" href="ar/web/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="web/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/web/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/01-what-a-browser-is/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/01-what-a-browser-is/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/01-what-a-browser-is/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/01-what-a-browser-is/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/02-from-url-to-page/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/02-from-url-to-page/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/02-from-url-to-page/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/02-from-url-to-page/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/03-networking-in-the-browser/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/04-caching-and-service-workers/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/06-css-and-style-calculation/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/07-layout-and-the-render-tree/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/09-javascript-engines/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/09-javascript-engines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/09-javascript-engines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/09-javascript-engines/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/10-the-event-loop/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/10-the-event-loop/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/10-the-event-loop/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/10-the-event-loop/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/12-the-web-security-model/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/12-the-web-security-model/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/12-the-web-security-model/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/12-the-web-security-model/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/13-storage-state-and-privacy/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/15-engines-and-standards/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/15-engines-and-standards/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/15-engines-and-standards/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/15-engines-and-standards/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/16-devtools-and-debugging/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/17-webassembly/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/17-webassembly/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/17-webassembly/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/17-webassembly/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/19-webgl/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/19-webgl/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/19-webgl/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/19-webgl/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/20-webgpu/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/20-webgpu/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/20-webgpu/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/20-webgpu/index.html"/>
+    </url>
+    <url>
+        <loc>ar/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
     </url>
     <url>
         <loc>fr/about.html</loc>
@@ -697,6 +1049,14 @@
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
     </url>
     <url>
+        <loc>fr/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
+    </url>
+    <url>
         <loc>fr/embedded-linux/index.html</loc>
         <lastmod>2026-11-24</lastmod>
         <changefreq>daily</changefreq>
@@ -743,5 +1103,173 @@
         <xhtml:link rel="alternate" hreflang="fr" href="fr/web/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/web/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="web/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/01-what-a-browser-is/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/01-what-a-browser-is/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/01-what-a-browser-is/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/01-what-a-browser-is/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/02-from-url-to-page/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/02-from-url-to-page/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/02-from-url-to-page/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/02-from-url-to-page/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/03-networking-in-the-browser/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/03-networking-in-the-browser/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/04-caching-and-service-workers/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/04-caching-and-service-workers/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/06-css-and-style-calculation/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/06-css-and-style-calculation/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/07-layout-and-the-render-tree/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/09-javascript-engines/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/09-javascript-engines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/09-javascript-engines/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/09-javascript-engines/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/10-the-event-loop/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/10-the-event-loop/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/10-the-event-loop/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/10-the-event-loop/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/12-the-web-security-model/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/12-the-web-security-model/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/12-the-web-security-model/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/12-the-web-security-model/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/13-storage-state-and-privacy/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/15-engines-and-standards/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/15-engines-and-standards/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/15-engines-and-standards/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/15-engines-and-standards/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/16-devtools-and-debugging/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/16-devtools-and-debugging/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/17-webassembly/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/17-webassembly/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/17-webassembly/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/17-webassembly/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/19-webgl/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/19-webgl/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/19-webgl/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/19-webgl/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/20-webgpu/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/20-webgpu/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/20-webgpu/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/20-webgpu/index.html"/>
+    </url>
+    <url>
+        <loc>fr/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
+        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
+        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
     </url>
 </urlset>

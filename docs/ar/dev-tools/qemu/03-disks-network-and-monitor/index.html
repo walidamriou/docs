@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../../index.html" hreflang="en">
+          <link rel="alternate" href="../../../../dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../index.html" hreflang="ar">
+          <link rel="alternate" href="index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../../fr/index.html" hreflang="fr">
+          <link rel="alternate" href="../../../../fr/dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+            <a href="../../../../dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="ar" class="md-select__link">
+            <a href="index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../../fr/index.html" hreflang="fr" class="md-select__link">
+            <a href="../../../../fr/dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    الذكاء الاصطناعي
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    الذكاء الاصطناعي
+    Web
   
 
           </label>
@@ -718,7 +718,7 @@
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        طبقات التراكب واللقطات
+        طبقات التغييرات واللقطات
       
     </span>
   </a>
@@ -762,7 +762,7 @@
   <a href="#qemu-img" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اللقطات مع qemu-img
+        اللقطات عبر qemu-img
       
     </span>
   </a>
@@ -773,19 +773,19 @@
   <a href="#ssh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        مثال: آلة يمكن إعادة ضبطها، مع SSH
+        مثال: آلة يمكن إعادتها إلى حالتها الأولى، مع SSH
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="مثال: آلة يمكن إعادة ضبطها، مع SSH">
+    <nav class="md-nav" aria-label="مثال: آلة يمكن إعادتها إلى حالتها الأولى، مع SSH">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. أنشئ طبقة تراكب
+        1. أنشئ طبقة تغييرات
       
     </span>
   </a>
@@ -796,7 +796,7 @@
   <a href="#2-ssh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. شغّلها مع تحويل SSH
+        2. شغّلها مع إعادة توجيه SSH
       
     </span>
   </a>
@@ -857,7 +857,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        طبقة تراكب فوق قرص أساسي
+        طبقة تغييرات فوق قرص أساسي
       
     </span>
   </a>
@@ -868,7 +868,7 @@
   <a href="#ssh_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        SSH عبر المنفذ المحوَّل
+        SSH عبر المنفذ الموجَّه
       
     </span>
   </a>
@@ -920,27 +920,27 @@
                   
 
 <h1 id="03-qemu">03 - اللقطات والشبكة ومراقب QEMU</h1>
-<p>يغطي هذا المقال ثلاث أدوات للآلة الافتراضية العاملة: طبقات التراكب (overlays) واللقطات (snapshots) للتراجع عن التغييرات، وتحويل المنافذ (port forwarding) للاتصال بالضيف، ومراقب QEMU (monitor) للتحكم بالآلة.</p>
-<h3 id="_1">طبقات التراكب واللقطات</h3>
+<p>تعرض هذه الملاحظات ثلاث أدوات تفيدك أثناء تشغيل الآلة الافتراضية: طبقات التغييرات (overlays) واللقطات (snapshots) للتراجع عن التعديلات، وإعادة توجيه المنافذ (port forwarding) للاتصال بالضيف، ومراقب QEMU (monitor) للتحكم بالآلة.</p>
+<h3 id="_1">طبقات التغييرات واللقطات</h3>
 <table>
 <thead>
 <tr>
 <th>الأداة</th>
-<th>ماذا تفعل</th>
+<th>ما تفعله</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>طبقة التراكب (Overlay) أو الملف الأساسي (backing file)</strong></td>
-<td>صورة جديدة تخزّن التغييرات فقط. لا تتغير الصورة الأساسية. احذف طبقة التراكب للتراجع عن كل التغييرات.</td>
+<td><strong>طبقة التغييرات (Overlay)، وتعتمد على ملف أساسي (backing file)</strong></td>
+<td>صورة جديدة تخزّن التغييرات فقط، ولا تُعدَّل الصورة الأساسية. احذف الطبقة لتتراجع عن كل التغييرات.</td>
 </tr>
 <tr>
 <td><strong>لقطة داخلية (Internal snapshot)</strong></td>
-<td>حالة محفوظة داخل ملف <code>qcow2</code>. يمكنك استعادتها لاحقاً.</td>
+<td>حالة محفوظة داخل ملف <code>qcow2</code>، تستطيع استعادتها لاحقاً.</td>
 </tr>
 <tr>
 <td><strong>الخيار <code>-snapshot</code></strong></td>
-<td>يحفظ كل الكتابات على القرص في ملف مؤقت ويحذفها عند خروج الآلة.</td>
+<td>يحتفظ بكل ما يُكتب على القرص في ملف مؤقت، ويحذفه عند انتهاء الآلة.</td>
 </tr>
 </tbody>
 </table>
@@ -949,26 +949,26 @@
 <thead>
 <tr>
 <th>الوضع</th>
-<th>متى تستخدمه</th>
+<th>متى تستعمله</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>المستخدم (<code>-nic user</code>)</strong></td>
-<td>تحتاج إلى الإنترنت في الضيف بلا إعداد. لا يستطيع المضيف الاتصال بالضيف إلا إذا حوّلت منفذاً.</td>
+<td>تريد إنترنت في الضيف دون أي إعداد. لا يستطيع المضيف الاتصال بالضيف إلا إذا وجّهت منفذاً.</td>
 </tr>
 <tr>
-<td><strong>تحويل المنفذ (<code>hostfwd</code>)</strong></td>
-<td>تحتاج إلى الاتصال من المضيف بمنفذ واحد في الضيف، مثل SSH.</td>
+<td><strong>إعادة توجيه المنفذ (<code>hostfwd</code>)</strong></td>
+<td>تريد الاتصال من المضيف بمنفذ واحد في الضيف، مثل SSH.</td>
 </tr>
 <tr>
-<td><strong>الجسر أو tap</strong></td>
-<td>يحتاج الضيف إلى عنوان IP خاص به على الشبكة. يحتاج إلى إعداد في المضيف وصلاحيات المسؤول.</td>
+<td><strong>الجسر (bridge) أو tap</strong></td>
+<td>يحتاج الضيف إلى عنوان IP خاص به في الشبكة. يتطلب إعداداً في المضيف وصلاحيات المسؤول.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="_3">شبكة المستخدم الافتراضية</h3>
-<p>مع <code>-nic user</code> يشغّل QEMU موجّهاً افتراضياً صغيراً وخادم DHCP للضيف. هذه هي العناوين الافتراضية:</p>
+<p>عند استخدام <code>-nic user</code> يشغّل QEMU موجّهاً افتراضياً صغيراً وخادم DHCP للضيف. هذه هي العناوين الافتراضية:</p>
 <table>
 <thead>
 <tr>
@@ -983,7 +983,7 @@
 </tr>
 <tr>
 <td><code>10.0.2.2</code></td>
-<td>البوابة (gateway). وهو أيضاً المضيف: يصل الضيف إلى الخدمات على جهازك بهذا العنوان.</td>
+<td>البوابة (gateway)، وهو أيضاً المضيف نفسه: يصل الضيف إلى الخدمات التي تعمل على جهازك عبر هذا العنوان.</td>
 </tr>
 <tr>
 <td><code>10.0.2.3</code></td>
@@ -991,23 +991,23 @@
 </tr>
 <tr>
 <td><code>10.0.2.15</code></td>
-<td>أول عنوان يُعطى للضيف.</td>
+<td>أول عنوان يُمنح للضيف.</td>
 </tr>
 </tbody>
 </table>
-<p>يستطيع الضيف بدء اتصالات إلى الخارج، مثل جهاز خلف موجّه منزلي (NAT). لا يستطيع الخارج بدء اتصالات إلى الضيف، إلا إذا أضفت <code>hostfwd</code>.</p>
+<p>يستطيع الضيف أن يبدأ اتصالات نحو الخارج، كجهاز خلف موجّه منزلي (NAT). أما الخارج فلا يستطيع بدء اتصال نحو الضيف، إلا إذا أضفت <code>hostfwd</code>.</p>
 <h3 id="_4">أوامر مفيدة في المراقب</h3>
 <table>
 <thead>
 <tr>
 <th>الأمر</th>
-<th>ماذا يفعل</th>
+<th>ما يفعله</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>info status</code></td>
-<td>يعرض هل الآلة تعمل أم متوقفة مؤقتاً.</td>
+<td>يبيّن هل الآلة تعمل أم متوقفة مؤقتاً.</td>
 </tr>
 <tr>
 <td><code>info network</code></td>
@@ -1019,19 +1019,19 @@
 </tr>
 <tr>
 <td><code>stop</code> و <code>cont</code></td>
-<td>يوقف الآلة مؤقتاً ويستأنفها.</td>
+<td>يوقف الآلة مؤقتاً ويستأنف تشغيلها.</td>
 </tr>
 <tr>
 <td><code>system_powerdown</code></td>
-<td>يرسل إشارة زر الطاقة. يُطفئ الضيف نفسه بشكل سليم.</td>
+<td>يرسل إشارة زر الطاقة، فيُطفئ الضيف نفسه بشكل سليم.</td>
 </tr>
 <tr>
 <td><code>system_reset</code></td>
-<td>يعيد ضبط الآلة، مثل زر إعادة التشغيل.</td>
+<td>يعيد ضبط الآلة كما يفعل زر إعادة التشغيل.</td>
 </tr>
 <tr>
 <td><code>savevm NAME</code> و <code>loadvm NAME</code> و <code>delvm NAME</code></td>
-<td>يحفظ لقطة ويستعيدها ويحذفها.</td>
+<td>يحفظ اللقطة ويستعيدها ويحذفها.</td>
 </tr>
 <tr>
 <td><code>quit</code></td>
@@ -1039,8 +1039,8 @@
 </tr>
 </tbody>
 </table>
-<h3 id="qemu-img">اللقطات مع qemu-img</h3>
-<p>يمكنك أيضاً إدارة اللقطات الداخلية عندما تكون الآلة متوقفة:</p>
+<h3 id="qemu-img">اللقطات عبر qemu-img</h3>
+<p>يمكنك أيضاً إدارة اللقطات الداخلية والآلة متوقفة:</p>
 <div class="highlight"><pre><span></span><code>qemu-img<span class="w"> </span>snapshot<span class="w"> </span>-c<span class="w"> </span>before-update<span class="w"> </span>disk.qcow2
 qemu-img<span class="w"> </span>snapshot<span class="w"> </span>-l<span class="w"> </span>disk.qcow2
 qemu-img<span class="w"> </span>snapshot<span class="w"> </span>-a<span class="w"> </span>before-update<span class="w"> </span>disk.qcow2
@@ -1050,54 +1050,54 @@ qemu-img<span class="w"> </span>snapshot<span class="w"> </span>-a<span class="w
 <ul>
 <li><code>qemu-img snapshot -c before-update disk.qcow2</code> ينشئ لقطة باسم <code>before-update</code>.</li>
 <li><code>-l</code> يعرض اللقطات الموجودة في الملف.</li>
-<li><code>-a before-update</code> يطبّق اللقطة، أي يعود القرص إلى تلك الحالة.</li>
+<li><code>-a before-update</code> يطبّق اللقطة، أي يعود القرص إلى حالته وقت أخذها.</li>
 </ul>
 </div>
 <div class="admonition note">
-<p class="admonition-title">لقطة أم طبقة تراكب؟</p>
-<p>استخدم طبقة التراكب عندما تريد تشغيلات اختبار كثيرة منفصلة من أساس نظيف واحد. استخدم اللقطة عندما تريد الذهاب والعودة داخل قرص واحد.</p>
+<p class="admonition-title">لقطة أم طبقة تغييرات؟</p>
+<p>استخدم الطبقة عندما تريد تشغيلات اختبار كثيرة ومستقلة تنطلق من أساس نظيف واحد. واستخدم اللقطة عندما تريد التنقل ذهاباً وإياباً داخل قرص واحد.</p>
 </div>
-<h2 id="ssh">مثال: آلة يمكن إعادة ضبطها، مع SSH</h2>
-<h3 id="1">1. أنشئ طبقة تراكب</h3>
+<h2 id="ssh">مثال: آلة يمكن إعادتها إلى حالتها الأولى، مع SSH</h2>
+<h3 id="1">1. أنشئ طبقة تغييرات</h3>
 <div class="highlight"><pre><span></span><code>qemu-img<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>qcow2<span class="w"> </span>-b<span class="w"> </span>disk.qcow2<span class="w"> </span>-F<span class="w"> </span>qcow2<span class="w"> </span>test.qcow2
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li><code>-b disk.qcow2</code> يحدد الملف الأساسي. هذا هو القرص الأساسي، ويُقرأ فقط.</li>
+<li><code>-b disk.qcow2</code> يحدد الملف الأساسي، أي القرص الذي يُقرأ منه فقط.</li>
 <li><code>-F qcow2</code> يحدد صيغة الملف الأساسي.</li>
-<li><code>test.qcow2</code> هي طبقة التراكب الجديدة. تخزّن كل التغييرات.</li>
+<li><code>test.qcow2</code> هو الملف الجديد (الطبقة)، وتُخزَّن فيه كل التغييرات.</li>
 </ul>
 </div>
-<h3 id="2-ssh">2. شغّلها مع تحويل SSH</h3>
-<p>استخدم المسرّع الخاص بمضيفك: <code>kvm</code> أو <code>hvf</code> أو <code>whpx</code>. يستخدم المثال <code>kvm</code>.</p>
+<h3 id="2-ssh">2. شغّلها مع إعادة توجيه SSH</h3>
+<p>استعمل المُسرِّع المناسب لمضيفك: <code>kvm</code> أو <code>hvf</code> أو <code>whpx</code>. يستخدم المثال <code>kvm</code>.</p>
 <div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>-machine<span class="w"> </span>q35<span class="w"> </span>-accel<span class="w"> </span>kvm<span class="w"> </span>-cpu<span class="w"> </span>host<span class="w"> </span>-smp<span class="w"> </span><span class="m">2</span><span class="w"> </span>-m<span class="w"> </span>4G<span class="w"> </span>-drive<span class="w"> </span><span class="nv">file</span><span class="o">=</span>test.qcow2,if<span class="o">=</span>virtio<span class="w"> </span>-nic<span class="w"> </span>user,hostfwd<span class="o">=</span>tcp:127.0.0.1:2222-:22<span class="w"> </span>-display<span class="w"> </span>none<span class="w"> </span>-serial<span class="w"> </span>mon:stdio
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li><code>-drive file=test.qcow2,...</code> يقلع من طبقة التراكب، فلا يتغير القرص الأساسي.</li>
-<li><code>-nic user,hostfwd=tcp:127.0.0.1:2222-:22</code> يرسل المنفذ <code>2222</code> على جهازك أنت فقط إلى منفذ الضيف <code>22</code> (SSH).</li>
+<li><code>-drive file=test.qcow2,...</code> يُقلِع من الطبقة، فلا يتغير القرص الأساسي.</li>
+<li><code>-nic user,hostfwd=tcp:127.0.0.1:2222-:22</code> يوجّه المنفذ <code>2222</code> في جهازك أنت فقط إلى المنفذ <code>22</code> (SSH) في الضيف.</li>
 <li><code>-display none</code> لا يفتح نافذة.</li>
-<li><code>-serial mon:stdio</code> يوصل الطرفية التسلسلية للضيف والمراقب بطرفيتك.</li>
+<li><code>-serial mon:stdio</code> يوصل وحدة التحكم التسلسلية للضيف والمراقب بطرفيتك.</li>
 </ul>
 </div>
-<p>افتح طرفية ثانية واتصل بالضيف:</p>
+<p>افتح طرفية ثانية، واتصل بالضيف:</p>
 <div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">2222</span><span class="w"> </span>user@localhost
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li><code>-p 2222</code> يتصل بمنفذ المضيف المحوَّل.</li>
-<li><code>user@localhost</code> هو اسم مستخدم الضيف والعنوان. يرسل QEMU الاتصال إلى الضيف.</li>
-<li>يأتي عميل <code>ssh</code> مع Windows 10 و 11 و macOS ومعظم أنظمة Linux.</li>
+<li><code>-p 2222</code> يتصل بمنفذ المضيف الذي أُعيد توجيهه.</li>
+<li><code>user@localhost</code> هو اسم المستخدم في الضيف والعنوان. يمرّر QEMU الاتصال إلى الضيف.</li>
+<li>عميل <code>ssh</code> موجود في Windows 10 و 11 و macOS ومعظم أنظمة Linux.</li>
 </ul>
 </div>
 <h3 id="3">3. استخدم المراقب</h3>
-<p>في الطرفية التي فيها <code>-serial mon:stdio</code> اضغط <code>Ctrl+a</code> ثم <code>c</code> للتبديل بين طرفية الضيف والمراقب.</p>
+<p>في الطرفية التي تعمل بالخيار <code>-serial mon:stdio</code> اضغط <code>Ctrl+a</code> ثم <code>c</code> للتبديل بين وحدة التحكم في الضيف والمراقب.</p>
 <div class="admonition tip">
 <p class="admonition-title">إذا لم تعمل المفاتيح (Windows)</p>
-<p>استبدل <code>-display none -serial mon:stdio</code> بـ <code>-monitor stdio</code>. يستخدم المراقب حينها طرفيتك، ويُفتح الضيف في نافذته الخاصة.</p>
+<p>استبدل <code>-display none -serial mon:stdio</code> بـ <code>-monitor stdio</code>. عندها يستعمل المراقب طرفيتك، وتُفتح للضيف نافذته الخاصة.</p>
 </div>
 <div class="highlight"><span class="filename">Monitor</span><pre><span></span><code>(qemu) info status
 VM status: running
@@ -1108,10 +1108,10 @@ VM status: running
 <div class="admonition note">
 <p class="admonition-title">ماذا تفعل هذه الأوامر</p>
 <ul>
-<li><code>info status</code> يعرض هل الآلة تعمل.</li>
+<li><code>info status</code> يبيّن هل الآلة تعمل.</li>
 <li><code>savevm clean</code> يحفظ حالة الآلة كاملة (القرص والذاكرة والأجهزة) باسم <code>clean</code>.</li>
 <li><code>loadvm clean</code> يستعيد تلك الحالة.</li>
-<li><code>quit</code> يوقف QEMU فوراً. لا يُطفأ الضيف بشكل سليم، مثل انقطاع الكهرباء.</li>
+<li><code>quit</code> يوقف QEMU فوراً. لا يُطفأ الضيف بشكل سليم، كما لو انقطع التيار الكهربائي.</li>
 </ul>
 </div>
 <h3 id="4">4. احذف التغييرات</h3>
@@ -1127,56 +1127,65 @@ VM status: running
 </div>
 </div>
 </div>
-<p>لم يتغير <code>disk.qcow2</code>. أنشئ طبقة تراكب جديدة للاختبار التالي.</p>
+<p>لم يتغير <code>disk.qcow2</code>. أنشئ طبقة جديدة للاختبار التالي.</p>
 <div class="admonition warning">
-<p class="admonition-title">لا تغيّر الملف الأساسي</p>
-<p>إذا شغّلت <code>disk.qcow2</code> أو غيّرته بعد إنشاء طبقات التراكب، فقد تتلف الطبقات. تعامل مع الملف الأساسي كملف للقراءة فقط.</p>
+<p class="admonition-title">لا تعدّل الملف الأساسي</p>
+<p>إذا شغّلت <code>disk.qcow2</code> أو عدّلته بعد إنشاء الطبقات فقد تتلف الطبقات. تعامل مع الملف الأساسي بوصفه للقراءة فقط.</p>
 </div>
+<details class="tip">
+<summary>للمستخدمين المتقدمين: QMP والأجهزة الصريحة</summary>
+<ul>
+<li><strong>QMP.</strong> المراقب مصمم للبشر. أما البرامج فتستخدم بروتوكول QMP (QEMU Machine Protocol) الذي يتخاطب بصيغة JSON. شغّل QEMU بالخيار <code>-qmp tcp:127.0.0.1:4444,server=on,wait=off</code>، واتصل بأي عميل TCP، وأرسل أولاً <code>{"execute": "qmp_capabilities"}</code>. بعدها تستطيع السكربتات الاستعلام عن الحالة وأخذ اللقطات وإطفاء الآلة.</li>
+<li><strong>أجهزة الشبكة الصريحة.</strong> <code>-nic</code> صيغة مختصرة. أما الصيغة الطويلة فتمنحك تحكماً كاملاً: <code>-netdev user,id=n0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=n0,mac=52:54:00:12:34:56</code>.</li>
+<li><strong>عدة عمليات توجيه.</strong> كرّر <code>hostfwd</code> في الخيار نفسه: <code>-nic user,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:8080-:80</code>.</li>
+<li><strong>افحص ما أنشأه QEMU.</strong> في المراقب يعرض <code>info network</code> و <code>info qtree</code> شجرة الأجهزة الفعلية.</li>
+</ul>
+</details>
 <h2 id="_5">أخطاء شائعة</h2>
 <ul>
-<li><strong>التحويل إلى منفذ لا توجد عليه خدمة.</strong> يفشل الاتصال. شغّل الخدمة في الضيف أولاً، مثل <code>sshd</code>.</li>
-<li><strong>استخدام <code>quit</code> لإيقاف الضيف.</strong> لا يُطفئ الضيف بشكل سليم. استخدم <code>system_powerdown</code> في المراقب، أو أطفئ من داخل الضيف.</li>
-<li><strong>تغيير الصورة الأساسية.</strong> يُتلف طبقات التراكب التي تعتمد عليها.</li>
-<li><strong>كشف المنفذ المحوَّل.</strong> يستمع <code>hostfwd=tcp::2222-:22</code> على كل عناوين المضيف، فتستطيع أجهزة أخرى الاتصال. استخدم <code>tcp:127.0.0.1:2222-:22</code> ليتصل جهازك أنت فقط.</li>
-<li><strong>تقسيم الأمر على عدة أسطر.</strong> يختلف رمز متابعة السطر في كل صدفة. اجعل الأمر في سطر واحد.</li>
+<li><strong>التوجيه إلى منفذ لا توجد عليه خدمة.</strong> يفشل الاتصال. شغّل الخدمة في الضيف أولاً، مثل <code>sshd</code>.</li>
+<li><strong>استخدام <code>quit</code> لإيقاف الضيف.</strong> لا يُطفئ الضيف بشكل سليم. استعمل <code>system_powerdown</code> في المراقب، أو أطفئ النظام من داخل الضيف.</li>
+<li><strong>تعديل الصورة الأساسية.</strong> يُتلف الطبقات المعتمدة عليها.</li>
+<li><strong>ترك المنفذ الموجَّه مكشوفاً.</strong> يستمع <code>hostfwd=tcp::2222-:22</code> على كل عناوين المضيف، فتتمكن أجهزة أخرى من الاتصال. استعمل <code>tcp:127.0.0.1:2222-:22</code> ليقتصر الاتصال على جهازك.</li>
+<li><strong>تقسيم الأمر على عدة أسطر.</strong> يختلف رمز متابعة السطر من طرفية إلى أخرى. اكتب الأمر في سطر واحد.</li>
 </ul>
 <h2 id="_6">المخططات</h2>
-<h3 id="_7">طبقة تراكب فوق قرص أساسي</h3>
+<h3 id="_7">طبقة تغييرات فوق قرص أساسي</h3>
 <pre class="mermaid"><code>flowchart LR
     n_base["disk.qcow2&lt;br/&gt;أساس للقراءة فقط"] --&gt; n_ov["test.qcow2&lt;br/&gt;طبقة التغييرات"]
     n_ov --&gt; n_vm["الآلة العاملة"]</code></pre>
 <details class="note">
 <summary>notes</summary>
 <ol>
-<li><strong>الأساس.</strong> النظام الأصلي. يُقرأ فقط.</li>
-<li><strong>طبقة التراكب.</strong> تخزّن كل تغيير من الضيف.</li>
-<li><strong>الآلة.</strong> يرى الضيف قرصاً واحداً مكوّناً من الاثنين. احذف طبقة التراكب لإعادة الضبط.</li>
+<li><strong>الأساس.</strong> النظام الأصلي، ويُقرأ منه فقط.</li>
+<li><strong>الطبقة.</strong> تخزّن كل تغيير يجريه الضيف.</li>
+<li><strong>الآلة.</strong> يرى الضيف قرصاً واحداً مكوّناً من الاثنين. احذف الطبقة لإعادة الآلة إلى حالتها الأولى.</li>
 </ol>
 </details>
-<h3 id="ssh_1">SSH عبر المنفذ المحوَّل</h3>
+<h3 id="ssh_1">SSH عبر المنفذ الموجَّه</h3>
 <pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
 sequenceDiagram
     participant p_you as المطوّر
-    participant p_q as شبكة QEMU للمستخدم
+    participant p_q as شبكة المستخدم في QEMU
     participant p_g as sshd في الضيف
-    p_you-&gt;&gt;p_q: ssh إلى localhost المنفذ 2222
-    p_q-&gt;&gt;p_g: تحويل إلى منفذ الضيف 22
+    p_you-&gt;&gt;p_q: اتصال ssh بالمنفذ 2222 في localhost
+    p_q-&gt;&gt;p_g: توجيه إلى المنفذ 22 في الضيف
     p_g--&gt;&gt;p_you: طلب تسجيل الدخول</code></pre>
 <details class="note">
 <summary>notes</summary>
 <ol>
 <li><strong>الاتصال.</strong> تتصل بمنفذ المضيف المحدد في <code>hostfwd</code>.</li>
-<li><strong>التحويل.</strong> يرسل QEMU الحركة إلى الضيف.</li>
+<li><strong>التوجيه.</strong> يمرّر QEMU الحركة إلى الضيف.</li>
 <li><strong>الرد.</strong> يرد خادم SSH في الضيف عبر المسار نفسه.</li>
 </ol>
 </details>
 <h2 id="_8">الخلاصة</h2>
 <ul>
-<li>تبقي طبقة التراكب القرص الأساسي دون تغيير. لإعادة ضبط الآلة احذف ملف الطبقة.</li>
-<li>يحفظ <code>savevm</code> ويستعيد <code>loadvm</code> حالة الآلة كاملة.</li>
-<li>يعطي <code>-nic user</code> الضيف وصولاً إلى الإنترنت. ويتيح <code>hostfwd</code> للمضيف الاتصال بمنفذ واحد في الضيف.</li>
-<li>يتحكم المراقب بالآلة العاملة: الحالة واللقطات والطاقة.</li>
-<li>لا تغيّر أبداً ملفاً أساسياً تعتمد عليه طبقات التراكب.</li>
+<li>تُبقي الطبقة القرص الأساسي دون تغيير، ولإعادة الآلة إلى حالتها الأولى يكفي حذف ملف الطبقة.</li>
+<li>يحفظ <code>savevm</code> حالة الآلة كاملة ويستعيدها <code>loadvm</code>.</li>
+<li>يمنح <code>-nic user</code> الضيف اتصالاً بالإنترنت، ويتيح <code>hostfwd</code> للمضيف الاتصال بمنفذ واحد في الضيف.</li>
+<li>يتحكم المراقب بالآلة أثناء تشغيلها: الحالة واللقطات والطاقة.</li>
+<li>لا تعدّل أبداً ملفاً أساسياً تعتمد عليه طبقات.</li>
 </ul>
 <h2 id="_9">المراجع</h2>
 <ul>

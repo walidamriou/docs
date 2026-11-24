@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../index.html" hreflang="en">
+          <link rel="alternate" href="index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../ar/index.html" hreflang="ar">
+          <link rel="alternate" href="../../../ar/dev-tools/qemu/01-what-is-qemu/index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../fr/index.html" hreflang="fr">
+          <link rel="alternate" href="../../../fr/dev-tools/qemu/01-what-is-qemu/index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="en" class="md-select__link">
+            <a href="index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../ar/index.html" hreflang="ar" class="md-select__link">
+            <a href="../../../ar/dev-tools/qemu/01-what-is-qemu/index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../fr/index.html" hreflang="fr" class="md-select__link">
+            <a href="../../../fr/dev-tools/qemu/01-what-is-qemu/index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Artificial Intelligence
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Artificial Intelligence
+    Web
   
 
           </label>
@@ -942,7 +942,7 @@
                   
 
 <h1 id="01-what-qemu-is-and-which-mode-to-use">01 - What QEMU is and which mode to use</h1>
-<p>QEMU is a free and open-source emulator and virtualizer. It runs another operating system, or a program built for another CPU, on your current machine. This article explains the main terms, the two modes, and how to install and check QEMU.</p>
+<p>QEMU is a free, open-source emulator and virtualizer. It runs another operating system, or a program built for another CPU, on your current machine. These notes explain the main terms and the two modes, and shows how to install and check QEMU.</p>
 <h3 id="why-developers-use-it">Why developers use it</h3>
 <p>You often need a system that is different from your own. For example: Linux on a Mac, an ARM image on an x86 laptop, an old operating system, or a clean machine for a test. QEMU runs each of these as a virtual machine (VM), with no extra hardware.</p>
 <h3 id="the-main-terms">The main terms</h3>
@@ -1169,6 +1169,14 @@
 <li><strong>Same.</strong> Turn on the accelerator with <code>-accel</code>. The guest runs at near-native speed.</li>
 <li><strong>Different.</strong> QEMU uses TCG. It works, but it is much slower.</li>
 </ol>
+</details>
+<details class="tip">
+<summary>For advanced users: cross-architecture containers and permissions</summary>
+<ul>
+<li><strong>Run foreign containers.</strong> Register QEMU user mode with the kernel (<code>binfmt_misc</code>), and Docker can run images for other architectures: <code>docker run --privileged --rm tonistiigi/binfmt --install arm64</code>. Then <code>docker run --rm --platform linux/arm64 alpine uname -m</code> prints <code>aarch64</code>.</li>
+<li><strong>KVM permissions.</strong> On Linux, check <code>ls -l /dev/kvm</code>. If your user cannot open it, add the user to the <code>kvm</code> group and log in again.</li>
+<li><strong>Pin the version.</strong> QEMU options and defaults change between releases. In scripts and pipelines, pin the version (a container image or a package version) so a test result does not change by surprise.</li>
+</ul>
 </details>
 <h2 id="install-and-set-up">Install and set up</h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Linux (Debian, Ubuntu)</label></div>

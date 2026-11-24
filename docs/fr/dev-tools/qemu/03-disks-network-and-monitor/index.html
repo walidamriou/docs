@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../../index.html" hreflang="en">
+          <link rel="alternate" href="../../../../dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+          <link rel="alternate" href="../../../../ar/dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../index.html" hreflang="fr">
+          <link rel="alternate" href="index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+            <a href="../../../../dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+            <a href="../../../../ar/dev-tools/qemu/03-disks-network-and-monitor/index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+            <a href="index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Intelligence artificielle
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Intelligence artificielle
+    Web
   
 
           </label>
@@ -920,7 +920,7 @@
                   
 
 <h1 id="03-instantanes-reseau-et-moniteur-qemu">03 - Instantanés, réseau et moniteur QEMU</h1>
-<p>Cet article présente trois outils pour une VM en marche : les overlays et les instantanés (snapshots) pour annuler des changements, la redirection de ports (port forwarding) pour se connecter à l'invité, et le moniteur QEMU pour contrôler la VM.</p>
+<p>Ces notes présentent trois outils pour une VM en marche : les overlays et les instantanés (snapshots) pour annuler des changements, la redirection de ports (port forwarding) pour se connecter à l'invité, et le moniteur QEMU pour contrôler la VM.</p>
 <h3 id="overlays-et-instantanes">Overlays et instantanés</h3>
 <table>
 <thead>
@@ -1132,6 +1132,15 @@ VM status: running
 <p class="admonition-title">Ne modifiez pas le fichier de base</p>
 <p>Si vous démarrez ou modifiez <code>disk.qcow2</code> après avoir créé des overlays, les overlays peuvent être corrompus. Traitez le fichier de base en lecture seule.</p>
 </div>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : QMP et périphériques explicites</summary>
+<ul>
+<li><strong>QMP.</strong> Le moniteur est fait pour les humains. Pour les programmes, utilisez le protocole QMP (QEMU Machine Protocol), qui parle en JSON. Démarrez QEMU avec <code>-qmp tcp:127.0.0.1:4444,server=on,wait=off</code>, connectez-vous avec n'importe quel client TCP, et envoyez d'abord <code>{"execute": "qmp_capabilities"}</code>. Les scripts peuvent ensuite lire l'état, prendre des instantanés et éteindre la VM.</li>
+<li><strong>Périphériques réseau explicites.</strong> <code>-nic</code> est une forme courte. La forme longue donne un contrôle complet : <code>-netdev user,id=n0,hostfwd=tcp:127.0.0.1:2222-:22 -device virtio-net-pci,netdev=n0,mac=52:54:00:12:34:56</code>.</li>
+<li><strong>Plusieurs redirections.</strong> Répétez <code>hostfwd</code> dans la même option : <code>-nic user,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:8080-:80</code>.</li>
+<li><strong>Vérifier ce que QEMU a créé.</strong> Dans le moniteur, <code>info network</code> et <code>info qtree</code> affichent l'arbre réel des périphériques.</li>
+</ul>
+</details>
 <h2 id="erreurs-courantes">Erreurs courantes</h2>
 <ul>
 <li><strong>Rediriger vers un port sans service.</strong> La connexion échoue. Démarrez d'abord le service dans l'invité, par exemple <code>sshd</code>.</li>

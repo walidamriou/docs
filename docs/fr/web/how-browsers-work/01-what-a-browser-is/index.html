@@ -1,0 +1,1697 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/01-what-a-browser-is/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/web/how-browsers-work/01-what-a-browser-is/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>01 - Ce qu'est un navigateur : composants et architecture - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-ce-quest-un-navigateur-composants-et-architecture" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 - Ce qu'est un navigateur : composants et architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/01-what-a-browser-is/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/web/how-browsers-work/01-what-a-browser-is/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#les-composants-principaux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les composants principaux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pourquoi-plusieurs-processus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi plusieurs processus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-modele-de-processus-dans-chrome" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le modèle de processus dans Chrome
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-meme-idee-dans-firefox-et-safari" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La même idée dans Firefox et Safari
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ce-qui-traverse-la-frontiere-dun-processus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ce qui traverse la frontière d'un processus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ou-regarder-dans-le-code-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Où regarder dans le code source
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modes-de-defaillance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modes de défaillance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#outils" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outils
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#travaux-pratiques-testez-par-vous-meme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Travaux pratiques : testez par vous-même
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Travaux pratiques : testez par vous-même">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#atelier-1-ouvrir-le-gestionnaire-de-taches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 1. Ouvrir le gestionnaire de tâches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-2-lister-les-vrais-processus-du-systeme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 2. Lister les vrais processus du système
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-3-lire-process-internals-et-letat-du-bac-a-sable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 3. Lire process-internals et l'état du bac à sable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-4-lister-les-cibles-par-le-port-de-debogage-a-distance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 4. Lister les cibles par le port de débogage à distance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-5-tuer-un-rendu-et-observer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 5. Tuer un rendu et observer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#atelier-6-identifier-le-moteur-et-tester-lisolation-inter-origines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Atelier 6. Identifier le moteur et tester l'isolation inter-origines
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-processus-dun-navigateur-multi-processus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les processus d'un navigateur multi-processus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-requete-qui-franchit-la-frontiere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une requête qui franchit la frontière
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objets-de-chromium-pour-un-onglet-avec-un-iframe-inter-sites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objets de Chromium pour un onglet avec un iframe inter-sites
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="01-ce-quest-un-navigateur-composants-et-architecture">01 - Ce qu'est un navigateur : composants et architecture</h1>
+<p>Un navigateur moderne n'est pas un programme qui se contente d'« afficher des pages web ». C'est un petit système d'exploitation : il démarre de nombreux processus, planifie le travail, parle au réseau, dessine avec le GPU, stocke des données sur le disque et exécute du code non fiable en toute sécurité. Ces notes nomment les pièces principales, montrent comment elles se répartissent en processus, expliquent pourquoi cette répartition existe et vous donnent des commandes pour la voir sur votre machine.</p>
+<h3 id="les-composants-principaux">Les composants principaux</h3>
+<p>Tous les grands navigateurs ont les mêmes briques, même si les noms diffèrent.</p>
+<table>
+<thead>
+<tr>
+<th>Composant</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interface du navigateur (Browser UI)</strong></td>
+<td>Barre d'adresse, onglets, boutons, favoris : tout ce qui n'est pas la page</td>
+</tr>
+<tr>
+<td><strong>Moteur du navigateur (Browser engine)</strong></td>
+<td>Coordonne l'interface et le moteur de rendu. Gère la navigation, l'historique et les permissions</td>
+</tr>
+<tr>
+<td><strong>Moteur de rendu (Rendering engine)</strong></td>
+<td>Transforme HTML, CSS et images en pixels. Blink (Chrome, Edge), Gecko (Firefox), WebKit (Safari)</td>
+</tr>
+<tr>
+<td><strong>Moteur JavaScript</strong></td>
+<td>Analyse et exécute JavaScript. V8 (Chrome, Edge), SpiderMonkey (Firefox), JavaScriptCore (Safari)</td>
+</tr>
+<tr>
+<td><strong>Réseau (Networking)</strong></td>
+<td>DNS, connexions, TLS, HTTP, cache, cookies</td>
+</tr>
+<tr>
+<td><strong>Stockage (Storage)</strong></td>
+<td>Cookies, localStorage, IndexedDB, cache HTTP, Cache API</td>
+</tr>
+<tr>
+<td><strong>Graphismes (GPU)</strong></td>
+<td>Dessine les couches et les anime avec la carte graphique</td>
+</tr>
+</tbody>
+</table>
+<p>On appelle souvent « le moteur » le moteur de rendu et le moteur JavaScript ensemble. Ce sont deux pièces distinctes. Le chargement d'une page utilise les deux.</p>
+<p>La plupart de ces pièces sont des bibliothèques d'une même base de code. D'autres projets les réutilisent : Electron et CEF embarquent Chromium, WebView2 embarque Chromium sous Windows, et WKWebView embarque WebKit sur les plateformes Apple. Un navigateur, c'est le moteur plus une couche produit (interface, synchronisation, réglages, mises à jour).</p>
+<h3 id="pourquoi-plusieurs-processus">Pourquoi plusieurs processus</h3>
+<p>Un seul processus est simple, mais pose deux gros problèmes.</p>
+<ul>
+<li><strong>Stabilité.</strong> Un onglet qui plante entraînerait tous les autres onglets et tout le navigateur.</li>
+<li><strong>Sécurité.</strong> N'importe quelle page pourrait lire la mémoire d'une autre page, ou celle du navigateur lui-même.</li>
+</ul>
+<p>Les navigateurs modernes placent le contenu web non fiable dans des <strong>processus de rendu (renderer processes)</strong> séparés, avec de fortes limites (un <strong>bac à sable, sandbox</strong>), et gardent le travail privilégié dans un <strong>processus du navigateur (browser process)</strong>.</p>
+<p>Il y a un coût. Chaque processus a son propre tas (heap), sa propre copie des données du moteur et son propre démarrage. Plus de processus, c'est plus de mémoire. Les navigateurs équilibrent cela avec des limites de processus et en partageant des processus quand la mémoire manque.</p>
+<h3 id="le-modele-de-processus-dans-chrome">Le modèle de processus dans Chrome</h3>
+<p>Chromium (la base de Chrome, Edge, Brave et d'autres) utilise ces processus :</p>
+<table>
+<thead>
+<tr>
+<th>Processus</th>
+<th>Ce qu'il fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Navigateur (Browser)</strong></td>
+<td>Le seul processus privilégié : interface, barre d'onglets, contrôle de la navigation, permissions, accès au disque</td>
+</tr>
+<tr>
+<td><strong>Rendu (Renderer)</strong></td>
+<td>Exécute la page : analyse HTML, CSS, mise en page, JavaScript. Un ou plusieurs par site. En bac à sable</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Reçoit les commandes de dessin de tous les processus de rendu et parle au pilote graphique</td>
+</tr>
+<tr>
+<td><strong>Service réseau (Network service)</strong></td>
+<td>Gère tout le trafic réseau (il peut tourner dans le processus du navigateur sur certaines plateformes)</td>
+</tr>
+<tr>
+<td><strong>Utilitaire (Utility)</strong></td>
+<td>Aides de courte durée pour l'audio, le décodage et d'autres tâches</td>
+</tr>
+</tbody>
+</table>
+<p>En ligne de commande, chaque processus enfant porte un drapeau <code>--type=</code> (<code>renderer</code>, <code>gpu-process</code>, <code>utility</code>). Vous l'utiliserez dans les ateliers. Le service réseau est un processus utilitaire avec un sous-type.</p>
+<p>L'<strong>isolation des sites (site isolation)</strong> place les pages de sites différents (par exemple <code>example.com</code> et <code>ads.example.net</code>) dans des processus de rendu différents, même dans un même onglet. Cela limite les dégâts des attaques par canal auxiliaire du processeur comme Spectre, car une page ne peut pas lire la mémoire qui contient les données d'un autre site. Un <strong>site</strong> est le schéma plus le domaine enregistrable (eTLD+1). Il est plus large qu'une origine.</p>
+<h3 id="la-meme-idee-dans-firefox-et-safari">La même idée dans Firefox et Safari</h3>
+<table>
+<thead>
+<tr>
+<th>Navigateur</th>
+<th>Parent / principal</th>
+<th>Processus de pages</th>
+<th>Autres processus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firefox</strong></td>
+<td>Processus parent</td>
+<td>Processus de contenu. « Fission » donne à chaque site son processus</td>
+<td>GPU, socket (réseau), RDD (décodage média), utilitaire</td>
+</tr>
+<tr>
+<td><strong>Safari</strong></td>
+<td>Processus d'interface (UI process)</td>
+<td>Processus WebContent</td>
+<td>Processus réseau, processus GPU</td>
+</tr>
+</tbody>
+</table>
+<p>Les trois suivent le même schéma : un processus privilégié, de nombreux processus de pages en bac à sable, et des aides pour le réseau et le GPU. Les détails changent d'une version à l'autre, car chaque projet déplace sans cesse du travail vers des processus séparés, ou l'en retire.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez les derniers détails sur les processus</p>
+<p>Le nombre et les limites des processus changent souvent. La pression mémoire, le type d'appareil et les réglages d'isolation des sites les influencent. Consultez le <a href="https://www.chromium.org/developers/design-documents/multi-process-architecture/">modèle de processus de Chromium</a> et la <a href="https://firefox-source-docs.mozilla.org/dom/ipc/fission/index.html">documentation Fission de Firefox</a> pour les règles actuelles.</p>
+</div>
+<h3 id="ce-qui-traverse-la-frontiere-dun-processus">Ce qui traverse la frontière d'un processus</h3>
+<p>Un processus de rendu ne peut pas ouvrir un fichier, jouer un son ni envoyer un paquet seul. Il envoie un message au processus du navigateur (IPC, communication inter-processus) et demande. Le processus du navigateur vérifie la demande selon les permissions et la politique, puis agit ou refuse. C'est pourquoi une page compromise peut faire très peu : elle n'a pas de clés, pas d'accès aux fichiers, et elle ne peut pas lire les autres sites.</p>
+<p>C'est le système d'exploitation qui impose la limite, pas le code du navigateur. Un processus en bac à sable a perdu ses droits avant d'exécuter du contenu web.</p>
+<table>
+<thead>
+<tr>
+<th>Système</th>
+<th>Principaux outils de bac à sable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td>Jeton restreint, niveau d'intégrité bas, objet job, verrouillage de win32k</td>
+</tr>
+<tr>
+<td>macOS</td>
+<td>Profils Seatbelt (<code>sandbox_init</code>)</td>
+</tr>
+<tr>
+<td>Linux et ChromeOS</td>
+<td>Espaces de noms utilisateur (ou l'ancien assistant setuid), filtres d'appels système seccomp-BPF</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ou-regarder-dans-le-code-source">Où regarder dans le code source</h3>
+<table>
+<thead>
+<tr>
+<th>Moteur</th>
+<th>Emplacement</th>
+<th>Ce qu'on y trouve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chromium</td>
+<td><code>content/browser/</code></td>
+<td>Côté processus du navigateur : <code>RenderProcessHostImpl</code>, <code>RenderFrameHostImpl</code>, <code>SiteInstanceImpl</code>, navigation</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td><code>content/renderer/</code> et <code>third_party/blink/renderer/</code></td>
+<td>Côté rendu, et le moteur Blink lui-même (DOM, style, mise en page, dessin)</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td><code>services/network/</code></td>
+<td>Le service réseau</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td><code>sandbox/</code></td>
+<td>Les implémentations du bac à sable par système</td>
+</tr>
+<tr>
+<td>Chromium</td>
+<td><code>mojo/</code> et fichiers <code>*.mojom</code></td>
+<td>Le système IPC et les définitions d'interfaces</td>
+</tr>
+<tr>
+<td>Firefox (Gecko)</td>
+<td><code>dom/ipc/</code></td>
+<td><code>ContentParent</code> (côté parent) et <code>ContentChild</code> (côté contenu)</td>
+</tr>
+<tr>
+<td>Firefox (Gecko)</td>
+<td><code>ipc/</code> et fichiers <code>*.ipdl</code></td>
+<td>La couche IPC et le langage de protocoles IPDL</td>
+</tr>
+<tr>
+<td>WebKit</td>
+<td><code>Source/WebKit/UIProcess/</code></td>
+<td><code>WebProcessPool</code>, <code>WebPageProxy</code></td>
+</tr>
+<tr>
+<td>WebKit</td>
+<td><code>Source/WebKit/WebProcess/</code>, <code>NetworkProcess/</code>, <code>GPUProcess/</code></td>
+<td>Les processus enfants</td>
+</tr>
+</tbody>
+</table>
+<p>Parcourez Chromium sur <a href="https://source.chromium.org">https://source.chromium.org</a>. Les chemins évoluent ; si l'un a disparu, cherchez le nom de la classe.</p>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : détails des processus et de l'isolation</summary>
+<ul>
+<li><strong>Inspecter l'isolation.</strong> Ouvrez <code>chrome://process-internals</code> dans Chrome ou Edge pour voir quels sites partagent un processus et si l'isolation des sites est active. Dans Firefox, <code>about:support</code> affiche l'état de Fission.</li>
+<li><strong>Objets de Chromium.</strong> Une <code>BrowsingInstance</code> regroupe les pages qui peuvent se scripter entre elles (le groupe de contextes de navigation de la spécification HTML). Une <code>SiteInstance</code> est un site à l'intérieur. Une <code>RenderFrameHost</code> (RFH) est un cadre côté processus du navigateur. Un <code>RenderProcessHost</code> (RPH) est un processus de rendu. Pour un iframe inter-sites, le parent garde un <code>RenderFrameProxyHost</code> du cadre distant.</li>
+<li><strong>Verrous de processus.</strong> Chromium verrouille un processus de rendu sur un site (<code>ProcessLock</code>). Le processus du navigateur rejette alors les messages IPC de ce rendu qui concernent d'autres sites. Un rendu compromis ne peut donc pas réclamer les données d'un autre site.</li>
+<li><strong>Limites de processus.</strong> Chromium plafonne le nombre de rendus selon la mémoire disponible. Au-delà, les nouveaux cadres réutilisent un processus existant du même type. Android applique des limites plus strictes que le bureau.</li>
+<li><strong>Pourquoi Spectre a compté.</strong> L'exécution spéculative peut divulguer de la mémoire par le temps de réponse. L'isolation des sites garde les données des autres sites hors de l'espace d'adressage d'un rendu, donc l'attaque n'a rien à lire.</li>
+<li><strong>Grappes d'agents indexées par origine.</strong> La spécification HTML regroupe les fenêtres d'un même site dans une grappe d'agents (agent cluster) qui peut partager de la mémoire. L'en-tête <code>Origin-Agent-Cluster</code> demande une grappe indexée par l'origine plutôt que par le site.</li>
+<li><strong>Isolation inter-origines (cross-origin isolation).</strong> Les pages qui envoient <code>Cross-Origin-Opener-Policy: same-origin</code> et <code>Cross-Origin-Embedder-Policy: require-corp</code> obtiennent leur propre groupe de processus. Le navigateur active alors des fonctions puissantes comme <code>SharedArrayBuffer</code>. <code>self.crossOriginIsolated</code> indique si cela a marché.</li>
+<li><strong>Iframes hors processus.</strong> Un iframe inter-sites tourne dans un autre processus de rendu que son parent. Le processus du navigateur route l'entrée et le dessin entre eux, ce qui explique le coût mémoire d'un usage intensif d'iframes.</li>
+<li><strong>Pression mémoire.</strong> Quand la mémoire manque, les navigateurs abandonnent les onglets en arrière-plan et les rechargent plus tard. Ne comptez pas sur la survie d'une page en arrière-plan.</li>
+</ul>
+</details>
+<h3 id="modes-de-defaillance">Modes de défaillance</h3>
+<table>
+<thead>
+<tr>
+<th>Défaillance</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plantage d'un rendu</td>
+<td>Seuls les onglets et cadres de ce processus affichent une page d'erreur. Les autres onglets continuent</td>
+</tr>
+<tr>
+<td>Plantage du processus GPU</td>
+<td>Le navigateur le relance. Après des plantages répétés, il peut passer au rendu logiciel</td>
+</tr>
+<tr>
+<td>Plantage du service réseau</td>
+<td>Le navigateur le relance. Les requêtes en cours échouent et sont rejouées ou signalées</td>
+</tr>
+<tr>
+<td>Plantage du processus du navigateur</td>
+<td>Tout se ferme, car il possède l'interface. C'est le seul processus qui ne doit pas échouer</td>
+</tr>
+<tr>
+<td>Manque de mémoire</td>
+<td>Le système ou le navigateur tue ou abandonne d'abord les rendus en arrière-plan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="outils">Outils</h2>
+<table>
+<thead>
+<tr>
+<th>Outil</th>
+<th>Ce qu'il montre</th>
+<th>Comment l'ouvrir ou l'installer</th>
+<th>Système</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gestionnaire de tâches du navigateur</td>
+<td>Un processus par onglet, mémoire, CPU</td>
+<td>Chrome ou Edge : <code>Shift+Esc</code> (Windows, Linux), ou menu More tools, Task Manager</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>about:processes</code></td>
+<td>Processus parent et de contenu, chaque page dedans</td>
+<td>Saisissez-le dans la barre d'adresse de Firefox</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>chrome://process-internals</code></td>
+<td>Mode d'isolation, arbre des cadres, quel processus porte quel cadre</td>
+<td>Saisissez-le dans la barre d'adresse de Chrome ou Edge</td>
+<td>Tous</td>
+</tr>
+<tr>
+<td><code>chrome://sandbox</code></td>
+<td>État du bac à sable du rendu</td>
+<td>Saisissez-le dans la barre d'adresse de Chrome</td>
+<td>Linux, Windows</td>
+</tr>
+<tr>
+<td><code>ps</code>, <code>Get-CimInstance</code></td>
+<td>Les vrais processus du système avec leurs drapeaux <code>--type=</code></td>
+<td>Intégrés</td>
+<td>macOS et Linux, Windows</td>
+</tr>
+<tr>
+<td>Activity Monitor, Task Manager</td>
+<td>La vue du système sur les mêmes processus</td>
+<td>Intégrés</td>
+<td>macOS, Windows</td>
+</tr>
+<tr>
+<td>Port de débogage à distance</td>
+<td>Liste les cibles DevTools (pages, workers, extensions) en JSON</td>
+<td>Lancez Chrome avec <code>--remote-debugging-port</code></td>
+<td>Tous</td>
+</tr>
+<tr>
+<td>Console de DevTools</td>
+<td><code>navigator.userAgent</code>, <code>crossOriginIsolated</code></td>
+<td><code>F12</code> ou <code>Cmd+Option+I</code></td>
+<td>Tous</td>
+</tr>
+<tr>
+<td>Playwright ou Puppeteer</td>
+<td>Pilotent un navigateur et ouvrent une session CDP</td>
+<td><code>npm i playwright</code> ou <code>pip install playwright</code></td>
+<td>Tous</td>
+</tr>
+</tbody>
+</table>
+<h2 id="travaux-pratiques-testez-par-vous-meme">Travaux pratiques : testez par vous-même</h2>
+<p>Tous les ateliers s'exécutent sur votre machine, avec votre navigateur. Seul l'atelier 4 ouvre un port de débogage, lié à <code>127.0.0.1</code> uniquement.</p>
+<h3 id="atelier-1-ouvrir-le-gestionnaire-de-taches">Atelier 1. Ouvrir le gestionnaire de tâches</h3>
+<p>Objectif : voir que les onglets, le GPU et le réseau sont des lignes séparées.</p>
+<p>Dans Chrome ou Edge, appuyez sur <code>Shift+Esc</code> (Windows, Linux) ou utilisez le menu : More tools, Task Manager. Ouvrez d'abord trois onglets sur des sites différents. Dans Chrome sous macOS, utilisez le menu Window, Task Manager.</p>
+<p>La liste montre une ligne pour le navigateur, une pour le GPU, une pour le service réseau, et une ligne par onglet et par extension, avec leur usage mémoire et CPU.</p>
+<p>Dans Firefox, ouvrez <code>about:processes</code> dans un nouvel onglet. Il liste le processus parent et chaque processus de contenu avec les pages qu'il héberge.</p>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>Task                          Memory    CPU
+Browser                       180 MB    1.2
+GPU Process                    95 MB    0.4
+Utility: Network Service       40 MB    0.0
+Tab: Example Domain            60 MB    0.0
+Tab: Wikipedia                110 MB    0.3
+</code></pre></div>
+<p>Que regarder : la mémoire de chaque ligne, et quels onglets partagent une ligne (deux onglets du même site le font souvent).</p>
+<p>Essayez ensuite : ouvrez une page avec un iframe d'un autre site (un site d'actualités avec des publicités) et observez les lignes supplémentaires « Subframe ».</p>
+<h3 id="atelier-2-lister-les-vrais-processus-du-systeme">Atelier 2. Lister les vrais processus du système</h3>
+<p>Objectif : relier les lignes du gestionnaire de tâches aux processus du système et à leurs drapeaux <code>--type=</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-axo<span class="w"> </span>pid,ppid,rss,command<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>--<span class="w"> </span><span class="s1">'--type='</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>grep<span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span>-E<span class="w"> </span><span class="s1">'s/^ *([0-9]+) +([0-9]+) +([0-9]+) .*(--type=[a-z-]+).*/\1 \2 \3 \4/'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">Get-CimInstance</span> <span class="n">Win32_Process</span> <span class="n">-Filter</span> <span class="s2">"Name='chrome.exe'"</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span><span class="p">.</span><span class="n">CommandLine</span> <span class="o">-match</span> <span class="s1">'--type='</span> <span class="p">}</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span> <span class="s2">"{0} {1} {2}"</span> <span class="o">-f</span> <span class="nv">$_</span><span class="p">.</span><span class="n">ProcessId</span><span class="p">,</span> <span class="nv">$_</span><span class="p">.</span><span class="n">ParentProcessId</span><span class="p">,</span> <span class="no">[regex]</span><span class="p">::</span><span class="n">Match</span><span class="p">(</span><span class="nv">$_</span><span class="p">.</span><span class="n">CommandLine</span><span class="p">,</span> <span class="s1">'--type=[a-z-]+'</span><span class="p">).</span><span class="n">Value</span> <span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>2141 2139 20736 --type=gpu-process
+2142 2139 18832 --type=utility
+2487 2139 85184 --type=renderer
+2576 2139 120752 --type=renderer
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>ps -axo pid,ppid,rss,command</code> liste tous les processus avec leur identifiant, celui de leur parent, la mémoire résidente (en Ko) et la ligne de commande complète.</li>
+<li><code>grep -- '--type='</code> garde les lignes qui ont un drapeau <code>--type=</code>, que seuls les processus enfants possèdent. Le <code>--</code> empêche <code>grep</code> de lire le motif comme une option.</li>
+<li><code>grep -v grep</code> retire le processus <code>grep</code> lui-même de la liste.</li>
+<li><code>sed -E 's/.../\1 \2 \3 \4/'</code> réécrit chaque longue ligne en quatre champs : pid, ppid, mémoire et type.</li>
+<li><code>Get-CimInstance Win32_Process</code> interroge Windows (WMI) sur les processus. <code>-Filter "Name='chrome.exe'"</code> limite à Chrome. Utilisez <code>msedge.exe</code> pour Edge.</li>
+<li><code>Where-Object</code> garde les lignes de commande contenant <code>--type=</code>. <code>ForEach-Object</code> affiche le pid, le pid du parent et le type trouvé.</li>
+</ul>
+</div>
+<p>Que regarder : toutes les lignes ont le même identifiant de parent. Ce parent est le processus du navigateur, qui n'a pas de drapeau <code>--type=</code>. Les rendus ont la plus grande mémoire.</p>
+<p>Essayez ensuite : lancez <code>ps -axo pid,ppid,command | grep -v -- '--type=' | grep -i chrome</code> pour trouver le processus du navigateur lui-même.</p>
+<h3 id="atelier-3-lire-process-internals-et-letat-du-bac-a-sable">Atelier 3. Lire process-internals et l'état du bac à sable</h3>
+<p>Objectif : voir l'isolation des sites et le bac à sable du point de vue du navigateur.</p>
+<p>Ouvrez <code>chrome://process-internals</code> et choisissez l'onglet <strong>Frame Trees</strong> (ou équivalent). Ouvrez un onglet sur <code>https://example.com</code> et un autre sur <code>https://example.org</code>, puis rechargez la page des internals.</p>
+<p>Sous Linux ou Windows, ouvrez <code>chrome://sandbox</code>.</p>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>Site Isolation Mode: Isolate all sites for desktop clients
+Frame tree 1: https://example.com/
+  Process ID: 2487  Site: https://example.com  Lock: https://example.com/
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette page</p>
+<ul>
+<li><strong>Frame Trees</strong> liste chaque cadre, la <code>SiteInstance</code> qu'il utilise et l'identifiant du processus de rendu qui l'héberge.</li>
+<li><strong>Lock</strong> est le <code>ProcessLock</code>. Un processus verrouillé ne peut contenir que des pages de ce site.</li>
+<li><code>chrome://sandbox</code> indique si les couches du bac à sable du rendu sont actives (par exemple seccomp-BPF et les espaces de noms sous Linux). Cherchez une ligne disant que le rendu est suffisamment isolé.</li>
+</ul>
+</div>
+<p>Que regarder : deux sites différents ont deux identifiants de processus différents. Des onglets du même site peuvent en partager un.</p>
+<p>Essayez ensuite : dans l'arbre des cadres, ouvrez une page avec un iframe inter-sites et vérifiez que l'iframe a son propre identifiant de processus.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez la dernière mise en page</p>
+<p>La mise en page des pages internes change selon les versions. Les idées restent : cadre, site, identifiant de processus, verrou.</p>
+</div>
+<h3 id="atelier-4-lister-les-cibles-par-le-port-de-debogage-a-distance">Atelier 4. Lister les cibles par le port de débogage à distance</h3>
+<p>Objectif : voir les pages, les workers et l'interface du navigateur comme des cibles DevTools séparées.</p>
+<p>Utilisez un profil jetable pour ne pas toucher au vôtre, et fermez d'abord les autres fenêtres Chrome qui utilisent le même dossier. Le port écoute sur <code>127.0.0.1</code> seulement, mais tout programme de votre machine peut l'utiliser tant qu'il est ouvert. Fermez le navigateur à la fin.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">macOS</label><label for="__tabbed_2_2">Linux</label><label for="__tabbed_2_3">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="s2">"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"</span><span class="w"> </span>--remote-debugging-port<span class="o">=</span><span class="m">9222</span><span class="w"> </span>--user-data-dir<span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/chrome-lab-profile"</span><span class="w"> </span>https://example.com/
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>google-chrome<span class="w"> </span>--remote-debugging-port<span class="o">=</span><span class="m">9222</span><span class="w"> </span>--user-data-dir<span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/chrome-lab-profile"</span><span class="w"> </span>https://example.com/
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="p">&amp;</span> <span class="s2">"C:\Program Files\Google\Chrome\Application\chrome.exe"</span> <span class="p">-</span><span class="n">-remote-debugging-port</span><span class="p">=</span><span class="n">9222</span> <span class="p">-</span><span class="n">-user-data-dir</span><span class="p">=</span><span class="s2">"$env:TEMP\chrome-lab-profile"</span> <span class="n">https</span><span class="p">://</span><span class="n">example</span><span class="p">.</span><span class="n">com</span><span class="p">/</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Dans un second terminal :</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">macOS and Linux</label><label for="__tabbed_3_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>http://127.0.0.1:9222/json/version
+curl<span class="w"> </span>-s<span class="w"> </span>http://127.0.0.1:9222/json/list<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'"(type|url)"'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">9222</span><span class="p">/</span><span class="n">json</span><span class="p">/</span><span class="n">version</span>
+<span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">9222</span><span class="p">/</span><span class="n">json</span><span class="p">/</span><span class="n">list</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">'"(type|url)"'</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>{
+   "Browser": "Chrome/130.0.0.0",
+   "Protocol-Version": "1.3",
+   "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/browser/..."
+}
+   "type": "page",
+   "url": "https://example.com/",
+   "type": "service_worker",
+   "url": "chrome-extension://.../background.js",
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>--remote-debugging-port=9222</code> active le protocole Chrome DevTools (CDP) en HTTP et WebSocket sur le port 9222.</li>
+<li><code>--user-data-dir=...</code> utilise un dossier de profil séparé. Les versions récentes de Chrome l'exigent pour le débogage à distance.</li>
+<li><code>/json/version</code> renvoie la version du navigateur et l'URL WebSocket de la cible navigateur.</li>
+<li><code>/json/list</code> renvoie un objet JSON par cible. <code>type</code> indique la nature : <code>page</code>, <code>service_worker</code>, <code>browser_ui</code>, <code>other</code>.</li>
+<li><code>grep -E '"(type|url)"'</code> (ou <code>Select-String</code> dans PowerShell) ne garde que ces deux champs.</li>
+<li>Sous Windows, tapez <code>curl.exe</code>, car <code>curl</code> seul est un alias d'une autre commande PowerShell.</li>
+</ul>
+</div>
+<p>Que regarder : chaque onglet ouvert est une cible <code>page</code>, et chaque service worker d'extension est une cible à part.</p>
+<p>Essayez ensuite : ouvrez une nouvelle cible avec <code>curl -s -X PUT "http://127.0.0.1:9222/json/new?https://example.org/"</code> puis listez à nouveau.</p>
+<h3 id="atelier-5-tuer-un-rendu-et-observer">Atelier 5. Tuer un rendu et observer</h3>
+<p>Objectif : prouver qu'un plantage reste contenu.</p>
+<p>Ouvrez deux onglets. Dans le gestionnaire de tâches, sélectionnez un onglet et appuyez sur End process. Cet onglet affiche « Aw, Snap » et les autres continuent de fonctionner. Rechargez l'onglet planté pour obtenir un nouveau rendu.</p>
+<p>Depuis un terminal, vous pouvez faire pareil avec l'identifiant de processus de l'atelier 2 :</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">macOS and Linux</label><label for="__tabbed_4_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">kill</span><span class="w"> </span>-9<span class="w"> </span><span class="m">2487</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">Stop-Process</span> <span class="n">-Id</span> <span class="n">2487</span> <span class="n">-Force</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>kill -9 PID</code> envoie SIGKILL, qui termine le processus immédiatement. Utilisez l'identifiant d'un rendu, jamais celui du navigateur.</li>
+<li><code>Stop-Process -Id PID -Force</code> fait de même sous Windows.</li>
+<li>Remplacez <code>2487</code> par le pid d'un rendu de votre propre liste.</li>
+</ul>
+</div>
+<p>À retenir : un plantage reste dans un seul processus, et les autres pages ne le remarquent pas. C'est le but de la conception.</p>
+<p>Que regarder : l'onglet planté affiche « Aw, Snap » avec un code d'erreur, et les lignes GPU et réseau restent.</p>
+<p>Essayez ensuite : tuez plutôt le <code>--type=gpu-process</code>. L'écran peut clignoter une fois, puis le navigateur démarre un nouveau processus GPU.</p>
+<h3 id="atelier-6-identifier-le-moteur-et-tester-lisolation-inter-origines">Atelier 6. Identifier le moteur et tester l'isolation inter-origines</h3>
+<p>Objectif : distinguer le moteur, puis activer l'isolation inter-origines et observer le changement.</p>
+<p>Ouvrez DevTools (<code>F12</code>), allez dans la Console et saisissez :</p>
+<div class="highlight"><pre><span></span><code><span class="nx">navigator</span><span class="p">.</span><span class="nx">userAgent</span>
+<span class="nx">self</span><span class="p">.</span><span class="nx">crossOriginIsolated</span>
+<span class="ow">typeof</span><span class="w"> </span><span class="nx">SharedArrayBuffer</span>
+</code></pre></div>
+<p>Enregistrez ensuite ce fichier sous le nom <code>coi.py</code> et lancez-le :</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">http.server</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleHTTPRequestHandler</span><span class="p">,</span> <span class="n">HTTPServer</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">H</span><span class="p">(</span><span class="n">SimpleHTTPRequestHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">end_headers</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Cross-Origin-Opener-Policy"</span><span class="p">,</span> <span class="s2">"same-origin"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">send_header</span><span class="p">(</span><span class="s2">"Cross-Origin-Embedder-Policy"</span><span class="p">,</span> <span class="s2">"require-corp"</span><span class="p">)</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">end_headers</span><span class="p">()</span>
+
+<span class="n">HTTPServer</span><span class="p">((</span><span class="s2">"127.0.0.1"</span><span class="p">,</span> <span class="mi">8001</span><span class="p">),</span> <span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">serve_forever</span><span class="p">()</span>
+</code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">macOS and Linux</label><label for="__tabbed_5_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>coi.py
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">coi</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Ouvrez <code>http://127.0.0.1:8001/</code> (la liste du dossier suffit) et relancez les lignes de la Console. Dans un second terminal, vérifiez les en-têtes :</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sI<span class="w"> </span>http://127.0.0.1:8001/<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>cross-origin
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Embedder-Policy: require-corp
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li><code>navigator.userAgent</code> renvoie la chaîne que le navigateur envoie aux serveurs pour se décrire. Cherchez <code>AppleWebKit</code> ou <code>Chrome</code> (Blink), <code>Gecko/</code> et <code>Firefox/</code> (Gecko), ou <code>Safari/</code> sans <code>Chrome</code> (WebKit). Chrome et Safari disent tous deux <code>AppleWebKit</code> pour des raisons historiques de compatibilité.</li>
+<li><code>self.crossOriginIsolated</code> vaut <code>true</code> seulement si la page a les deux en-têtes et que le navigateur l'a placée dans son propre groupe de processus.</li>
+<li><code>typeof SharedArrayBuffer</code> donne <code>"function"</code> quand la fonction est disponible.</li>
+<li>La classe Python ajoute les deux en-têtes à chaque réponse du serveur statique intégré. <code>127.0.0.1</code> compte comme contexte sécurisé (secure context), donc la fonction marche sans HTTPS.</li>
+<li><code>curl -sI</code> demande les en-têtes en silence et <code>grep -i</code> les filtre (utilisez <code>Select-String</code> dans PowerShell).</li>
+</ul>
+</div>
+<p>Que regarder : <code>crossOriginIsolated</code> vaut <code>false</code> sur un site normal et <code>true</code> sur votre page locale. Les images et iframes d'autres origines sans en-têtes CORS ou CORP échouent désormais.</p>
+<p>Essayez ensuite : retirez un en-tête et rechargez. La valeur repasse à <code>false</code>.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Croire que le moteur est le navigateur.</strong> Chrome et Edge partagent un moteur mais diffèrent par l'interface, la synchronisation, les fonctions de confidentialité et les réglages par défaut.</li>
+<li><strong>Prendre le user agent pour la vérité.</strong> Les navigateurs copient leurs noms pour ne pas être bloqués par de vieux sites. Utilisez la détection de fonctionnalités (feature detection), pas l'analyse du user agent.</li>
+<li><strong>Supposer qu'un onglet égale un processus.</strong> Une page avec des iframes d'autres sites peut utiliser plusieurs processus. Plusieurs onglets du même site peuvent en partager un.</li>
+<li><strong>Croire que le bac à sable garantit la sécurité.</strong> Il rend les attaques bien plus difficiles. Il n'empêche pas les bogues. Gardez le navigateur à jour.</li>
+<li><strong>Confondre site et origine.</strong> L'isolation des sites agit sur les sites (schéma plus domaine enregistrable). Deux origines du même site peuvent partager un processus.</li>
+<li><strong>Laisser un port de débogage ouvert.</strong> <code>--remote-debugging-port</code> donne le contrôle total du navigateur à tout programme local. Fermez-le après l'atelier.</li>
+<li><strong>Accuser JavaScript de toute lenteur.</strong> Réseau lent, grosses images, mise en page lourde et nombreux redessins sont aussi des causes courantes.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="les-processus-dun-navigateur-multi-processus">Les processus d'un navigateur multi-processus</h3>
+<pre class="mermaid"><code>flowchart TD
+    subgraph g_priv["Privilégiés"]
+        n_browser["Processus du navigateur&lt;br/&gt;interface, navigation, permissions"]
+        n_net["Service réseau"]
+        n_gpu["Processus GPU"]
+    end
+    subgraph g_sand["En bac à sable"]
+        n_r1["Rendu : site A"]
+        n_r2["Rendu : site B"]
+        n_r3["Rendu : site C"]
+    end
+    n_browser --&gt; n_r1
+    n_browser --&gt; n_r2
+    n_browser --&gt; n_r3
+    n_r1 --&gt; n_gpu
+    n_r2 --&gt; n_gpu
+    n_r1 --&gt; n_net
+    n_r2 --&gt; n_net</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Processus du navigateur.</strong> Le seul processus avec tous les droits. Il crée et contrôle tous les autres.</li>
+<li><strong>Processus de rendu.</strong> Un groupe par site. Ils analysent, appliquent les styles et exécutent les scripts, avec presque aucun accès direct à la machine.</li>
+<li><strong>Processus GPU.</strong> Rassemble le travail de dessin de tous les rendus et l'envoie au pilote graphique.</li>
+<li><strong>Service réseau.</strong> Fait le vrai trafic réseau. Les rendus demandent les données par son intermédiaire et n'ouvrent jamais de sockets eux-mêmes.</li>
+</ol>
+</details>
+<h3 id="une-requete-qui-franchit-la-frontiere">Une requête qui franchit la frontière</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_page as Rendu (page)
+    participant p_browser as Processus du navigateur
+    participant p_net as Service réseau
+    p_page-&gt;&gt;p_browser: fetch("https://example.com/data")
+    p_browser-&gt;&gt;p_browser: Vérifier permissions et politique
+    p_browser-&gt;&gt;p_net: Démarrer la requête
+    p_net--&gt;&gt;p_browser: Octets de la réponse
+    p_browser--&gt;&gt;p_page: Réponse</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>La page demande.</strong> JavaScript appelle <code>fetch</code>. Le rendu ne peut pas envoyer de paquet lui-même, donc il envoie un message.</li>
+<li><strong>Vérification.</strong> Le processus du navigateur applique la règle de même origine, les cookies, CORS et les autres politiques.</li>
+<li><strong>Travail réseau.</strong> Le service réseau fait le DNS, la connexion, TLS et HTTP.</li>
+<li><strong>Réponse.</strong> Les données reviennent par le processus du navigateur jusqu'au rendu.</li>
+</ol>
+</details>
+<h3 id="objets-de-chromium-pour-un-onglet-avec-un-iframe-inter-sites">Objets de Chromium pour un onglet avec un iframe inter-sites</h3>
+<pre class="mermaid"><code>flowchart TD
+    subgraph g_bi["BrowsingInstance"]
+        n_si1["SiteInstance&lt;br/&gt;example.com"]
+        n_si2["SiteInstance&lt;br/&gt;ads.example.net"]
+    end
+    n_rfh1["RenderFrameHost&lt;br/&gt;cadre principal"] --&gt; n_si1
+    n_rfh2["RenderFrameHost&lt;br/&gt;iframe"] --&gt; n_si2
+    n_si1 --&gt; n_rph1["Processus de rendu 1&lt;br/&gt;verrouillé sur example.com"]
+    n_si2 --&gt; n_rph2["Processus de rendu 2&lt;br/&gt;verrouillé sur ads.example.net"]
+    n_rph1 -.-&gt;|"RenderFrameProxy"| n_rph2</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>BrowsingInstance.</strong> Regroupe toutes les pages qui peuvent s'atteindre, comme une page et les fenêtres qu'elle ouvre.</li>
+<li><strong>SiteInstance.</strong> Un site dans ce groupe. Chacune correspond à un processus de rendu.</li>
+<li><strong>RenderFrameHost.</strong> Le processus du navigateur en garde une par cadre pour suivre son état et router ses messages.</li>
+<li><strong>Proxy.</strong> Chaque rendu garde un représentant des cadres qui vivent dans l'autre processus, donc <code>window.frames</code> continue de fonctionner.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Un navigateur est un ensemble de composants : interface, moteur du navigateur, moteur de rendu, moteur JavaScript, réseau, stockage et graphismes.</li>
+<li>Moteur de rendu et moteur JavaScript sont séparés : Blink et V8, Gecko et SpiderMonkey, WebKit et JavaScriptCore.</li>
+<li>Les navigateurs utilisent plusieurs processus pour survivre aux plantages et séparer les sites.</li>
+<li>Le contenu des pages vit dans des processus de rendu en bac à sable, et le travail privilégié reste dans le processus du navigateur. Le système d'exploitation impose le bac à sable.</li>
+<li>L'isolation des sites place des sites différents dans des processus différents, même dans un seul onglet, et verrouille chaque processus sur son site.</li>
+<li>Chrome, Firefox et Safari suivent le même schéma avec des noms et des détails différents.</li>
+<li>Vous pouvez tout voir avec <code>ps</code>, le gestionnaire de tâches, <code>chrome://process-internals</code> et le port de débogage à distance.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work">https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work</a></li>
+<li><a href="https://developer.chrome.com/blog/inside-browser-part1">https://developer.chrome.com/blog/inside-browser-part1</a></li>
+<li><a href="https://www.chromium.org/developers/design-documents/multi-process-architecture/">https://www.chromium.org/developers/design-documents/multi-process-architecture/</a></li>
+<li><a href="https://www.chromium.org/Home/chromium-security/site-isolation/">https://www.chromium.org/Home/chromium-security/site-isolation/</a></li>
+<li><a href="https://firefox-source-docs.mozilla.org/dom/ipc/fission/index.html">https://firefox-source-docs.mozilla.org/dom/ipc/fission/index.html</a></li>
+<li><a href="https://chromedevtools.github.io/devtools-protocol/">https://chromedevtools.github.io/devtools-protocol/</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/browsers.html">https://html.spec.whatwg.org/multipage/browsers.html</a></li>
+<li><a href="https://source.chromium.org/">https://source.chromium.org/</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

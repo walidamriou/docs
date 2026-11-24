@@ -1,0 +1,1325 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/05-parsing-html-and-the-dom/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>05 - Analyser le HTML et construire le DOM - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#05-analyser-le-html-et-construire-le-dom" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              05 - Analyser le HTML et construire le DOM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/05-parsing-html-and-the-dom/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#des-octets-au-dom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Des octets au DOM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-encodage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Encodage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-decoupage-en-jetons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Découpage en jetons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-construction-de-larbre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Construction de l'arbre
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recuperation-derreurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Récupération d'erreurs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-dom-est-un-modele-dobjets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le DOM est un modèle d'objets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripts-et-analyseur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripts et analyseur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-scanner-de-prechargement-preload-scanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le scanner de préchargement (preload scanner)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evenements-du-cycle-de-vie-de-la-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Événements du cycle de vie de la page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-regarder-lanalyseur-travailler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : regarder l'analyseur travailler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : regarder l&#39;analyseur travailler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-voir-la-recuperation-derreurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Voir la récupération d'erreurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-voir-les-scripts-bloquer-lanalyseur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Voir les scripts bloquer l'analyseur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-journaliser-le-cycle-de-vie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Journaliser le cycle de vie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#des-octets-au-dom_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Des octets au DOM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#un-script-bloquant-et-le-scanner-de-prechargement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un script bloquant et le scanner de préchargement
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="05-analyser-le-html-et-construire-le-dom">05 - Analyser le HTML et construire le DOM</h1>
+<p>Le HTML arrive sous forme d'octets. Le navigateur transforme ces octets en un arbre d'objets, le <strong>DOM</strong> (Document Object Model), sur lequel les scripts et les styles travaillent ensuite. Le processus est défini en détail par la norme HTML, et il n'échoue jamais : n'importe quelle entrée, même cassée, produit un arbre. Ces notes suivent le chemin des octets aux nœuds, montre comment les scripts bloquent l'analyseur, et explique comment les navigateurs évitent d'attendre.</p>
+<h3 id="des-octets-au-dom">Des octets au DOM</h3>
+<div class="highlight"><pre><span></span><code>bytes -&gt; characters -&gt; tokens -&gt; nodes -&gt; DOM tree
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Ce qui se passe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Octets (Bytes)</strong></td>
+<td>Le réseau livre des données brutes par morceaux</td>
+</tr>
+<tr>
+<td><strong>Caractères (Characters)</strong></td>
+<td>Le navigateur décode les octets selon un encodage de caractères</td>
+</tr>
+<tr>
+<td><strong>Jetons (Tokens)</strong></td>
+<td>Le découpeur (tokenizer) coupe le texte en balises ouvrantes, balises fermantes, attributs, commentaires et texte</td>
+</tr>
+<tr>
+<td><strong>Nœuds (Nodes)</strong></td>
+<td>Chaque jeton devient un objet avec des propriétés et des règles</td>
+</tr>
+<tr>
+<td><strong>Arbre DOM</strong></td>
+<td>La construction de l'arbre relie les nœuds en parents et enfants</td>
+</tr>
+</tbody>
+</table>
+<p>Tout cela s'exécute de façon <strong>incrémentale</strong>. L'analyseur travaille sur les premiers morceaux pendant que le reste de la page se télécharge encore.</p>
+<h3 id="1-encodage">1. Encodage</h3>
+<p>Le navigateur doit connaître l'encodage avant de pouvoir lire les caractères. Il essaie dans l'ordre : une marque d'ordre des octets (BOM), le <code>charset</code> de l'en-tête <code>Content-Type</code>, un <code>&lt;meta charset&gt;</code> trouvé dans les premiers octets, puis une supposition. Envoyez toujours <code>Content-Type: text/html; charset=utf-8</code> et mettez <code>&lt;meta charset="utf-8"&gt;</code> en premier dans <code>&lt;head&gt;</code>.</p>
+<h3 id="2-decoupage-en-jetons">2. Découpage en jetons</h3>
+<p>Le découpeur est une <strong>machine à états (state machine)</strong> définie dans la norme. Il lit un caractère à la fois et passe d'un état à l'autre (données, ouverture de balise, nom de balise, nom d'attribut, valeur d'attribut, etc.). Il émet des jetons comme <code>StartTag(div, class=box)</code>, <code>Character("Hello")</code> et <code>EndTag(div)</code>.</p>
+<h3 id="3-construction-de-larbre">3. Construction de l'arbre</h3>
+<p>Une seconde machine à états, avec des <strong>modes d'insertion (insertion modes)</strong> (<code>in body</code>, <code>in table</code>, <code>in head</code> et d'autres), prend les jetons et construit les nœuds. Elle garde une <strong>pile des éléments ouverts (stack of open elements)</strong>. Une balise ouvrante y empile un nœud. La balise fermante correspondante le dépile. Le document commence par un nœud <code>Document</code>, puis <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code> sont créés même si la source ne les a jamais écrits.</p>
+<h3 id="recuperation-derreurs">Récupération d'erreurs</h3>
+<p>Les navigateurs sont tolérants, et la norme dit exactement comment l'être, donc tous les navigateurs construisent le même arbre à partir du même HTML cassé.</p>
+<table>
+<thead>
+<tr>
+<th>Entrée</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;p&gt;one&lt;p&gt;two</code></td>
+<td>Deux paragraphes. Un nouveau <code>&lt;p&gt;</code> ferme le précédent</td>
+</tr>
+<tr>
+<td><code>&lt;b&gt;&lt;i&gt;text&lt;/b&gt;&lt;/i&gt;</code></td>
+<td>L'<strong>algorithme adoption agency</strong> répare l'imbrication fautive en éléments correctement imbriqués</td>
+</tr>
+<tr>
+<td>Du texte directement dans <code>&lt;table&gt;</code></td>
+<td>Déplacé avant le tableau (« foster parenting »)</td>
+</tr>
+<tr>
+<td><code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> manquants</td>
+<td>Créés automatiquement</td>
+</tr>
+<tr>
+<td><code>&lt;div</code> sans <code>&gt;</code> à la fin</td>
+<td>La balise est abandonnée comme erreur d'analyse</td>
+</tr>
+</tbody>
+</table>
+<p>À cause de cela, « afficher la source » (view source) et le DOM dans les outils de développement peuvent différer. La source est ce qui a été envoyé. Le DOM est ce que l'analyseur a fabriqué, plus tout ce que les scripts ont changé.</p>
+<h3 id="le-dom-est-un-modele-dobjets">Le DOM est un modèle d'objets</h3>
+<p>Chaque nœud a un type : <strong>élément (element)</strong>, <strong>texte (text)</strong>, <strong>commentaire (comment)</strong>, <strong>document</strong> et d'autres. Chacun expose des propriétés et des méthodes par l'API DOM.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">document</span><span class="p">.</span><span class="nx">querySelector</span><span class="p">(</span><span class="s1">'h1'</span><span class="p">).</span><span class="nx">textContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Hello'</span><span class="p">;</span>
+</code></pre></div>
+<p>Le DOM n'est pas du HTML. C'est un arbre vivant en mémoire. Le modifier ne change pas le fichier sur le serveur, et modifier un nœud peut déclencher un recalcul des styles, une mise en page et un dessin.</p>
+<h3 id="scripts-et-analyseur">Scripts et analyseur</h3>
+<p>Un <code>&lt;script&gt;</code> simple est <strong>bloquant pour l'analyseur (parser-blocking)</strong>. L'analyseur doit s'arrêter, télécharger le script s'il est externe, l'exécuter, et seulement ensuite continuer, car le script peut appeler <code>document.write()</code> ou lire le DOM construit jusque-là. Un script attend aussi tout CSS placé avant lui, car il pourrait lire les styles.</p>
+<table>
+<thead>
+<tr>
+<th>Attribut</th>
+<th>Téléchargement</th>
+<th>Exécution</th>
+<th>Bloque l'analyseur ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aucun</td>
+<td>Immédiat, bloquant</td>
+<td>Immédiate</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td><code>async</code></td>
+<td>En parallèle</td>
+<td>Dès que téléchargé, dans n'importe quel ordre</td>
+<td>Seulement pendant l'exécution</td>
+</tr>
+<tr>
+<td><code>defer</code></td>
+<td>En parallèle</td>
+<td>Après la fin de l'analyse, dans l'ordre, avant <code>DOMContentLoaded</code></td>
+<td>Non</td>
+</tr>
+<tr>
+<td><code>type="module"</code></td>
+<td>En parallèle</td>
+<td>Différé par défaut, dans l'ordre</td>
+<td>Non</td>
+</tr>
+</tbody>
+</table>
+<p>Règles pratiques : utilisez <code>defer</code> pour les scripts qui ont besoin du DOM ou les uns des autres. Utilisez <code>async</code> pour les scripts indépendants comme les statistiques (analytics).</p>
+<h3 id="le-scanner-de-prechargement-preload-scanner">Le scanner de préchargement (preload scanner)</h3>
+<p>Quand l'analyseur principal est bloqué par un script, un second scanner léger lit le HTML brut en avance et repère des ressources comme les images, les scripts et les feuilles de style. Il lance ces téléchargements plus tôt. C'est pourquoi un script bloquant coûte moins qu'il n'y paraît, et pourquoi les ressources que seul JavaScript découvre (une <code>&lt;img&gt;</code> ajoutée dynamiquement, une image de fond en CSS) se chargent plus tard.</p>
+<h3 id="evenements-du-cycle-de-vie-de-la-page">Événements du cycle de vie de la page</h3>
+<table>
+<thead>
+<tr>
+<th>Événement</th>
+<th>Se produit quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DOMContentLoaded</code></td>
+<td>Le HTML est entièrement analysé et les scripts différés ont été exécutés. Les images et les styles peuvent encore se charger</td>
+</tr>
+<tr>
+<td><code>load</code></td>
+<td>La page et ses sous-ressources (images, styles, cadres) ont fini</td>
+</tr>
+<tr>
+<td><code>readystatechange</code></td>
+<td><code>document.readyState</code> passe entre <code>loading</code>, <code>interactive</code> et <code>complete</code></td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : le fonctionnement interne de l'analyseur et les indications de chargement</summary>
+<ul>
+<li><strong>Flux (Streaming).</strong> L'analyseur n'attend pas la fin de la réponse. Les serveurs qui envoient le HTML par morceaux (streaming ou transfert par blocs, chunked) permettent au navigateur de commencer plus tôt.</li>
+<li><strong>Indications de priorité.</strong> <code>&lt;img fetchpriority="high"&gt;</code> augmente la priorité de l'image principale, et <code>fetchpriority="low"</code> la baisse pour les fichiers moins importants.</li>
+<li><strong><code>blocking="render"</code>.</strong> Sur un <code>&lt;script&gt;</code> ou un <code>&lt;link&gt;</code> dans l'en-tête, cet attribut rend volontairement une ressource bloquante pour le rendu, par exemple pour des scripts de thème qui doivent s'exécuter avant le premier affichage.</li>
+<li><strong>Préchargement de modules.</strong> <code>&lt;link rel="modulepreload" href="app.js"&gt;</code> télécharge et analyse un module à l'avance, avec ses imports.</li>
+<li><strong>Un grand DOM coûte.</strong> La mémoire, le recalcul des styles et la mise en page augmentent avec le nombre de nœuds. Des outils comme Lighthouse avertissent quand une page a plusieurs milliers d'éléments.</li>
+<li><strong>Contenu inerte.</strong> Le contenu d'un élément <code>&lt;template&gt;</code> est analysé mais ne fait pas partie du document vivant, donc il ne coûte aucune mise en page tant que vous ne le clonez pas.</li>
+<li><strong>Surveiller les changements.</strong> <code>MutationObserver</code> signale les changements du DOM par lots, ce qui est moins coûteux qu'une interrogation répétée (polling).</li>
+</ul>
+</details>
+<h2 id="exemple-regarder-lanalyseur-travailler">Exemple : regarder l'analyseur travailler</h2>
+<h3 id="1-voir-la-recuperation-derreurs">1. Voir la récupération d'erreurs</h3>
+<p>Créez <code>broken.html</code> :</p>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Test<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>one
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>two
+<span class="p">&lt;</span><span class="nt">b</span><span class="p">&gt;&lt;</span><span class="nt">i</span><span class="p">&gt;</span>bold italic<span class="p">&lt;/</span><span class="nt">b</span><span class="p">&gt;</span> only italic<span class="p">&lt;/</span><span class="nt">i</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">table</span><span class="p">&gt;</span>stray text<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>cell<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Ouvrez-le dans un navigateur. Dans les outils de développement, ouvrez <strong>Elements</strong> et comparez l'arbre avec la source.</p>
+<div class="admonition note">
+<p class="admonition-title">Ce que montre cette page</p>
+<ul>
+<li>Les deux balises <code>&lt;p&gt;</code> deviennent deux paragraphes fermés.</li>
+<li>Les <code>&lt;b&gt;</code> et <code>&lt;i&gt;</code> croisés sont réparés en éléments imbriqués.</li>
+<li>« stray text » est déplacé hors du tableau, avant lui.</li>
+<li><code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code> et <code>&lt;tbody&gt;</code> apparaissent alors que le fichier ne les a jamais écrits.</li>
+</ul>
+</div>
+<h3 id="2-voir-les-scripts-bloquer-lanalyseur">2. Voir les scripts bloquer l'analyseur</h3>
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!doctype html&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"a"</span><span class="p">&gt;</span>before<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'paragraphs seen:'</span><span class="p">,</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s1">'p'</span><span class="p">).</span><span class="nx">length</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span> <span class="na">id</span><span class="o">=</span><span class="s">"b"</span><span class="p">&gt;</span>after<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span><span class="p">&gt;</span>
+<span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'deferred sees:'</span><span class="p">,</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">querySelectorAll</span><span class="p">(</span><span class="s1">'p'</span><span class="p">).</span><span class="nx">length</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette page</p>
+<ul>
+<li>Le premier script s'exécute alors que l'analyseur est à ce point, donc il ne trouve qu'un paragraphe.</li>
+<li>L'attribut <code>defer</code> n'a aucun effet sur un script en ligne (inline), car il ne s'applique qu'aux fichiers externes, donc le second script s'exécute aussi tout de suite et en trouve deux. Déplacez-le dans <code>defer.js</code> avec <code>&lt;script defer src="defer.js"&gt;&lt;/script&gt;</code> pour voir le report fonctionner.</li>
+<li>Utilisez la Console pour afficher l'ordre des messages.</li>
+</ul>
+</div>
+<h3 id="3-journaliser-le-cycle-de-vie">3. Journaliser le cycle de vie</h3>
+<div class="highlight"><pre><span></span><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'readyState:'</span><span class="p">,</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">readyState</span><span class="p">);</span>
+<span class="nb">document</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'DOMContentLoaded'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'DOMContentLoaded'</span><span class="p">));</span>
+<span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'load'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'load'</span><span class="p">));</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li>Il affiche l'état courant au moment où le script s'exécute.</li>
+<li>Il enregistre des écouteurs qui affichent un message quand le HTML est analysé et quand tout est chargé.</li>
+<li>Ajoutez une image à la page et regardez <code>load</code> se produire après <code>DOMContentLoaded</code>.</li>
+</ul>
+</div>
+<p>À retenir : le DOM avec lequel vous travaillez est l'arbre réparé par l'analyseur, construit morceau par morceau pendant le téléchargement de la page, et un script simple arrête ce travail.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Mettre des scripts simples dans <code>&lt;head&gt;</code> sans <code>defer</code>.</strong> La page n'affiche rien avant leur fin.</li>
+<li><strong>Attendre que <code>defer</code> agisse sur un script en ligne.</strong> Il n'affecte que les scripts avec un <code>src</code>.</li>
+<li><strong>Lire le DOM trop tôt.</strong> Un script exécuté avant l'analyse d'un élément ne trouve rien.</li>
+<li><strong>Prendre « afficher la source » pour le DOM.</strong> Les scripts, les règles de réparation et l'analyseur modifient l'arbre.</li>
+<li><strong>Utiliser <code>document.write</code> après le chargement.</strong> Il remplace tout le document.</li>
+<li><strong>Mauvais encodage.</strong> L'absence de déclaration de charset affiche des caractères cassés.</li>
+<li><strong>Cacher l'image principale au scanner de préchargement.</strong> Une image référencée seulement par JavaScript ou CSS se charge tard.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="des-octets-au-dom_1">Des octets au DOM</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_bytes["Octets"] --&gt; n_chars["Caractères&lt;br/&gt;décodage"]
+    n_chars --&gt; n_tok["Jetons&lt;br/&gt;découpeur"]
+    n_tok --&gt; n_nodes["Nœuds&lt;br/&gt;construction de l'arbre"]
+    n_nodes --&gt; n_dom["Arbre DOM"]
+    n_dom --&gt; n_next["Styles, mise en page, dessin"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Octets.</strong> Le réseau livre des données brutes par morceaux.</li>
+<li><strong>Caractères.</strong> L'encodage transforme les octets en texte.</li>
+<li><strong>Jetons.</strong> Le découpeur produit les balises, les attributs et le texte.</li>
+<li><strong>Nœuds.</strong> La construction de l'arbre applique les règles d'insertion et la récupération d'erreurs.</li>
+<li><strong>DOM.</strong> L'arbre terminé est ce qu'utilisent les scripts et les styles.</li>
+</ol>
+</details>
+<h3 id="un-script-bloquant-et-le-scanner-de-prechargement">Un script bloquant et le scanner de préchargement</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_parser as Analyseur HTML
+    participant p_scan as Scanner de préchargement
+    participant p_net as Réseau
+    p_parser-&gt;&gt;p_net: Récupérer app.js (bloquant)
+    p_parser-&gt;&gt;p_parser: Pause
+    p_scan-&gt;&gt;p_net: Récupérer style.css et hero.jpg en avance
+    p_net--&gt;&gt;p_parser: app.js arrive
+    p_parser-&gt;&gt;p_parser: Exécuter app.js
+    p_parser-&gt;&gt;p_parser: Reprendre l'analyse</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Récupérer et suspendre.</strong> L'analyseur atteint un script simple et s'arrête pendant son téléchargement et son exécution.</li>
+<li><strong>Regarder en avant.</strong> Le scanner de préchargement lit le reste du HTML et lance aussitôt d'autres téléchargements.</li>
+<li><strong>Exécuter et reprendre.</strong> Après l'exécution du script, l'analyse continue, et certains fichiers sont déjà téléchargés.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Le HTML passe des octets aux caractères, aux jetons, aux nœuds puis au DOM, et il le fait pendant le téléchargement.</li>
+<li>Le découpage en jetons et la construction de l'arbre sont des machines à états définies par la norme, donc tous les navigateurs font le même arbre.</li>
+<li>Grâce à la récupération d'erreurs, un HTML cassé produit quand même un arbre, et le DOM peut différer de la source.</li>
+<li>Les scripts simples bloquent l'analyseur. <code>defer</code> et les modules attendent la fin de l'analyse. <code>async</code> s'exécute dès qu'il est prêt.</li>
+<li>Le scanner de préchargement télécharge tôt les ressources connues. Les ressources que seul JavaScript trouve arrivent tard.</li>
+<li><code>DOMContentLoaded</code> signifie que le HTML est analysé. <code>load</code> signifie que les sous-ressources sont terminées aussi.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work#parsing">https://developer.mozilla.org/en-US/docs/Web/Performance/How_browsers_work#parsing</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/parsing.html">https://html.spec.whatwg.org/multipage/parsing.html</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction">https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script</a></li>
+<li><a href="https://web.dev/articles/critical-rendering-path">https://web.dev/articles/critical-rendering-path</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

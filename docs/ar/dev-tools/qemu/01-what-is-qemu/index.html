@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../../index.html" hreflang="en">
+          <link rel="alternate" href="../../../../dev-tools/qemu/01-what-is-qemu/index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../index.html" hreflang="ar">
+          <link rel="alternate" href="index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../../fr/index.html" hreflang="fr">
+          <link rel="alternate" href="../../../../fr/dev-tools/qemu/01-what-is-qemu/index.html" hreflang="fr">
         
       
       
@@ -34,7 +34,7 @@
     
     
       
-        <title>01 - ما هو QEMU وأي وضع نستخدم - وثائقي</title>
+        <title>01 - ما هو QEMU وكيف تختار وضع التشغيل - وثائقي</title>
       
     
     
@@ -121,7 +121,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              01 - ما هو QEMU وأي وضع نستخدم
+              01 - ما هو QEMU وكيف تختار وضع التشغيل
             
           </span>
         </div>
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+            <a href="../../../../dev-tools/qemu/01-what-is-qemu/index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="ar" class="md-select__link">
+            <a href="index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../../fr/index.html" hreflang="fr" class="md-select__link">
+            <a href="../../../../fr/dev-tools/qemu/01-what-is-qemu/index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    الذكاء الاصطناعي
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    الذكاء الاصطناعي
+    Web
   
 
           </label>
@@ -740,7 +740,7 @@
   <a href="#qemu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        البرامج الموجودة في حزمة QEMU
+        البرامج التي تضمها حزمة QEMU
       
     </span>
   </a>
@@ -751,7 +751,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        مم تتكون الآلة الافتراضية
+        مما تتكون الآلة الافتراضية
       
     </span>
   </a>
@@ -773,7 +773,7 @@
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
-        الوضعان
+        وضعا التشغيل
       
     </span>
   </a>
@@ -784,7 +784,7 @@
   <a href="#tcg" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ما الذي يحدث في الداخل: TCG والمسرّعات
+        ماذا يحدث في الداخل: TCG والمُسرِّعات
       
     </span>
   </a>
@@ -817,12 +817,12 @@
   <a href="#qemu_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        مثال: تحقق مما يدعمه QEMU لديك
+        مثال: اكتشف ما يدعمه QEMU عندك
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="مثال: تحقق مما يدعمه QEMU لديك">
+    <nav class="md-nav" aria-label="مثال: اكتشف ما يدعمه QEMU عندك">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -840,7 +840,7 @@
   <a href="#2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. اعرض المسرّعات
+        2. اعرض المُسرِّعات
       
     </span>
   </a>
@@ -879,7 +879,7 @@
   <a href="#qemu_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        موقع QEMU
+        موقع QEMU بين الضيف والمضيف
       
     </span>
   </a>
@@ -941,10 +941,10 @@
                 
                   
 
-<h1 id="01-qemu">01 - ما هو QEMU وأي وضع نستخدم</h1>
-<p>QEMU مُحاكٍ ومُشغّل للآلات الافتراضية (emulator و virtualizer)، حر ومفتوح المصدر. يشغّل نظام تشغيل آخر، أو برنامجاً مبنياً لمعالج آخر، على جهازك الحالي. يشرح هذا المقال المصطلحات الأساسية والوضعين الرئيسيين، وكيف تثبّت QEMU وتتحقق منه.</p>
+<h1 id="01-qemu">01 - ما هو QEMU وكيف تختار وضع التشغيل</h1>
+<p>QEMU أداة حرة ومفتوحة المصدر تعمل كمحاكٍ (emulator) وكمشغّل للأنظمة الافتراضية (virtualizer). بها تشغّل نظام تشغيل آخر، أو برنامجاً مبنياً لمعالج مختلف، على جهازك الحالي. تشرح هذه الملاحظات المصطلحات الأساسية ووضعَي التشغيل، ثم تبيّن كيف تثبّت QEMU وتتأكد من عمله.</p>
 <h3 id="_1">لماذا يستخدمه المطورون</h3>
-<p>كثيراً ما تحتاج إلى نظام يختلف عن نظامك. مثلاً: Linux على جهاز Mac، أو صورة ARM على حاسوب x86، أو نظام تشغيل قديم، أو جهاز نظيف لاختبار. يشغّل QEMU كل واحد منها كآلة افتراضية (VM) دون عتاد إضافي.</p>
+<p>كثيراً ما تحتاج إلى نظام يختلف عن نظام جهازك. مثلاً: Linux على جهاز Mac، أو صورة ARM على حاسوب x86، أو نظام تشغيل قديم، أو جهاز نظيف لإجراء اختبار. يشغّل QEMU كل واحد من هذه الأنظمة كآلة افتراضية (VM) دون أي عتاد إضافي.</p>
 <h3 id="_2">المصطلحات الأساسية</h3>
 <table>
 <thead>
@@ -956,7 +956,7 @@
 <tbody>
 <tr>
 <td><strong>المضيف (Host)</strong></td>
-<td>جهازك الحقيقي، الذي يشغّل QEMU.</td>
+<td>جهازك الحقيقي الذي يشغّل QEMU.</td>
 </tr>
 <tr>
 <td><strong>الضيف (Guest)</strong></td>
@@ -964,32 +964,32 @@
 </tr>
 <tr>
 <td><strong>المحاكاة (Emulation)</strong></td>
-<td>يحوّل QEMU كل تعليمة من معالج الضيف إلى تعليمة لمعالج المضيف. تعمل مع أي معالج، لكنها بطيئة.</td>
+<td>يترجم QEMU كل تعليمة من معالج الضيف إلى تعليمة يفهمها معالج المضيف. تصلح لأي معالج، لكنها بطيئة.</td>
 </tr>
 <tr>
 <td><strong>الافتراضية (Virtualization)</strong></td>
-<td>يعمل الضيف مباشرة على معالج المضيف. هي سريعة، لكن يلزم أن يكون للضيف والمضيف المعمارية نفسها للمعالج (مثلاً x86-64 معاً أو ARM64 معاً).</td>
+<td>ينفّذ معالج المضيف تعليمات الضيف مباشرة. هي سريعة، لكن يشترط أن يكون للضيف والمضيف معمارية المعالج نفسها (مثل x86-64 للاثنين، أو ARM64 للاثنين).</td>
 </tr>
 <tr>
-<td><strong>المسرّع (Accelerator)</strong></td>
-<td>ميزة في المضيف تسمح بالافتراضية: KVM على Linux و HVF على macOS و WHPX على Windows.</td>
+<td><strong>المُسرِّع (Accelerator)</strong></td>
+<td>ميزة في نظام المضيف تتيح الافتراضية: KVM في Linux، و HVF في macOS، و WHPX في Windows.</td>
 </tr>
 <tr>
 <td><strong>TCG</strong></td>
-<td>المحاكي المدمج في QEMU. يُستخدم عندما لا يكون أي مسرّع مفعّلاً.</td>
+<td>المحاكي المدمج في QEMU. يعمل عندما لا يكون أي مُسرِّع مفعّلاً.</td>
 </tr>
 <tr>
 <td><strong>نوع الجهاز (Machine type)</strong></td>
-<td>تخطيط العتاد الافتراضي، مثل <code>q35</code> (حاسوب x86) أو <code>virt</code> (ARM).</td>
+<td>تصميم العتاد الافتراضي، مثل <code>q35</code> (حاسوب x86) أو <code>virt</code> (ARM).</td>
 </tr>
 <tr>
 <td><strong>صورة القرص (Disk image)</strong></td>
-<td>ملف يعمل كقرص صلب للضيف، مثل ملف <code>qcow2</code>.</td>
+<td>ملف يؤدي دور القرص الصلب للضيف، مثل ملف <code>qcow2</code>.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="qemu">البرامج الموجودة في حزمة QEMU</h3>
-<p>QEMU ليس برنامجاً واحداً. تحتوي الحزمة على عدة أدوات:</p>
+<h3 id="qemu">البرامج التي تضمها حزمة QEMU</h3>
+<p>QEMU ليس برنامجاً واحداً، فالحزمة تضم عدة أدوات:</p>
 <table>
 <thead>
 <tr>
@@ -1000,11 +1000,11 @@
 <tbody>
 <tr>
 <td><code>qemu-system-&lt;arch&gt;</code></td>
-<td>يشغّل آلة افتراضية كاملة. يوجد برنامج لكل معمارية، مثل <code>qemu-system-x86_64</code> و <code>qemu-system-aarch64</code> و <code>qemu-system-riscv64</code>.</td>
+<td>يشغّل آلة افتراضية كاملة. لكل معمارية برنامج خاص، مثل <code>qemu-system-x86_64</code> و <code>qemu-system-aarch64</code> و <code>qemu-system-riscv64</code>.</td>
 </tr>
 <tr>
 <td><code>qemu-&lt;arch&gt;</code></td>
-<td>يشغّل برنامج Linux واحداً من معمارية أخرى (وضع المستخدم).</td>
+<td>يشغّل برنامج Linux واحداً مبنياً لمعمارية أخرى (وضع المستخدم).</td>
 </tr>
 <tr>
 <td><code>qemu-img</code></td>
@@ -1012,16 +1012,16 @@
 </tr>
 <tr>
 <td><code>qemu-nbd</code></td>
-<td>يشارك صورة قرص كجهاز كتل عبر الشبكة (network block device)، لتركّبها على المضيف (Linux).</td>
+<td>يشارك صورة القرص بصفتها جهاز كتل شبكي (network block device)، فتتمكن من ربطها بالمضيف (Linux).</td>
 </tr>
 <tr>
 <td><code>qemu-io</code></td>
-<td>يقرأ صورة القرص ويكتب عليها على مستوى منخفض. يُستخدم في الاختبارات.</td>
+<td>يقرأ صورة القرص ويكتب عليها على مستوى منخفض. يُستعمل في الاختبارات.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="_3">مم تتكون الآلة الافتراضية</h3>
-<p>كل آلة QEMU الافتراضية مجموعة من الأجهزة الافتراضية ينشئها QEMU عند التشغيل. تختارها بخيارات سطر الأوامر.</p>
+<h3 id="_3">مما تتكون الآلة الافتراضية</h3>
+<p>كل آلة QEMU مجموعة من الأجهزة الافتراضية ينشئها QEMU عند التشغيل، وتختارها بخيارات سطر الأوامر.</p>
 <table>
 <thead>
 <tr>
@@ -1033,7 +1033,7 @@
 <tbody>
 <tr>
 <td>المعالج</td>
-<td><code>-cpu</code>, <code>-smp</code></td>
+<td><code>-cpu</code> و <code>-smp</code></td>
 <td>معالجان افتراضيان</td>
 </tr>
 <tr>
@@ -1048,46 +1048,46 @@
 </tr>
 <tr>
 <td>الشبكة</td>
-<td><code>-nic</code>, <code>-netdev</code>, <code>-device</code></td>
+<td><code>-nic</code> و <code>-netdev</code> و <code>-device</code></td>
 <td>بطاقة شبكة virtio</td>
 </tr>
 <tr>
 <td>الشاشة والإدخال</td>
-<td><code>-display</code>, <code>-device</code></td>
+<td><code>-display</code> و <code>-device</code></td>
 <td>نافذة مع لوحة مفاتيح وفأرة</td>
 </tr>
 <tr>
 <td>البرنامج الثابت (Firmware)</td>
-<td><code>-bios</code>, <code>-drive if=pflash</code></td>
+<td><code>-bios</code> و <code>-drive if=pflash</code></td>
 <td>BIOS أو UEFI</td>
 </tr>
 </tbody>
 </table>
-<p>يرى الضيف هذه الأجهزة كعتاد حقيقي. يتحدث تعريف الضيف إلى الجهاز، ويؤدي QEMU العمل على المضيف. لذلك لا يحتاج الضيف إلى أي تعديل.</p>
+<p>يرى الضيف هذه الأجهزة كأنها عتاد حقيقي. يتخاطب برنامج التشغيل (driver) في الضيف مع الجهاز، وينفّذ QEMU العمل الفعلي على المضيف. لذلك لا يحتاج الضيف إلى أي تعديل.</p>
 <h3 id="_4">صيغ صور الأقراص</h3>
 <table>
 <thead>
 <tr>
 <th>الصيغة</th>
-<th>متى تستخدمها</th>
+<th>متى تستعملها</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>qcow2</code></td>
-<td>الخيار الافتراضي. تكبر حسب الحاجة وتدعم اللقطات وطبقات التراكب.</td>
+<td>الخيار الافتراضي. يكبر الملف عند الحاجة، وتدعم اللقطات وطبقات التغييرات (overlays).</td>
 </tr>
 <tr>
 <td><code>raw</code></td>
-<td>تريد أبسط صيغة وأسرعها. للملف الحجم الكامل منذ البداية.</td>
+<td>تريد أبسط صيغة وأسرعها. يكون حجم الملف كاملاً من البداية.</td>
 </tr>
 <tr>
-<td><code>vmdk</code>, <code>vdi</code>, <code>vhdx</code></td>
-<td>تنقل أقراصاً من VMware أو VirtualBox أو Hyper-V. يغيّر <code>qemu-img convert</code> الصيغة.</td>
+<td><code>vmdk</code> و <code>vdi</code> و <code>vhdx</code></td>
+<td>تنقل أقراصاً من VMware أو VirtualBox أو Hyper-V. يغيّر الأمر <code>qemu-img convert</code> الصيغة.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="_5">الوضعان</h3>
+<h3 id="_5">وضعا التشغيل</h3>
 <table>
 <thead>
 <tr>
@@ -1099,21 +1099,21 @@
 <tbody>
 <tr>
 <td><strong>البرامج</strong></td>
-<td><code>qemu-system-x86_64</code>, <code>qemu-system-aarch64</code>, ...</td>
-<td><code>qemu-x86_64</code>, <code>qemu-aarch64</code>, ...</td>
+<td><code>qemu-system-x86_64</code> و <code>qemu-system-aarch64</code> و...</td>
+<td><code>qemu-x86_64</code> و <code>qemu-aarch64</code> و...</td>
 </tr>
 <tr>
 <td><strong>ما يشغّله</strong></td>
-<td>آلة افتراضية كاملة بنواتها الخاصة</td>
+<td>آلة افتراضية كاملة لها نواتها الخاصة</td>
 <td>برنامج Linux واحد مبني لمعالج آخر</td>
 </tr>
 <tr>
 <td><strong>صورة القرص</strong></td>
-<td>لازمة</td>
-<td>غير لازمة</td>
+<td>مطلوبة</td>
+<td>غير مطلوبة</td>
 </tr>
 <tr>
-<td><strong>استخدمه لـ</strong></td>
+<td><strong>استخدمه من أجل</strong></td>
 <td>تثبيت نظام تشغيل واختباره</td>
 <td>تشغيل برنامج Linux من معمارية أخرى أو تتبّع أخطائه</td>
 </tr>
@@ -1121,15 +1121,15 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Docker يستخدم QEMU أيضاً</p>
-<p>عندما تشغّل حاوية ARM على جهاز x86، يستخدم Docker غالباً وضع المستخدم في QEMU لتشغيل برامج ARM.</p>
+<p>عندما تشغّل حاوية ARM على جهاز x86، يستعين Docker غالباً بوضع المستخدم في QEMU لتشغيل برامج ARM.</p>
 </div>
-<h3 id="tcg">ما الذي يحدث في الداخل: TCG والمسرّعات</h3>
-<p>مع <strong>TCG</strong> يقرأ QEMU كتلة من تعليمات الضيف، ويترجمها إلى تعليمات المضيف، ويحفظ الناتج في ذاكرة مؤقتة. يصبح تشغيل الشيفرة بعد ذلك سريعاً، لكن أول تشغيل لكل كتلة يستغرق وقتاً. يعمل مع أي زوج من المعالجات، مثل ضيف ARM على مضيف x86.</p>
-<p>مع <strong>المسرّع</strong> يطلب QEMU من نواة المضيف أن تشغّل شيفرة الضيف على المعالج الحقيقي في وضع محمي. يبقى QEMU ينشئ الأجهزة الافتراضية (القرص والشبكة والشاشة)، لكن عمل المعالج يتم في العتاد. لذلك تقترب السرعة من التشغيل الأصلي.</p>
+<h3 id="tcg">ماذا يحدث في الداخل: TCG والمُسرِّعات</h3>
+<p>في <strong>TCG</strong> يقرأ QEMU كتلة من تعليمات الضيف ويترجمها إلى تعليمات المضيف، ثم يحفظ الناتج في ذاكرة مؤقتة. يصير تنفيذ الشيفرة بعد ذلك سريعاً، لكن أول تنفيذ لكل كتلة يستغرق وقتاً. وهو يصلح لأي زوج من المعالجات، مثل ضيف ARM على مضيف x86.</p>
+<p>أما مع <strong>المُسرِّع</strong> فيطلب QEMU من نواة المضيف أن تنفّذ شيفرة الضيف على المعالج الحقيقي في وضع محمي. يظل QEMU ينشئ الأجهزة الافتراضية (القرص والشبكة والشاشة)، لكن عمل المعالج ينجزه العتاد نفسه. لهذا تقترب السرعة من سرعة التشغيل الأصلي.</p>
 <table>
 <thead>
 <tr>
-<th>المسرّع</th>
+<th>المُسرِّع</th>
 <th>المضيف</th>
 <th>ملاحظات</th>
 </tr>
@@ -1138,37 +1138,45 @@
 <tr>
 <td>KVM</td>
 <td>Linux</td>
-<td>يحتاج إلى <code>/dev/kvm</code>. في أنظمة كثيرة يجب أن يكون المستخدم في مجموعة <code>kvm</code>.</td>
+<td>يحتاج إلى <code>/dev/kvm</code>. في كثير من الأنظمة يجب أن يكون المستخدم عضواً في المجموعة <code>kvm</code>.</td>
 </tr>
 <tr>
 <td>HVF</td>
 <td>macOS</td>
-<td>مدمج في macOS. لا يحتاج إلى إعداد.</td>
+<td>مدمج في macOS ولا يحتاج إلى إعداد.</td>
 </tr>
 <tr>
 <td>WHPX</td>
 <td>Windows</td>
-<td>يحتاج إلى ميزة Windows Hypervisor Platform.</td>
+<td>يحتاج إلى تفعيل ميزة Windows Hypervisor Platform.</td>
 </tr>
 <tr>
 <td>TCG</td>
 <td>أي نظام</td>
-<td>متاح دائماً. بطيء.</td>
+<td>متاح دائماً، لكنه بطيء.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="_6">سريع أم بطيء؟</h3>
 <pre class="mermaid"><code>flowchart TD
-    Q["تشغيل ضيف"] --&gt; A{"الضيف والمضيف:&lt;br/&gt;المعمارية نفسها؟"}
-    A --&gt;|نعم| B["استخدم مسرّعاً&lt;br/&gt;KVM أو HVF أو WHPX&lt;br/&gt;سريع"]
+    Q["تشغيل نظام ضيف"] --&gt; A{"هل للضيف والمضيف&lt;br/&gt;المعمارية نفسها؟"}
+    A --&gt;|نعم| B["استخدم مُسرِّعاً&lt;br/&gt;KVM أو HVF أو WHPX&lt;br/&gt;سريع"]
     A --&gt;|لا| C["استخدم محاكاة TCG&lt;br/&gt;بطيء"]</code></pre>
 <details class="note">
 <summary>notes</summary>
 <ol>
-<li><strong>المقارنة.</strong> تحقق من معمارية الضيف ومعمارية المضيف.</li>
-<li><strong>متطابقتان.</strong> فعّل المسرّع بالخيار <code>-accel</code>. يعمل الضيف بسرعة قريبة من الأصلية.</li>
-<li><strong>مختلفتان.</strong> يستخدم QEMU محاكاة TCG. تعمل، لكنها أبطأ بكثير.</li>
+<li><strong>المقارنة.</strong> قارن معمارية الضيف بمعمارية المضيف.</li>
+<li><strong>متطابقتان.</strong> فعّل المُسرِّع بالخيار <code>-accel</code>، فيعمل الضيف بسرعة قريبة من الأصلية.</li>
+<li><strong>مختلفتان.</strong> يستخدم QEMU المحاكاة TCG. تعمل، لكنها أبطأ بكثير.</li>
 </ol>
+</details>
+<details class="tip">
+<summary>للمستخدمين المتقدمين: الحاويات متعددة المعماريات والصلاحيات</summary>
+<ul>
+<li><strong>تشغيل حاويات من معماريات أخرى.</strong> سجّل وضع المستخدم في QEMU لدى النواة (<code>binfmt_misc</code>) ليتمكن Docker من تشغيل صور لمعماريات أخرى: <code>docker run --privileged --rm tonistiigi/binfmt --install arm64</code>. بعدها يطبع <code>docker run --rm --platform linux/arm64 alpine uname -m</code> الناتج <code>aarch64</code>.</li>
+<li><strong>صلاحيات KVM.</strong> في Linux افحص <code>ls -l /dev/kvm</code>. إذا لم يستطع المستخدم فتحه فأضفه إلى المجموعة <code>kvm</code> ثم سجّل الدخول من جديد.</li>
+<li><strong>ثبّت الإصدار.</strong> تتغير خيارات QEMU وقيمه الافتراضية بين الإصدارات. في السكربتات ومسارات CI/CD ثبّت الإصدار (صورة حاوية أو إصدار حزمة) كي لا تتغير نتيجة الاختبار فجأة.</li>
+</ul>
 </details>
 <h2 id="_7">التثبيت والإعداد</h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Linux (Debian, Ubuntu)</label></div>
@@ -1176,7 +1184,7 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="n">SoftwareFreedomConservancy</span><span class="p">.</span><span class="n">QEMU</span>
 </code></pre></div>
-<p>أضف <code>C:\Program Files\qemu</code> إلى <code>PATH</code>، ثم افتح طرفية جديدة.</p>
+<p>أضف <code>C:\Program Files\qemu</code> إلى متغير <code>PATH</code>، ثم افتح نافذة طرفية جديدة.</p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>qemu
@@ -1188,7 +1196,7 @@
 </div>
 </div>
 </div>
-<p>تحقق من التثبيت. هذا الأمر واحد على كل الأنظمة:</p>
+<p>تحقق من التثبيت. الأمر نفسه يصلح لكل الأنظمة:</p>
 <div class="highlight"><pre><span></span><code>qemu-system-x86_64<span class="w"> </span>--version
 qemu-img<span class="w"> </span>--version
 </code></pre></div>
@@ -1197,23 +1205,23 @@ qemu-img<span class="w"> </span>--version
 <ul>
 <li><code>winget install ...</code> يثبّت QEMU على Windows.</li>
 <li><code>brew install qemu</code> يثبّت QEMU على macOS عبر Homebrew.</li>
-<li><code>sudo apt install ...</code> يثبّت محاكيات النظام وأداة <code>qemu-img</code> على Debian و Ubuntu. تستخدم أنظمة Linux الأخرى مدير الحزم الخاص بها.</li>
-<li><code>--version</code> يطبع رقم الإصدار. إذا ظهر رقم الإصدار فقد تم تثبيت QEMU.</li>
+<li><code>sudo apt install ...</code> يثبّت محاكيات النظام وأداة <code>qemu-img</code> على Debian و Ubuntu. تستخدم توزيعات Linux الأخرى مدير الحزم الخاص بها.</li>
+<li><code>--version</code> يطبع رقم الإصدار. إذا ظهر الرقم فقد نجح التثبيت.</li>
 </ul>
 </div>
 <div class="admonition note">
-<p class="admonition-title">Windows: فعّل المسرّع</p>
-<p>يستخدم QEMU المسرّع WHPX على Windows. افتح "Turn Windows features on or off" وفعّل <strong>Windows Hypervisor Platform</strong> ثم أعد التشغيل. بدونه يستخدم QEMU محاكاة TCG البطيئة.</p>
+<p class="admonition-title">Windows: فعّل المُسرِّع</p>
+<p>يستخدم QEMU المُسرِّع WHPX على Windows. افتح "Turn Windows features on or off"، وفعّل <strong>Windows Hypervisor Platform</strong>، ثم أعد تشغيل الجهاز. من دونه يلجأ QEMU إلى TCG البطيء.</p>
 </div>
 <div class="admonition tip">
-<p class="admonition-title">أوامر في سطر واحد</p>
-<p>كل أمر هنا مكتوب في سطر واحد، فيعمل في PowerShell و cmd و bash و zsh. يختلف رمز متابعة السطر في كل صدفة (shell).</p>
+<p class="admonition-title">الأوامر في سطر واحد</p>
+<p>كُتب كل أمر هنا في سطر واحد، فيعمل في PowerShell و cmd و bash و zsh. أما رمز متابعة السطر فيختلف من طرفية إلى أخرى.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">تحقق من أحدث المتطلبات</p>
 <p>تتغير أسماء الحزم والإصدارات. راجع <a href="https://www.qemu.org/download/">صفحة التنزيل الرسمية</a>.</p>
 </div>
-<h2 id="qemu_1">مثال: تحقق مما يدعمه QEMU لديك</h2>
+<h2 id="qemu_1">مثال: اكتشف ما يدعمه QEMU عندك</h2>
 <h3 id="1">1. اعرض أنواع الأجهزة</h3>
 <div class="highlight"><pre><span></span><code>qemu-system-aarch64<span class="w"> </span>-machine<span class="w"> </span><span class="nb">help</span>
 </code></pre></div>
@@ -1225,10 +1233,10 @@ virt                 QEMU 9.0 ARM Virtual Machine (alias of virt-9.0)
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
 <li><code>qemu-system-aarch64</code> هو محاكي النظام لمعمارية ARM بـ 64 بت.</li>
-<li><code>-machine help</code> يطبع كل أنواع الأجهزة التي يدعمها هذا الإصدار ثم يخرج. القائمة طويلة، فمرّر إلى أعلاها.</li>
+<li><code>-machine help</code> يطبع كل أنواع الأجهزة التي يدعمها إصدارك ثم ينتهي. القائمة طويلة، فمرّر إلى أعلاها.</li>
 </ul>
 </div>
-<h3 id="2">2. اعرض المسرّعات</h3>
+<h3 id="2">2. اعرض المُسرِّعات</h3>
 <div class="highlight"><pre><span></span><code>qemu-system-aarch64<span class="w"> </span>-accel<span class="w"> </span><span class="nb">help</span>
 </code></pre></div>
 <div class="highlight"><span class="filename">Output</span><pre><span></span><code>Accelerators supported in QEMU binary:
@@ -1238,31 +1246,31 @@ hvf
 <div class="admonition note">
 <p class="admonition-title">ماذا يفعل هذا الأمر</p>
 <ul>
-<li><code>-accel help</code> يطبع المسرّعات المتاحة على هذا المضيف.</li>
-<li>تظهر <code>tcg</code> دائماً. وترى أيضاً <code>hvf</code> (macOS) أو <code>kvm</code> (Linux) أو <code>whpx</code> (Windows) عندما يدعمها المضيف.</li>
+<li><code>-accel help</code> يطبع المُسرِّعات المتاحة على هذا المضيف.</li>
+<li>يظهر <code>tcg</code> دائماً. وتظهر معه <code>hvf</code> (macOS) أو <code>kvm</code> (Linux) أو <code>whpx</code> (Windows) إذا كان المضيف يدعمها.</li>
 </ul>
 </div>
-<p>افحص هاتين القائمتين قبل أن تكتب أمراً طويلاً. تعتمد النتيجة على إصدار QEMU وعلى المضيف.</p>
+<p>افحص هاتين القائمتين قبل أن تكتب أمراً طويلاً، لأن النتيجة تتغير بتغيّر إصدار QEMU والمضيف.</p>
 <h2 id="_8">أخطاء شائعة</h2>
 <ul>
-<li><strong>استخدام البرنامج الخطأ.</strong> يوجد برنامج <code>qemu-system-*</code> لكل معمارية. اختر برنامج الضيف، لا برنامج المضيف.</li>
-<li><strong>توقع سرعة من المحاكاة.</strong> بدون مسرّع قد يكون ضيف من معمارية أخرى أبطأ بعدة مرات.</li>
-<li><strong>تشغيل آلة نظام بلا قرص.</strong> لا يوجد ما يُقلع، عدا المثبّت.</li>
-<li><strong>الخلط بين المضيف والضيف.</strong> الأمر في الضيف يغيّر الضيف. والأمر في طرفيتك يغيّر المضيف.</li>
+<li><strong>اختيار البرنامج الخطأ.</strong> لكل معمارية برنامج <code>qemu-system-*</code> خاص بها. اختر برنامج معمارية الضيف، لا معمارية المضيف.</li>
+<li><strong>انتظار سرعة عالية من المحاكاة.</strong> من دون مُسرِّع قد يكون ضيف من معمارية أخرى أبطأ بعدة أضعاف.</li>
+<li><strong>تشغيل آلة نظام بلا قرص.</strong> لن يجد QEMU ما يُقلِع منه، إلا المثبّت.</li>
+<li><strong>الخلط بين المضيف والضيف.</strong> الأمر الذي تكتبه في الضيف يغيّر الضيف، والأمر الذي تكتبه في طرفيتك يغيّر المضيف.</li>
 </ul>
 <h2 id="_9">المخططات</h2>
-<h3 id="qemu_2">موقع QEMU</h3>
+<h3 id="qemu_2">موقع QEMU بين الضيف والمضيف</h3>
 <pre class="mermaid"><code>flowchart TB
     n_g["نظام الضيف وبرامجه"] --&gt; n_q["QEMU&lt;br/&gt;معالج وقرص وشبكة افتراضية"]
-    n_q --&gt; n_acc["المسرّع&lt;br/&gt;KVM أو HVF أو WHPX أو TCG"]
+    n_q --&gt; n_acc["المُسرِّع&lt;br/&gt;KVM أو HVF أو WHPX أو TCG"]
     n_acc --&gt; n_h["نظام المضيف والعتاد"]</code></pre>
 <details class="note">
 <summary>notes</summary>
 <ol>
 <li><strong>الضيف.</strong> النظام الذي تريد تشغيله.</li>
 <li><strong>QEMU.</strong> يوفّر العتاد الافتراضي الذي يراه الضيف.</li>
-<li><strong>المسرّع.</strong> يحدد كيف تعمل تعليمات معالج الضيف: مباشرة أو بعد تحويلها.</li>
-<li><strong>المضيف.</strong> الجهاز الحقيقي هو الذي يؤدي العمل.</li>
+<li><strong>المُسرِّع.</strong> يحدد كيف تُنفَّذ تعليمات معالج الضيف: مباشرة أو بعد ترجمتها.</li>
+<li><strong>المضيف.</strong> الجهاز الحقيقي هو الذي ينجز العمل.</li>
 </ol>
 </details>
 <h3 id="_10">بدء آلة افتراضية</h3>
@@ -1277,18 +1285,18 @@ sequenceDiagram
 <details class="note">
 <summary>notes</summary>
 <ol>
-<li><strong>الأمر.</strong> تحدد نوع الجهاز والذاكرة والقرص والمسرّع.</li>
-<li><strong>القرص.</strong> يفتح QEMU ملف الصورة كقرص للضيف.</li>
-<li><strong>الشاشة.</strong> تُفتح نافذة ويقلع الضيف.</li>
+<li><strong>الأمر.</strong> تحدد نوع الجهاز والذاكرة والقرص والمُسرِّع.</li>
+<li><strong>القرص.</strong> يفتح QEMU ملف الصورة بوصفه قرص الضيف.</li>
+<li><strong>الشاشة.</strong> تظهر نافذة، ثم يقلع الضيف.</li>
 </ol>
 </details>
 <h2 id="_11">الخلاصة</h2>
 <ul>
 <li>يشغّل QEMU أنظمة تشغيل كاملة (وضع النظام) أو برامج مفردة من معالج آخر (وضع المستخدم).</li>
-<li>المحاكاة تعمل مع أي معالج لكنها بطيئة. المسرّع يجعلها سريعة عندما تتطابق المعمارية.</li>
-<li>استخدم برنامج <code>qemu-system-*</code> الذي يطابق معمارية الضيف.</li>
-<li>استخدم <code>-machine help</code> و <code>-accel help</code> لترى ما يدعمه إصدارك.</li>
-<li>الضيف ملفات وعمليات على المضيف فقط، فيمكنك حذفه في أي وقت.</li>
+<li>المحاكاة تصلح لأي معالج لكنها بطيئة. ويجعلها المُسرِّع سريعة عندما تتطابق المعمارية.</li>
+<li>استخدم البرنامج <code>qemu-system-*</code> الذي يطابق معمارية الضيف.</li>
+<li>استعمل <code>-machine help</code> و <code>-accel help</code> لمعرفة ما يدعمه إصدارك.</li>
+<li>الضيف مجرد ملفات وعمليات على المضيف، فتستطيع حذفه في أي وقت.</li>
 </ul>
 <h2 id="_12">المراجع</h2>
 <ul>

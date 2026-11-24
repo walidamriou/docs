@@ -14,11 +14,11 @@
       
       
         
-          <link rel="alternate" href="../../../../index.html" hreflang="en">
+          <link rel="alternate" href="../../../../dev-tools/qemu/01-what-is-qemu/index.html" hreflang="en">
         
-          <link rel="alternate" href="../../../../ar/index.html" hreflang="ar">
+          <link rel="alternate" href="../../../../ar/dev-tools/qemu/01-what-is-qemu/index.html" hreflang="ar">
         
-          <link rel="alternate" href="../../../index.html" hreflang="fr">
+          <link rel="alternate" href="index.html" hreflang="fr">
         
       
       
@@ -178,19 +178,19 @@
       <ul class="md-select__list">
         
           <li class="md-select__item">
-            <a href="../../../../index.html" hreflang="en" class="md-select__link">
+            <a href="../../../../dev-tools/qemu/01-what-is-qemu/index.html" hreflang="en" class="md-select__link">
               English
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../../ar/index.html" hreflang="ar" class="md-select__link">
+            <a href="../../../../ar/dev-tools/qemu/01-what-is-qemu/index.html" hreflang="ar" class="md-select__link">
               العربية
             </a>
           </li>
         
           <li class="md-select__item">
-            <a href="../../../index.html" hreflang="fr" class="md-select__link">
+            <a href="index.html" hreflang="fr" class="md-select__link">
               Français
             </a>
           </li>
@@ -622,14 +622,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+            <a href="../../../web/index.html" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Intelligence artificielle
+    Web
   
 
     
@@ -646,7 +646,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Intelligence artificielle
+    Web
   
 
           </label>
@@ -942,7 +942,7 @@
                   
 
 <h1 id="01-ce-quest-qemu-et-quel-mode-choisir">01 - Ce qu'est QEMU et quel mode choisir</h1>
-<p>QEMU est un émulateur et un virtualiseur libre et open source. Il exécute un autre système d'exploitation, ou un programme conçu pour un autre processeur, sur votre machine actuelle. Cet article explique les termes principaux, les deux modes, et comment installer et vérifier QEMU.</p>
+<p>QEMU est un émulateur et un virtualiseur libre et open source. Il exécute un autre système d'exploitation, ou un programme conçu pour un autre processeur, sur votre machine actuelle. Ces notes expliquent les termes principaux et les deux modes, puis montre comment installer et vérifier QEMU.</p>
 <h3 id="pourquoi-les-developpeurs-lutilisent">Pourquoi les développeurs l'utilisent</h3>
 <p>Vous avez souvent besoin d'un système différent du vôtre. Par exemple : Linux sur un Mac, une image ARM sur un portable x86, un ancien système d'exploitation, ou une machine propre pour un test. QEMU exécute chacun d'eux comme machine virtuelle (VM), sans matériel supplémentaire.</p>
 <h3 id="les-termes-principaux">Les termes principaux</h3>
@@ -1169,6 +1169,14 @@
 <li><strong>Identiques.</strong> Activez l'accélérateur avec <code>-accel</code>. L'invité tourne à une vitesse proche du natif.</li>
 <li><strong>Différentes.</strong> QEMU utilise TCG. Cela marche, mais c'est beaucoup plus lent.</li>
 </ol>
+</details>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : conteneurs multi-architectures et droits</summary>
+<ul>
+<li><strong>Exécuter des conteneurs d'une autre architecture.</strong> Enregistrez le mode utilisateur de QEMU auprès du noyau (<code>binfmt_misc</code>), et Docker peut exécuter des images d'autres architectures : <code>docker run --privileged --rm tonistiigi/binfmt --install arm64</code>. Ensuite, <code>docker run --rm --platform linux/arm64 alpine uname -m</code> affiche <code>aarch64</code>.</li>
+<li><strong>Droits KVM.</strong> Sous Linux, vérifiez <code>ls -l /dev/kvm</code>. Si votre utilisateur ne peut pas l'ouvrir, ajoutez-le au groupe <code>kvm</code> et reconnectez-vous.</li>
+<li><strong>Figez la version.</strong> Les options et les valeurs par défaut de QEMU changent selon les versions. Dans les scripts et les pipelines, figez la version (une image de conteneur ou une version de paquet) pour que le résultat d'un test ne change pas par surprise.</li>
+</ul>
 </details>
 <h2 id="installation-et-configuration">Installation et configuration</h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Linux (Debian, Ubuntu)</label></div>

@@ -1,0 +1,1226 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../web/how-browsers-work/10-the-event-loop/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/web/how-browsers-work/10-the-event-loop/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>10 - La boucle d'événements : tâches, microtâches et rendu - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10-la-boucle-devenements-taches-microtaches-et-rendu" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              10 - La boucle d'événements : tâches, microtâches et rendu
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../web/how-browsers-work/10-the-event-loop/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/web/how-browsers-work/10-the-event-loop/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-processes/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#un-seul-fil-beaucoup-de-travail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un seul fil, beaucoup de travail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taches-et-files-de-taches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tâches et files de tâches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#microtaches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Microtâches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#occasions-de-rendu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Occasions de rendu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#taches-longues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tâches longues
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comment-eviter-de-bloquer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment éviter de bloquer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#promesses-async-et-await" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Promesses, async et await
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-un-casse-tete-dordre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : un casse-tête d'ordre
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : un casse-tête d&#39;ordre">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-prevoir-lordre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Prévoir l'ordre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-lexecuter-dans-la-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. L'exécuter dans la console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-geler-la-page-expres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Geler la page exprès
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-tour-de-la-boucle-devenements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un tour de la boucle d'événements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ou-une-tache-longue-fait-mal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Où une tâche longue fait mal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="10-la-boucle-devenements-taches-microtaches-et-rendu">10 - La boucle d'événements : tâches, microtâches et rendu</h1>
+<p>JavaScript dans une page s'exécute sur un seul fil, et pourtant la page peut attendre une réponse du réseau, gérer des clics et jouer des animations en même temps. La <strong>boucle d'événements (event loop)</strong> rend cela possible. Ces notes expliquent comment les tâches, les microtâches et le rendu sont ordonnés, pourquoi une longue tâche gèle la page, et comment les workers et les API de planification aident.</p>
+<h3 id="un-seul-fil-beaucoup-de-travail">Un seul fil, beaucoup de travail</h3>
+<p>Le <strong>fil principal (main thread)</strong> d'une page exécute JavaScript, gère les événements, et fait aussi le style, la mise en page et le dessin. Tout cela partage un seul fil, donc pendant qu'un script s'exécute, la page ne peut pas répondre. La boucle d'événements est la règle qui choisit ce qui s'exécute ensuite.</p>
+<h3 id="taches-et-files-de-taches">Tâches et files de tâches</h3>
+<p>Une <strong>tâche (task)</strong> est une unité de travail comme l'exécution d'un script, un gestionnaire de clic, un rappel de minuteur ou un message. Les tâches attendent dans des <strong>files de tâches (task queues)</strong>. La spécification autorise plusieurs files (pour la saisie, les minuteurs, le réseau, etc.), donc le navigateur peut donner priorité à certaines, par exemple la saisie avant les minuteurs.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Devient une tâche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saisie de l'utilisateur</td>
+<td>Gestionnaires de <code>click</code>, <code>keydown</code>, <code>pointermove</code></td>
+</tr>
+<tr>
+<td>Minuteurs</td>
+<td>Rappels de <code>setTimeout</code>, <code>setInterval</code></td>
+</tr>
+<tr>
+<td>Réseau et messages</td>
+<td>Rappels de <code>fetch</code> (l'étape de réponse), <code>postMessage</code>, <code>MessageChannel</code></td>
+</tr>
+<tr>
+<td>Script initial</td>
+<td>La première exécution d'un <code>&lt;script&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>La boucle prend <strong>une tâche</strong>, l'exécute <strong>jusqu'au bout</strong>, puis fait le reste du cycle.</p>
+<h3 id="microtaches">Microtâches</h3>
+<p>Une <strong>microtâche (microtask)</strong> est un petit travail qui doit s'exécuter dès la fin de la tâche courante, avant toute autre chose. Elles viennent des promesses (<code>.then</code>, suites de <code>await</code>), de <code>queueMicrotask()</code> et de <code>MutationObserver</code>.</p>
+<p>Après chaque tâche, le navigateur <strong>vide complètement la file des microtâches</strong>. Si une microtâche en ajoute une autre, celle-ci s'exécute aussi, dans le même vidage. C'est pourquoi une chaîne infinie de microtâches peut geler la page, tout comme une boucle.</p>
+<h3 id="occasions-de-rendu">Occasions de rendu</h3>
+<p>Après les microtâches, le navigateur peut faire une <strong>mise à jour du rendu (rendering update)</strong>, mais seulement s'il décide qu'elle est nécessaire, normalement une fois par rafraîchissement de l'écran (par exemple toutes les 16,7 ms à 60 Hz). Une mise à jour du rendu fait ces étapes dans l'ordre :</p>
+<ol>
+<li>Exécuter les rappels de <code>requestAnimationFrame</code>.</li>
+<li>Recalculer le style et la mise en page.</li>
+<li>Exécuter les rappels de <code>ResizeObserver</code> et <code>IntersectionObserver</code>.</li>
+<li>Dessiner.</li>
+</ol>
+<p>Entre deux images, le navigateur peut exécuter beaucoup de tâches, ou aucune. Les images sautées arrivent quand une tâche s'exécute encore à l'heure où l'image était due.</p>
+<h3 id="taches-longues">Tâches longues</h3>
+<p>Une tâche qui s'exécute plus de <strong>50 ms</strong> s'appelle une <strong>tâche longue (long task)</strong>. Pendant qu'elle tourne, la saisie ne peut pas être traitée et aucune image ne peut être dessinée. L'utilisateur le ressent comme du retard. Interaction to Next Paint (INP), un indicateur des Core Web Vitals, mesure exactement ce délai.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérifiez les nouveautés</p>
+<p>Les indicateurs Web Vitals et leurs seuils sont mis à jour avec le temps. Consultez <a href="https://web.dev/vitals/">web.dev</a> pour la liste actuelle.</p>
+</div>
+<h3 id="comment-eviter-de-bloquer">Comment éviter de bloquer</h3>
+<table>
+<thead>
+<tr>
+<th>Approche</th>
+<th>À utiliser quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Découper le travail</strong> en morceaux et céder la main entre eux</td>
+<td>Une longue boucle sur des données</td>
+</tr>
+<tr>
+<td><strong><code>scheduler.yield()</code></strong></td>
+<td>Laisser au navigateur l'occasion de traiter la saisie et de dessiner, puis continuer. Vérifiez la prise en charge.</td>
+</tr>
+<tr>
+<td><strong><code>requestIdleCallback</code></strong></td>
+<td>Travail de basse priorité qui peut attendre un temps d'inactivité (absent de Safari)</td>
+</tr>
+<tr>
+<td><strong>Web Worker</strong></td>
+<td>Calcul lourd sans accès au DOM</td>
+</tr>
+<tr>
+<td><strong><code>requestAnimationFrame</code></strong></td>
+<td>Travail qui doit avoir lieu juste avant le dessin</td>
+</tr>
+</tbody>
+</table>
+<p>Les workers s'exécutent dans leur propre fil avec leur propre boucle d'événements. Ils parlent à la page en envoyant des messages, donc ils ne peuvent pas la bloquer. Ils ne peuvent pas toucher au DOM.</p>
+<h3 id="promesses-async-et-await">Promesses, async et await</h3>
+<p><code>await</code> ne bloque pas le fil. La fonction se met en pause, et le reste est placé en file comme <strong>microtâche</strong> quand la promesse est réglée. Donc le code après un <code>await</code> s'exécute après le code synchrone courant, mais avant la tâche suivante.</p>
+<details class="tip">
+<summary>Pour les utilisateurs avancés : priorités, INP et autres boucles d'événements</summary>
+<ul>
+<li><strong>Tâches priorisées.</strong> <code>scheduler.postTask(fn, { priority: 'background' })</code> met du travail en file avec la priorité <code>user-blocking</code>, <code>user-visible</code> ou <code>background</code>, et peut être annulé avec un <code>AbortSignal</code>.</li>
+<li><strong>Céder sans minuteur.</strong> <code>await scheduler.yield()</code> reprend votre code en tête de file une fois que le navigateur a traité la saisie. Là où il manque, <code>new Promise(r =&gt; setTimeout(r))</code> est un repli plus lent, à cause du plafonnement des minuteurs.</li>
+<li><strong>Décomposer l'INP.</strong> Interaction to Next Paint a trois parties : le délai de saisie (attente du fil principal), le temps de traitement (vos gestionnaires) et le délai de présentation (style, mise en page, dessin). Chacune demande des corrections différentes.</li>
+<li><strong>Trouver le coupable.</strong> L'API Long Animation Frames (LoAF) signale les images qui ont pris du temps et les scripts responsables, avec plus de détails que les tâches longues.</li>
+<li><strong>Node.js est différent.</strong> Node utilise libuv avec des phases (minuteurs, poll, check et d'autres). <code>process.nextTick</code> s'exécute avant les microtâches des promesses, et <code>setImmediate</code> s'exécute dans la phase check. Ne supposez pas l'ordre du navigateur dans Node.</li>
+<li><strong>Limites des minuteurs.</strong> Les <code>setTimeout</code> imbriqués sont plafonnés à au moins 4 ms, et les navigateurs ralentissent encore plus les minuteurs des onglets en arrière-plan.</li>
+</ul>
+</details>
+<h2 id="exemple-un-casse-tete-dordre">Exemple : un casse-tête d'ordre</h2>
+<div class="highlight"><pre><span></span><code><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'1 script start'</span><span class="p">);</span>
+
+<span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'5 timeout'</span><span class="p">),</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+
+<span class="nb">Promise</span><span class="p">.</span><span class="nx">resolve</span><span class="p">().</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'3 promise'</span><span class="p">));</span>
+
+<span class="nx">requestAnimationFrame</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'4 raf'</span><span class="p">));</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s1">'2 script end'</span><span class="p">);</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li>Les appels <code>console.log</code> avec <code>1</code> et <code>2</code> s'exécutent tout de suite, dans la tâche courante.</li>
+<li><code>setTimeout(..., 0)</code> met une nouvelle tâche en file pour plus tard.</li>
+<li><code>Promise.resolve().then(...)</code> met une microtâche en file.</li>
+<li><code>requestAnimationFrame</code> s'exécute juste avant le prochain dessin.</li>
+</ul>
+</div>
+<h3 id="1-prevoir-lordre">1. Prévoir l'ordre</h3>
+<p>Notez votre hypothèse avant de lancer le code.</p>
+<h3 id="2-lexecuter-dans-la-console">2. L'exécuter dans la console</h3>
+<p>La sortie habituelle est <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>. La promesse (<code>3</code>) s'exécute juste après la tâche du script. Le <code>raf</code> (<code>4</code>) arrive généralement à l'image suivante. Le minuteur (<code>5</code>) est une tâche séparée.</p>
+<p>À retenir : l'ordre entre le minuteur et le <code>raf</code> <strong>n'est pas garanti</strong>. Un minuteur peut s'exécuter avant une image ou après, selon le timing et le navigateur. Seule la règle « les microtâches s'exécutent avant la tâche suivante » est certaine.</p>
+<h3 id="3-geler-la-page-expres">3. Geler la page exprès</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nx">performance</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">2000</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w">   </span><span class="c1">// blocks for 2 seconds</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait ce code</p>
+<ul>
+<li>La boucle garde le fil principal occupé pendant deux secondes.</li>
+<li>Rien d'autre ne s'exécute : clics, animations et minuteurs attendent tous.</li>
+</ul>
+</div>
+<p>Lancez-le, essayez de cliquer ou de défiler, puis ouvrez <strong>Performance</strong> et cherchez le marqueur rouge <em>Long task</em>. Ensuite, découpez la boucle en morceaux avec <code>await scheduler.yield()</code> (ou <code>await new Promise(r =&gt; setTimeout(r))</code>) et constatez que la page reste réactive.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Faire un travail lourd dans un gestionnaire d'événement.</strong> La page gèle jusqu'au retour du gestionnaire.</li>
+<li><strong>Compter sur <code>setTimeout(fn, 0)</code> pour un timing exact.</strong> Les minuteurs imbriqués sont plafonnés à au moins 4 ms, et les minuteurs des onglets en arrière-plan sont ralentis.</li>
+<li><strong>Des chaînes infinies de microtâches.</strong> Une promesse qui en planifie toujours une autre affame le rendu.</li>
+<li><strong>Utiliser <code>setInterval</code> pour une animation.</strong> Utilisez <code>requestAnimationFrame</code> pour lier le travail à l'écran.</li>
+<li><strong>Attendre que <code>await</code> soit parallèle.</strong> Il laisse seulement d'autre code s'exécuter pendant l'attente. Utilisez <code>Promise.all</code> pour des attentes en parallèle et des workers pour du calcul en parallèle.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="un-tour-de-la-boucle-devenements">Un tour de la boucle d'événements</h3>
+<pre class="mermaid"><code>flowchart TD
+    n_task["Prendre une tâche dans une file"] --&gt; n_run["L'exécuter jusqu'au bout"]
+    n_run --&gt; n_micro["Vider toutes les microtâches"]
+    n_micro --&gt; n_q{"Heure d'une image ?"}
+    n_q --&gt;|"oui"| n_render["rAF, style, mise en page, dessin"]
+    n_q --&gt;|"non"| n_task
+    n_render --&gt; n_task</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Prendre une tâche.</strong> Le navigateur choisit dans ses files, en favorisant les urgentes comme la saisie.</li>
+<li><strong>Exécuter jusqu'au bout.</strong> Rien n'interrompt une tâche en cours.</li>
+<li><strong>Vider les microtâches.</strong> Tous les rappels de promesses s'exécutent avant de continuer.</li>
+<li><strong>Vérifier l'image.</strong> Si un rafraîchissement d'écran est dû, une mise à jour du rendu a lieu.</li>
+<li><strong>Répéter.</strong> La boucle recommence avec la tâche suivante.</li>
+</ol>
+</details>
+<h3 id="ou-une-tache-longue-fait-mal">Où une tâche longue fait mal</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_user as Utilisateur
+    participant p_main as Fil principal
+    participant p_screen as Écran
+    p_user-&gt;&gt;p_main: Clic
+    Note over p_main: une tâche longue s'exécute 300 ms
+    p_main--&gt;&gt;p_main: Le gestionnaire de clic attend dans la file
+    p_main-&gt;&gt;p_screen: L'image est en retard
+    p_main--&gt;&gt;p_user: Réponse après la fin de la tâche</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Clic.</strong> L'événement de saisie est mis en file comme tâche.</li>
+<li><strong>Tâche longue.</strong> Le fil est occupé, donc l'événement ne peut pas démarrer.</li>
+<li><strong>Le gestionnaire attend.</strong> Le retard est le reste de la tâche longue.</li>
+<li><strong>Image en retard.</strong> Le dessin suivant est retardé aussi. L'utilisateur voit du retard.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Un seul fil principal exécute scripts, événements, mise en page et dessin, une tâche à la fois.</li>
+<li>Chaque tâche s'exécute jusqu'au bout, puis toutes les microtâches, puis le navigateur peut faire le rendu.</li>
+<li>Les promesses et <code>await</code> utilisent des microtâches, donc elles s'exécutent avant la tâche suivante.</li>
+<li>Les tâches de plus de 50 ms rendent la page lente et pénalisent l'INP.</li>
+<li>Découpez le travail, cédez la main, ou déplacez le calcul lourd dans un Web Worker.</li>
+<li>Ne comptez pas sur l'ordre exact entre minuteurs et images d'animation.</li>
+</ul>
+<h2 id="references">Références</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loops">https://html.spec.whatwg.org/multipage/webappapis.html#event-loops</a></li>
+<li><a href="https://web.dev/articles/optimize-long-tasks">https://web.dev/articles/optimize-long-tasks</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API">https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame">https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-24">2026-11-24</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>
