@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>about.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="about.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/about.html"/>
@@ -10,7 +10,7 @@
     </url>
     <url>
         <loc>articles.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="articles.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/articles.html"/>
@@ -18,7 +18,7 @@
     </url>
     <url>
         <loc>index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/index.html"/>
@@ -26,7 +26,7 @@
     </url>
     <url>
         <loc>privacy.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="privacy.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/privacy.html"/>
@@ -34,7 +34,7 @@
     </url>
     <url>
         <loc>artificial-intelligence/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="artificial-intelligence/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/artificial-intelligence/index.html"/>
@@ -42,7 +42,7 @@
     </url>
     <url>
         <loc>data-files-formats/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/index.html"/>
@@ -50,7 +50,7 @@
     </url>
     <url>
         <loc>data-files-formats/intel-hex/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/intel-hex/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/intel-hex/index.html"/>
@@ -58,7 +58,7 @@
     </url>
     <url>
         <loc>data-files-formats/protobuf/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/protobuf/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/protobuf/index.html"/>
@@ -66,7 +66,7 @@
     </url>
     <url>
         <loc>dev-processes/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/index.html"/>
@@ -74,7 +74,7 @@
     </url>
     <url>
         <loc>dev-processes/firmware-release-versioning/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-processes/firmware-release-versioning/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/firmware-release-versioning/index.html"/>
@@ -82,7 +82,7 @@
     </url>
     <url>
         <loc>dev-tools/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/index.html"/>
@@ -90,7 +90,7 @@
     </url>
     <url>
         <loc>dev-tools/claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/index.html"/>
@@ -98,7 +98,7 @@
     </url>
     <url>
         <loc>dev-tools/claude-code/01-what-is-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/01-what-is-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
@@ -106,7 +106,7 @@
     </url>
     <url>
         <loc>dev-tools/claude-code/02-control-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
@@ -114,7 +114,7 @@
     </url>
     <url>
         <loc>dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
@@ -122,7 +122,7 @@
     </url>
     <url>
         <loc>dev-tools/docker/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/index.html"/>
@@ -130,7 +130,7 @@
     </url>
     <url>
         <loc>dev-tools/docker/01-what-is-docker/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/01-what-is-docker/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/01-what-is-docker/index.html"/>
@@ -138,7 +138,7 @@
     </url>
     <url>
         <loc>dev-tools/docker/02-run-your-first-containers/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/02-run-your-first-containers/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/02-run-your-first-containers/index.html"/>
@@ -146,7 +146,7 @@
     </url>
     <url>
         <loc>dev-tools/docker/03-write-a-dockerfile/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/03-write-a-dockerfile/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/03-write-a-dockerfile/index.html"/>
@@ -154,7 +154,7 @@
     </url>
     <url>
         <loc>dev-tools/docker/04-keep-the-data/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/04-keep-the-data/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/04-keep-the-data/index.html"/>
@@ -162,7 +162,7 @@
     </url>
     <url>
         <loc>dev-tools/qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/index.html"/>
@@ -170,7 +170,7 @@
     </url>
     <url>
         <loc>dev-tools/qemu/01-what-is-qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/01-what-is-qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/01-what-is-qemu/index.html"/>
@@ -178,7 +178,7 @@
     </url>
     <url>
         <loc>dev-tools/qemu/02-create-and-boot-a-vm/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/02-create-and-boot-a-vm/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/02-create-and-boot-a-vm/index.html"/>
@@ -186,7 +186,7 @@
     </url>
     <url>
         <loc>dev-tools/qemu/03-disks-network-and-monitor/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/03-disks-network-and-monitor/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/03-disks-network-and-monitor/index.html"/>
@@ -194,7 +194,7 @@
     </url>
     <url>
         <loc>dev-tools/qemu/04-test-networks-with-qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
@@ -202,7 +202,7 @@
     </url>
     <url>
         <loc>dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
@@ -210,7 +210,7 @@
     </url>
     <url>
         <loc>embedded-linux/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="embedded-linux/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-linux/index.html"/>
@@ -218,7 +218,7 @@
     </url>
     <url>
         <loc>embedded-systems/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-systems/index.html"/>
@@ -226,7 +226,7 @@
     </url>
     <url>
         <loc>networking/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="networking/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/index.html"/>
@@ -234,7 +234,7 @@
     </url>
     <url>
         <loc>networking/linux-networking/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="networking/linux-networking/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/linux-networking/index.html"/>
@@ -242,7 +242,7 @@
     </url>
     <url>
         <loc>networking/linux-networking/01-how-data-moves-on-a-network/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="networking/linux-networking/01-how-data-moves-on-a-network/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/linux-networking/01-how-data-moves-on-a-network/index.html"/>
@@ -250,183 +250,15 @@
     </url>
     <url>
         <loc>web/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="web/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/web/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/web/index.html"/>
     </url>
     <url>
-        <loc>web/how-browsers-work/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/01-what-a-browser-is/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/01-what-a-browser-is/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/01-what-a-browser-is/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/01-what-a-browser-is/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/02-from-url-to-page/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/02-from-url-to-page/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/02-from-url-to-page/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/02-from-url-to-page/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/03-networking-in-the-browser/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/04-caching-and-service-workers/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/05-parsing-html-and-the-dom/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/06-css-and-style-calculation/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/07-layout-and-the-render-tree/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/08-paint-layers-and-compositing/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/09-javascript-engines/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/09-javascript-engines/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/09-javascript-engines/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/09-javascript-engines/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/10-the-event-loop/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/10-the-event-loop/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/10-the-event-loop/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/10-the-event-loop/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/12-the-web-security-model/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/12-the-web-security-model/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/12-the-web-security-model/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/12-the-web-security-model/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/13-storage-state-and-privacy/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/15-engines-and-standards/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/15-engines-and-standards/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/15-engines-and-standards/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/15-engines-and-standards/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/16-devtools-and-debugging/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/17-webassembly/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/17-webassembly/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/17-webassembly/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/17-webassembly/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/19-webgl/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/19-webgl/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/19-webgl/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/19-webgl/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/20-webgpu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/20-webgpu/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/20-webgpu/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/20-webgpu/index.html"/>
-    </url>
-    <url>
-        <loc>web/how-browsers-work/22-build-a-toy-rendering-engine/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
-    </url>
-    <url>
         <loc>ar/about.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/about.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="about.html"/>
@@ -434,7 +266,7 @@
     </url>
     <url>
         <loc>ar/articles.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/articles.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="articles.html"/>
@@ -442,7 +274,7 @@
     </url>
     <url>
         <loc>ar/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="index.html"/>
@@ -450,7 +282,7 @@
     </url>
     <url>
         <loc>ar/privacy.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="privacy.html"/>
@@ -458,7 +290,7 @@
     </url>
     <url>
         <loc>ar/artificial-intelligence/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/artificial-intelligence/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="artificial-intelligence/index.html"/>
@@ -466,7 +298,7 @@
     </url>
     <url>
         <loc>ar/data-files-formats/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/index.html"/>
@@ -474,7 +306,7 @@
     </url>
     <url>
         <loc>ar/data-files-formats/intel-hex/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/intel-hex/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/intel-hex/index.html"/>
@@ -482,7 +314,7 @@
     </url>
     <url>
         <loc>ar/data-files-formats/protobuf/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/protobuf/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="data-files-formats/protobuf/index.html"/>
@@ -490,7 +322,7 @@
     </url>
     <url>
         <loc>ar/dev-processes/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-processes/index.html"/>
@@ -498,7 +330,7 @@
     </url>
     <url>
         <loc>ar/dev-processes/firmware-release-versioning/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/firmware-release-versioning/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-processes/firmware-release-versioning/index.html"/>
@@ -506,7 +338,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/index.html"/>
@@ -514,7 +346,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/index.html"/>
@@ -522,7 +354,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/claude-code/01-what-is-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/01-what-is-claude-code/index.html"/>
@@ -530,7 +362,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/claude-code/02-control-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/02-control-claude-code/index.html"/>
@@ -538,7 +370,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
@@ -546,7 +378,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/docker/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/index.html"/>
@@ -554,7 +386,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/docker/01-what-is-docker/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/01-what-is-docker/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/01-what-is-docker/index.html"/>
@@ -562,7 +394,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/docker/02-run-your-first-containers/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/02-run-your-first-containers/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/02-run-your-first-containers/index.html"/>
@@ -570,7 +402,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/docker/03-write-a-dockerfile/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/03-write-a-dockerfile/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/03-write-a-dockerfile/index.html"/>
@@ -578,7 +410,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/docker/04-keep-the-data/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/04-keep-the-data/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/docker/04-keep-the-data/index.html"/>
@@ -586,7 +418,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/index.html"/>
@@ -594,7 +426,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/qemu/01-what-is-qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/01-what-is-qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/01-what-is-qemu/index.html"/>
@@ -602,7 +434,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/qemu/02-create-and-boot-a-vm/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/02-create-and-boot-a-vm/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/02-create-and-boot-a-vm/index.html"/>
@@ -610,7 +442,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/qemu/03-disks-network-and-monitor/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/03-disks-network-and-monitor/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/03-disks-network-and-monitor/index.html"/>
@@ -618,7 +450,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/qemu/04-test-networks-with-qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
@@ -626,7 +458,7 @@
     </url>
     <url>
         <loc>ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
@@ -634,7 +466,7 @@
     </url>
     <url>
         <loc>ar/embedded-linux/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-linux/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="embedded-linux/index.html"/>
@@ -642,7 +474,7 @@
     </url>
     <url>
         <loc>ar/embedded-systems/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="embedded-systems/index.html"/>
@@ -650,7 +482,7 @@
     </url>
     <url>
         <loc>ar/networking/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="networking/index.html"/>
@@ -658,7 +490,7 @@
     </url>
     <url>
         <loc>ar/networking/linux-networking/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/linux-networking/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="networking/linux-networking/index.html"/>
@@ -666,7 +498,7 @@
     </url>
     <url>
         <loc>ar/networking/linux-networking/01-how-data-moves-on-a-network/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/linux-networking/01-how-data-moves-on-a-network/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="networking/linux-networking/01-how-data-moves-on-a-network/index.html"/>
@@ -674,183 +506,15 @@
     </url>
     <url>
         <loc>ar/web/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/web/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="web/index.html"/>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/web/index.html"/>
     </url>
     <url>
-        <loc>ar/web/how-browsers-work/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/01-what-a-browser-is/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/01-what-a-browser-is/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/01-what-a-browser-is/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/01-what-a-browser-is/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/02-from-url-to-page/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/02-from-url-to-page/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/02-from-url-to-page/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/02-from-url-to-page/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/03-networking-in-the-browser/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/04-caching-and-service-workers/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/06-css-and-style-calculation/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/07-layout-and-the-render-tree/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/09-javascript-engines/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/09-javascript-engines/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/09-javascript-engines/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/09-javascript-engines/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/10-the-event-loop/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/10-the-event-loop/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/10-the-event-loop/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/10-the-event-loop/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/12-the-web-security-model/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/12-the-web-security-model/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/12-the-web-security-model/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/12-the-web-security-model/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/13-storage-state-and-privacy/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/15-engines-and-standards/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/15-engines-and-standards/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/15-engines-and-standards/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/15-engines-and-standards/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/16-devtools-and-debugging/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/17-webassembly/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/17-webassembly/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/17-webassembly/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/17-webassembly/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/19-webgl/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/19-webgl/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/19-webgl/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/19-webgl/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/20-webgpu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/20-webgpu/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/20-webgpu/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/20-webgpu/index.html"/>
-    </url>
-    <url>
-        <loc>ar/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
-    </url>
-    <url>
         <loc>fr/about.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/about.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/about.html"/>
@@ -858,7 +522,7 @@
     </url>
     <url>
         <loc>fr/articles.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/articles.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/articles.html"/>
@@ -866,7 +530,7 @@
     </url>
     <url>
         <loc>fr/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/index.html"/>
@@ -874,7 +538,7 @@
     </url>
     <url>
         <loc>fr/privacy.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/privacy.html"/>
@@ -882,7 +546,7 @@
     </url>
     <url>
         <loc>fr/artificial-intelligence/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/artificial-intelligence/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/artificial-intelligence/index.html"/>
@@ -890,7 +554,7 @@
     </url>
     <url>
         <loc>fr/data-files-formats/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/data-files-formats/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/index.html"/>
@@ -898,7 +562,7 @@
     </url>
     <url>
         <loc>fr/data-files-formats/intel-hex/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/data-files-formats/intel-hex/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/intel-hex/index.html"/>
@@ -906,7 +570,7 @@
     </url>
     <url>
         <loc>fr/data-files-formats/protobuf/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/data-files-formats/protobuf/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/data-files-formats/protobuf/index.html"/>
@@ -914,7 +578,7 @@
     </url>
     <url>
         <loc>fr/dev-processes/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/index.html"/>
@@ -922,7 +586,7 @@
     </url>
     <url>
         <loc>fr/dev-processes/firmware-release-versioning/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-processes/firmware-release-versioning/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-processes/firmware-release-versioning/index.html"/>
@@ -930,7 +594,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/index.html"/>
@@ -938,7 +602,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/index.html"/>
@@ -946,7 +610,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/claude-code/01-what-is-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/01-what-is-claude-code/index.html"/>
@@ -954,7 +618,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/claude-code/02-control-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/02-control-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/02-control-claude-code/index.html"/>
@@ -962,7 +626,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/claude-code/03-choosing-how-to-run-claude-code/index.html"/>
@@ -970,7 +634,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/docker/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/index.html"/>
@@ -978,7 +642,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/docker/01-what-is-docker/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/01-what-is-docker/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/01-what-is-docker/index.html"/>
@@ -986,7 +650,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/docker/02-run-your-first-containers/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/02-run-your-first-containers/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/02-run-your-first-containers/index.html"/>
@@ -994,7 +658,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/docker/03-write-a-dockerfile/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/03-write-a-dockerfile/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/03-write-a-dockerfile/index.html"/>
@@ -1002,7 +666,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/docker/04-keep-the-data/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/docker/04-keep-the-data/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/docker/04-keep-the-data/index.html"/>
@@ -1010,7 +674,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/index.html"/>
@@ -1018,7 +682,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/qemu/01-what-is-qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/01-what-is-qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/01-what-is-qemu/index.html"/>
@@ -1026,7 +690,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/qemu/02-create-and-boot-a-vm/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/02-create-and-boot-a-vm/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/02-create-and-boot-a-vm/index.html"/>
@@ -1034,7 +698,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/qemu/03-disks-network-and-monitor/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/03-disks-network-and-monitor/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/03-disks-network-and-monitor/index.html"/>
@@ -1042,7 +706,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/qemu/04-test-networks-with-qemu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/04-test-networks-with-qemu/index.html"/>
@@ -1050,7 +714,7 @@
     </url>
     <url>
         <loc>fr/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/dev-tools/qemu/05-use-qemu-in-ci-cd-pipelines/index.html"/>
@@ -1058,7 +722,7 @@
     </url>
     <url>
         <loc>fr/embedded-linux/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/embedded-linux/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-linux/index.html"/>
@@ -1066,7 +730,7 @@
     </url>
     <url>
         <loc>fr/embedded-systems/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/embedded-systems/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/embedded-systems/index.html"/>
@@ -1074,7 +738,7 @@
     </url>
     <url>
         <loc>fr/networking/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/networking/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/index.html"/>
@@ -1082,7 +746,7 @@
     </url>
     <url>
         <loc>fr/networking/linux-networking/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/networking/linux-networking/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/linux-networking/index.html"/>
@@ -1090,7 +754,7 @@
     </url>
     <url>
         <loc>fr/networking/linux-networking/01-how-data-moves-on-a-network/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/networking/linux-networking/01-how-data-moves-on-a-network/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/networking/linux-networking/01-how-data-moves-on-a-network/index.html"/>
@@ -1098,178 +762,10 @@
     </url>
     <url>
         <loc>fr/web/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
+        <lastmod>2026-11-25</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="fr" href="fr/web/index.html"/>
         <xhtml:link rel="alternate" hreflang="ar" href="ar/web/index.html"/>
         <xhtml:link rel="alternate" hreflang="en" href="web/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/01-what-a-browser-is/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/01-what-a-browser-is/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/01-what-a-browser-is/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/01-what-a-browser-is/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/02-from-url-to-page/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/02-from-url-to-page/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/02-from-url-to-page/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/02-from-url-to-page/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/03-networking-in-the-browser/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/03-networking-in-the-browser/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/04-caching-and-service-workers/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/04-caching-and-service-workers/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/05-parsing-html-and-the-dom/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/06-css-and-style-calculation/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/06-css-and-style-calculation/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/07-layout-and-the-render-tree/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/07-layout-and-the-render-tree/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/08-paint-layers-and-compositing/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/09-javascript-engines/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/09-javascript-engines/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/09-javascript-engines/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/09-javascript-engines/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/10-the-event-loop/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/10-the-event-loop/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/10-the-event-loop/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/10-the-event-loop/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/11-processes-sandboxing-and-site-isolation/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/12-the-web-security-model/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/12-the-web-security-model/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/12-the-web-security-model/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/12-the-web-security-model/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/13-storage-state-and-privacy/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/13-storage-state-and-privacy/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/14-performance-and-the-critical-rendering-path/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/15-engines-and-standards/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/15-engines-and-standards/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/15-engines-and-standards/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/15-engines-and-standards/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/16-devtools-and-debugging/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/16-devtools-and-debugging/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/17-webassembly/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/17-webassembly/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/17-webassembly/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/17-webassembly/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/19-webgl/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/19-webgl/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/19-webgl/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/19-webgl/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/20-webgpu/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/20-webgpu/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/20-webgpu/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/20-webgpu/index.html"/>
-    </url>
-    <url>
-        <loc>fr/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html</loc>
-        <lastmod>2026-11-24</lastmod>
-        <changefreq>daily</changefreq>
-        <xhtml:link rel="alternate" hreflang="fr" href="fr/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
-        <xhtml:link rel="alternate" hreflang="ar" href="ar/web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
-        <xhtml:link rel="alternate" hreflang="en" href="web/how-browsers-work/22-build-a-toy-rendering-engine/index.html"/>
     </url>
 </urlset>
