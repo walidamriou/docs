@@ -1,0 +1,1511 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../ar/dev-processes/01-product-development-process/01-development-lifecycle/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../fr/dev-processes/01-product-development-process/01-development-lifecycle/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>01 - The Development Lifecycle of a Product - My Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-the-development-lifecycle-of-a-product" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../index.html" title="My Docs" class="md-header__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            My Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 - The Development Lifecycle of a Product
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../ar/dev-processes/01-product-development-process/01-development-lifecycle/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../fr/dev-processes/01-product-development-process/01-development-lifecycle/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="My Docs" class="md-nav__button md-logo" aria-label="My Docs" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    My Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Tools
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dev Tools
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../embedded-systems/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedded Systems
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Embedded Systems
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data & Files Formats
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data & Files Formats
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development Processes
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development Processes
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networking
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Artificial Intelligence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Artificial Intelligence
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../web/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#what-is-a-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is a product?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The stages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stages-overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stages overlap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware-is-slower-to-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware is slower to loop
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-is-a-stage-finished" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When is a stage finished?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-a-plant-watering-reminder-stage-by-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: a plant watering reminder, stage by stage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example: a plant watering reminder, stage by stage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Idea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Build
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Maintenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-fixing-a-problem-in-the-plant-watering-reminder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: fixing a problem in the plant watering reminder
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example: fixing a problem in the plant watering reminder">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-write-the-problem-down" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Write the problem down
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-find-the-stage-that-went-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Find the stage that went wrong
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-change-the-requirement-and-add-a-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Change the requirement and add a test
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-fix-and-test-again" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Fix and test again
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-release-and-mark-the-new-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Release and mark the new version
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-lifecycle-with-return-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lifecycle with return paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-a-stage-exit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a stage exit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        So ...
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="01-the-development-lifecycle-of-a-product">01 - The Development Lifecycle of a Product</h1>
+<p>Every hardware, firmware or software project goes through the same basic stages, even when the team never writes them down. These notes name the stages, show what each one produces, and explain how to decide when a stage is finished.</p>
+<h3 id="what-is-a-product">What is a product?</h3>
+<p>A product is something built to solve a specific problem or meet a need of a user or customer. It can be a physical device, an electronic system, a piece of software, or a combination of hardware and software.</p>
+<p>A product is more than the physical item or the code itself. It also includes the requirements, design, documentation, testing, and ongoing support needed to make it work reliably and deliver value.</p>
+<p>For example:
+- Hardware: an automated warehouse door system.
+- Firmware: the embedded software controlling the door motor and sensors.
+- Software: an application used to monitor and configure the door.
+- Combined product: the complete door system, including its mechanics, electronics, firmware, and monitoring application.</p>
+<h3 id="the-stages">The stages</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Question it answers</th>
+<th>Main output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Idea</strong></td>
+<td>Is this worth building?</td>
+<td>A short problem statement</td>
+</tr>
+<tr>
+<td><strong>Requirements</strong></td>
+<td>What must it do?</td>
+<td>A list of testable requirements</td>
+</tr>
+<tr>
+<td><strong>Design</strong></td>
+<td>How will it work?</td>
+<td>Architecture, schematics, interfaces</td>
+</tr>
+<tr>
+<td><strong>Build</strong></td>
+<td>How do we make it?</td>
+<td>Code, boards, first units</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td>Does it meet the requirements?</td>
+<td>Test reports</td>
+</tr>
+<tr>
+<td><strong>Release</strong></td>
+<td>How do we ship it?</td>
+<td>A tagged, reproducible release</td>
+</tr>
+<tr>
+<td><strong>Maintenance</strong></td>
+<td>How do we keep it working?</td>
+<td>Fixes, updates, support records</td>
+</tr>
+</tbody>
+</table>
+<h3 id="stages-overlap">Stages overlap</h3>
+<p>The stages are not a one-way road. A test failure sends the team back to design. A field bug sends it back to requirements. Each return should be deliberate and written down. The order may change.</p>
+<h3 id="hardware-is-slower-to-loop">Hardware is slower to loop</h3>
+<p>A software change takes minutes to rebuild. A board change takes weeks to order and assemble. So hardware needs more review before the build stage, while software can iterate faster. Plan the loops to match.</p>
+<h3 id="when-is-a-stage-finished">When is a stage finished?</h3>
+<p>Use an exit check for each stage. An exit check is a short list of things that must be true before the team moves on.</p>
+<pre class="mermaid"><code>flowchart TD
+  Q["Stage work is done"] --&gt; A{"Exit check passed?"}
+  A --&gt;|yes| B["Move to the next stage"]
+  A --&gt;|no| C["Fix the gap or record an accepted risk"]
+  C --&gt; A</code></pre>
+<h2 id="example-a-plant-watering-reminder-stage-by-stage">Example: a plant watering reminder, stage by stage</h2>
+<p>Here is a very small product, followed through every stage. It is a little device that turns on a light when a plant needs water.</p>
+<h3 id="1-idea">1. Idea</h3>
+<p>People forget to water their plants. The problem statement is one sentence: "A plant owner needs to know when the soil is dry."</p>
+<h3 id="2-requirements">2. Requirements</h3>
+<p>The team writes a short list. Each line can be checked with a test.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>The light turns on when the soil moisture is below 30%.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>The light turns off when the soil moisture is 30% or higher.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Two AA batteries last at least 6 months.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3-design">3. Design</h3>
+<p>The team decides which parts to use: a soil moisture sensor, a small microcontroller (a tiny computer on one chip), an LED (the light) and two AA batteries. The sensor connects to the microcontroller, and the microcontroller switches the LED.</p>
+<h3 id="4-build">4. Build</h3>
+<p>The team connects the parts on a breadboard (a board for building circuits without soldering) and writes a short program. The program reads the sensor and switches the LED.</p>
+<h3 id="5-test">5. Test</h3>
+<p>The team checks every requirement and writes down the result.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dry soil (20%): is the light on?</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Wet soil (60%): is the light off?</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Battery life, measured and calculated</td>
+<td>7 months, pass</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6-release">6. Release</h3>
+<p>The team gives the finished version a name, "version 1.0", and saves the design files and the program together, so the same device can be built again.</p>
+<h3 id="7-maintenance">7. Maintenance</h3>
+<p>The team keeps a list of problems that users report. Each report is fixed through the same stages. The next example shows one.</p>
+<p>Even a small product has all seven stages. Writing the requirements first made the tests easy to write.</p>
+<h2 id="example-fixing-a-problem-in-the-plant-watering-reminder">Example: fixing a problem in the plant watering reminder</h2>
+<p>The reminder (version 1.0) is on sale. A user writes: "I watered my plant, but the light stays on for almost an hour."</p>
+<h3 id="1-write-the-problem-down">1. Write the problem down</h3>
+<div class="highlight"><span class="filename">Bug record</span><pre><span></span><code>BUG-1: The light stays on after watering
+Version: 1.0
+Observed: light still on 50 minutes after watering
+Expected: light turns off soon after watering
+</code></pre></div>
+<h3 id="2-find-the-stage-that-went-wrong">2. Find the stage that went wrong</h3>
+<p>R2 says the light turns off when the soil is wet, but it does not say how fast. The program checks the soil only once an hour, so the light can stay on for up to an hour. The code did what the requirements said, so the gap is in the requirements.</p>
+<h3 id="3-change-the-requirement-and-add-a-test">3. Change the requirement and add a test</h3>
+<div class="highlight"><span class="filename">Requirement change</span><pre><span></span><code>R2 (changed): The light turns off within 15 minutes after the soil moisture reaches 30%.
+TEST-4 (new): Water a dry plant, wait 15 minutes, check that the light is off.
+</code></pre></div>
+<h3 id="4-fix-and-test-again">4. Fix and test again</h3>
+<p>The team changes the program to check the soil every 10 minutes. Then it runs all the tests again, not only the new one. Checking more often uses more battery, so the battery test matters here.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEST-4: light off within 15 minutes</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Dry soil: light on</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Battery life (R3)</td>
+<td>6.5 months, pass</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-release-and-mark-the-new-version">5. Release and mark the new version</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v1.0.1<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Reminder 1.0.1 - fixes BUG-1"</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">What this command does</p>
+<ul>
+<li><code>git tag -a v1.0.1 -m "..."</code> gives the current saved version of the project the name <code>v1.0.1</code>. The <code>-a</code> option makes it a full tag with a date, and <code>-m</code> sets its message.</li>
+</ul>
+</div>
+<p>Now, when a user asks "Which version has the fix?", the answer is one name: <code>v1.0.1</code>.</p>
+<p>When a user reports a problem, ask which stage missed it. Fix that stage first, test again, and give the fixed version a new name.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Skipping requirements.</strong> The team builds fast, then argues about what "done" means. Write the list first, even if it is short.</li>
+<li><strong>No exit checks.</strong> Stages blur together and problems appear late, when they cost the most.</li>
+<li><strong>Treating hardware like software.</strong> Ordering boards before the design review wastes weeks and money.</li>
+<li><strong>Not recording returns.</strong> When a stage is repeated, write down why. The reason is useful the next time.</li>
+</ul>
+<h2 id="diagrams">Diagrams</h2>
+<h3 id="the-lifecycle-with-return-paths">The lifecycle with return paths</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_idea["Idea"] --&gt; n_req["Requirements"]
+    n_req --&gt; n_des["Design"]
+    n_des --&gt; n_bld["Build"]
+    n_bld --&gt; n_tst["Test"]
+    n_tst --&gt; n_rel["Release"]
+    n_rel --&gt; n_mnt["Maintenance"]
+    n_tst -.-&gt;|"failure"| n_des
+    n_mnt -.-&gt;|"field bug"| n_req</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Forward path.</strong> Work moves from idea to maintenance in order.</li>
+<li><strong>Test failure.</strong> The team returns to design, not straight to build.</li>
+<li><strong>Field bug.</strong> A bug found by users goes back to requirements, because the requirement may have been wrong or missing.</li>
+</ol>
+</details>
+<h3 id="checking-a-stage-exit">Checking a stage exit</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_dev as Developer
+    participant p_rev as Reviewer
+    p_dev-&gt;&gt;p_rev: Stage output and exit checklist
+    p_rev--&gt;&gt;p_dev: Pass or list of gaps
+    p_dev-&gt;&gt;p_rev: Fixed output
+    p_rev--&gt;&gt;p_dev: Pass</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Submit.</strong> The owner hands over the output with the checklist.</li>
+<li><strong>Review.</strong> A second person checks it against the list.</li>
+<li><strong>Fix and repeat.</strong> The gaps are fixed, then the stage passes.</li>
+</ol>
+</details>
+<h2 id="so">So ...</h2>
+<ul>
+<li>Every project has the same stages, written down or not.</li>
+<li>Each stage should have a clear output and a short exit check.</li>
+<li>Returns to an earlier stage are normal, but record the reason.</li>
+<li>Hardware loops are slow, so review more before building.</li>
+<li>A second person should sign off each exit check.</li>
+</ul>
+<h2 id="references">References</h2>
+<div class="admonition note">
+<p class="admonition-title">About these references</p>
+<ul>
+<li>Read them to learn more about the topic.</li>
+<li>Use them as a base when you write your own process or checklist, and check the latest version first.</li>
+</ul>
+</div>
+<ul>
+<li><a href="https://csrc.nist.gov/Projects/ssdf">NIST – Secure Software Development Framework (SSDF)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Product_lifecycle">https://en.wikipedia.org/wiki/Product_lifecycle</a></li>
+<li><a href="https://www.nasa.gov/reference/system-engineering-handbook-appendix">NASA – System Engineering Handbook Appendix C</a></li>
+<li><a href="https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf">NASA – Systems Engineering Handbook (PDF)</a></li>
+<li><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695421/SWE-050+Software+Requirements">NASA – Software Requirements</a></li>
+<li><a href="https://swehb.nasa.gov/pages/viewpage.action?pageId=64422174">NASA – Bidirectional Traceability</a></li>
+<li><a href="https://www.iso.org/standard/81702.html">ISO/IEC/IEEE 15288:2023 – Systems and Software Engineering: System Life Cycle Processes</a></li>
+</ul>
+<p class="last-updated">Last updated: <time datetime="2026-11-29">2026-11-29</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Back to top</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    This is personal documentation.
+  </span>
+  <small>
+    <a href="../../../about.html">About</a>
+    <a href="../../../privacy.html">Privacy</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../..", "bundleUrl": "../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../assets/a11y.js"></script>
+      
+        <script src="../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

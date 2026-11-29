@@ -1,0 +1,1342 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../dev-processes/01-product-development-process/05-code-and-design-reviews/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/dev-processes/01-product-development-process/05-code-and-design-reviews/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>05 - Revues de code et de conception - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#05-revues-de-code-et-de-conception" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              05 - Revues de code et de conception
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../dev-processes/01-product-development-process/05-code-and-design-reviews/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/dev-processes/01-product-development-process/05-code-and-design-reviews/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../embedded-systems/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Systèmes embarqués
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Systèmes embarqués
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../web/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#quoi-relire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quoi relire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gardez-les-revues-petites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gardez les revues petites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#listes-de-controle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listes de contrôle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rôles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-relire-un-correctif-de-firmware-pour-un-delai-dattente-i2c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : relire un correctif de firmware pour un délai d'attente I2C
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : relire un correctif de firmware pour un délai d&#39;attente I2C">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-lauteur-prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. L'auteur prépare
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-le-relecteur-lit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Le relecteur lit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-les-commentaires-sont-rediges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Les commentaires sont rédigés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-les-commentaires-sont-resolus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Les commentaires sont résolus
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cycle-de-revue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cycle de revue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#porte-de-revue-du-materiel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Porte de revue du matériel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="05-revues-de-code-et-de-conception">05 - Revues de code et de conception</h1>
+<p>Une revue consiste à faire vérifier un travail par une deuxième personne avant qu'il passe à l'étape suivante. Elle détecte des erreurs que l'auteur ne voit plus. Ces notes expliquent quoi relire, comment mener une revue, et proposent une courte liste de contrôle pour le code, les schémas et les conceptions.</p>
+<h3 id="quoi-relire">Quoi relire</h3>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Quand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code source</td>
+<td>Avant la fusion</td>
+</tr>
+<tr>
+<td>Schéma et routage</td>
+<td>Avant de commander les cartes</td>
+</tr>
+<tr>
+<td>Architecture ou conception d'interface</td>
+<td>Avant de construire dessus</td>
+</tr>
+<tr>
+<td>Plans de test</td>
+<td>Avant le début des tests</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gardez-les-revues-petites">Gardez les revues petites</h3>
+<p>Une revue de plus de quelques centaines de lignes perd en qualité. Envoyez souvent de petits changements. Pour le matériel, relisez le schéma par sections.</p>
+<h3 id="listes-de-controle">Listes de contrôle</h3>
+<p><strong>Code</strong></p>
+<ul>
+<li>Le code répond-il à l'exigence ?</li>
+<li>Les erreurs et les cas limites sont-ils gérés ?</li>
+<li>Est-il lisible, avec des noms clairs ?</li>
+<li>Y a-t-il des tests ?</li>
+</ul>
+<p><strong>Schéma et routage</strong></p>
+<ul>
+<li>Les rails d'alimentation, le découplage et la masse sont corrects.</li>
+<li>Les fonctions des broches correspondent à la fiche technique (datasheet).</li>
+<li>Les empreintes (footprints) correspondent aux composants réels.</li>
+<li>Les points de test et les connecteurs sont accessibles.</li>
+</ul>
+<h3 id="roles">Rôles</h3>
+<table>
+<thead>
+<tr>
+<th>Rôle</th>
+<th>Mission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auteur</strong></td>
+<td>Prépare le changement et l'explique</td>
+</tr>
+<tr>
+<td><strong>Relecteur</strong></td>
+<td>Vérifie et commente</td>
+</tr>
+<tr>
+<td><strong>Responsable</strong></td>
+<td>Tranche quand les commentaires se contredisent</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exemple-relire-un-correctif-de-firmware-pour-un-delai-dattente-i2c">Exemple : relire un correctif de firmware pour un délai d'attente I2C</h2>
+<p>Un nœud de température lit un capteur sur un bus I2C. Sur le terrain, certaines lectures échouent. Un ingénieur ouvre une pull request qui augmente le délai d'attente I2C. Une pull request est une demande de fusion d'une branche, avec un espace pour discuter du changement. Les commandes ci-dessous s'exécutent dans le terminal habituel, dans le dépôt.</p>
+<h3 id="1-lauteur-prepare">1. L'auteur prépare</h3>
+<p>L'auteur écrit une courte description avant de demander la revue. Elle indique ce qui change, pourquoi, et comment le changement a été testé.</p>
+<div class="highlight"><span class="filename">Pull request description</span><pre><span></span><code>Title: Raise I2C read timeout for the temperature sensor
+
+What: The timeout in read_temp() goes from 10 ms to 100 ms.
+Why: Field units log "I2C timeout" about once an hour (ticket FW-214).
+Tested: 12 hours on one bench unit. No timeouts.
+Not tested: Cold start below 0 C.
+</code></pre></div>
+<p>L'auteur vérifie aussi la taille du changement.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span>main...fix/i2c-timeout
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code> firmware/src/sensor.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>git diff --stat</code> affiche un résumé des changements au lieu de chaque ligne.</li>
+<li><code>main...fix/i2c-timeout</code> compare la branche au point où elle a quitté <code>main</code>. Seul le travail de la branche apparaît.</li>
+</ul>
+</div>
+<p>Le changement tient en une ligne : il est assez petit pour une revue attentive.</p>
+<h3 id="2-le-relecteur-lit">2. Le relecteur lit</h3>
+<p>Le relecteur lit d'abord la description, puis les changements. Ensuite, il liste les commits et vérifie les erreurs d'espaces dans le diff.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>main..fix/i2c-timeout
+git<span class="w"> </span>diff<span class="w"> </span>--check<span class="w"> </span>main...fix/i2c-timeout
+</code></pre></div>
+<div class="highlight"><span class="filename">Example output</span><pre><span></span><code>3f9a1c2 Raise I2C timeout to 100 ms
+firmware/src/sensor.c:2: trailing whitespace.
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que font ces commandes</p>
+<ul>
+<li><code>git log --oneline main..fix/i2c-timeout</code> liste les commits présents sur la branche mais absents de <code>main</code>, une ligne par commit.</li>
+<li><code>git diff --check main...fix/i2c-timeout</code> repère les erreurs d'espaces dans les lignes modifiées, comme les espaces en fin de ligne. Elle n'affiche rien quand le changement est propre.</li>
+</ul>
+</div>
+<p>Un formateur ou une tâche CI doit détecter l'erreur d'espaces, pour que le relecteur n'y passe pas de temps. Le relecteur lit ensuite le code avec la liste de contrôle du code, et le compare aux exigences et à la conception.</p>
+<h3 id="3-les-commentaires-sont-rediges">3. Les commentaires sont rédigés</h3>
+<p>Le relecteur vérifie le changement dans le contexte du système, pas seulement dans le diff. De bons commentaires sont précis et pointent la cause.</p>
+<div class="highlight"><span class="filename">Review comments</span><pre><span></span><code>sensor.c line 2 (blocking):
+  The watchdog period is 50 ms (see wdt_config.h). A 100 ms wait
+  resets the node before the timeout can return an error.
+  Use a value below 50 ms, or feed the watchdog inside the wait loop.
+
+sensor.c line 2 (blocking):
+  The return value of i2c_read() is not checked. On a timeout,
+  read_temp() returns an error code that the caller uses as a temperature.
+
+tests (blocking):
+  No test covers the timeout path. Please add one with a mocked bus.
+
+description (question):
+  What was the measured bus time of a slow read? The fix should come
+  from that number, not from a guess.
+</code></pre></div>
+<p>Chaque commentaire indique s'il bloque la fusion. L'auteur sait ainsi quels commentaires il doit corriger et lesquels sont des questions.</p>
+<h3 id="4-les-commentaires-sont-resolus">4. Les commentaires sont résolus</h3>
+<p>L'auteur mesure le bus sur le banc et constate que les lectures lentes durent 18 ms. Il règle le délai sur 30 ms, vérifie la valeur de retour et ajoute un test avec un bus simulé (mock). Il répond à chaque commentaire dans la pull request. Le relecteur lit les nouveaux commits et approuve quand aucun commentaire n'est ouvert.</p>
+<p>Une description claire a rendu la revue rapide, et la revue a trouvé trois vrais problèmes (une réinitialisation par le watchdog, une erreur non vérifiée et un test manquant). Aucun n'aurait été visible lors d'un essai de 12 heures sur un banc, dans une pièce chaude.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Relire seulement le style.</strong> Utilisez un formateur pour le style, afin que les humains vérifient la logique.</li>
+<li><strong>Blâmer l'auteur.</strong> Commentez le travail, pas la personne.</li>
+<li><strong>Approuver sans lire.</strong> Une approbation sans lecture donne une fausse impression de sécurité.</li>
+<li><strong>Relire le matériel trop tard.</strong> Relire après la commande des cartes, c'est trop tard.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="cycle-de-revue">Cycle de revue</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_a["L'auteur prépare"] --&gt; n_r["Le relecteur vérifie"]
+    n_r --&gt; n_c{"Problèmes ?"}
+    n_c --&gt;|oui| n_f["L'auteur corrige"]
+    n_f --&gt; n_r
+    n_c --&gt;|non| n_m["Approbation"]</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Préparer.</strong> L'auteur décrit le changement.</li>
+<li><strong>Vérifier.</strong> Le relecteur utilise la liste de contrôle.</li>
+<li><strong>Corriger.</strong> La boucle se répète jusqu'à ce qu'il ne reste plus de problème.</li>
+<li><strong>Approuver.</strong> Le travail passe à l'étape suivante.</li>
+</ol>
+</details>
+<h3 id="porte-de-revue-du-materiel">Porte de revue du matériel</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_eng as Ingénieur
+    participant p_rev as Relecteur
+    participant p_fab as Fabrication
+    p_eng-&gt;&gt;p_rev: Schéma et routage
+    p_rev--&gt;&gt;p_eng: Remarques
+    p_eng-&gt;&gt;p_rev: Fichiers corrigés
+    p_rev-&gt;&gt;p_fab: Approbation de la commande</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Soumettre.</strong> L'ingénieur envoie les fichiers de conception.</li>
+<li><strong>Remarques.</strong> Le relecteur liste les erreurs.</li>
+<li><strong>Approuver.</strong> Seuls les fichiers relus partent en fabrication.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Relisez avant que le travail avance, pas après.</li>
+<li>Gardez les revues petites et utilisez des listes de contrôle.</li>
+<li>Automatisez les contrôles de style.</li>
+<li>Commentez le travail, pas la personne.</li>
+<li>Ne commandez jamais de cartes sans revue de conception.</li>
+</ul>
+<h2 id="references">Références</h2>
+<div class="admonition note">
+<p class="admonition-title">À propos de ces références</p>
+<ul>
+<li>Lisez-les pour en savoir plus sur le sujet.</li>
+<li>Servez-vous-en comme base pour écrire votre propre processus ou votre propre liste de contrôle, et vérifiez d'abord la dernière version.</li>
+</ul>
+</div>
+<ul>
+<li><a href="https://google.github.io/eng-practices/review/">https://google.github.io/eng-practices/review/</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-29">2026-11-29</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

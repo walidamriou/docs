@@ -1,0 +1,1513 @@
+
+<!doctype html>
+<html lang="ar" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../dev-processes/01-product-development-process/01-development-lifecycle/index.html" hreflang="en">
+        
+          <link rel="alternate" href="index.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../../../fr/dev-processes/01-product-development-process/01-development-lifecycle/index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>01 - دورة حياة تطوير المنتج - وثائقي</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#01-" class="md-skip">
+          انتقل إلى المحتوى
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="عنوان العارضة">
+    <a href="../../../index.html" title="وثائقي" class="md-header__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            وثائقي
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              01 - دورة حياة تطوير المنتج
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="إختر اللغة">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../dev-processes/01-product-development-process/01-development-lifecycle/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../fr/dev-processes/01-product-development-process/01-development-lifecycle/index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="بحث" placeholder="بحث" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="إبحث">
+        
+        <button type="reset" class="md-search__icon md-icon" title="مسح كلي" aria-label="مسح كلي" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            بدء البحث
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="تصفح" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="وثائقي" class="md-nav__button md-logo" aria-label="وثائقي" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    وثائقي
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الرئيسية
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    أدوات المطورين
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    أدوات المطورين
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../embedded-systems/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الأنظمة المدمجة
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الأنظمة المدمجة
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    صيغ البيانات والملفات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    صيغ البيانات والملفات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عمليات التطوير
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    عمليات التطوير
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الشبكات
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الشبكات
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الذكاء الاصطناعي
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    الذكاء الاصطناعي
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../web/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    الفهرس
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="جدول المحتويات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      جدول المحتويات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ما المنتج؟
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراحل
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تداخل المراحل
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        دورة الأجهزة أبطأ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        متى تنتهي المرحلة؟
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مثال: جهاز تذكير بسقي النبات، مرحلة بعد مرحلة
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مثال: جهاز تذكير بسقي النبات، مرحلة بعد مرحلة">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. الفكرة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. المتطلبات
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. التصميم
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. البناء
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. الاختبار
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. الإصدار
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. الصيانة
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مثال: إصلاح مشكلة في جهاز التذكير بسقي النبات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مثال: إصلاح مشكلة في جهاز التذكير بسقي النبات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. اكتب المشكلة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. اعرف المرحلة التي حدث فيها الخطأ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. غيّر المتطلب وأضف اختبارًا
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. أصلح ثم اختبر من جديد
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. أصدر وسمِّ النسخة الجديدة
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الأخطاء الشائعة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المخططات
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="المخططات">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        دورة الحياة مع مسارات العودة
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فحص خروج المرحلة
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الخلاصة
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        المراجع
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="01-">01 - دورة حياة تطوير المنتج</h1>
+<p>يمر كل مشروع أجهزة أو برامج ثابتة (Firmware) أو برمجيات بالمراحل الأساسية نفسها، حتى لو لم يدوّنها الفريق. تسمّي هذه الملاحظات المراحل، وتوضح ما تنتجه كل مرحلة، وتشرح كيف يقرر الفريق أن المرحلة انتهت.</p>
+<h3 id="_1">ما المنتج؟</h3>
+<p>المنتج هو شيء يُبنى لحل مشكلة محددة أو تلبية حاجة لدى مستخدم أو عميل. وقد يكون جهازًا ماديًا، أو نظامًا إلكترونيًا، أو برنامجًا، أو مزيجًا من الأجهزة والبرمجيات.</p>
+<p>المنتج أكثر من القطعة المادية أو الشيفرة نفسها. فهو يشمل أيضًا المتطلبات والتصميم والتوثيق والاختبار والدعم المستمر، وكلها لازمة ليعمل المنتج بموثوقية ويقدّم قيمة.</p>
+<p>مثال:</p>
+<ul>
+<li>الأجهزة (Hardware): نظام باب آلي لمستودع.</li>
+<li>البرامج الثابتة (Firmware): البرنامج المدمج الذي يتحكم في محرك الباب وأجهزة الاستشعار.</li>
+<li>البرمجيات (Software): تطبيق لمراقبة الباب وضبط إعداداته.</li>
+<li>المنتج المتكامل: نظام الباب كاملًا، بميكانيكاه وإلكترونياته وبرامجه الثابتة وتطبيق المراقبة.</li>
+</ul>
+<h3 id="_2">المراحل</h3>
+<table>
+<thead>
+<tr>
+<th>المرحلة</th>
+<th>السؤال الذي تجيب عنه</th>
+<th>المخرج الرئيسي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>الفكرة (Idea)</strong></td>
+<td>هل يستحق الأمر البناء؟</td>
+<td>وصف قصير للمشكلة</td>
+</tr>
+<tr>
+<td><strong>المتطلبات (Requirements)</strong></td>
+<td>ماذا يجب أن يفعل المنتج؟</td>
+<td>قائمة متطلبات قابلة للاختبار</td>
+</tr>
+<tr>
+<td><strong>التصميم (Design)</strong></td>
+<td>كيف سيعمل؟</td>
+<td>البنية، والمخططات، والواجهات</td>
+</tr>
+<tr>
+<td><strong>التنفيذ (Build)</strong></td>
+<td>كيف نصنعه؟</td>
+<td>الشيفرة، واللوحات، والوحدات الأولى</td>
+</tr>
+<tr>
+<td><strong>الاختبار (Test)</strong></td>
+<td>هل يحقق المتطلبات؟</td>
+<td>تقارير الاختبار</td>
+</tr>
+<tr>
+<td><strong>الإصدار (Release)</strong></td>
+<td>كيف نسلّمه؟</td>
+<td>إصدار موسوم وقابل لإعادة الإنتاج</td>
+</tr>
+<tr>
+<td><strong>الصيانة (Maintenance)</strong></td>
+<td>كيف نبقيه يعمل؟</td>
+<td>الإصلاحات، والتحديثات، وسجلات الدعم</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_3">تداخل المراحل</h3>
+<p>المراحل ليست طريقًا باتجاه واحد. فشل الاختبار يعيد الفريق إلى التصميم. وخطأ يظهر في الميدان يعيده إلى المتطلبات. يجب أن تكون كل عودة مقصودة ومدوّنة. أما الترتيب فقد يتغير.</p>
+<h3 id="_4">دورة الأجهزة أبطأ</h3>
+<p>تغيير البرنامج يحتاج دقائق لإعادة البناء. أما تغيير اللوحة فيحتاج أسابيع للطلب والتجميع. لذلك تحتاج الأجهزة إلى مراجعة أكبر قبل مرحلة التنفيذ، بينما تتحمل البرمجيات تكرارًا أسرع. خطّط للدورات بما يناسب ذلك.</p>
+<h3 id="_5">متى تنتهي المرحلة؟</h3>
+<p>استخدم فحص خروج (exit check) لكل مرحلة. فحص الخروج قائمة قصيرة بأمور يجب أن تتحقق قبل أن ينتقل الفريق إلى المرحلة التالية.</p>
+<pre class="mermaid"><code>flowchart TD
+  Q["عمل المرحلة منجز"] --&gt; A{"هل اجتاز فحص الخروج؟"}
+  A --&gt;|نعم| B["الانتقال إلى المرحلة التالية"]
+  A --&gt;|لا| C["سدّ الفجوة أو سجّل مخاطرة مقبولة"]
+  C --&gt; A</code></pre>
+<h2 id="_6">مثال: جهاز تذكير بسقي النبات، مرحلة بعد مرحلة</h2>
+<p>هذا منتج صغير جدًا نتابعه عبر كل المراحل. هو جهاز صغير يضيء مصباحًا عندما يحتاج النبات إلى الماء.</p>
+<h3 id="1">1. الفكرة</h3>
+<p>ينسى الناس سقي نباتاتهم. يُكتب وصف المشكلة في جملة واحدة: «صاحب النبات يحتاج إلى أن يعرف متى تجف التربة».</p>
+<h3 id="2">2. المتطلبات</h3>
+<p>يكتب الفريق قائمة قصيرة. يمكن فحص كل سطر فيها باختبار.</p>
+<table>
+<thead>
+<tr>
+<th>الرقم</th>
+<th>المتطلب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>يضيء المصباح عندما تقل رطوبة التربة عن 30%.</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>ينطفئ المصباح عندما تبلغ رطوبة التربة 30% أو أكثر.</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>تعمل بطاريتان من نوع AA مدة 6 أشهر على الأقل.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3">3. التصميم</h3>
+<p>يقرر الفريق القطع المستخدمة: حساس رطوبة التربة، ومتحكم دقيق (microcontroller، حاسوب صغير على شريحة واحدة)، ومصباح LED، وبطاريتان من نوع AA. يتصل الحساس بالمتحكم الدقيق، ويشغّل المتحكم المصباح.</p>
+<h3 id="4">4. البناء</h3>
+<p>يوصل الفريق القطع على لوحة تجارب (breadboard، لوحة لبناء الدوائر دون لحام)، ويكتب برنامجًا قصيرًا. يقرأ البرنامج الحساس ويشغّل المصباح.</p>
+<h3 id="5">5. الاختبار</h3>
+<p>يفحص الفريق كل متطلب ويكتب النتيجة.</p>
+<table>
+<thead>
+<tr>
+<th>الاختبار</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>تربة جافة (20%): هل المصباح مضاء؟</td>
+<td>نجح</td>
+</tr>
+<tr>
+<td>تربة مبللة (60%): هل المصباح مطفأ؟</td>
+<td>نجح</td>
+</tr>
+<tr>
+<td>عمر البطارية، قياسًا وحسابًا</td>
+<td>7 أشهر، نجح</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6">6. الإصدار</h3>
+<p>يمنح الفريق النسخة النهائية اسمًا هو «الإصدار 1.0»، ويحفظ ملفات التصميم والبرنامج معًا، ليمكن بناء الجهاز نفسه مرة أخرى.</p>
+<h3 id="7">7. الصيانة</h3>
+<p>يحتفظ الفريق بقائمة المشكلات التي يبلغ عنها المستخدمون. تُصلح كل مشكلة عبر المراحل نفسها. يعرض المثال التالي إحداها.</p>
+<p>حتى المنتج الصغير يمر بالمراحل السبع كلها. كتابة المتطلبات أولًا جعلت كتابة الاختبارات سهلة.</p>
+<h2 id="_7">مثال: إصلاح مشكلة في جهاز التذكير بسقي النبات</h2>
+<p>الجهاز (الإصدار 1.0) معروض للبيع. يكتب أحد المستخدمين: «سقيت نباتي، لكن المصباح بقي مضاءً قرابة ساعة».</p>
+<h3 id="1_1">1. اكتب المشكلة</h3>
+<div class="highlight"><span class="filename">Bug record</span><pre><span></span><code>BUG-1: The light stays on after watering
+Version: 1.0
+Observed: light still on 50 minutes after watering
+Expected: light turns off soon after watering
+</code></pre></div>
+<h3 id="2_1">2. اعرف المرحلة التي حدث فيها الخطأ</h3>
+<p>ينص R2 على أن المصباح ينطفئ عندما تكون التربة مبللة، لكنه لا يحدد السرعة. يفحص البرنامج التربة مرة واحدة كل ساعة، فقد يبقى المصباح مضاءً حتى ساعة. نفّذت الشيفرة ما قالته المتطلبات، لذلك تقع الثغرة في المتطلبات.</p>
+<h3 id="3_1">3. غيّر المتطلب وأضف اختبارًا</h3>
+<div class="highlight"><span class="filename">Requirement change</span><pre><span></span><code>R2 (changed): The light turns off within 15 minutes after the soil moisture reaches 30%.
+TEST-4 (new): Water a dry plant, wait 15 minutes, check that the light is off.
+</code></pre></div>
+<h3 id="4_1">4. أصلح ثم اختبر من جديد</h3>
+<p>يغيّر الفريق البرنامج ليفحص التربة كل 10 دقائق. ثم يعيد تشغيل كل الاختبارات، لا الاختبار الجديد وحده. الفحص الأكثر تكرارًا يستهلك بطارية أكثر، لذلك يهمّ اختبار البطارية هنا.</p>
+<table>
+<thead>
+<tr>
+<th>الاختبار</th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TEST-4: انطفاء المصباح خلال 15 دقيقة</td>
+<td>نجح</td>
+</tr>
+<tr>
+<td>تربة جافة: المصباح مضاء</td>
+<td>نجح</td>
+</tr>
+<tr>
+<td>عمر البطارية (R3)</td>
+<td>6.5 أشهر، نجح</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5_1">5. أصدر وسمِّ النسخة الجديدة</h3>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v1.0.1<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Reminder 1.0.1 - fixes BUG-1"</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">وظيفة هذا الأمر</p>
+<ul>
+<li><code>git tag -a v1.0.1 -m "..."</code> يعطي النسخة المحفوظة الحالية من المشروع الاسم <code>v1.0.1</code>. يجعل الخيار <code>-a</code> الوسم وسمًا كاملًا بتاريخ، ويحدد <code>-m</code> رسالته.</li>
+</ul>
+</div>
+<p>الآن، عندما يسأل مستخدم: «أي إصدار فيه الإصلاح؟»، يكون الجواب اسمًا واحدًا: <code>v1.0.1</code>.</p>
+<p>عندما يبلغ مستخدم عن مشكلة، اسأل أي مرحلة فاتتها. أصلح تلك المرحلة أولًا، ثم اختبر من جديد، وأعطِ النسخة المصلحة اسمًا جديدًا.</p>
+<h2 id="_8">الأخطاء الشائعة</h2>
+<ul>
+<li><strong>تجاوز المتطلبات.</strong> يبني الفريق بسرعة ثم يختلف على معنى «منتهٍ». اكتب القائمة أولًا، ولو كانت قصيرة.</li>
+<li><strong>غياب فحوص الخروج.</strong> تتداخل المراحل وتظهر المشكلات متأخرة، حين تكون تكلفتها أعلى ما يمكن.</li>
+<li><strong>معاملة الأجهزة كالبرمجيات.</strong> طلب اللوحات قبل مراجعة التصميم يضيّع أسابيع ومالًا.</li>
+<li><strong>عدم تدوين العودة.</strong> عند تكرار مرحلة، اكتب السبب. ستفيدك هذه المعلومة في المرة القادمة.</li>
+</ul>
+<h2 id="_9">المخططات</h2>
+<h3 id="_10">دورة الحياة مع مسارات العودة</h3>
+<pre class="mermaid"><code>flowchart LR
+    n_idea["الفكرة"] --&gt; n_req["المتطلبات"]
+    n_req --&gt; n_des["التصميم"]
+    n_des --&gt; n_bld["التنفيذ"]
+    n_bld --&gt; n_tst["الاختبار"]
+    n_tst --&gt; n_rel["الإصدار"]
+    n_rel --&gt; n_mnt["الصيانة"]
+    n_tst -.-&gt;|"فشل"| n_des
+    n_mnt -.-&gt;|"خطأ ميداني"| n_req</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>المسار الأمامي.</strong> ينتقل العمل من الفكرة إلى الصيانة بالترتيب.</li>
+<li><strong>فشل الاختبار.</strong> يعود الفريق إلى التصميم وليس إلى التنفيذ مباشرة.</li>
+<li><strong>خطأ ميداني.</strong> الخطأ الذي يكتشفه المستخدمون يعود إلى المتطلبات، لأن المتطلب قد يكون خاطئًا أو ناقصًا.</li>
+</ol>
+</details>
+<h3 id="_11">فحص خروج المرحلة</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_dev as المطوّر
+    participant p_rev as المراجع
+    p_dev-&gt;&gt;p_rev: مخرجات المرحلة وقائمة فحص الخروج
+    p_rev--&gt;&gt;p_dev: اجتياز أو قائمة بالفجوات
+    p_dev-&gt;&gt;p_rev: المخرجات بعد الإصلاح
+    p_rev--&gt;&gt;p_dev: اجتياز</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>التسليم.</strong> يسلّم المسؤول المخرجات مع قائمة الفحص.</li>
+<li><strong>المراجعة.</strong> يفحصها شخص ثانٍ وفق القائمة.</li>
+<li><strong>الإصلاح والتكرار.</strong> تُسدّ الفجوات، ثم تجتاز المرحلة.</li>
+</ol>
+</details>
+<h2 id="_12">الخلاصة</h2>
+<ul>
+<li>لكل مشروع المراحل نفسها، سواء دُوّنت أم لا.</li>
+<li>يجب أن يكون لكل مرحلة مخرج واضح وفحص خروج قصير.</li>
+<li>العودة إلى مرحلة سابقة أمر طبيعي، لكن دوّن سببها.</li>
+<li>دورات الأجهزة بطيئة، فراجع أكثر قبل التنفيذ.</li>
+<li>يجب أن يوقّع شخص ثانٍ على كل فحص خروج.</li>
+</ul>
+<h2 id="_13">المراجع</h2>
+<div class="admonition note">
+<p class="admonition-title">عن هذه المراجع</p>
+<ul>
+<li>اقرأها لمعرفة المزيد عن الموضوع.</li>
+<li>استخدمها أساسًا عند كتابة عمليتك أو قائمة التحقق الخاصة بك، وتحقق من أحدث إصدار أولًا.</li>
+</ul>
+</div>
+<ul>
+<li><a href="https://csrc.nist.gov/Projects/ssdf">NIST – Secure Software Development Framework (SSDF)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Product_lifecycle">https://en.wikipedia.org/wiki/Product_lifecycle</a></li>
+<li><a href="https://www.nasa.gov/reference/system-engineering-handbook-appendix">NASA – System Engineering Handbook Appendix C</a></li>
+<li><a href="https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf">NASA – Systems Engineering Handbook (PDF)</a></li>
+<li><a href="https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695421/SWE-050+Software+Requirements">NASA – Software Requirements</a></li>
+<li><a href="https://swehb.nasa.gov/pages/viewpage.action?pageId=64422174">NASA – Bidirectional Traceability</a></li>
+<li><a href="https://www.iso.org/standard/81702.html">ISO/IEC/IEEE 15288:2023 – Systems and Software Engineering: System Life Cycle Processes</a></li>
+</ul>
+<p class="last-updated">آخر تحديث: <time datetime="2026-11-29">2026-11-29</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>عد إلى الأعلى</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    هذه وثائق شخصية.
+  </span>
+  <small>
+    <a href="../../../about.html">حول الموقع</a>
+    <a href="../../../privacy.html">الخصوصية</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "\u062a\u0645 \u0627\u0644\u0646\u0633\u062e \u0627\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "clipboard.copy": "\u0646\u0633\u062e \u0625\u0644\u0649 \u0627\u0644\u062d\u0627\u0641\u0638\u0629", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.offline": "Switch to Lunr for offline search", "search.result.more.one": "\u0623\u0643\u062b\u0631 \u0645\u0646 1 \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.more.other": "\u0623\u0643\u062b\u0631 \u0645\u0646 # \u0641\u064a \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629", "search.result.none": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c", "search.result.one": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b \u0645\u0633\u062a\u0646\u062f \u0648\u0627\u062d\u062f", "search.result.other": "\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0628\u062d\u062b # \u0645\u0633\u062a\u0646\u062f\u0627\u062a", "search.result.placeholder": "\u0627\u0643\u062a\u0628 \u0644\u0628\u062f\u0621 \u0627\u0644\u0628\u062d\u062b", "search.result.term.missing": "\u0645\u0641\u0642\u0648\u062f", "select.version": "\u0625\u062e\u062a\u0631 \u0627\u0644\u0625\u0635\u062f\u0627\u0631"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>

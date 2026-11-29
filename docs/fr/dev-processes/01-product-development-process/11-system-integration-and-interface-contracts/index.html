@@ -1,0 +1,1354 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../../../dev-processes/01-product-development-process/11-system-integration-and-interface-contracts/index.html" hreflang="en">
+        
+          <link rel="alternate" href="../../../../ar/dev-processes/01-product-development-process/11-system-integration-and-interface-contracts/index.html" hreflang="ar">
+        
+          <link rel="alternate" href="index.html" hreflang="fr">
+        
+      
+      
+      
+      
+        
+        
+        
+          <link rel="icon" href="../../../../assets/logo.jpeg">
+        
+      
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-materialx-10.2.3">
+    
+    
+      
+        <title>11 - Intégration système et contrats d'interface - Mes Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.de7f2082.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.a45159b5.min.css">
+      
+    
+    
+
+    
+
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="toc" type="checkbox" id="__toc" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__toc"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11-integration-systeme-et-contrats-dinterface" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../../../index.html" title="Mes Docs" class="md-header__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mes Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              11 - Intégration système et contrats d'interface
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../../dev-processes/01-product-development-process/11-system-integration-and-interface-contracts/index.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../../../ar/dev-processes/01-product-development-process/11-system-integration-and-interface-contracts/index.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="index.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0">
+        <div class="md-search-result md-search-result--pagefind" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../index.html" title="Mes Docs" class="md-nav__button md-logo" aria-label="Mes Docs" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.jpeg" alt="logo">
+
+    </a>
+    Mes Docs
+  </label>
+  
+  <ul class="md-nav__list">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dev-tools/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Outils de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Outils de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../embedded-systems/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Systèmes embarqués
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Systèmes embarqués
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../data-files-formats/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats de données et de fichiers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Formats de données et de fichiers
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processus de développement
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processus de développement
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../networking/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseaux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseaux
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../artificial-intelligence/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intelligence artificielle
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Intelligence artificielle
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../web/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Web
+  
+
+          </label>
+          <ul class="md-nav__list">
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../articles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc">
+      
+        <li class="md-nav__item">
+  <a href="#quest-ce-quune-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qu'est-ce qu'une interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#le-contrat-dinterface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le contrat d'interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#une-seule-source-de-verite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une seule source de vérité
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versionnez-linterface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versionnez l'interface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integrez-tot-et-par-petites-etapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intégrez tôt et par petites étapes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemple-une-piece-affiche-215-c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple : une pièce affiche 215 °C
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemple : une pièce affiche 215 °C">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-capturez-le-message-reel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Capturez le message réel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-decodez-la-avec-le-contrat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Décodez-la avec le contrat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-corrigez-le-cote-qui-a-rompu-le-contrat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Corrigez le côté qui a rompu le contrat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-ne-changez-le-contrat-quavec-une-nouvelle-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Ne changez le contrat qu'avec une nouvelle version
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erreurs-courantes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Erreurs courantes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagrammes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagrammes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagrammes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-contrat-deux-cotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un contrat, deux côtés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#integration-progressive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intégration progressive
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En résumé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Références
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              
+              
+              <article class="md-content__inner md-typeset" data-pagefind-body>
+                
+                  
+
+<h1 id="11-integration-systeme-et-contrats-dinterface">11 - Intégration système et contrats d'interface</h1>
+<p>Des personnes différentes construisent le matériel (hardware), le firmware et le logiciel, puis les assemblent. La plupart des problèmes d'intégration viennent de deux équipes qui ont une idée différente de l'interface qui les relie. Ces notes montrent comment écrire l'interface sous forme de contrat et comment intégrer par petites étapes.</p>
+<h3 id="quest-ce-quune-interface">Qu'est-ce qu'une interface</h3>
+<p>Une interface est tout point où une partie communique avec une autre.</p>
+<table>
+<thead>
+<tr>
+<th>Entre</th>
+<th>Exemples d'interfaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Matériel et firmware</td>
+<td>Table des broches, rails d'alimentation, table des registres, broches de démarrage</td>
+</tr>
+<tr>
+<td>Firmware et logiciel</td>
+<td>Format des messages, protocole, commandes, codes d'erreur</td>
+</tr>
+<tr>
+<td>Appareil et cloud</td>
+<td>Points d'accès d'API, authentification, schéma de données</td>
+</tr>
+</tbody>
+</table>
+<h3 id="le-contrat-dinterface">Le contrat d'interface</h3>
+<p>Un contrat d'interface est un document sur lequel les deux côtés s'accordent et qu'ils utilisent pour tester. Il indique exactement ce qui est envoyé, dans quel format, et ce qui se passe en cas d'erreur.</p>
+<table>
+<thead>
+<tr>
+<th>Partie du contrat</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Noms et unités</strong></td>
+<td><code>temperature</code> en 0.1 °C, entier signé sur 16 bits</td>
+</tr>
+<tr>
+<td><strong>Ordre des octets et taille</strong></td>
+<td>Little-endian, en-tête de 2 octets</td>
+</tr>
+<tr>
+<td><strong>Délais</strong></td>
+<td>Une réponse en moins de 50 ms</td>
+</tr>
+<tr>
+<td><strong>Erreurs</strong></td>
+<td>Le code <code>0x02</code> signifie que la somme de contrôle (checksum) est invalide</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td><code>protocol_version = 3</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="une-seule-source-de-verite">Une seule source de vérité</h3>
+<p>Conservez le contrat dans un seul fichier du dépôt, par exemple un schéma ou un tableau. Vérifiez le code des deux côtés par rapport à ce fichier, ou générez le code à partir de lui. Ne gardez pas deux copies écrites à la main.</p>
+<h3 id="versionnez-linterface">Versionnez l'interface</h3>
+<p>Mettez un numéro de version dans l'interface. Quand un champ est ajouté ou modifié, changez la version. Chaque côté peut alors détecter une incohérence.</p>
+<h3 id="integrez-tot-et-par-petites-etapes">Intégrez tôt et par petites étapes</h3>
+<p>N'attendez pas que tout soit terminé. Assemblez les parties dès que chacune a un élément minimal qui fonctionne, puis développez à partir de là.</p>
+<h2 id="exemple-une-piece-affiche-215-c">Exemple : une pièce affiche 215 °C</h2>
+<p>Une nouvelle version du firmware arrive sur l'étagère de test. Le tableau de bord affiche maintenant un salon à 215.0 °C. Le capteur fonctionne bien. Les deux côtés lisent les mêmes octets avec des unités différentes. Les étapes ci-dessous trouvent la cause grâce au contrat, puis la corrigent.</p>
+<p>Tapez les commandes dans un terminal normal. Les blocs <code>text</code> contiennent le contrat et les sorties.</p>
+<div class="highlight"><span class="filename">Contract (excerpt)</span><pre><span></span><code>Message: SENSOR_READING (id 0x10), protocol_version 3
+  0  u8   protocol_version  (= 3)
+  1  u8   message_id        (= 0x10)
+  2  i16  temperature       (0.1 degC, little-endian)
+  4  u16  battery_mv        (millivolts, little-endian)
+  6  u16  crc16             (CRC-16/XMODEM over bytes 0..5, little-endian)
+</code></pre></div>
+<h3 id="1-capturez-le-message-reel">1. Capturez le message réel</h3>
+<p>Copiez une trame (frame, c'est-à-dire un message sur la liaison) depuis le journal série de l'appareil.</p>
+<div class="highlight"><span class="filename">Serial log</span><pre><span></span><code>tx 8 bytes: 03 10 66 08 c4 0b ab 76
+</code></pre></div>
+<h3 id="2-decodez-la-avec-le-contrat">2. Décodez-la avec le contrat</h3>
+<p>Décodez les octets exactement comme le dit le contrat : little-endian, un <code>u8</code>, un <code>u8</code>, un <code>i16</code>, un <code>u16</code> et un <code>u16</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS and Linux</label><label for="__tabbed_1_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import binascii, struct; raw = bytes.fromhex('03106608c40bab76'); ver, mid, temp, mv, crc = struct.unpack('&lt;BBhHH', raw); print('version', ver, 'id', hex(mid), 'temp', temp / 10, 'C', 'battery', mv, 'mV', 'crc_ok', crc == binascii.crc_hqx(raw[:6], 0))"</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-c</span> <span class="s2">"import binascii, struct; raw = bytes.fromhex('03106608c40bab76'); ver, mid, temp, mv, crc = struct.unpack('&lt;BBhHH', raw); print('version', ver, 'id', hex(mid), 'temp', temp / 10, 'C', 'battery', mv, 'mV', 'crc_ok', crc == binascii.crc_hqx(raw[:6], 0))"</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>version 3 id 0x10 temp 215.0 C battery 3012 mV crc_ok True
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li><code>python3 -c "..."</code> exécute le code Python placé entre guillemets (sous Windows, la commande est <code>python</code>).</li>
+<li><code>bytes.fromhex('...')</code> transforme le texte hexadécimal du journal en octets.</li>
+<li><code>struct.unpack('&lt;BBhHH', raw)</code> lit les octets selon le contrat. <code>&lt;</code> signifie little-endian, <code>B</code> est un <code>u8</code>, <code>h</code> est un <code>i16</code> et <code>H</code> est un <code>u16</code>.</li>
+<li><code>temp / 10</code> applique l'unité du contrat, soit 0.1 °C.</li>
+<li><code>binascii.crc_hqx(raw[:6], 0)</code> calcule le CRC-16/XMODEM sur les octets 0 à 5. Le résultat est comparé au champ <code>crc16</code>.</li>
+</ul>
+</div>
+<p>La trame est valide : la version, l'identifiant et le CRC sont corrects. La valeur brute est 2150. Le contrat indique 0.1 °C, donc la passerelle affiche 215.0 °C. Un salon à 21.50 °C signifie que le firmware a envoyé l'unité 0.01 °C.</p>
+<h3 id="3-corrigez-le-cote-qui-a-rompu-le-contrat">3. Corrigez le côté qui a rompu le contrat</h3>
+<p>Le contrat indique 0.1 °C et la version 3 est déjà sur le terrain. Le firmware a donc tort. L'équipe firmware envoie 215 et ajoute un test qui construit cette trame. Décodez la nouvelle trame de la même façon.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">macOS and Linux</label><label for="__tabbed_2_2">Windows (PowerShell)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import binascii, struct; raw = bytes.fromhex('0310d700c40b6f58'); ver, mid, temp, mv, crc = struct.unpack('&lt;BBhHH', raw); print('version', ver, 'id', hex(mid), 'temp', temp / 10, 'C', 'battery', mv, 'mV', 'crc_ok', crc == binascii.crc_hqx(raw[:6], 0))"</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-c</span> <span class="s2">"import binascii, struct; raw = bytes.fromhex('0310d700c40b6f58'); ver, mid, temp, mv, crc = struct.unpack('&lt;BBhHH', raw); print('version', ver, 'id', hex(mid), 'temp', temp / 10, 'C', 'battery', mv, 'mV', 'crc_ok', crc == binascii.crc_hqx(raw[:6], 0))"</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><span class="filename">Output</span><pre><span></span><code>version 3 id 0x10 temp 21.5 C battery 3012 mV crc_ok True
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Ce que fait cette commande</p>
+<ul>
+<li>C'est le même décodeur qu'à l'étape 2, avec une nouvelle trame.</li>
+<li><code>0310d700</code> contient la température <code>d7 00</code>, soit 215 en little-endian, donc la sortie est 21.5 °C.</li>
+<li><code>crc_ok True</code> montre que le CRC a été recalculé pour les nouveaux octets.</li>
+</ul>
+</div>
+<h3 id="4-ne-changez-le-contrat-quavec-une-nouvelle-version">4. Ne changez le contrat qu'avec une nouvelle version</h3>
+<p>Supposons que l'équipe ait vraiment besoin d'une résolution de 0.01 °C. Le contrat change alors en premier : la version 4 définit <code>temperature</code> en 0.01 °C. Le firmware envoie <code>protocol_version = 4</code>, et la passerelle lit l'unité d'après la version. Pendant la transition, la passerelle gère les versions 3 et 4. Les anciens appareils continuent de fonctionner, et une mauvaise unité ne peut plus passer pour une trame valide.</p>
+<p>Quand un bogue ressemble à de mauvaises données, décodez d'abord les octets réels avec le contrat. Le contrat montre quel côté a tort, la correction devient un test que les deux côtés conservent, et un changement de sens exige toujours une nouvelle version.</p>
+<h2 id="erreurs-courantes">Erreurs courantes</h2>
+<ul>
+<li><strong>Les accords verbaux.</strong> Chaque côté se souvient d'un accord différent.</li>
+<li><strong>Les unités manquantes.</strong> Une valeur comme « temperature » sans unité est un bogue en attente.</li>
+<li><strong>Le changement sans version.</strong> Les appareils sur le terrain tombent alors en panne sans aucun avertissement.</li>
+<li><strong>L'intégration « big-bang ».</strong> Tout assembler à la fin cache la partie qui pose problème.</li>
+</ul>
+<h2 id="diagrammes">Diagrammes</h2>
+<h3 id="un-contrat-deux-cotes">Un contrat, deux côtés</h3>
+<pre class="mermaid"><code>flowchart TD
+    n_c["Contrat d'interface&lt;br/&gt;un seul fichier"] --&gt; n_fw["Code et tests du firmware"]
+    n_c --&gt; n_sw["Code et tests du logiciel"]
+    n_fw &lt;--&gt; n_sw</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Contrat.</strong> La seule source de vérité.</li>
+<li><strong>Les deux côtés.</strong> Chacun construit et teste par rapport à lui.</li>
+<li><strong>Liaison.</strong> Le trafic réel doit correspondre au contrat.</li>
+</ol>
+</details>
+<h3 id="integration-progressive">Intégration progressive</h3>
+<pre class="mermaid"><code>%%{init: {"sequence": {"mirrorActors": false}}}%%
+sequenceDiagram
+    participant p_hw as Carte
+    participant p_fw as Firmware
+    participant p_app as Application
+    p_hw-&gt;&gt;p_fw: Étape 1 - alimentation et démarrage
+    p_fw-&gt;&gt;p_app: Étape 2 - un message
+    p_app--&gt;&gt;p_fw: Étape 3 - une commande
+    p_fw-&gt;&gt;p_hw: Étape 4 - toutes les fonctions</code></pre>
+<details class="note">
+<summary>notes</summary>
+<ol>
+<li><strong>Alimentation et démarrage.</strong> Prouvez que la carte et le firmware démarrent.</li>
+<li><strong>Un message.</strong> Envoyez le message le plus simple à travers toute la chaîne.</li>
+<li><strong>Une commande.</strong> Prouvez que le chemin de retour fonctionne.</li>
+<li><strong>Toutes les fonctions.</strong> Ajoutez le reste seulement quand la chaîne fonctionne.</li>
+</ol>
+</details>
+<h2 id="en-resume">En résumé</h2>
+<ul>
+<li>Chaque interface doit avoir un contrat écrit.</li>
+<li>Le contrat inclut les noms, les unités, les tailles, les délais, les erreurs et une version.</li>
+<li>Gardez une seule source de vérité et testez les deux côtés par rapport à elle.</li>
+<li>Assemblez les parties tôt, par petites étapes.</li>
+<li>Ne changez jamais une interface sans changer sa version.</li>
+</ul>
+<h2 id="references">Références</h2>
+<div class="admonition note">
+<p class="admonition-title">À propos de ces références</p>
+<ul>
+<li>Lisez-les pour en savoir plus sur le sujet.</li>
+<li>Servez-vous-en comme base pour écrire votre propre processus ou votre propre liste de contrôle, et vérifiez d'abord la dernière version.</li>
+</ul>
+</div>
+<ul>
+<li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI Specification (latest)</a></li>
+<li><a href="https://protobuf.dev/programming-guides/proto3/">Protocol Buffers – Language Guide (proto 3)</a></li>
+<li><a href="https://protobuf.dev/best-practices/dos-donts/">Protocol Buffers – Proto best practices</a></li>
+<li><a href="https://semver.org/">Semantic Versioning 2.0.0</a></li>
+</ul>
+<p class="last-updated">Dernière mise à jour: <time datetime="2026-11-29">2026-11-29</time></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+          <div class="md-top" data-md-component="top" hidden>
+  <div class="md-top__center">
+    <button type="button" class="md-top__button md-top__button--main" data-md-action="top">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+      <span>Retour en haut de la page</span>
+    </button>
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--nav" for="__drawer" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+      </label>
+    
+    
+      
+      
+      <label class="md-top__button md-top__side md-top__side--toc" for="__toc" >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-panel-right" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
+      </label>
+    
+  </div>
+</div>
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+
+<div class="md-copyright">
+  <span class="md-copyright__highlight">
+    Documentation personnelle.
+  </span>
+  <small>
+    <a href="../../../about.html">À propos</a>
+    <a href="../../../privacy.html">Confidentialité</a>
+  </small>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+          
+        
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "code": null, "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": {"options": {"baseUrl": "../../../..", "bundleUrl": "../../../../search/", "highlight": true, "searchOptions": {}}, "provider": "pagefind"}, "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "code.collapse": "R\u00e9duire", "code.download": "T\u00e9l\u00e9charger", "code.expand": "Afficher les # lignes restantes", "code.select": "S\u00e9lection des lignes basculer", "search.offline": "Passez \u00e0 Lunr pour la recherche hors ligne", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.50eacf89.min.js"></script>
+      
+        <script src="../../../../assets/mermaid.min.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+        <script src="../../../../assets/links.js"></script>
+      
+    
+  </body>
+</html>
